@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "clock_period_ns": 10,
+  "vector_lanes": 8,
+  "lane_bits": 8,
+  "host_baseline_bytes_per_record": 10,
+  "host_result_bytes_per_match": 4,
+  "workloads": [
+    {"name": "boundary", "role": "directed", "records": 12, "seed": 0, "stall_period": 1, "stall_cycles": 0, "cycles_max": 16, "p99_cycles_max": 3},
+    {"name": "sparse_scan", "role": "search", "records": 256, "seed": 1153, "stall_period": 1, "stall_cycles": 0, "cycles_max": 260, "p99_cycles_max": 3},
+    {"name": "dense_scan", "role": "evaluation", "records": 256, "seed": 8461, "stall_period": 1, "stall_cycles": 0, "cycles_max": 260, "p99_cycles_max": 3},
+    {"name": "stalled_sink", "role": "evaluation", "records": 256, "seed": 44119, "stall_period": 13, "stall_cycles": 8, "cycles_max": 720, "p99_cycles_max": 24}
+  ]
+}

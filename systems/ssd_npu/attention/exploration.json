@@ -1,0 +1,17 @@
+{
+  "context_tokens": 512,
+  "bytes_per_kv_element": 2,
+  "kv_buffer_limit_bytes": 262144,
+  "link_bytes_per_cycle": 32,
+  "compute_cycles_per_token_per_worker": 24,
+  "merge_cycles_per_page": 24,
+  "media_delays_cycles": {
+    "device_dram": [32],
+    "mixed_media": [32, 800, 32, 32]
+  },
+  "candidates": {
+    "sequential": {"buffers": 1, "workers": 1},
+    "double_buffered": {"buffers": 2, "workers": 1},
+    "page_parallel": {"buffers": 4, "workers": 2}
+  }
+}

@@ -1,0 +1,6 @@
+read_verilog -formal -sv rtl/*.v formal/properties.sv
+prep -top properties -flatten
+memory_map
+async2sync
+chformal -lower
+sat -verify -prove-asserts -tempinduct -seq 2 -maxsteps 8

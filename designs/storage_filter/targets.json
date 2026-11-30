@@ -1,0 +1,7 @@
+{
+  "platform": "nangate45",
+  "workload_cycles_max": 1256,
+  "instance_area_um2_max": 3500,
+  "estimated_power_uw_max": 4500,
+  "netlist_benchmark": true
+}

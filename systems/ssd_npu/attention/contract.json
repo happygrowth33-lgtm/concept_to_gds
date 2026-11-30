@@ -1,0 +1,10 @@
+{
+  "scope": "single decode query, one attention layer, committed KV snapshot",
+  "query_heads": 4,
+  "kv_heads": 1,
+  "head_dimension": 256,
+  "sliding_window": 512,
+  "page_sizes_tokens": [16, 64, 128],
+  "absolute_tolerance": 1e-10,
+  "numeric_scope": "FP64 software baseline"
+}
