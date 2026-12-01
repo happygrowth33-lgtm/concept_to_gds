@@ -1,0 +1,6 @@
+read_verilog -formal -sv ../kv_attention/rtl/*.v ../kv_npu_sram/rtl/*.v rtl/*.v formal/properties.sv
+prep -top properties -flatten
+memory_map
+async2sync
+chformal -lower
+sat -verify -set-assumes -prove-asserts -tempinduct -seq 2 -maxsteps 8
