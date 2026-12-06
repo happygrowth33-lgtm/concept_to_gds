@@ -1,0 +1,37 @@
+{
+  "before": {
+    "time": "2026-12-06T12:41:09.590273+00:00",
+    "cpu_khz": 1333333,
+    "governor": "userspace",
+    "thermal_millideg": {}
+  },
+  "kind": "KHC1",
+  "board": "ZynqMP KV260 revB",
+  "bitstream_sha256": "bcfea897c8f619cffbb0b1035ccb39c0ca4454c7b1f84843d4f6bcd85e60af79",
+  "artifact_sha256": {
+    "evolution-v1/a53/client": "e7b7ca34490f15ba873e66a80e68e546977122044cc4434ad40ea07b49d96b99",
+    "evolution-v1/a53/libggml-base.so": "2c0d4c5628910283632feec2e5852f5734026ffd59eafd7c1708717cea3c1fe2",
+    "evolution-v1/a53/libggml-cpu.so": "35e3450b98bd525f1c1b0432c3f467eb185748129b0a3984565e021af5768178",
+    "evolution-v1/a53/libggml.so": "13dfb415259b996dbbbcbf60027fe71ea979379e4250bba49ed2d8f8b497971f",
+    "evolution-v1/a53/libllama.so": "abd5cc0f37079730f812074961dcc0344f82eb10622c0b45cb2b437f1c2c60ae",
+    "bulk-v1/khc1/client": "259285c8a25941f514ac67b4066656ca9beb0c25a673eab9b5817dcf7939cccb",
+    "bulk-v1/khc1/libggml-base.so": "b0cfa3d5f577ade79d94afcd42c2098911767d0afc9def041d48611af0dbbffb",
+    "bulk-v1/khc1/libggml-cpu.so": "249ccc5643e6e92d7905f39a3bed67a9483f1e22efd46c85f0cc4b1c85346f80",
+    "bulk-v1/khc1/libggml.so": "52f381708e6c7da784c4a737349e693273d97dafffd1fafd3999f6c5510dc0ca",
+    "bulk-v1/khc1/libllama.so": "d37aab3fecf98833e81c3ac825f01a7fa0d9a606e996ce3264b46ced33fbb0c1",
+    "bulk-v1/libkhc_user.so": "7c0908415c052ed42ea3394f20d16041765d81c45af79ba1e5949c92d765e220",
+    "bulk-v1/ollama.json": "7b613736c5a13d3abbb8983e87661b55bb9f404a45558d3c5c19fea908593957",
+    "bulk-v1/holdout.json": "9d7d80868ab35f613b1b18cc8c60abf6de61f40c37f6ca6ed209fe8ac6992ecd",
+    "bulk-v1/board_trial.py": "580dae7a7e4e06d7865c61960fbcfe66d3b9dac1ff9a26c8b2cd8b654ebde8d1",
+    "bulk-v1/bw": "7084bc6ce4421a5e8be68195c102645ba583ec8a73b615cf22805846f9ba0b04",
+    "bulk-v1/driver/khb.ko": "a9cd2b94283aed86a40ab35d016fd8e323ccce980620eccba7ba1e6f32d034de",
+    "bulk-v1/driver/khb_quiescent": "cb01d2d08ab8d97f94e0a71812fa34eca971317a37a9cc65038ea3e23c58d7ad",
+    "bulk-v1/driver/khb_negative": "e5b92c4001a313305b98d44350cf24219c310b8756cc29df49f8f52bb8fa4fbc"
+  },
+  "after": {
+    "time": "2026-12-06T12:43:08.211022+00:00",
+    "cpu_khz": 1333333,
+    "governor": "userspace",
+    "thermal_millideg": {}
+  }
+}
