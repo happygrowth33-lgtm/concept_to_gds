@@ -1,5 +1,5 @@
-// KHB1 bulk DDR benchmark command/status interface.
-module kv_hp_control (
+// Bulk DDR KHB1 control ABI, with optional KHC1 live projection support.
+module kv_hp_control #(parameter ENABLE_ROW = 1'b0) (
     (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK CLK", X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK, ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET resetn" *)
     input wire clk,
     (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 RST RST", X_INTERFACE_PARAMETER = "XIL_INTERFACENAME RST, POLARITY ACTIVE_LOW" *)
@@ -29,14 +29,18 @@ module kv_hp_control (
     output reg mode_dual,
     output reg [31:0] base0, len0, base1, len1,
     input wire busy, done, fault,
-    input wire [31:0] cycles, bytes0, bytes1, check0, check1
+    input wire [31:0] cycles, bytes0, bytes1, check0, check1,
+    output reg row_mode,
+    input wire [5:0] blocks,
+    input wire [31:0] result_data,
+    output wire [6:0] result_index
 );
     localparam [1:0] OKAY = 2'b00, SLVERR = 2'b10;
     localparam [11:0] CMD = 12'h000, ID = 12'h004, MODE = 12'h008,
                       BASE0 = 12'h00c, LEN0 = 12'h010, BASE1 = 12'h014,
                       LEN1 = 12'h018, CYCLES = 12'h01c, BYTES0 = 12'h020,
                       BYTES1 = 12'h024, CHECK0 = 12'h028, CHECK1 = 12'h02c,
-                      FEATURES = 12'h030;
+                      FEATURES = 12'h030, BLOCKS = 12'h034;
 
     reg have_aw, have_w;
     reg [11:0] saved_addr;
@@ -59,6 +63,14 @@ module kv_hp_control (
     wire [3:0] wr_strb = have_w ? saved_strb : s_axi_wstrb;
     wire active = busy || start;
 
+    // Results describe the last accepted command. Editing the next descriptor
+    // must neither expose a stale result nor hide a previously completed row.
+    reg last_was_row;
+    wire [9:0] word_offset = s_axi_araddr[11:2] - 10'h040;
+    wire in_window = s_axi_araddr[1:0] == 0 && word_offset < 10'd80;
+    assign result_index = ENABLE_ROW && in_window ? word_offset[6:0] : 7'd0;
+    wire row_ready = ENABLE_ROW && last_was_row && !active && done && !fault && blocks == 20;
+
     function legal_range(input [31:0] addr, input [31:0] length, input [32:0] end_exclusive);
         begin
             legal_range = (addr[3:0] == 0) && (length[3:0] == 0) &&
@@ -66,13 +78,15 @@ module kv_hp_control (
         end
     endfunction
     wire disjoint = end0 <= {1'b0,base1} || end1 <= {1'b0,base0};
-    wire legal = legal_range(base0, len0, end0) &&
+    wire legal = legal_range(base0, len0, end0) && (!row_mode || len0 == 1280) &&
                  (!mode_dual || (legal_range(base1, len1, end1) && disjoint));
 
     always @(posedge clk) begin
         if (!resetn) begin
             start <= 0;
             mode_dual <= 0;
+            row_mode <= 0;
+            last_was_row <= 0;
             base0 <= 0;
             len0 <= 0;
             base1 <= 0;
@@ -111,8 +125,9 @@ module kv_hp_control (
                             validating <= 1;
                             s_axi_bvalid <= 0;
                         end
-                        MODE: if (wr_data <= 1) begin
+                        MODE: if (wr_data <= 1 || (ENABLE_ROW && wr_data == 2)) begin
                             mode_dual <= wr_data[0];
+                            row_mode <= wr_data[1];
                             s_axi_bresp <= OKAY;
                         end
                         BASE0: begin base0 <= wr_data; s_axi_bresp <= OKAY; end
@@ -128,6 +143,7 @@ module kv_hp_control (
                 s_axi_bvalid <= 1;
                 s_axi_bresp <= legal && !active ? OKAY : SLVERR;
                 start <= legal && !active;
+                if (legal && !active) last_was_row <= row_mode;
             end
 
             if (s_axi_rvalid && s_axi_rready)
@@ -137,8 +153,8 @@ module kv_hp_control (
                 s_axi_rresp <= OKAY;
                 case (s_axi_araddr)
                     CMD:      s_axi_rdata <= {29'd0, fault && !start, done && !start, active};
-                    ID:       s_axi_rdata <= 32'h4b484231;
-                    MODE:     s_axi_rdata <= {31'd0,mode_dual};
+                    ID:       s_axi_rdata <= ENABLE_ROW ? 32'h4b484331 : 32'h4b484231;
+                    MODE:     s_axi_rdata <= {30'd0,row_mode,mode_dual};
                     BASE0:    s_axi_rdata <= base0;
                     LEN0:     s_axi_rdata <= len0;
                     BASE1:    s_axi_rdata <= base1;
@@ -148,8 +164,19 @@ module kv_hp_control (
                     BYTES1:   s_axi_rdata <= bytes1;
                     CHECK0:   s_axi_rdata <= check0;
                     CHECK1:   s_axi_rdata <= check1;
-                    FEATURES: s_axi_rdata <= 32'h00000001;
-                    default: begin s_axi_rdata <= 0; s_axi_rresp <= SLVERR; end
+                    FEATURES: s_axi_rdata <= ENABLE_ROW ? 3 : 1;
+                    BLOCKS: begin
+                        s_axi_rdata <= ENABLE_ROW ? {26'd0,blocks} : 0;
+                        s_axi_rresp <= ENABLE_ROW ? OKAY : SLVERR;
+                    end
+                    default: begin
+                        if (in_window && row_ready)
+                            s_axi_rdata <= result_data;
+                        else begin
+                            s_axi_rdata <= 0;
+                            s_axi_rresp <= SLVERR;
+                        end
+                    end
                 endcase
             end
         end
