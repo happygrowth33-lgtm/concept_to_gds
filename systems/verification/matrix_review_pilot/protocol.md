@@ -1,0 +1,16 @@
+# Preregistered offline verification comparison
+
+The unit under study is a fixed eight-slot verification policy. H0 is the prespecified hand policy, HC is Claude's proposal, and HA is Antigravity's proposal. Candidate authors receive the public policy contract and no panel, diagnoses or measurements. This is one proposal per provider. Provider generation is separate from the common deterministic stimulus generator and checker. Infra failures are errors, never kills or clean passes.
+
+| Quantity | Rule frozen before matrix evaluation |
+|---|---|
+| Primary | Distinct seeded RTL faults detected at least once, per design and pooled across designs. Deduplicate the same faulty case across seeds. Each case receives equal weight. |
+| Controls | Report false positives and negatives per method and seed. A policy with a false positive cannot earn an improvement claim. Report build, simulator and runner failures separately. |
+| Exposure | Same two RTL interfaces, case files, oracle, Icarus build and seeds 17, 29, 43. Eight slots of 64 stimulus edges plus 16 drain edges each, 512 stimulus and 128 drain edges per seed and case. All slots and edges are run even after a mismatch. |
+| Secondary | For each faulty case and seed, use the ordinal (1–640) of its first mismatching checked edge over all eight slots. A missed fault uses a restricted observation time of 640, right-censored at the budget. Report restricted mean observation time and descriptive paired earlier/later/tied counts against H0. This metric can distinguish saturation of the primary endpoint. A censored observation and a detection exactly on edge 640 tie in time, while detection scoring distinguishes them. |
+| Paired comparisons | For HC vs H0 and HA vs H0 report wins, losses, ties in distinct coverage per fault after union of seeds, and per-seed detection counts. Descriptive results only. A pooled gain requires more unique faults and zero false positives. A tie is a tie even if detection is earlier. Report which designs gained or lost. |
+| Cost | Report completed cell count, compared edge count, runner- and host-elapsed times, separately scoped from agent work. Hash RTL, policies, panel, runner, checker inputs and traces. Record offered provider usage and pricing fields independently of elapsed simulation time. |
+| Replay | Run the entire matrix in a separate clean checkout of the frozen inputs and compare deterministic fields and case-level results. Host time is expected to vary. Report unique false alarms on clean RTL as well as seed-level alarms. |
+| Selection | Results apply to this panel, interfaces, restricted knobs and seeds. Commit the complete panel and all three policies before the primary run, make no policy changes after seeing results, include every case, and do not promote the best endpoint, seed or provider post hoc. Synthetic mutants and repeated seeds do not imply independent real production defects. |
+
+The runner controls the checker and stimulus. Neither panel authorship nor independently rechecking scores establishes that the checker covers the entire RTL specification. Report any uncertainty about known-good controls or equivalent mutants. The benchmark measures verification capability in simulation. It does not measure FPGA/ASIC implementation quality or iterative autonomous improvement.
