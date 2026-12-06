@@ -3,15 +3,20 @@
 import argparse
 import hashlib
 import json
+import os
 import platform
 import subprocess
 import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-METHODS = ("H0", "HC", "HA")
-SEEDS = (17, 29, 43)
+BENCH_ROOT = Path(__file__).resolve().parent
+PHASE = os.environ.get("MATRIX_PHASE", "1")
+if PHASE not in ("1", "2"):
+    raise ValueError("MATRIX_PHASE must be 1 or 2")
+ROOT = BENCH_ROOT if PHASE == "1" else BENCH_ROOT / "phase2"
+METHODS = ("H0", "HC", "HA") if PHASE == "1" else ("H0", "H1", "H2")
+SEEDS = (17, 29, 43) if PHASE == "1" else (53, 71, 89)
 
 
 def digest(path):
@@ -45,7 +50,7 @@ def main():
                 # Rotate the launch order across methods to distribute host warm-up.
                 offset = (index + seed_index) % len(METHODS)
                 for method in METHODS[offset:] + METHODS[:offset]:
-                    argv = [sys.executable, "bench/runner.py", "--design", case["design"],
+                    argv = [sys.executable, str(BENCH_ROOT / "bench/runner.py"), "--design", case["design"],
                             "--rtl", str(rtl), "--policy", f"policies/{method}.json",
                             "--seed", str(seed)]
                     before = time.monotonic()

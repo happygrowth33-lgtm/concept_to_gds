@@ -56,7 +56,8 @@ def audit(path, cases):
     return by_key
 
 
-def summarize(rows, cases):
+def summarize(rows, cases, methods=METHODS):
+    baseline = methods[0]
     result = {"designs": {}, "comparisons": {}, "gate": {}}
     designs = sorted({c["design"] for c in cases.values()})
     for design in designs + ["all"]:
@@ -67,7 +68,7 @@ def summarize(rows, cases):
         result["comparisons"][design] = {}
         def item(i, m, s):
             return rows[(cases[i]["design"], i, m, s)]
-        for m in METHODS:
+        for m in methods:
             cells = [item(i, m, s) for i in filtered for s in SEEDS]
             faulty_cells = [item(i, m, s) for i in positives for s in SEEDS]
             by_seed = {str(s): [i for i in positives if item(i, m, s)["detected"]] for s in SEEDS}
@@ -84,25 +85,25 @@ def summarize(rows, cases):
                 "checked_edges": 640 * len(cells),
                 "runner_seconds": sum(c["runner_seconds"] for c in cells),
                 "host_seconds": sum(c["host_seconds"] for c in cells)}
-        for m in METHODS[1:]:
-            h = set(result["designs"][design]["H0"]["detected"])
+        for m in methods[1:]:
+            h = set(result["designs"][design][baseline]["detected"])
             v = set(result["designs"][design][m]["detected"])
             earlier = later = tied = 0
             for i in positives:
                 for s in SEEDS:
-                    base, candidate = item(i, "H0", s), item(i, m, s)
+                    base, candidate = item(i, baseline, s), item(i, m, s)
                     earlier += candidate["time"] < base["time"]
                     later += candidate["time"] > base["time"]
                     tied += candidate["time"] == base["time"]
             result["comparisons"][design][m] = {"won": sorted(v-h), "lost": sorted(h-v),
                 "both_detected": sorted(v&h), "neither_detected": sorted(set(positives)-v-h),
                 "earlier": earlier, "later": later, "same_time": tied}
-    for m in METHODS[1:]:
+    for m in methods[1:]:
         pooled = result["designs"]["all"]
         result["gate"][m] = (not any(pooled[m]["false_alarms_by_seed"].values())
-            and pooled[m]["mean_detected_per_seed"] > pooled["H0"]["mean_detected_per_seed"]
+            and pooled[m]["mean_detected_per_seed"] > pooled[baseline]["mean_detected_per_seed"]
             and all(result["designs"][d][m]["mean_detected_per_seed"] >=
-                    result["designs"][d]["H0"]["mean_detected_per_seed"] for d in designs))
+                    result["designs"][d][baseline]["mean_detected_per_seed"] for d in designs))
     return result
 
 
@@ -115,6 +116,9 @@ def main():
     require(len(cases_by_id) == len(cases), "case IDs must be unique")
     rows = audit(args.path, cases_by_id)
     totals = summarize(rows, cases_by_id)
+    if "H2" in METHODS:
+        direct = summarize(rows, cases_by_id, methods=("H1", "H2"))
+        totals["descendant_vs_parent"] = {"comparisons": direct["comparisons"], "gate": direct["gate"]}
     (args.path / "score.json").write_text(json.dumps(totals, indent=2) + "\n")
     with (args.path / "outcomes.csv").open("w", newline="") as f:
         out = csv.writer(f)

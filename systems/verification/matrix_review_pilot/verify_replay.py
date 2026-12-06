@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+from evaluate import ROOT, SEEDS
 
 
 def canonical(rows):
@@ -37,7 +37,7 @@ def verify(primary, replay):
     for group, methods in scores["designs"].items():
         for method, score in methods.items():
             union = set()
-            for seed in (17,29,43):
+            for seed in SEEDS:
                 found = by_seed.get((group, method, seed), set())
                 union.update(found)
                 if found != set(score["by_seed"][str(seed)]):
