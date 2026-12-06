@@ -1,0 +1,7 @@
+read_verilog -formal -sv rtl/kv260_q8_burst.v formal/properties.sv
+prep -top burst_properties -flatten
+memory_map
+async2sync
+chformal -lower
+opt
+sat -verify -seq 12 -set-assumes -prove-asserts

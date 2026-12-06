@@ -60,6 +60,11 @@ netlist-sim: ready
 		"$(VERIFY)/functional-cells.v" "$(RESULTS)/6_final.v" "$(DESIGN_DIR)/tb/$(DESIGN)_tb.v"
 	vvp "$(VERIFY)/netlist.vvp" "+vectors=$(VERIFY)/netlist-vectors.txt"
 
+ifeq ($(DESIGN):$(PLATFORM),kv260_q8_burst:kv260)
+check:
+	"$(DESIGN_DIR)/check.sh" "$(VERIFY)"
+else
 check: sim formal
 	$(MAKE) physical
 	$(if $(CHECK_NETLIST),$(MAKE) $(CHECK_NETLIST))
+endif
