@@ -16,11 +16,14 @@ rtl=("$platform/kv_npu_kv260.v" "$subsystem"/rtl/*.v "$attention/rtl/kv_attentio
 
 mkdir "$run"
 cp "$trace" "$run/gemma-activations.json"
-shasum -a 256 "${rtl[@]}" "$platform"/{check_replay.sh,kv_npu_kv260_tb.v,vectors.py} \
+shasum -a 256 "${rtl[@]}" "$platform"/{check_replay.sh,kv_npu_kv260_tb.v,vectors.py,q8_vectors.py} \
     "$subsystem/model.py" "$attention/model.py" "$run/gemma-activations.json" > "$run/inputs.sha256"
 python3 "$platform/vectors.py" "$run/gemma-activations.json" > "$run/vectors.txt"
 iverilog -g2012 -s kv_npu_kv260_tb -o "$run/rtl.vvp" "${rtl[@]}" "$platform/kv_npu_kv260_tb.v"
 vvp "$run/rtl.vvp" "+vectors=$run/vectors.txt" | tee "$run/rtl.log"
+
+python3 "$platform/q8_vectors.py" > "$run/q8-vectors.txt"
+vvp "$run/rtl.vvp" "+vectors=$run/q8-vectors.txt" | tee "$run/q8-rtl.log"
 
 if [[ -n $asic ]]; then
     shasum -a 256 -c "$asic/inputs.sha256" "$asic/artifacts.sha256" > "$run/asic-manifest.log"
