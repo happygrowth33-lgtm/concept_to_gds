@@ -1,0 +1,12 @@
+{
+  "pl0_ref_hz": 99999999,
+  "multiplier_numerator": 32,
+  "multiplier_denominator": 15,
+  "rate_source": "Linux clk_get_rate on enabled pl0_ref through KHB_QUIESCENT, then routed MMCM multiplier/divider",
+  "bit_sha256": "fa270649d544626eed8df360c90759aba8f40e0bb8af0dc23b93cd2b6c788aa6",
+  "timing_report_sha256": "c38fafc306881561820962e4ad3f526c72ba188f8b2e1211e34d8f540cfd77e2",
+  "tcl_sha256": "9d0bbd401fb78aa2d8df7d08beb1c73c354a5162eacf33dd08cfcc1f5ba31715",
+  "rtl_commit": "943f13530f7190f58f481f1a377836576aec65df",
+  "reference_raw_sha256": "638c9fde884cfe8aabb615d5951a43e82a3bfacf4e9456d7d101268e744b107a",
+  "clock_report_sha256": "3fffdc2172f48ea95df5669d370745ee147874d118bcc1dc1bc5f2a2a389b536"
+}
