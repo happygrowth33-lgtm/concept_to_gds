@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS · 실험 모니터</title>
+<style>
+:root{color-scheme:dark;--bg:#101716;--panel:#182220;--stroke:#32413d;--ink:#f1f5ea;--muted:#a8b7ae;--mint:#a4e7ae;--amber:#f2cf94;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1330px;margin:auto;padding:30px clamp(18px,4vw,64px) 48px}header,.heading,.meta,.metric{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.heading,header{justify-content:space-between}header{border-bottom:1px solid var(--stroke);padding-bottom:17px}.brand{font:600 14px var(--mono);letter-spacing:.13em}.brand:before{content:"";display:inline-block;border-radius:3px;width:13px;height:13px;background:var(--mint);margin-right:9px}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.06em;line-height:1.15;margin:28px 0 10px}h2{font-size:20px;margin:0 0 10px;letter-spacing:-.04em}.meta,p,small,dt{color:var(--muted)}.mono,td,.big,.tag{font-family:var(--mono)}.meta,.tag,small{font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}.card,.section{background:var(--panel);border:1px solid var(--stroke);border-radius:12px;padding:20px}.card{border-top:2px solid var(--mint)}.big{font-size:clamp(23px,3vw,34px);line-height:1.2;color:var(--mint)}.metric{margin:15px 0 4px}.tag{padding:3px 9px;border:1px solid var(--stroke);border-radius:20px;color:var(--muted)}.section{margin:14px 0;overflow:auto}.section p,.card p{margin:6px 0;font-size:13px}.section table{border-collapse:collapse;width:100%;white-space:nowrap;margin:12px 0 2px;font-size:13px}.section th,.section td{text-align:left;border-top:1px solid var(--stroke);padding:9px 12px 9px 0}.section th{font-weight:500;color:var(--muted);font-size:12px}.scroll{overflow-x:auto}.bar{height:7px;background:#34413c;min-width:65px;border-radius:4px}.fill{height:100%;border-radius:4px;background:var(--mint)}.error{color:var(--amber)}.events{list-style:none;margin:0;padding:0}.events li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--stroke);font-size:13px}.events time{color:var(--muted);font:12px var(--mono)}.events code{color:var(--mint)}@media(max-width:760px){.grid{grid-template-columns:1fr}.section,.card{padding:14px}main{padding-top:16px}}
+</style>
+<main><header><span class="brand">NEXUS / SILICON</span><span id="sync" class="tag">연결 중</span></header>
+<h1>실험 모니터</h1><div class="meta"><span id="experiment" class="mono"></span><span>3초마다 증거 파일 갱신</span></div>
+<div class="grid">
+<article class="card"><h2>KV260 · Gemma 3 270M</h2><div class="metric"><b id="speed" class="big">—</b><small>출력 tokens/s</small></div><p id="board-note"></p></article>
+<article class="card"><h2>에이전트 하네스</h2><div class="metric"><b id="pass" class="big">—</b><small>RTL 통과 / 결과 기록</small></div><p>정책 개선 판정은 동일 예산·홀드아웃 비교를 기다립니다.</p></article></div>
+<div class="section"><h2>RTL 탐색 결과</h2><p>Gemma attention 36개 입력의 START → DONE 응답 총사이클 · 낮을수록 빠름</p><div id="trials" class="scroll"></div></div>
+<div class="section"><h2>에이전트 토큰 및 비용</h2><p>입력에 캐시 토큰이 포함됩니다. 대시는 미보고 값입니다. 계측 점검 실행은 별도 용도로 표시합니다.</p><div class="metric" id="meter-summary"></div><div id="meter" class="scroll"></div></div>
+<div class="section"><h2>검증 단계</h2><p>마지막으로 기록된 단계 상태 및 도구 실행 시간</p><div id="stages" class="scroll"></div><div id="physical" class="scroll"></div></div>
+<div class="section"><h2>실보드 성능 기록</h2><p>프롬프트 제출부터 최종 출력까지 · 계약 해시가 같은 측정끼리 비교</p><div id="history" class="scroll"></div></div>
+<div class="section"><h2>최근 활동</h2><ul id="events" class="events"></ul><p id="errors" class="error"></p></div></main>
+<script>
+const by=id=>document.getElementById(id), el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
+const fmt=(v,d=0)=>v==null?'—':v.toLocaleString('en-US',{maximumFractionDigits:d}), short=v=>v?v.slice(0,10):'—';
+function table(id,head,rows,pending){
+ const box=by(id);box.replaceChildren();if(!rows.length){box.append(el('p',pending));return}
+ const table=el('table'),h=el('tr');head.forEach(k=>h.append(el('th',k)));table.append(h);
+ for(const row of rows){const tr=el('tr');for(const v of row){const td=el('td');if(v instanceof Node)td.append(v);else td.textContent=v==null?'—':v;tr.append(td)}table.append(tr)}box.append(table)
+}
+function bar(value,max){const b=el('div'),f=el('div');b.className='bar';f.className='fill';f.style.width=(100*value/max)+'%';b.append(f);return b}
+function render(d){
+ by('experiment').textContent=d.experiment;const latest=d.board.at(-1);
+ by('speed').textContent=latest?fmt(latest.rate,2):'미측정';
+ by('board-note').textContent=latest?latest.execution+' · '+short(latest.candidate)+' · '+fmt(latest.tokens)+' tokens / '+fmt(latest.seconds,3)+' s':'전체 모델의 검증된 실보드 측정을 기다립니다.';
+ const complete=d.roles.filter(r=>['Incomplete','Qualification failed','RTL passed'].includes(r.status));
+ by('pass').textContent=d.roles.filter(r=>r.status==='RTL passed').length+' / '+complete.length;
+ const baseline=d.baseline;
+ const rows=d.roles.map(r=>[r.role,r.status,short(r.candidate),r.cycles,r.delta,r.elapsed]);
+ if(baseline)rows.unshift(['Baseline','RTL passed',short(baseline.candidate),baseline.total,0,null]);
+ const max=Math.max(1,...rows.map(r=>r[3]||0));
+ table('trials',['후보','상태','Git','총사이클','상대비','사이클 감소율','실험 경과 (s)'],rows.map(([n,s,git,c,delta,t])=>[n,s,git,fmt(c),c?bar(c,max):'—',delta==null?'—':fmt(delta,2)+'%',fmt(t,2)]),'아직 RTL 측정 기록이 없습니다.');
+ const metered=d.meter.at(-1),summary=by('meter-summary');summary.replaceChildren();
+ if(metered){summary.append(el('small','최근 기록 · '+metered.provider+' / '+metered.purpose),el('b',fmt(metered.total_tokens)+' tokens'),el('span','제공자 보고 '+(metered.provider_reported_usd==null?'—':'$'+fmt(metered.provider_reported_usd,8))),el('span','청구 '+(metered.billed_usd==null?'—':'$'+fmt(metered.billed_usd,8))))}
+ table('meter',['실행','용도','Provider / Model','기록 상태','경과 (s)','입력','캐시 읽기','캐시 쓰기','출력','추론','합계','제공자 USD','단가 추정 USD','구독 배분 USD','청구 USD'],d.meter.map(r=>[r.run_id,r.purpose,[r.provider,r.model].filter(Boolean).join(' / '),r.status,fmt(r.elapsed_s,2),...['input_tokens','cached_input_tokens','cache_write_input_tokens','output_tokens','reasoning_output_tokens','total_tokens'].map(k=>fmt(r[k])),...['provider_reported_usd','rate_estimate_usd','subscription_allocation_usd','billed_usd'].map(k=>fmt(r[k],8))]),'토큰·비용 계측 기록 대기 중');
+ table('stages',['실행','대상','단계','도구','기록 상태','단계 경과 (s)','Git'],d.stages.map(r=>[r.run,r.target,r.name,r.tool,r.status,fmt(r.time,4),short(r.candidate)]),'단계별 진행 기록 대기 중');
+ const g=d.hardware;
+ table('physical',['대상','RTL cycles','Setup ns','Hold ns','면적 μm²','추정 전력 mW','배선 위반','검증 경과 (s)','Git'],g?[['Nangate45 GDS',fmt(g.rtl_cycles),fmt(g.setup_slack_ns,4),fmt(g.hold_slack_ns,4),fmt(g.instance_area_um2,1),fmt(g.estimated_power_uw/1000,4),fmt(g.router_violations),fmt(g.elapsed_s,2),short(g.candidate)]]:[],'GDS 검증 결과 대기 중');
+ table('history',['측정 시각 (UTC)','실행','HW/SW','출력 토큰','경과 (s)','tokens/s','계약','Git'],d.board.map(r=>[r.time,r.run,r.execution,fmt(r.tokens),fmt(r.seconds,3),fmt(r.rate,2),short(r.contract),short(r.candidate)]),'실보드 기록 대기 중');
+ const events=by('events');events.replaceChildren();for(const [time,what,sha] of d.events.slice(0,12)){const li=el('li');li.append(el('time',time.replace('T',' ')),el('span',what));if(sha)li.append(el('code',short(sha)));events.append(li)}
+ by('errors').textContent=d.errors.length?'검토할 증거 파일 · '+d.errors.join(', '):'';
+}
+async function refresh(){try{const r=await fetch('/api/snapshot',{cache:'no-store'});if(!r.ok)throw Error();render(await r.json());by('sync').textContent='연결됨 · '+new Date().toLocaleTimeString()}catch{by('sync').textContent='연결 끊김 · 재시도 중'}finally{setTimeout(refresh,3000)}}refresh()
+</script></html>
