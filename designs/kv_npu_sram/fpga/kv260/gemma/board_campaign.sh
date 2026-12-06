@@ -12,9 +12,9 @@ KV260_DOT_VERIFY=1 LD_LIBRARY_PATH="$runtime" "$runtime/client" \
     exit 1
 }
 grep '^KV260_DOT' "$evidence/qualification.stderr"
-python3 "$base/run.py" --runtime "$runtime" --model "$base/model.gguf" \
+python3 "$base/run-paired.py" --paired-dot --runtime "$runtime" --model "$base/model.gguf" \
     --reference "$base/baseline-01/reference.json" --threads "$1" --output "$evidence/timed" || {
     tail -20 "$(ls -t "$evidence/timed"/*.stderr | head -1)" >&2
     exit 1
 }
-grep -h '^KV260_DOT' "$evidence/timed"/*.stderr
+grep -h '^KV260_DOT' "$evidence/timed"/timed-*.stderr
