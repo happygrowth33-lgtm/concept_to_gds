@@ -27,7 +27,7 @@ shopt -s nullglob
 overlays=("$overlay"/*)
 [[ "$(read_fw)" == "$previous.bit.bin" && "${#overlays[@]}" -eq 1 && "${overlays[0]}" == "$overlay"/"$previous"_image_* ]]
 [[ ! -e /sys/module/khb && ! -e "$device" ]]
-private=$(mktemp -d /run/kv260-khc.XXXXXXXX)
+private=$(mktemp -d /root/.kv260-khc.XXXXXXXX)
 chmod 0700 "$private"
 copy_check(){
     local source=$1 name=$2 want=$3
