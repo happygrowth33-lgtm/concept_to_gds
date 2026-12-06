@@ -1,0 +1,57 @@
+{
+  "session_sha256": "0752cf0b4f04ec0b0935d9ee14ec68214af70fec544351e221e6418b0736c31c",
+  "provider": "claude",
+  "model": "claude-fable-5-2",
+  "cli_version": "2.1.337",
+  "provider_reported_usd": null,
+  "actual_billed_usd": null,
+  "rate_estimate_usd": null,
+  "turn_sha256": "f70fc92458c8d33390973687b139da5407ab5f63fe7473794df99ee9c7ce25e6",
+  "meter_identity": "claude:four-port-merge:f70fc92458c8d333",
+  "measurement_scope": "Unique four-port review assignment in the same native session. Latest usage snapshot per descendant native assistant message ID; stop before another user prompt. Cached input and creation reported separately; thinking included in output. All IDs disjoint from first assignment.",
+  "role": "four-way certificate peer review",
+  "start_utc": "2026-12-06T12:47:35.739Z",
+  "last_response_utc": "2026-12-06T12:49:16.952Z",
+  "usage_snapshots": 5,
+  "messages": [
+    {
+      "message_sha256": "addbd285274a002f3f4b963d88a2ab67711184a3e25d6db8877cc9469d0e2a78",
+      "timestamp": "2026-12-06T12:48:37.340Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 342738,
+      "cache_creation_input_tokens": 215,
+      "output_tokens": 6394,
+      "thinking_tokens": 2494
+    },
+    {
+      "message_sha256": "a5fbfa2686423e1a4fb46d089e413e1ad5c63652bdce71ae9011941e6713ded6",
+      "timestamp": "2026-12-06T12:49:01.756Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 342953,
+      "cache_creation_input_tokens": 6801,
+      "output_tokens": 1893,
+      "thinking_tokens": 395
+    },
+    {
+      "message_sha256": "8ea6716cd18b55578f5d85181665cb26e0049a7618849adcee31cdc70ca45998",
+      "timestamp": "2026-12-06T12:49:16.952Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 349754,
+      "cache_creation_input_tokens": 1929,
+      "output_tokens": 1712,
+      "thinking_tokens": 0
+    }
+  ],
+  "unique_messages": 3,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 1035445,
+    "cache_creation_input_tokens": 8945,
+    "output_tokens": 9999,
+    "thinking_tokens": 2889,
+    "total_inclusive": 1054397
+  }
+}
