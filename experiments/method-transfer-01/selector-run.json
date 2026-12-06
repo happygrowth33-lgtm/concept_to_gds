@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "run_id": "method-transfer-01-selector",
+  "purpose": "experiment",
+  "provider": "claude",
+  "started_at": "2026-12-06T11:27:51.140+00:00",
+  "finished_at": "2026-12-06T11:27:57.144+00:00",
+  "status": "completed",
+  "elapsed_s": 6.002,
+  "origin": "native_cli",
+  "model": "claude-fable-5-2",
+  "model_source": "reported",
+  "usage": {
+    "input_tokens": 1057,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 1055,
+    "output_tokens": 302,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 1359
+  },
+  "cost": {
+    "provider_reported_usd": 0.028976000000000002,
+    "rate_estimate_usd": null,
+    "subscription_allocation_usd": null,
+    "billed_usd": null
+  },
+  "usage_source": "provider_report",
+  "provider_error": false,
+  "exit_code": 0,
+  "prompt_sha256": "841e3ad719524f124967ed935d2692abbe8a16b1785e21856a3d4f64219e8e07",
+  "role": "harness_selector",
+  "round_id": "1",
+  "cohort": "method-transfer-01",
+  "target": "harness"
+}

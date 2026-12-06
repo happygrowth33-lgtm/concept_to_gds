@@ -1,0 +1,9 @@
+{
+  "policy_action": "retain",
+  "prompt_delta": "",
+  "stopping_rule": "If the independent selector retains the baseline, record this decision and stop before the held-out task.",
+  "held_out_tasks_opened": 0,
+  "held_out_model_calls": 0,
+  "parent_experiment_commit": "269f91d5e0f797c95d743cfa88e8dec2077c4684",
+  "selector_response_sha256": "449ae5fae1a846fc8c5402e204fb404014d237e061efbbfdc2784e5df014a38c"
+}
