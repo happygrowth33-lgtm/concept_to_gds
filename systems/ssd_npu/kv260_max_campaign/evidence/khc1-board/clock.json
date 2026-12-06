@@ -1,0 +1,13 @@
+{
+  "image": "KHC1",
+  "pl0_ref_hz": 99999999,
+  "source_ref": "kernel clk_get_rate from enabled pl0_ref, KHB_QUIESCENT ioctl",
+  "derived_pl_hz": 199999998,
+  "clock_multiplier": 2,
+  "measurement": "derived from referenced board clock and routed generated clock; no frequency-counter measurement",
+  "bit_sha256": "bcfea897c8f619cffbb0b1035ccb39c0ca4454c7b1f84843d4f6bcd85e60af79",
+  "rtl_commit": "ff5e22bc62e9ae0bca3070e709394c7a2f2db090",
+  "vivado_timing_report_sha256": "cbf0251c1891a5fef0eb720f84ceb1469bce8a7a8f466cb020dc6021ccb49b26",
+  "block_design_tcl_sha256": "03159b9590c7b355fc615405a2384a88123b9c39551b097ee4c5fb6170653001",
+  "quiescence_start_sha256": "638c9fde884cfe8aabb615d5951a43e82a3bfacf4e9456d7d101268e744b107a"
+}
