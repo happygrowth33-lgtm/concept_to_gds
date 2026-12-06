@@ -1,0 +1,17 @@
+{
+  "tolerance_abs": 1e-05,
+  "v2_vs_native_cpu": {
+    "values": 36864,
+    "max_abs": 0.0,
+    "rms": 0.0,
+    "abs_above_1e-5": 0
+  },
+  "v2_vs_dense64_fp32_query": {
+    "values": 36864,
+    "max_abs": 0.12646240887024618,
+    "rms": 0.002441246568632082,
+    "abs_above_1e-5": 34068
+  },
+  "native_float32_bit_matches": 36864,
+  "first_bit_mismatch": null
+}

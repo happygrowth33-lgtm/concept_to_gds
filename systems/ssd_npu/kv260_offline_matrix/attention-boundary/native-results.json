@@ -1,0 +1,75 @@
+{
+  "tolerance_abs": 1e-05,
+  "prompt_phase": {
+    "short_prefill": {
+      "v2_vs_native_cpu": {
+        "values": 6144,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "abs_above_1e-5": 0
+      },
+      "v2_vs_dense64_fp32_query": {
+        "values": 6144,
+        "max_abs": 0.05383976454096029,
+        "rms": 0.0016343458246323372,
+        "abs_above_1e-5": 4900
+      }
+    },
+    "short_decode": {
+      "v2_vs_native_cpu": {
+        "values": 1024,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "abs_above_1e-5": 0
+      },
+      "v2_vs_dense64_fp32_query": {
+        "values": 1024,
+        "max_abs": 0.03870897245209193,
+        "rms": 0.002227298382266445,
+        "abs_above_1e-5": 1008
+      }
+    },
+    "storage_prefill": {
+      "v2_vs_native_cpu": {
+        "values": 28672,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "abs_above_1e-5": 0
+      },
+      "v2_vs_dense64_fp32_query": {
+        "values": 28672,
+        "max_abs": 0.12646240887024618,
+        "rms": 0.0025864749018910897,
+        "abs_above_1e-5": 27148
+      }
+    },
+    "storage_decode": {
+      "v2_vs_native_cpu": {
+        "values": 1024,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "abs_above_1e-5": 0
+      },
+      "v2_vs_dense64_fp32_query": {
+        "values": 1024,
+        "max_abs": 0.027196683981863146,
+        "rms": 0.0024990817675955954,
+        "abs_above_1e-5": 1012
+      }
+    }
+  },
+  "v2_vs_native_cpu": {
+    "values": 36864,
+    "max_abs": 0.0,
+    "rms": 0.0,
+    "abs_above_1e-5": 0
+  },
+  "v2_vs_dense64_fp32_query": {
+    "values": 36864,
+    "max_abs": 0.12646240887024618,
+    "rms": 0.002441246568632082,
+    "abs_above_1e-5": 34068
+  },
+  "native_float32_bit_matches": 36864,
+  "first_bit_mismatch": null
+}

@@ -1,0 +1,71 @@
+{
+  "source_commit": "4ff778066023c2f6863b1386cb514951716f0f81",
+  "source_sha256": {
+    "qk_fx2fp32.sv": "c9686a7d2ea4ab07f7e16e4c65a7f0cef53a9c9cdf27030c02b3a7c811a0bc0e",
+    "qk_head.sv": "9c15bd1be471567bd9387042cd2499cc47a6876a5afb1bd9b571c91e4e9f8cad",
+    "qk_lane.sv": "bb0263a31dcecd5a46a1d7dc43f5a43c95045d9e615f6fb8aa7a7168c23e073c",
+    "qk_score_unit.sv": "5255995d36d7f7836aa9086563d2ec4b4155996da20f9906d3cf1c1aed1ce4ce"
+  },
+  "tests": [
+    {
+      "prompt": "short",
+      "keys": 7,
+      "heads": 4,
+      "P": 8,
+      "scale_shift": 0,
+      "seed": 101,
+      "source_gap_cycles": 253,
+      "sink_stall_cycles": 7,
+      "rtl_score_words_checked": 28,
+      "score_word_mismatches": 0,
+      "software_online_output_components_equal_to_v1": 1024,
+      "software_online_output_max_abs_vs_native": 0.03470611572265625,
+      "software_online_output_above_1e-5_vs_native": 994
+    },
+    {
+      "prompt": "storage",
+      "keys": 29,
+      "heads": 4,
+      "P": 8,
+      "scale_shift": 0,
+      "seed": 101,
+      "source_gap_cycles": 965,
+      "sink_stall_cycles": 31,
+      "rtl_score_words_checked": 116,
+      "score_word_mismatches": 0,
+      "software_online_output_components_equal_to_v1": 1024,
+      "software_online_output_max_abs_vs_native": 0.029773712158203125,
+      "software_online_output_above_1e-5_vs_native": 1006
+    },
+    {
+      "prompt": "short",
+      "keys": 7,
+      "heads": 4,
+      "P": 8,
+      "scale_shift": 4,
+      "seed": 101,
+      "source_gap_cycles": 253,
+      "sink_stall_cycles": 7,
+      "rtl_score_words_checked": 28,
+      "score_word_mismatches": 0,
+      "software_online_output_components_equal_to_v1": 1024,
+      "software_online_output_max_abs_vs_native": 0.03470611572265625,
+      "software_online_output_above_1e-5_vs_native": 994
+    },
+    {
+      "prompt": "storage",
+      "keys": 29,
+      "heads": 4,
+      "P": 8,
+      "scale_shift": 4,
+      "seed": 101,
+      "source_gap_cycles": 965,
+      "sink_stall_cycles": 31,
+      "rtl_score_words_checked": 116,
+      "score_word_mismatches": 0,
+      "software_online_output_components_equal_to_v1": 1024,
+      "software_online_output_max_abs_vs_native": 0.029773712158203125,
+      "software_online_output_above_1e-5_vs_native": 1006
+    }
+  ]
+}

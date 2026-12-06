@@ -1,0 +1,8 @@
+Two independent runs of each prompt produced byte-identical captures and token lists (cmp returned 0 for all four comparisons).
+short.log:CAPTURE graph=0 keys=6 padded_keys=256 query_positions=6 flash_scale=1 maxbias=0 softcap=0 mask=f16
+short.log:CAPTURE graph=1 keys=7 padded_keys=256 query_positions=1 flash_scale=1 maxbias=0 softcap=0 mask=f16
+storage.log:CAPTURE graph=0 keys=28 padded_keys=256 query_positions=28 flash_scale=1 maxbias=0 softcap=0 mask=f16
+storage.log:CAPTURE graph=1 keys=29 padded_keys=256 query_positions=1 flash_scale=1 maxbias=0 softcap=0 mask=f16
+e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881  ../../../kv260-gemma-board/build/local/model.gguf
+eef451a5a2393bf3cc6bb2cae77d6d74b5ed3a8b2091c16c290486b07e16cdd9  ../../../claude-kv260-compute/llama-build/src/libllama.a
+e998c6ab70175abfef0b12d1951f10bc3ba7477f0ef790a8e22414a8f78e2d74  ../../../claude-kv260-compute/llama-build/ggml/src/libggml-cpu.a

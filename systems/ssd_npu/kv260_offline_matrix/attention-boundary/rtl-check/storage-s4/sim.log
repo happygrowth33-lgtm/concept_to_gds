@@ -1,0 +1,36 @@
+WARNING: /Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/offline-matrix/attention-boundary/rtl-check/instrumented_tb.sv:66: $readmemh(/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/offline-matrix/attention-boundary/rtl-check/storage-s4/plan.hex): Not enough words in the file for the requested range [0:2047].
+WARNING: /Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/offline-matrix/attention-boundary/rtl-check/instrumented_tb.sv:67: $readmemh(/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/offline-matrix/attention-boundary/rtl-check/storage-s4/q.hex): Not enough words in the file for the requested range [0:65535].
+WARNING: /Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/offline-matrix/attention-boundary/rtl-check/instrumented_tb.sv:68: $readmemh(/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/offline-matrix/attention-boundary/rtl-check/storage-s4/k.hex): Not enough words in the file for the requested range [0:65535].
+WARNING: /Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/offline-matrix/attention-boundary/rtl-check/instrumented_tb.sv:69: $readmemh(/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/offline-matrix/attention-boundary/rtl-check/storage-s4/exp.hex): Not enough words in the file for the requested range [0:2047].
+SCORE 0 4087c3b0409e801e412573554076f45c
+SCORE 0 c09f7c1c401946e13fff8795bc0024d9
+SCORE 0 c081ba843f776b60bff2aa143d234624
+SCORE 0 bfa03d90403e1ce33ff98848be56aee7
+SCORE 0 c02b6e83400aeca74022033e3f088f28
+SCORE 0 c081c3c54001a5c140bc03223d9f2c34
+SCORE 0 c0b5ccc04036b412bf3ef1fe3dccb6f9
+SCORE 0 3f4efe9140959e0440c871da3f755153
+SCORE 0 c05e78bd3f1341193f4853143e2552af
+SCORE 0 beafc8214052b0a64088bec33eba72da
+SCORE 0 bfcb38923ee2314940741c923f055d26
+SCORE 0 c0281f4b4038d071bfb7be8dbe640178
+SCORE 0 bf4e770340890d4840b5cf893f39b54a
+SCORE 0 c03168b73fe6c7863ec714933f28f350
+SCORE 0 bff113964087586f4081133f3f00e10d
+SCORE 0 c08c748540434c083f2530583f502e4c
+SCORE 0 3f94248d40987d7741029fa74005c4b6
+SCORE 0 bf580d804097e11a40e628e63f90ff15
+SCORE 0 bec51107405c062b3fd7b11a3f7dc4c9
+SCORE 0 bf848de04057d3494064079c3f9e0dfb
+SCORE 0 3e842f7b409ee90640b323463fafa415
+SCORE 0 bf1f084a40adf96e40c7dcbe3f57d445
+SCORE 0 bd1d9182406cea493fcc2b713f3aa2d6
+SCORE 0 3f016d67401814f83f9bad983f65c91b
+SCORE 0 3faab28a4085f16a40db2eaf3fedbe48
+SCORE 0 3f67819940c24f1440fb1a983f9c56a1
+SCORE 0 3f360e53405db6b6c01f0afd3f057d61
+SCORE 0 40a75a3d40e62f774158feb740186420
+SCORE 0 403dda0040a5a0c94120dd793fbedc81
+RESULT PASS P=8 mode=1 frames=29 k_cycles=1892 total_cycles=1992 err_frame=0
+/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/offline-matrix/attention-boundary/rtl-check/instrumented_tb.sv:227: $finish called at 9962500 (1ps)
+observed_source_gaps=965 observed_sink_stalls=31
