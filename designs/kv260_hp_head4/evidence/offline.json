@@ -1,0 +1,22 @@
+{
+  "rtl_commit": "6221de7",
+  "test_commit": "ccebab9",
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "iverilog": "12.0",
+  "yosys": "0.64 d8dab5b",
+  "formal_steps": 18,
+  "formal_result": "SAT proof finished - no model found: SUCCESS!",
+  "same_rtl_first_attempt": "test expected an accepted mode-3 write; corrected test to require SLVERR",
+  "completed_checks": [
+    "directed four-port simulation",
+    "32 recorded activations against 1024 sampled rows",
+    "control BMC",
+    "xcup netlist connectivity"
+  ],
+  "sha256": {
+    "sim.log": "e8c8b087fffe219877ed1af32030a2bd726f607daefd7045f4019374a4c857f3",
+    "synth.log": "315274917377517265645010bf3b75e11abcc96aa94da1b24e4d1f96757cfa67",
+    "formal.log": "d98095c80c759a89866d623af1daa7a0a21f29e3c7c626df0e4fd60559a2920a",
+    "vectors.txt": "ab9aae043aa455d91f2a828b9ae5b7bf06e7d77ec94b0f664587be4a9e389dd5"
+  }
+}

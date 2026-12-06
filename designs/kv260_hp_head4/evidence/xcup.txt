@@ -1,0 +1,43 @@
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+    36883 kv260_hp_bench
+     2466 kv_head_control
+      760 kv_hp_reader
+     5418 kv_q8_head_tile
+     1691   kv_q8_block
+
+        +----------Count including submodules.
+        | 
+    16469 wires
+    88189 wire bits
+     1006 public wires
+    27642 public wire bits
+      324 ports
+     8593 port bits
+        - memories
+        - memory bits
+        - processes
+    36883 cells
+     1264   CARRY4
+      143   DSP48E2
+    13306   FDRE
+     1795   INV
+      180   LUT1
+     4227   LUT2
+     3709   LUT3
+     1009   LUT4
+     1204   LUT5
+     7948   LUT6
+     1492   MUXF7
+      311   MUXF8
+       83   MUXF9
+       76   RAM32M16
+        8   RAMB36E2
+      128   SRL16E
+        9 submodules
+        1   kv_head_control
+        4   kv_hp_reader
+        4   kv_q8_head_tile
+
