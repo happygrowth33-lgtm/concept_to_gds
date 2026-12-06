@@ -1,6 +1,6 @@
 {
   "sampler": "native",
-  "ubatch": 128,
+  "ubatch": 16,
   "flash": "auto",
   "batch_threads": 4,
   "cpu_tuning": "generic"
