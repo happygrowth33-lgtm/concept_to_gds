@@ -1,0 +1,44 @@
+{
+   "creator": "Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\capacity_dot": {
+         "num_wires":         701,
+         "num_wire_bits":     16473,
+         "num_pub_wires":     258,
+         "num_pub_wire_bits": 6251,
+         "num_ports":         4,
+         "num_port_bits":     1047,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3662,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "CARRY4": 330,
+            "DSP48E2": 64,
+            "FDRE": 2186,
+            "LUT2": 1082
+         }
+      }
+   },
+      "design": {
+         "num_wires":         701,
+         "num_wire_bits":     16473,
+         "num_pub_wires":     258,
+         "num_pub_wire_bits": 6251,
+         "num_ports":         4,
+         "num_port_bits":     1047,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3662,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "CARRY4": 330,
+            "DSP48E2": 64,
+            "FDRE": 2186,
+            "LUT2": 1082
+         }
+      }
+}

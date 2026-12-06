@@ -1,0 +1,656 @@
+{
+  "basis": "Counterfactual, same measured KHH1 search requests, no KHH2 board timing. Exactly 1 prefill and 15 post-first head calls per request.",
+  "source_trace_sha256": "13af5e76f28b21d4e3150316af8aaf512695aa9ca7b479cd322a0909cf5f6564",
+  "source_requests": [
+    {
+      "round": 1,
+      "prompt": "short",
+      "elapsed_s": 1.111864306,
+      "ttft_s": 0.19460471,
+      "prefill_head_ioctl_s": 0.026477001,
+      "decode_head_ioctl_s": 0.396526796,
+      "elapsed_external_cpu_s": 1.435731061,
+      "elapsed_control_s": 1.438584357
+    },
+    {
+      "round": 1,
+      "prompt": "storage",
+      "elapsed_s": 1.694609164,
+      "ttft_s": 0.767761413,
+      "prefill_head_ioctl_s": 0.026452871,
+      "decode_head_ioctl_s": 0.396547794,
+      "elapsed_external_cpu_s": 2.052927719,
+      "elapsed_control_s": 2.021210954
+    },
+    {
+      "round": 2,
+      "prompt": "short",
+      "elapsed_s": 1.113350116,
+      "ttft_s": 0.194592266,
+      "prefill_head_ioctl_s": 0.02634059,
+      "decode_head_ioctl_s": 0.397323937,
+      "elapsed_external_cpu_s": 1.435586145,
+      "elapsed_control_s": 1.438661179
+    },
+    {
+      "round": 2,
+      "prompt": "storage",
+      "elapsed_s": 1.697869627,
+      "ttft_s": 0.768852817,
+      "prefill_head_ioctl_s": 0.02641053,
+      "decode_head_ioctl_s": 0.397257572,
+      "elapsed_external_cpu_s": 2.0198162,
+      "elapsed_control_s": 2.017427864
+    },
+    {
+      "round": 3,
+      "prompt": "short",
+      "elapsed_s": 1.113996439,
+      "ttft_s": 0.194778254,
+      "prefill_head_ioctl_s": 0.026377409,
+      "decode_head_ioctl_s": 0.396163837,
+      "elapsed_external_cpu_s": 1.4369829,
+      "elapsed_control_s": 1.435878857
+    },
+    {
+      "round": 3,
+      "prompt": "storage",
+      "elapsed_s": 1.710465754,
+      "ttft_s": 0.768585353,
+      "prefill_head_ioctl_s": 0.026399179,
+      "decode_head_ioctl_s": 0.396318223,
+      "elapsed_external_cpu_s": 2.022208262,
+      "elapsed_control_s": 2.026566248
+    }
+  ],
+  "observed_pooled_ioctl_ms_per_head": 26.443705614583337,
+  "observed_pooled_setup_and_completion_ms_excl_fabric_per_head": 0.03932019428947812,
+  "old_measured_head_bytes": 178259296,
+  "new_model_head_bytes": 178260672,
+  "observed_KHH1_213": {
+    "round_E2E_tok_s": [
+      11.402210048328017,
+      11.38295932919535,
+      11.329590489583163
+    ],
+    "median_round_E2E_tok_s": 11.38295932919535,
+    "pooled_post_first_mean_ms": 61.69978436666667,
+    "pooled_post_first_tok_s": 16.20751207260702
+  },
+  "predictions": [
+    {
+      "round_E2E_tok_s": [
+        11.400823109996555,
+        11.386956209277011,
+        11.325231035490965
+      ],
+      "median_round_E2E_tok_s": 11.386956209277011,
+      "pooled_post_first_mean_ms": 61.702113460956134,
+      "pooled_post_first_tok_s": 16.20690028118372,
+      "assumed_payload_GB_s": 6.75,
+      "projected_ioctl_ms_per_head": 26.448308638733923,
+      "projected_payload_ms_per_head": 26.408988444444443,
+      "projected_E2E_paired_pct_vs_measured": [
+        -0.012163767599293607,
+        0.03511283811241661,
+        -0.03847847895478429
+      ],
+      "projected_E2E_median_paired_pct_vs_measured": -0.012163767599293607,
+      "projected_post_first_pct_vs_measured": -0.003774739889494949,
+      "nominal_3pct_E2E_gate_in_projection": false,
+      "estimated_requests": [
+        {
+          "round": 1,
+          "prompt": "short",
+          "elapsed_s": 1.1120334472197428,
+          "ttft_s": 0.19457601763873392,
+          "prefill_head_ioctl_s": 0.026477001,
+          "decode_head_ioctl_s": 0.396526796,
+          "elapsed_external_cpu_s": 1.435731061,
+          "elapsed_control_s": 1.438584357
+        },
+        {
+          "round": 1,
+          "prompt": "storage",
+          "elapsed_s": 1.694781437219743,
+          "ttft_s": 0.7677568506387339,
+          "prefill_head_ioctl_s": 0.026452871,
+          "decode_head_ioctl_s": 0.396547794,
+          "elapsed_external_cpu_s": 2.052927719,
+          "elapsed_control_s": 2.021210954
+        },
+        {
+          "round": 2,
+          "prompt": "short",
+          "elapsed_s": 1.1128585272197427,
+          "ttft_s": 0.19469998463873395,
+          "prefill_head_ioctl_s": 0.02634059,
+          "decode_head_ioctl_s": 0.397323937,
+          "elapsed_external_cpu_s": 1.435586145,
+          "elapsed_control_s": 1.438661179
+        },
+        {
+          "round": 2,
+          "prompt": "storage",
+          "elapsed_s": 1.6973744632197427,
+          "ttft_s": 0.7688905956387339,
+          "prefill_head_ioctl_s": 0.02641053,
+          "decode_head_ioctl_s": 0.397257572,
+          "elapsed_external_cpu_s": 2.0198162,
+          "elapsed_control_s": 2.017427864
+        },
+        {
+          "round": 3,
+          "prompt": "short",
+          "elapsed_s": 1.1146281312197426,
+          "ttft_s": 0.19484915363873392,
+          "prefill_head_ioctl_s": 0.026377409,
+          "decode_head_ioctl_s": 0.396163837,
+          "elapsed_external_cpu_s": 1.4369829,
+          "elapsed_control_s": 1.435878857
+        },
+        {
+          "round": 3,
+          "prompt": "storage",
+          "elapsed_s": 1.7109212902197426,
+          "ttft_s": 0.7686344826387339,
+          "prefill_head_ioctl_s": 0.026399179,
+          "decode_head_ioctl_s": 0.396318223,
+          "elapsed_external_cpu_s": 2.022208262,
+          "elapsed_control_s": 2.026566248
+        }
+      ]
+    },
+    {
+      "round_E2E_tok_s": [
+        12.637425063682624,
+        12.620389092909926,
+        12.54461206273748
+      ],
+      "median_round_E2E_tok_s": 12.620389092909926,
+      "pooled_post_first_mean_ms": 53.11919221651169,
+      "pooled_post_first_tok_s": 18.825587481150695,
+      "assumed_payload_GB_s": 10.0,
+      "projected_ioctl_ms_per_head": 17.86538739428948,
+      "projected_payload_ms_per_head": 17.8260672,
+      "projected_E2E_paired_pct_vs_measured": [
+        10.833119282307324,
+        10.870896819782017,
+        10.724320303292977
+      ],
+      "projected_E2E_median_paired_pct_vs_measured": 10.833119282307324,
+      "projected_post_first_pct_vs_measured": 16.153468816281745,
+      "nominal_3pct_E2E_gate_in_projection": true,
+      "estimated_requests": [
+        {
+          "round": 1,
+          "prompt": "short",
+          "elapsed_s": 0.9747067073086316,
+          "ttft_s": 0.18599309639428946,
+          "prefill_head_ioctl_s": 0.026477001,
+          "decode_head_ioctl_s": 0.396526796,
+          "elapsed_external_cpu_s": 1.435731061,
+          "elapsed_control_s": 1.438584357
+        },
+        {
+          "round": 1,
+          "prompt": "storage",
+          "elapsed_s": 1.5574546973086316,
+          "ttft_s": 0.7591739293942895,
+          "prefill_head_ioctl_s": 0.026452871,
+          "decode_head_ioctl_s": 0.396547794,
+          "elapsed_external_cpu_s": 2.052927719,
+          "elapsed_control_s": 2.021210954
+        },
+        {
+          "round": 2,
+          "prompt": "short",
+          "elapsed_s": 0.9755317873086315,
+          "ttft_s": 0.1861170633942895,
+          "prefill_head_ioctl_s": 0.02634059,
+          "decode_head_ioctl_s": 0.397323937,
+          "elapsed_external_cpu_s": 1.435586145,
+          "elapsed_control_s": 1.438661179
+        },
+        {
+          "round": 2,
+          "prompt": "storage",
+          "elapsed_s": 1.5600477233086316,
+          "ttft_s": 0.7603076743942895,
+          "prefill_head_ioctl_s": 0.02641053,
+          "decode_head_ioctl_s": 0.397257572,
+          "elapsed_external_cpu_s": 2.0198162,
+          "elapsed_control_s": 2.017427864
+        },
+        {
+          "round": 3,
+          "prompt": "short",
+          "elapsed_s": 0.9773013913086315,
+          "ttft_s": 0.1862662323942895,
+          "prefill_head_ioctl_s": 0.026377409,
+          "decode_head_ioctl_s": 0.396163837,
+          "elapsed_external_cpu_s": 1.4369829,
+          "elapsed_control_s": 1.435878857
+        },
+        {
+          "round": 3,
+          "prompt": "storage",
+          "elapsed_s": 1.5735945503086315,
+          "ttft_s": 0.7600515613942894,
+          "prefill_head_ioctl_s": 0.026399179,
+          "decode_head_ioctl_s": 0.396318223,
+          "elapsed_external_cpu_s": 2.022208262,
+          "elapsed_control_s": 2.026566248
+        }
+      ]
+    },
+    {
+      "round_E2E_tok_s": [
+        13.292464906612013,
+        13.273618420037606,
+        13.18982000621122
+      ],
+      "median_round_E2E_tok_s": 13.273618420037606,
+      "pooled_post_first_mean_ms": 49.21974001651169,
+      "pooled_post_first_tok_s": 20.317051647662726,
+      "assumed_payload_GB_s": 12.8,
+      "projected_ioctl_ms_per_head": 13.965935194289477,
+      "projected_payload_ms_per_head": 13.926615,
+      "projected_E2E_paired_pct_vs_measured": [
+        16.57796909785201,
+        16.60955676080682,
+        16.419212312558162
+      ],
+      "projected_E2E_median_paired_pct_vs_measured": 16.57796909785201,
+      "projected_post_first_pct_vs_measured": 25.355770562722,
+      "nominal_3pct_E2E_gate_in_projection": true,
+      "estimated_requests": [
+        {
+          "round": 1,
+          "prompt": "short",
+          "elapsed_s": 0.9123154721086316,
+          "ttft_s": 0.18209364419428947,
+          "prefill_head_ioctl_s": 0.026477001,
+          "decode_head_ioctl_s": 0.396526796,
+          "elapsed_external_cpu_s": 1.435731061,
+          "elapsed_control_s": 1.438584357
+        },
+        {
+          "round": 1,
+          "prompt": "storage",
+          "elapsed_s": 1.4950634621086316,
+          "ttft_s": 0.7552744771942895,
+          "prefill_head_ioctl_s": 0.026452871,
+          "decode_head_ioctl_s": 0.396547794,
+          "elapsed_external_cpu_s": 2.052927719,
+          "elapsed_control_s": 2.021210954
+        },
+        {
+          "round": 2,
+          "prompt": "short",
+          "elapsed_s": 0.9131405521086315,
+          "ttft_s": 0.1822176111942895,
+          "prefill_head_ioctl_s": 0.02634059,
+          "decode_head_ioctl_s": 0.397323937,
+          "elapsed_external_cpu_s": 1.435586145,
+          "elapsed_control_s": 1.438661179
+        },
+        {
+          "round": 2,
+          "prompt": "storage",
+          "elapsed_s": 1.4976564881086316,
+          "ttft_s": 0.7564082221942895,
+          "prefill_head_ioctl_s": 0.02641053,
+          "decode_head_ioctl_s": 0.397257572,
+          "elapsed_external_cpu_s": 2.0198162,
+          "elapsed_control_s": 2.017427864
+        },
+        {
+          "round": 3,
+          "prompt": "short",
+          "elapsed_s": 0.9149101561086315,
+          "ttft_s": 0.18236678019428948,
+          "prefill_head_ioctl_s": 0.026377409,
+          "decode_head_ioctl_s": 0.396163837,
+          "elapsed_external_cpu_s": 1.4369829,
+          "elapsed_control_s": 1.435878857
+        },
+        {
+          "round": 3,
+          "prompt": "storage",
+          "elapsed_s": 1.5112033151086315,
+          "ttft_s": 0.7561521091942894,
+          "prefill_head_ioctl_s": 0.026399179,
+          "decode_head_ioctl_s": 0.396318223,
+          "elapsed_external_cpu_s": 2.022208262,
+          "elapsed_control_s": 2.026566248
+        }
+      ]
+    }
+  ],
+  "ffn_break_even": {
+    "target_rate_gain_pct": 3.0,
+    "weights_bytes_per_decode_step": 75202560,
+    "MACs_per_decode_step": 70778880,
+    "rule": "T_old_FFN >= T_new_FFN + (0.03/1.03) * observed_seconds / replaced_decode_steps; same workload, prefill held fixed.",
+    "new_time_parameterization": "At least (W + activations/results)/bandwidth + serial command time; hidden compute must keep up. Replace the transfer term with max(transfer, compute) only when overlapped; include other exposed costs.",
+    "cases": [
+      {
+        "scheme": "fused_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 6.75,
+        "commands_per_decode_step": 18,
+        "logical_host_activation_result_bytes_per_decode_step": 92160,
+        "total_stream_bytes_per_decode_step": 75294720,
+        "min_stream_ms": 11.154773333333333,
+        "assumed_command_ms_per_call": 0.0,
+        "assumed_serial_command_ms": 0.0,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 12.951854431391585,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          13.879504857605177,
+          13.884112889644012,
+          13.896969637216827
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "three_projections_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 6.75,
+        "commands_per_decode_step": 54,
+        "logical_host_activation_result_bytes_per_decode_step": 580608,
+        "total_stream_bytes_per_decode_step": 75783168,
+        "min_stream_ms": 11.227136,
+        "assumed_command_ms_per_call": 0.0,
+        "assumed_serial_command_ms": 0.0,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 13.024217098058251,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          13.951867524271844,
+          13.956475556310679,
+          13.969332303883494
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "fused_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 6.75,
+        "commands_per_decode_step": 18,
+        "logical_host_activation_result_bytes_per_decode_step": 92160,
+        "total_stream_bytes_per_decode_step": 75294720,
+        "min_stream_ms": 11.154773333333333,
+        "assumed_command_ms_per_call": 0.03932019428947812,
+        "assumed_serial_command_ms": 0.7077634972106062,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 13.659617928602191,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          14.587268354815784,
+          14.591876386854619,
+          14.604733134427434
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "three_projections_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 6.75,
+        "commands_per_decode_step": 54,
+        "logical_host_activation_result_bytes_per_decode_step": 580608,
+        "total_stream_bytes_per_decode_step": 75783168,
+        "min_stream_ms": 11.227136,
+        "assumed_command_ms_per_call": 0.03932019428947812,
+        "assumed_serial_command_ms": 2.1232904916318183,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 15.14750758969007,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          16.075158015903664,
+          16.0797660479425,
+          16.092622795515314
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "fused_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 6.75,
+        "commands_per_decode_step": 18,
+        "logical_host_activation_result_bytes_per_decode_step": 92160,
+        "total_stream_bytes_per_decode_step": 75294720,
+        "min_stream_ms": 11.154773333333333,
+        "assumed_command_ms_per_call": 0.1,
+        "assumed_serial_command_ms": 1.8,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 14.751854431391585,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          15.679504857605178,
+          15.684112889644013,
+          15.696969637216828
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "three_projections_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 6.75,
+        "commands_per_decode_step": 54,
+        "logical_host_activation_result_bytes_per_decode_step": 580608,
+        "total_stream_bytes_per_decode_step": 75783168,
+        "min_stream_ms": 11.227136,
+        "assumed_command_ms_per_call": 0.1,
+        "assumed_serial_command_ms": 5.4,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 18.424217098058254,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          19.351867524271846,
+          19.356475556310677,
+          19.369332303883496
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "fused_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 10.0,
+        "commands_per_decode_step": 18,
+        "logical_host_activation_result_bytes_per_decode_step": 92160,
+        "total_stream_bytes_per_decode_step": 75294720,
+        "min_stream_ms": 7.529472,
+        "assumed_command_ms_per_call": 0.0,
+        "assumed_serial_command_ms": 0.0,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 9.326553098058252,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          10.254203524271844,
+          10.258811556310679,
+          10.271668303883494
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "three_projections_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 10.0,
+        "commands_per_decode_step": 54,
+        "logical_host_activation_result_bytes_per_decode_step": 580608,
+        "total_stream_bytes_per_decode_step": 75783168,
+        "min_stream_ms": 7.5783168,
+        "assumed_command_ms_per_call": 0.0,
+        "assumed_serial_command_ms": 0.0,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 9.375397898058251,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          10.303048324271845,
+          10.307656356310678,
+          10.320513103883494
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "fused_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 10.0,
+        "commands_per_decode_step": 18,
+        "logical_host_activation_result_bytes_per_decode_step": 92160,
+        "total_stream_bytes_per_decode_step": 75294720,
+        "min_stream_ms": 7.529472,
+        "assumed_command_ms_per_call": 0.03932019428947812,
+        "assumed_serial_command_ms": 0.7077634972106062,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 10.034316595268859,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          10.961967021482451,
+          10.966575053521286,
+          10.979431801094101
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "three_projections_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 10.0,
+        "commands_per_decode_step": 54,
+        "logical_host_activation_result_bytes_per_decode_step": 580608,
+        "total_stream_bytes_per_decode_step": 75783168,
+        "min_stream_ms": 7.5783168,
+        "assumed_command_ms_per_call": 0.03932019428947812,
+        "assumed_serial_command_ms": 2.1232904916318183,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 11.49868838969007,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          12.426338815903662,
+          12.430946847942497,
+          12.443803595515313
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "fused_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 10.0,
+        "commands_per_decode_step": 18,
+        "logical_host_activation_result_bytes_per_decode_step": 92160,
+        "total_stream_bytes_per_decode_step": 75294720,
+        "min_stream_ms": 7.529472,
+        "assumed_command_ms_per_call": 0.1,
+        "assumed_serial_command_ms": 1.8,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 11.126553098058253,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          12.054203524271845,
+          12.05881155631068,
+          12.071668303883495
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "three_projections_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 10.0,
+        "commands_per_decode_step": 54,
+        "logical_host_activation_result_bytes_per_decode_step": 580608,
+        "total_stream_bytes_per_decode_step": 75783168,
+        "min_stream_ms": 7.5783168,
+        "assumed_command_ms_per_call": 0.1,
+        "assumed_serial_command_ms": 5.4,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 14.775397898058252,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          15.703048324271844,
+          15.707656356310679,
+          15.720513103883494
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "fused_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 12.8,
+        "commands_per_decode_step": 18,
+        "logical_host_activation_result_bytes_per_decode_step": 92160,
+        "total_stream_bytes_per_decode_step": 75294720,
+        "min_stream_ms": 5.8824,
+        "assumed_command_ms_per_call": 0.0,
+        "assumed_serial_command_ms": 0.0,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 7.679481098058252,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          8.607131524271844,
+          8.611739556310678,
+          8.624596303883495
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "three_projections_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 12.8,
+        "commands_per_decode_step": 54,
+        "logical_host_activation_result_bytes_per_decode_step": 580608,
+        "total_stream_bytes_per_decode_step": 75783168,
+        "min_stream_ms": 5.92056,
+        "assumed_command_ms_per_call": 0.0,
+        "assumed_serial_command_ms": 0.0,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 7.717641098058253,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          8.645291524271844,
+          8.649899556310679,
+          8.662756303883494
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "fused_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 12.8,
+        "commands_per_decode_step": 18,
+        "logical_host_activation_result_bytes_per_decode_step": 92160,
+        "total_stream_bytes_per_decode_step": 75294720,
+        "min_stream_ms": 5.8824,
+        "assumed_command_ms_per_call": 0.03932019428947812,
+        "assumed_serial_command_ms": 0.7077634972106062,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 8.387244595268857,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          9.31489502148245,
+          9.319503053521284,
+          9.3323598010941
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "three_projections_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 12.8,
+        "commands_per_decode_step": 54,
+        "logical_host_activation_result_bytes_per_decode_step": 580608,
+        "total_stream_bytes_per_decode_step": 75783168,
+        "min_stream_ms": 5.92056,
+        "assumed_command_ms_per_call": 0.03932019428947812,
+        "assumed_serial_command_ms": 2.1232904916318183,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 9.84093158969007,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          10.768582015903664,
+          10.773190047942498,
+          10.786046795515313
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "fused_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 12.8,
+        "commands_per_decode_step": 18,
+        "logical_host_activation_result_bytes_per_decode_step": 92160,
+        "total_stream_bytes_per_decode_step": 75294720,
+        "min_stream_ms": 5.8824,
+        "assumed_command_ms_per_call": 0.1,
+        "assumed_serial_command_ms": 1.8,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 9.479481098058251,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          10.407131524271843,
+          10.411739556310678,
+          10.424596303883494
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      },
+      {
+        "scheme": "three_projections_per_layer_host_fp32_io",
+        "assumed_payload_GB_s": 12.8,
+        "commands_per_decode_step": 54,
+        "logical_host_activation_result_bytes_per_decode_step": 580608,
+        "total_stream_bytes_per_decode_step": 75783168,
+        "min_stream_ms": 5.92056,
+        "assumed_command_ms_per_call": 0.1,
+        "assumed_serial_command_ms": 5.4,
+        "host_stage_to_replace_ms_for_3pct_pooled_post_first": 13.117641098058252,
+        "host_stage_to_replace_ms_for_3pct_E2E_per_round": [
+          14.045291524271846,
+          14.04989955631068,
+          14.062756303883495
+        ],
+        "scope": "Optimistic max-overlapped compute floor. Add exposed compute, synchronization, conversion, GELU/activation handling, and other traffic if outside this cost."
+      }
+    ],
+    "previous_CPU_only_build_example": {
+      "profile_sha256": "ead993dc6b58fe0b9c4c24281493285221a7d6e8b5166f9be3af729333eb4354",
+      "per_projection_ms": {
+        "gate": 6.685879255555556,
+        "up": 6.705485633333335,
+        "down": 6.3543110333333335
+      },
+      "sum_ms_per_decode_step": 19.745675922222226,
+      "scope": "Different instrumented, older CPU-only runtime. Illustrates a budget only; do not subtract it from the current residual."
+    }
+  }
+}

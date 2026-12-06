@@ -1,0 +1,10 @@
+{
+  "0f767178ce59327ea6affdf01614d11ad1678bc1:systems/ssd_npu/kv260_max_campaign/evidence/khh1-img-01-model/device-result.json": "55a9952f0d2f221e7b9d30eb985316bd18bf99f2e5f34e01c6abe19ac8fb95e3",
+  "0f767178ce59327ea6affdf01614d11ad1678bc1:systems/ssd_npu/kv260_max_campaign/evidence/khh1-img-01/timing.rpt": "97d7d44c2734dcf0854e77defdd48bfdc068e1029323d1642ed37141c8fb3d36",
+  "0f767178ce59327ea6affdf01614d11ad1678bc1:systems/ssd_npu/kv260_max_campaign/evidence/khh1-img-01/utilization.rpt": "101d03a123325baf4a1767aa2f4e37937be54e7a66b5e90cae10dd78dd9a7345",
+  "0f767178ce59327ea6affdf01614d11ad1678bc1:systems/ssd_npu/kv260_max_campaign/evidence/khh1-img-01/source-commit": "6c86e34da42423233150756665d44d1a5ff88dc08c4474c22f23469d5c7481e1",
+  "0f767178ce59327ea6affdf01614d11ad1678bc1:systems/ssd_npu/kv260_max_campaign/evidence/khh1-img-02-213m-model/device-result.json": "2e77d0e52b8f6825dcba83628f238c8bc69a4617ad5ef7699a198239c05afe90",
+  "0f767178ce59327ea6affdf01614d11ad1678bc1:systems/ssd_npu/kv260_max_campaign/evidence/khh1-img-02-213m/timing.rpt": "c38fafc306881561820962e4ad3f526c72ba188f8b2e1211e34d8f540cfd77e2",
+  "0f767178ce59327ea6affdf01614d11ad1678bc1:systems/ssd_npu/kv260_max_campaign/evidence/khh1-img-02-213m/utilization.rpt": "1a5e2dd2d03aac87a2d2de1829a22d331cc5f8ec38bdacd37e33fcf307930b92",
+  "0f767178ce59327ea6affdf01614d11ad1678bc1:systems/ssd_npu/kv260_max_campaign/evidence/khh1-img-02-213m/source-commit": "a7b007304d3433102329fc86eeada0ed0572f329bc542612bcddb5561f0289fe"
+}

@@ -10,6 +10,39 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
+def measured_usage():
+    messages = set()
+    aggregate_sessions = set()
+    receipt_sessions = set()
+    total = 0
+    for path in sorted((HERE / 'usage').glob('*.json')):
+        report = json.loads(path.read_text())
+        usage = report['usage']
+        provider = report['provider']
+        session = provider, report['session_sha256']
+        if session in aggregate_sessions:
+            raise ValueError(f'double counted session: {path}')
+        if 'messages' in report:
+            receipt_sessions.add(session)
+            for message in report['messages']:
+                identity = provider, message['message_sha256']
+                if identity in messages:
+                    raise ValueError(f'double counted response: {path}')
+                messages.add(identity)
+            for key in report['additive_token_fields']:
+                if sum(m['usage'][key] for m in report['messages']) != usage[key]:
+                    raise ValueError(f'wrong response subtotal: {path}, {key}')
+        else:
+            if session in receipt_sessions:
+                raise ValueError(f'aggregate overlaps message receipts: {path}')
+            aggregate_sessions.add(session)
+        subtotal = sum(usage[k] for k in report['additive_token_fields'])
+        if subtotal != usage['known_total_tokens']:
+            raise ValueError(f'wrong provider total: {path}')
+        total += subtotal
+    return total
+
+
 def replay():
     expected = json.loads((HERE / 'artifacts.json').read_text())
     for name, digest in expected.items():
@@ -17,7 +50,9 @@ def replay():
         if not path.is_relative_to(HERE) or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f'artifact digest mismatch: {name}')
     with tempfile.TemporaryDirectory() as tmp:
-        root = Path(tmp)
+        workspace = Path(tmp)
+        root = workspace / 'build/campaign'
+        root.mkdir(parents=True)
         out = root / 'generated'
         subprocess.run([sys.executable, HERE / 'analytic/model.py', out], check=True)
         for name in ['matrix.json', 'attention.csv', 'kernels.csv']:
@@ -33,7 +68,18 @@ def replay():
         rebuilt = json.loads(subprocess.check_output([sys.executable, review]))
         if rebuilt != json.loads((HERE / 'review/results.json').read_text()):
             raise ValueError('physical-reference replay differs')
-    print(f'PASS: {len(expected)} file digests, analytical matrix and calibrated physical references')
+        product = root / 'offline-matrix/product-rate/comparison.py'
+        product.parent.mkdir()
+        shutil.copy(HERE / 'product-rate/comparison.py', product)
+        profile = workspace / 'build/kv260-gemma-profile/systems/ssd_npu/gemma_profile/evidence/profile.json'
+        profile.parent.mkdir(parents=True)
+        shutil.copy(HERE / 'product-rate/historical-profile.json', profile)
+        modeled = json.loads(subprocess.check_output([sys.executable, product]))
+        if modeled != json.loads((HERE / 'product-rate/comparison.json').read_text()):
+            raise ValueError('per-request product-rate projection differs')
+
+    print(f'PASS: {len(expected)} file digests, physical-reference and product-rate replay, '
+          f'{measured_usage():,} engineering tokens in available receipt sets')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,45 @@
+{
+  "provider": "Antigravity",
+  "purpose": "agy-discussion",
+  "model": "gemini-4-carbon",
+  "session_sha256": "9268beeec273e71eac785c504c3ab377d8891d6fc045b00317613130173f93f0",
+  "anchor_sha256": "d874e4e4a5df21173b0f83e313151f813bea4f488686efe670ae47f87c177595",
+  "attribution": "Independent copies of native per-step and generation receipts match by message ID and step. Input, cache reads, output are reported separately, thinking and response are subsets of output. Missing cache write is unknown.",
+  "units": "tokens",
+  "usage": {
+    "input_tokens": 2213,
+    "output_tokens": 19264,
+    "cache_write_tokens": null,
+    "cache_read_tokens": 23276,
+    "thinking_output_tokens": 18815,
+    "response_output_tokens": 449,
+    "known_total_tokens": 44753
+  },
+  "additive_token_fields": [
+    "input_tokens",
+    "cache_read_tokens",
+    "output_tokens"
+  ],
+  "messages": [
+    {
+      "step": 305,
+      "message_sha256": "7b692750b4b4916cc985dc7f1aa422ef60cbbb3b7c5058edeab7b0a54a9539c4",
+      "usage": {
+        "input_tokens": 2213,
+        "output_tokens": 19264,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 23276,
+        "thinking_output_tokens": 18815,
+        "response_output_tokens": 449
+      }
+    }
+  ],
+  "actual_paid_usd": null,
+  "subscription_allocation_usd": null,
+  "provider_reported_usd": null,
+  "metadata": {
+    "start_step": 304,
+    "end_step": 305,
+    "next_user_step": 306
+  }
+}

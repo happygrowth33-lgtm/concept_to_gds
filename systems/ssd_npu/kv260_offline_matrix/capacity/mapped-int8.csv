@@ -1,0 +1,7 @@
+lanes,latency_edges,initiation_interval,dsp,lut_primitives,ff,carry4,achieved_MHz
+16,5,1,16,252,524,75,unknown
+32,6,1,32,527,1075,162,unknown
+64,7,1,64,1082,2186,330,unknown
+128,8,1,128,2201,4425,666,unknown
+256,9,1,256,4456,8936,1338,unknown
+512,10,1,512,8999,18023,2809,unknown

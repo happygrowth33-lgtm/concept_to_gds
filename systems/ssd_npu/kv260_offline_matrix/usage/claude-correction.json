@@ -1,0 +1,40 @@
+{
+  "provider": "Claude",
+  "purpose": "claude-correction",
+  "model": "claude-fable-5-2",
+  "session_sha256": "0752cf0b4f04ec0b0935d9ee14ec68214af70fec544351e221e6418b0736c31c",
+  "anchor_sha256": "cf10ef0a4c5eec866748d60534f95524d982548fccb1faa930821ce07430cce0",
+  "attribution": "Unique requested user message, until next independent user text or snapshot. Only the same session main chain is included. Compaction can restart parentUuid chains within a task. The latest provider-native usage snapshot per unique assistant response ID is used; reasoning is included in output.",
+  "units": "tokens",
+  "usage": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 355991,
+    "cache_creation_input_tokens": 143,
+    "output_tokens": 496,
+    "reasoning_output_tokens": 241,
+    "known_total_tokens": 356634
+  },
+  "additive_token_fields": [
+    "input_tokens",
+    "cache_read_input_tokens",
+    "cache_creation_input_tokens",
+    "output_tokens"
+  ],
+  "messages": [
+    {
+      "message_sha256": "88b5f931a5a85e55b38264ac697b36c3cef872941e83c45b5a1d4611ff08baa2",
+      "timestamp": "2026-12-06T13:10:21.880Z",
+      "usage": {
+        "input_tokens": 4,
+        "cache_read_input_tokens": 355991,
+        "cache_creation_input_tokens": 143,
+        "output_tokens": 496,
+        "reasoning_output_tokens": 241
+      }
+    }
+  ],
+  "actual_paid_usd": null,
+  "subscription_allocation_usd": null,
+  "provider_reported_usd": null,
+  "metadata": {}
+}

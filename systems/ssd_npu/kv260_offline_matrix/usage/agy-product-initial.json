@@ -1,0 +1,26 @@
+{
+  "provider": "Antigravity CLI",
+  "purpose": "product-rate initial read-denied attempt",
+  "model": null,
+  "session_sha256": "08c9786d0609364a9ef17f451fcef09b09e6d1fbbc00e00d13a794218b2dee4a",
+  "provider_status": "SUCCESS",
+  "outcome": "read_file denied; no analysis artifact from this call",
+  "duration_seconds": 12.713194,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 11231,
+    "output_tokens": 570,
+    "thinking_tokens": 203,
+    "cache_read_tokens": 0,
+    "total_tokens": 11801,
+    "known_total_tokens": 11801
+  },
+  "additive_token_fields": [
+    "input_tokens",
+    "output_tokens"
+  ],
+  "attribution": "Single native CLI summary for the dedicated task. The separately named second analysis attempt has its own receipt.",
+  "actual_paid_usd": null,
+  "provider_reported_usd": null,
+  "subscription_allocation_usd": null
+}
