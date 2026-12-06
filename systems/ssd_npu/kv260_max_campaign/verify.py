@@ -17,6 +17,46 @@ def check(path, expected):
         raise ValueError(f'evidence digest mismatch: {path}')
 
 
+def check_usage(event, seen_messages):
+    report = json.loads((REPO / event['evidence'][0]['path']).read_text())
+    if report['meter_identity'] != event['meter_identity']:
+        raise ValueError('meter identity mismatch')
+    if report['provider'] == 'claude':
+        rows = report['messages']
+        parts = ['input_tokens', 'cache_read_input_tokens', 'cache_creation_input_tokens', 'output_tokens']
+        total_name = 'total_inclusive'
+        detail_name = 'total_engineering_tokens'
+        usages = rows
+    elif report['provider'] == 'Antigravity CLI':
+        rows = report['per_message']
+        parts = ['input_tokens', 'cache_read_tokens', 'output_tokens']
+        total_name = 'known_input_cache_read_plus_output'
+        detail_name = 'reported_input_cache_read_plus_output'
+        usages = [row['usage'] for row in rows]
+    else:
+        raise ValueError(f"unknown report format for {report['provider']}")
+    if len(rows) != report['unique_messages']:
+        raise ValueError('message count mismatch')
+    for row in rows:
+        identity = report['provider'], row['message_sha256']
+        if identity in seen_messages:
+            raise ValueError('repeated native message in engineering usage')
+        seen_messages.add(identity)
+    for key, reported in report['usage'].items():
+        if key == total_name:
+            continue
+        components = [u[key] for u in usages]
+        if any(x is not None and (type(x) is not int or x < 0) for x in components):
+            raise ValueError(f'invalid token component: {key}')
+        observed = None if None in components else sum(components)
+        if observed != reported:
+            raise ValueError(f'token component mismatch: {key}')
+    total = sum(report['usage'][key] for key in parts)
+    if total != report['usage'][total_name] or total != event['details'][detail_name]:
+        raise ValueError('token subtotal mismatch')
+    return total
+
+
 def main():
     contract_path = HERE / 'contract.json'
     check(contract_path, EXPECTED_CONTRACT)
@@ -27,6 +67,8 @@ def main():
     event_ids = set()
     session_ids = set()
     references = 0
+    messages = set()
+    observed_tokens = 0
     for line in (HERE / 'events.jsonl').read_text().splitlines():
         event = json.loads(line)
         event_id = event['event_id']
@@ -41,8 +83,10 @@ def main():
         for ref in event['evidence']:
             check(REPO / ref['path'], ref['sha256'])
             references += 1
+        if session:
+            observed_tokens += check_usage(event, messages)
     print(f'OK: contract, {len(event_ids)} events, {references} evidence references, '
-          f'{len(session_ids)} metered engineering sessions')
+          f'{len(session_ids)} metered engineering sessions, {observed_tokens:,} observed engineering tokens')
 
 
 if __name__ == '__main__':
