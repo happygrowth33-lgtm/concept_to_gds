@@ -1,0 +1,210 @@
+{
+  "policy_id": "H2",
+  "selected_parent": "HC",
+  "parent_sha256": "655ecf214e1f07fdfc61ebf70e2c41f657ccced9e5308995fd6b72b617a00094",
+  "feedback_sha256": "31325512f2a466f3da034b6e09395ea4df05f6a1c82dc4dc3019f48827c3e56d",
+  "schedule": [
+    [
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      2,
+      2
+    ],
+    [
+      2,
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      2,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      2
+    ]
+  ],
+  "revised_slot_numbers_1_based": [
+    3
+  ],
+  "provider_response": "[[0,0,2,0],[0,0,1,0],[1,1,0,0],[2,2,1,0],[0,2,2,2],[2,1,2,1],[1,2,0,2],[0,1,2,2]]",
+  "prompt": "Choose eight independent stimulus slots for a pre-silicon functional verification campaign. Return exactly one compact JSON array of eight arrays, each containing four integer settings. Return only that JSON, without explanation or Markdown. Use only this prompt. Do not use any tools, files, workspace, memory, web, or other agents.\n\nThe same eight-slot schedule must work on two streaming synchronous RTL blocks. For each of three common unseen replay seeds, each slot gets 64 stimulus cycles and 16 drain cycles. Choose action mixtures that detect unspecified realistic arithmetic and protocol errors while minimizing false rejections of correct implementations. The monitor checks externally visible behavior against the contract; settings select traffic only. Prior observation from another design: a clean arithmetic check on an FFN could miss adjacent-frame errors.\n\nBlock A accepts a 16-bit record ID, eight signed INT8 query and data lanes, and an unsigned 11-bit threshold on a ready/valid handshake. It returns the ID and exact sum over lanes of absolute differences iff that sum is at or below the threshold. Outputs are ordered and held stable while stalled; input backpressure is legal. Synchronous active-high reset aborts pending work and masks handshakes. Lane zero is least significant.\n\nBlock B accepts K >= 1 beats of four signed INT8 A values and four signed INT8 B values, accumulating each outer product into a 4x4 matrix modulo 2^32. A last marker ends the tile. Four output rows transfer in order, last only on row three. Output payload, valid and last hold during stalls, and no input is accepted while draining the tile. Synchronous active-high reset aborts partial tiles and queued output and masks both handshakes. The first new input begins a fresh tile. Under continuous input and always-ready output an isolated tile takes K+4 cycles.\n\nEach subarray in the response is [source, sink, data, reset].\nSource: 0 continuous, 1 intermittent, 2 clustered.\nSink: 0 always ready, 1 intermittent, 2 long stalls.\nData: 0 typical small signed values, 1 signed extrema and exact thresholds or single-beat tiles, 2 mixed record IDs and near-threshold values or varied tile lengths including odd lengths.\nReset: 0 initial only, 1 fixed cycle mid-job, 2 target a stall or active work with fallback.\n\nA first round selected the following parent schedule using the supplied aggregate. For the next blind holdout, return exactly one revised 8x4 schedule. Make one bounded revision by replacing or moving at most two of the eight slots compared with the parent, leaving all other slot positions identical. Change at least one slot. Keep the exact same per-slot budget, factor definitions and common cross-design schedule. Use this aggregate as the only experimental feedback. Prioritize robust detection while keeping correct controls passing. Return only the final compact array, no explanation.\n{\"selected_parent\":\"HC\",\"eligible_rank\":[\"HC\",\"HA\",\"H0\"],\"designs\":{\"gemm_tile\":{\"H0\":{\"unique_detected\":7,\"faults\":8,\"seed_counts\":{\"17\":7,\"29\":7,\"43\":7},\"false_positive_observations\":0,\"restricted_mean_first_edge\":140.8333,\"missed_families_unique\":{\"arithmetic\":1}},\"HC\":{\"unique_detected\":7,\"faults\":8,\"seed_counts\":{\"17\":7,\"29\":7,\"43\":7},\"false_positive_observations\":0,\"restricted_mean_first_edge\":163.7917,\"missed_families_unique\":{\"arithmetic\":1}},\"HA\":{\"unique_detected\":7,\"faults\":8,\"seed_counts\":{\"17\":7,\"29\":7,\"43\":7},\"false_positive_observations\":0,\"restricted_mean_first_edge\":187.9583,\"missed_families_unique\":{\"arithmetic\":1}}},\"storage_filter\":{\"H0\":{\"unique_detected\":7,\"faults\":8,\"seed_counts\":{\"17\":7,\"29\":7,\"43\":7},\"false_positive_observations\":0,\"restricted_mean_first_edge\":189.7917,\"missed_families_unique\":{\"elastic_control\":1}},\"HC\":{\"unique_detected\":8,\"faults\":8,\"seed_counts\":{\"17\":8,\"29\":8,\"43\":8},\"false_positive_observations\":0,\"restricted_mean_first_edge\":69.5,\"missed_families_unique\":{}},\"HA\":{\"unique_detected\":8,\"faults\":8,\"seed_counts\":{\"17\":8,\"29\":8,\"43\":8},\"false_positive_observations\":0,\"restricted_mean_first_edge\":142.75,\"missed_families_unique\":{}}},\"all\":{\"H0\":{\"unique_detected\":14,\"faults\":16,\"seed_counts\":{\"17\":14,\"29\":14,\"43\":14},\"false_positive_observations\":0,\"restricted_mean_first_edge\":165.3125,\"missed_families_unique\":{\"arithmetic\":1,\"elastic_control\":1}},\"HC\":{\"unique_detected\":15,\"faults\":16,\"seed_counts\":{\"17\":15,\"29\":15,\"43\":15},\"false_positive_observations\":0,\"restricted_mean_first_edge\":116.6458,\"missed_families_unique\":{\"arithmetic\":1}},\"HA\":{\"unique_detected\":15,\"faults\":16,\"seed_counts\":{\"17\":15,\"29\":15,\"43\":15},\"false_positive_observations\":0,\"restricted_mean_first_edge\":165.3542,\"missed_families_unique\":{\"arithmetic\":1}}}},\"parent_schedule\":[[0,0,2,0],[0,0,1,0],[1,1,2,0],[2,2,1,0],[0,2,2,2],[2,1,2,1],[1,2,0,2],[0,1,2,2]]}",
+  "prompt_sha256": "86f261cafa514b3b6367aa64a2b2165fcb9b8629e5d47ee28c64e095e50b0479",
+  "cli": [
+    "claude",
+    "--print",
+    "--safe-mode",
+    "--restricted",
+    "--tools",
+    "",
+    "--disable-slash-commands",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--model",
+    "claude-fable-5-2"
+  ],
+  "working_directory": "new empty temporary directory; new session with no tools",
+  "started_utc": "2026-12-06T22:39:41.511554+00:00",
+  "elapsed_wall_seconds": 16.731,
+  "exit_code": 0,
+  "event_types": [
+    "system",
+    "system",
+    "system",
+    "system",
+    "system",
+    "system",
+    "system",
+    "system",
+    "system",
+    "system",
+    "system",
+    "system",
+    "assistant",
+    "assistant",
+    "rate_limit_event",
+    "result"
+  ],
+  "client": {
+    "tools": [],
+    "mcp_servers": [],
+    "model": "claude-fable-5-2",
+    "permissionMode": "default",
+    "claude_code_version": "2.1.337",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan",
+      "web-fetch"
+    ],
+    "skills": [],
+    "plugins": [
+      {
+        "name": "cc-plugin-agents-md",
+        "path": "builtin",
+        "source": "cc-plugin-agents-md@builtin"
+      },
+      {
+        "name": "cc-plugin-telemetry",
+        "path": "builtin",
+        "source": "cc-plugin-telemetry@builtin"
+      },
+      {
+        "name": "cc-plugin-privacy",
+        "path": "builtin",
+        "source": "cc-plugin-privacy@builtin"
+      },
+      {
+        "name": "cc-plugin-plugin-authoring",
+        "path": "builtin",
+        "source": "cc-plugin-plugin-authoring@builtin"
+      },
+      {
+        "name": "cc-plugin-verbs",
+        "path": "builtin",
+        "source": "cc-plugin-verbs@builtin"
+      }
+    ],
+    "additional_directories": [
+      "/var/folders/wf/16zr1k491x39fms5rp4p1zgc0000gn/T/H2-blind-cplqant9"
+    ]
+  },
+  "receipt": {
+    "duration_api_ms": 15150,
+    "stop_reason": "end_turn",
+    "session_id": "68d3578e-71dc-423f-98b0-d13c53ce4263",
+    "total_cost_usd": 0.15943380000000001,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 6423,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 1413,
+      "output_tokens_details": {
+        "thinking_tokens": 1337
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6423,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1413,
+          "cache_read_input_tokens": 649,
+          "cache_creation_input_tokens": 6423,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 6423
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5-2": {
+        "inputTokens": 2,
+        "outputTokens": 1413,
+        "cacheReadInputTokens": 649,
+        "cacheCreationInputTokens": 6423,
+        "webSearchRequests": 0,
+        "costUSD": 0.15943380000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 1337,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 6423,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "duration_ms": 15481,
+    "uuid": "8b9b7dec-aee3-48dc-8c2e-9a5c376dc300"
+  }
+}
