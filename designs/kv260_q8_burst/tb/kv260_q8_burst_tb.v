@@ -22,7 +22,7 @@ module kv260_q8_burst_tb;
     reg [63:0] m_axi_rdata = 0;
 
     kv260_q8_burst dut (
-        .clk(clk), .resetn(resetn),
+        .clk(clk), .resetn(resetn), .s_axi_awprot(3'b000), .s_axi_arprot(3'b000),
         .s_axi_awaddr(s_axi_awaddr), .s_axi_awvalid(s_axi_awvalid), .s_axi_awready(s_axi_awready),
         .s_axi_wdata(s_axi_wdata), .s_axi_wstrb(s_axi_wstrb), .s_axi_wvalid(s_axi_wvalid), .s_axi_wready(s_axi_wready),
         .s_axi_bresp(s_axi_bresp), .s_axi_bvalid(s_axi_bvalid), .s_axi_bready(s_axi_bready),
@@ -172,7 +172,16 @@ module kv260_q8_burst_tb;
         run_block(32'hfc0,expected,0,0);
         if (bursts !== descriptors || beats_returned !== 8*descriptors - 5 + 2 || stalled_ar < descriptors)
             $fatal(1,"burst/beat accounting mismatch: AR=%0d, beats=%0d",bursts,beats_returned);
-        $display("PASS BR-1..5: %0d successful signed dot blocks; 3 response faults, %0d bursts, %0d accepted beats, %0d stalled AR cycles",successes,bursts,beats_returned,stalled_ar);
+        // Reset mid-transfer. The DDR responder shares reset and discards its pending burst.
+        wr(0,1,15,0); descriptors = descriptors + 1; accept_ar(32'hfc0);
+        beat(0,0,0,0);
+        @(negedge clk); resetn = 0;
+        repeat (3) @(negedge clk); resetn = 1; successes = 0;
+        rd(0,0,0); rd(8,0,0); rd(12,0,0);
+        run_block(32'hfc0,expected,0,0);
+        if (bursts != 73 || beats_returned != 574)
+            $fatal(1,"reset recovery transaction accounting");
+        $display("PASS BR-1..5: 69 successful signed dots, 3 response faults, 1 mid-burst reset; %0d bursts, %0d accepted beats, %0d stalled AR cycles",bursts,beats_returned,stalled_ar);
         $finish;
     end
     initial begin
