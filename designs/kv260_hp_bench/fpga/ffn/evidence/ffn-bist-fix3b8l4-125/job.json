@@ -1,0 +1,10 @@
+{
+  "returncode": 0,
+  "elapsed_s": 436.84137892723083,
+  "top_or_checkpoint": [
+    "prefill_ws_timing",
+    "../rtl",
+    "TOK_LANES=4"
+  ],
+  "source_tar_sha256": "bad2ae54b1df57852886195dc6fe6dc39abbd183c51094f51ff4b7fbc57c54c3"
+}
