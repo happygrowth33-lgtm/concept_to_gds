@@ -37,10 +37,15 @@ write_checkpoint routed-200.dcp
 report_route_status -file route.rpt
 report_drc -file drc.rpt
 report_utilization -file utilization.rpt
+report_utilization -hierarchical -file hierarchy.rpt
+set wrapped [expr {[string match "*_timing" $top]}]
+if {$wrapped} {report_utilization -cells [get_cells dut] -file kernel-utilization.rpt}
 check_timing -verbose -file coverage.rpt
 report_timing_summary -report_unconstrained -file timing-200.rpt
 set table [open sweep.tsv w]
 puts $table [join {period_ns MHz WNS_ns WHS_ns R2R_setup_ns R2R_hold_ns R2R_start R2R_end} "\t"]
+set inner_table [open kernel-sweep.tsv w]
+puts $inner_table [join {period_ns setup_ns hold_ns setup_start setup_end hold_start hold_end} "\t"]
 foreach period {6.667 5.000 4.688 4.000} {
     eval [constraints $period]
     update_timing
@@ -53,9 +58,19 @@ foreach period {6.667 5.000 4.688 4.000} {
     foreach p [list $a $b $c $h] {if {[llength $p] != 1} {error "missing timing endpoints"}}
     puts $table [join [list $period [expr {1000.0/$period}] [get_property SLACK $a] [get_property SLACK $b] [get_property SLACK $c] [get_property SLACK $h] [get_property STARTPOINT_PIN $c] [get_property ENDPOINT_PIN $c]] "\t"]
     flush $table
+    if {$wrapped} {
+        set dq [filter $q {NAME =~ dut/*}]
+        set dd [filter $d {NAME =~ dut/*}]
+        set ks [get_timing_paths -from $dq -to $dd -delay_type max -max_paths 1]
+        set kh [get_timing_paths -from $dq -to $dd -delay_type min -max_paths 1]
+        if {[llength $ks] != 1 || [llength $kh] != 1} {error "missing DUT internal timing paths"}
+        puts $inner_table [join [list $period [get_property SLACK $ks] [get_property SLACK $kh] [get_property STARTPOINT_PIN $ks] [get_property ENDPOINT_PIN $ks] [get_property STARTPOINT_PIN $kh] [get_property ENDPOINT_PIN $kh]] "\t"]
+        flush $inner_table
+    }
     set tag [string map {. _} $period]
     report_timing_summary -report_unconstrained -file timing-$tag.rpt
     report_timing -delay_type max -from $q -to $d -max_paths 3 -file internal-$tag.rpt
 }
 close $table
+close $inner_table
 puts "FINISHED_OOC $top"
