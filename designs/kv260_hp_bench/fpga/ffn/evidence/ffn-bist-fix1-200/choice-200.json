@@ -1,0 +1,16 @@
+{
+  "selection": "best global 200 MHz setup on 125 MHz route among validated fix1 and combo passing at 125 MHz, tie to fix1",
+  "cases": {
+    "fix1": {
+      "setup125": 2.727,
+      "hold125": 0.009,
+      "setup200": -0.273
+    },
+    "combo": {
+      "setup125": 2.284,
+      "hold125": 0.01,
+      "setup200": -0.716
+    }
+  },
+  "selected": "fix1"
+}
