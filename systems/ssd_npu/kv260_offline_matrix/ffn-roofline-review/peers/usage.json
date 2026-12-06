@@ -1,0 +1,169 @@
+{
+  "scope": "Six independent CLI FFN review calls on 2026-12-07 KST. Local source receipts for this review only, with session IDs hashed. Excludes Codex coordination and mathematical replay. Dollar values are provider-reported list valuations. Actual charges and allocated subscriptions are unknown.",
+  "records": [
+    {
+      "provider": "Claude",
+      "phase": "initial",
+      "model": "claude-fable-5-2",
+      "session_sha256": "e85dc2b1de059c74c283409fe25a8204d8a986c97f55deab3ec836b98413aa85",
+      "elapsed_s": 32.744,
+      "turns": 1,
+      "source_receipt_sha256": "acfb660dcbd04f405d776985a927a91cc666292010a11b94e2ed2d685d5f1f7b",
+      "curated_response": "claude.md",
+      "additive_components": [
+        "input_tokens",
+        "cache_read_input_tokens",
+        "cache_creation_input_tokens",
+        "output_tokens"
+      ],
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 6242,
+        "output_tokens": 3020,
+        "thinking_tokens_included_in_output": 2013
+      },
+      "known_tokens": 9913,
+      "provider_reported_usd": 0.2208178,
+      "reported_cost_basis": "list",
+      "billed_usd": null
+    },
+    {
+      "provider": "Antigravity",
+      "phase": "initial",
+      "model": "gemini-4-carbon",
+      "session_sha256": "6d6edea91bb021b0ada0a1b404124cf9af9cba3f4ee6b145ac11e36a324bcdbf",
+      "elapsed_s": 25.317991,
+      "turns": 1,
+      "source_receipt_sha256": "2719db2cf2d5a0e4d78f944650965d7e6b6da355657ec3319fcd57f5c4de5e72",
+      "curated_response": "agy.md",
+      "additive_components": [
+        "input_tokens",
+        "output_tokens"
+      ],
+      "usage": {
+        "input_tokens": 12208,
+        "output_tokens": 1239,
+        "cache_read_tokens": 0,
+        "thinking_tokens": 0,
+        "total_tokens": 13447
+      },
+      "known_tokens": 13447,
+      "provider_reported_usd": null,
+      "reported_cost_basis": null,
+      "billed_usd": null
+    },
+    {
+      "provider": "Claude",
+      "phase": "cross-review",
+      "model": "claude-fable-5-2",
+      "session_sha256": "988c5caf9b57acb29aab73f7a28d5d19d2d388abcaf6af455e9cbb54de44aa46",
+      "elapsed_s": 27.204,
+      "turns": 1,
+      "source_receipt_sha256": "6412373e05035e45cdb1451f440e3d4165527a9f65c1e5b2b2f806d7988860b9",
+      "curated_response": "claude-cross.md",
+      "additive_components": [
+        "input_tokens",
+        "cache_read_input_tokens",
+        "cache_creation_input_tokens",
+        "output_tokens"
+      ],
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 5965,
+        "output_tokens": 2623,
+        "thinking_tokens_included_in_output": 2117
+      },
+      "known_tokens": 9239,
+      "provider_reported_usd": 0.2005058,
+      "reported_cost_basis": "list",
+      "billed_usd": null
+    },
+    {
+      "provider": "Antigravity",
+      "phase": "cross-review",
+      "model": "gemini-4-carbon",
+      "session_sha256": "2b18d819468b6da2418397aeb28eb72f0b315ba2c1e4eac575e9760c0e90b85e",
+      "elapsed_s": 12.813881,
+      "turns": 1,
+      "source_receipt_sha256": "da1d432c965e8c6e2ad7990cd8f7c055b26d03970ea4b8c6ee15faa5bd1710be",
+      "curated_response": "agy-cross.md",
+      "additive_components": [
+        "input_tokens",
+        "output_tokens"
+      ],
+      "usage": {
+        "input_tokens": 11837,
+        "output_tokens": 434,
+        "cache_read_tokens": 0,
+        "thinking_tokens": 0,
+        "total_tokens": 12271
+      },
+      "known_tokens": 12271,
+      "provider_reported_usd": null,
+      "reported_cost_basis": null,
+      "billed_usd": null
+    },
+    {
+      "provider": "Claude",
+      "phase": "numerical-review",
+      "model": "claude-fable-5-2",
+      "session_sha256": "2513017e0f173d4ba2791c98647c0bfb4616c1033c96825343fb3686e2dae8b9",
+      "elapsed_s": 12.074,
+      "turns": 1,
+      "source_receipt_sha256": "30922ac1c844814e95ffbb5b56c735319aee7a8edf40699482073f905644de8c",
+      "curated_response": "claude-signoff.md",
+      "additive_components": [
+        "input_tokens",
+        "cache_read_input_tokens",
+        "cache_creation_input_tokens",
+        "output_tokens"
+      ],
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 3875,
+        "cache_creation_input_tokens": 2756,
+        "output_tokens": 1107,
+        "thinking_tokens_included_in_output": 801
+      },
+      "known_tokens": 7740,
+      "provider_reported_usd": 0.089167,
+      "reported_cost_basis": "list",
+      "billed_usd": null
+    },
+    {
+      "provider": "Antigravity",
+      "phase": "numerical-review",
+      "model": "gemini-4-carbon",
+      "session_sha256": "2917ecd32a7f63f294f245458293a1e1310e06764fd14f21bccfe23eb157b579",
+      "elapsed_s": 8.768953,
+      "turns": 1,
+      "source_receipt_sha256": "07316df49a7ea7925137de8c044c813b210ed03b660819e47583457f47f2841e",
+      "curated_response": "agy-signoff.md",
+      "additive_components": [
+        "input_tokens",
+        "output_tokens"
+      ],
+      "usage": {
+        "input_tokens": 11873,
+        "output_tokens": 303,
+        "cache_read_tokens": 0,
+        "thinking_tokens": 0,
+        "total_tokens": 12176
+      },
+      "known_tokens": 12176,
+      "provider_reported_usd": null,
+      "reported_cost_basis": null,
+      "billed_usd": null
+    }
+  ],
+  "known_engineering_tokens": 64786,
+  "known_cache_reads": 5173,
+  "by_provider": {
+    "Claude": 26892,
+    "Antigravity": 37894
+  },
+  "reported_list_usd_claude": "0.5104906",
+  "billed_usd": null
+}

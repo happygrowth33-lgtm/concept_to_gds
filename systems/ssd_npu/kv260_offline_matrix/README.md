@@ -55,9 +55,13 @@ A second STA run used each same routed checkpoint at **50, 75, 100 and 125 MHz**
 
 One bounded QK repair ran Vivado hold optimization on the same routed 125 MHz checkpoint. Vivado modified 50 nets and added 120 buffers. Total hold slack improved from −357.724 ns to −230.033 ns. The worst operator hold slack remained **−0.185 ns**, its setup stayed +0.445 ns, and global hold remained −2.561 ns. All 21,921 nets routed. The attempted repair does not qualify this version for 125 MHz. [Before/after, tool output and checkpoint SHA-256](physical/khh2-ooc-qk8-hold-01/summary.json).
 
+## FFN roofline review
+
+The later FFN study models 180 combinations of token reuse, memory bandwidth, clock, operator scope and source stalls. On the four-engine layer-0 gate/up trace, the original RTL delivered **60.16 useful MAC/cycle** with continuously available input and **44.86 MAC/cycle** with seeded stalls. At an assumed aggregate DDR service of 10 GB/s and 80% acceptance on four 16-byte ports, the bandwidth crossover is **195.31 MHz**. A single read of all 18 layers’ FFN weights would take **11.75 ms at 125 MHz** and **7.52 ms at 200 MHz** under those assumptions. Board inference throughput for this proposed FFN remains unknown. [Roofline, graph and reproducer](ffn-roofline-review/README.md) · [Claude and Antigravity review with numerical corrections](ffn-roofline-review/peers/README.md).
+
 ## Agent usage
 
-**212,537,008 known engineering tokens** are attributable to the archived offline tasks, including 210,565,890 reported cache reads. The Codex cutoff is 2026-12-06T15:00:21.000Z. Provider receipt ranges vary by task.
+**212,537,008 known engineering tokens** are attributable to the original offline matrix campaign, including 210,565,890 reported cache reads. The Codex cutoff is 2026-12-06T15:00:21.000Z. Provider receipt ranges vary by task.
 
 | Provider | Known engineering tokens | Cache reads included | CLI-reported USD from available sessions |
 |---|---:|---:|---:|
@@ -66,6 +70,8 @@ One bounded QK repair ran Vivado hold optimization on the same routed 125 MHz ch
 | Antigravity | 9,788,947 | 9,199,544 | Unknown |
 
 The verifier deduplicates native response IDs and adds only the provider-specific nonoverlapping components. Reused context is counted on each call that reads it. The QK CLI valuation is reported by the tool. Actual account charges, subscription allocation, and true total campaign dollars are unknown. The first standalone Antigravity product-rate call was denied file access and its usage is included. [Sanitized receipts](usage) · [QK valuation](usage/claude-qk-implementation.json).
+
+The later FFN review has a separate meter for its six provider calls (64,786 engineering tokens). [FFN receipts and cost basis](ffn-roofline-review/peers/usage.json).
 
 ## Reproduction
 

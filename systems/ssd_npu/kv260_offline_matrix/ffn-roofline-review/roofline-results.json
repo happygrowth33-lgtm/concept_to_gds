@@ -1,0 +1,109 @@
+{
+  "source_sha256": {
+    "projection": "0e632b768cc4c0977932ab98a2dbebe8f6b0244ace046a4c3c406e50bebd2cf0",
+    "product": "078f711add1e5d87a08016a722a81018995a2c9da7d3d522295a5b13f4e3524b",
+    "slow_sta": "7b5a86640dc28a800f25fd69709ad0b73e6c752b97623ad5a20f90195b766e86",
+    "fast_sta": "680a1ff07a6c3a7d3aca6986433d4eae30ad15582de8b6d1d9c487bb705cf6e1"
+  },
+  "RTL_calibration": {
+    "ideal_source": {
+      "cycles": 43574,
+      "input_bytes": 2788032,
+      "result_bytes": 32768,
+      "weight_bytes": 2785280,
+      "macs": 2621440,
+      "useful_mac_per_clock": 60.160646256942215,
+      "payload_bytes_per_clock": 63.98384357644467,
+      "port_acceptance": 0.999747555881948
+    },
+    "seeded_stalls": {
+      "cycles": 58433,
+      "input_bytes": 2788032,
+      "result_bytes": 32768,
+      "weight_bytes": 2785280,
+      "macs": 2621440,
+      "useful_mac_per_clock": 44.862320948778944,
+      "payload_bytes_per_clock": 47.71331268290179,
+      "port_acceptance": 0.7455205106703404
+    }
+  },
+  "reported_timing": {
+    "100": {
+      "kernel_setup_ns": 2.392,
+      "kernel_hold_ns": -0.083,
+      "top_hold_ns": -2.867,
+      "status": "STA failed hold"
+    },
+    "125": {
+      "kernel_setup_ns": 0.392,
+      "kernel_hold_ns": -0.083,
+      "top_hold_ns": -2.867,
+      "status": "STA failed hold"
+    },
+    "150": {
+      "kernel_setup_ns": -0.941,
+      "kernel_hold_ns": -0.083,
+      "top_hold_ns": -2.867,
+      "status": "STA failed setup and hold"
+    },
+    "175": {
+      "status": "untested point on unclosed route"
+    },
+    "200": {
+      "kernel_setup_ns": -2.608,
+      "kernel_hold_ns": -0.083,
+      "top_hold_ns": -2.867,
+      "status": "STA failed setup and hold"
+    }
+  },
+  "short_trace_budget": {
+    "short_trace_elapsed_ms": [
+      1111.864306,
+      1113.3501159999998,
+      1113.9964389999998
+    ],
+    "short_trace_prefill_through_first_ms": [
+      194.60470999999998,
+      194.59226600000002,
+      194.778254
+    ],
+    "short_required_net_saving_ms_per_decode_by_round": [
+      2.158959817475728,
+      2.161844885436893,
+      2.1630998815533977
+    ],
+    "short_median_margin_ms": 2.161844885436893,
+    "short_all_margin_ms": 2.1630998815533977,
+    "paired_prompts_margin_ms_by_round": [
+      2.724731524271845,
+      2.729339556310679,
+      2.7421963038834942
+    ],
+    "paired_all_margin_ms": 2.7421963038834942
+  },
+  "launch_head_proxy_ms": 0.03932019428947812,
+  "knee_MHz_at_10GB_s": {
+    "wire_100pct": 156.25,
+    "wire_80pct": 195.3125,
+    "seeded_measured": 209.58511236599867
+  },
+  "packing": {
+    "packed_bytes_per_eight_blocks": 272,
+    "beats_per_eight_blocks": 17,
+    "packed_MAC_per_weight_byte": 0.9411764705882353,
+    "padded_MAC_per_weight_byte": 0.6666666666666666,
+    "padded_useful_payload_loss_fraction": 0.29166666666666663,
+    "padded_raw_increase_fraction": 0.41176470588235303
+  },
+  "old_profile_comparison_only": {
+    "profile_sha256": "ead993dc6b58fe0b9c4c24281493285221a7d6e8b5166f9be3af729333eb4354",
+    "per_projection_ms": {
+      "gate": 6.685879255555556,
+      "up": 6.705485633333335,
+      "down": 6.3543110333333335
+    },
+    "sum_ms_per_decode_step": 19.745675922222226,
+    "scope": "Different instrumented, older CPU-only runtime. Illustrates a budget only; do not subtract it from the current residual."
+  },
+  "scenario_count": 180
+}

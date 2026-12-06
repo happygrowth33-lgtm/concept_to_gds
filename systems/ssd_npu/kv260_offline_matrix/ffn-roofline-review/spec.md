@@ -1,0 +1,6 @@
+# FFN timing-fix roofline experiment
+
+- RF-1. Use the 4-port RTL gate/up run for useful MAC/cycle at ideal and seeded-stall service. Freeze current registered OOC slacks and same-checkpoint low-clock STA. Mark every clock as physically unqualified, distinguish actual STA from untested 175 MHz.
+- RF-2. Evaluate 100, 125, 150, 175 and 200 MHz against aggregate DDR scenarios of 6.75, 10 and 12.8 GB/s. Use decimal units, one scalar multiply-accumulate per MAC, one common fabric/engine clock. Report input acceptance, port service, arithmetic versus transfer ceilings, perfect-overlap time and clock knees. Treat padding, finite command and stalls once apiece.
+- RF-3. Separate observed gate/up decode from projected 18-layer service, hypothetical local full FFN and hypothetical 8/32-token blocked prefill with true on-chip weight reuse. Charge tensor boundary bytes for each token and treat throughput with and without reused weights distinctly.
+- RF-4. Give the CPU stage time needed to improve total request rate by 3% with the original prefill fixed, the short measured 16-token trace (15 replaced decode steps), and an 18-command proxy. Report stricter all-three short-round and mixed prompt thresholds as separate quantities. Keep estimates traceable and reproducible without board access.

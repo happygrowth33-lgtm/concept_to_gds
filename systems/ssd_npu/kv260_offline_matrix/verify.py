@@ -72,6 +72,7 @@ def check_kernel_routes():
 
 def replay():
     check_kernel_routes()
+    subprocess.run([sys.executable, HERE / 'ffn-roofline-review/peers/check.py'], check=True)
     expected = json.loads((HERE / 'artifacts.json').read_text())
     for name, digest in expected.items():
         path = (HERE / name).resolve()
