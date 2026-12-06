@@ -34,7 +34,7 @@ static int compare(const void *left, const void *right)
 {
     const struct ranked *a = left, *b = right;
     if (a->value != b->value) return a->value > b->value ? -1 : 1;
-    return (int)a->id - (int)b->id;
+    return (a->id > b->id) - (a->id < b->id);
 }
 
 static void set_scale(uint8_t *p, unsigned exp, bool negative)
