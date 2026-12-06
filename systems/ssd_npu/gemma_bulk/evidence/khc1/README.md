@@ -28,7 +28,7 @@ The board ran one native-shadow qualification and all 21 timed queries across th
 
 Median paired changes were −0.56% versus the external CPU and −0.20% versus the matched CPU control. All three external-CPU pairs were slower. The candidate missed the declared promotion threshold. The loader confirmed quiescence after the test and restored the starter image with exit code 0. This physical test supports a transfer of one exact projection row end to end; the wider head has its own image and experiment.
 
-The application clock starts at prefill and ends when final text bytes are delivered. At batch one, each process runs a pre-tokenized prompt and 16 greedy generated tokens. The statistic combines two prompt timings per round, weighted by their 32 total tokens. SD loading, tokenizer, process setup and the one-token warm-up precede the interval. CPU staging and FPGA requests made during the application interval count toward latency.
+The application clock starts immediately before tokenizing the prompt and ends after appending the final decoded text bytes to the in-process consumer. At batch one, each process runs one prompt and 16 greedy generated tokens. The statistic combines two prompt timings per round, weighted by their 32 total tokens. SD loading, process setup and the one-token warm-up precede the interval. CPU staging and FPGA requests made during the application interval count toward latency.
 
 ```sh
 python3 systems/ssd_npu/gemma_bulk/analyze_model.py systems/ssd_npu/gemma_bulk/evidence/khc1/model
