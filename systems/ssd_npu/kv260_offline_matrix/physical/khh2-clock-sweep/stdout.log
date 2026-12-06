@@ -1,0 +1,172 @@
+
+****** Vivado v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source ../run.tcl
+# if {[llength $argv] != 2} {error "usage: clock_sweep.tcl original-routed.dcp requested-image-divider"}
+# lassign $argv input_dcp image_divider
+# set_param general.maxThreads 2
+# open_checkpoint $input_dcp
+Command: open_checkpoint /opt/vivado-installer/khh2-img-04-offline/out/routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 1770.734 ; gain = 0.254 ; free physical = 2134 ; free virtual = 13433
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2762.402 ; gain = 0.051 ; free physical = 860 ; free virtual = 12315
+INFO: [Netlist 29-17] Analyzing 2973 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2022.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF Files: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3456.180 ; gain = 84.363 ; free physical = 211 ; free virtual = 11688
+Restored from archive | CPU: 5.210000 secs | Memory: 52.291801 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3456.270 ; gain = 84.465 ; free physical = 210 ; free virtual = 11687
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3796.957 ; gain = 0.000 ; free physical = 109 ; free virtual = 11353
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1177 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 8 instances
+  DSP48E2 => DSP48E2 (inverted pins: RSTA) (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 1 instance 
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 72 instances
+  RAM32X1S => RAM32X1S (RAMS32): 1096 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2022.2 (64-bit) build 3671981
+OpenCheckpoint Checksum | Checksum: 20db69cb4
+----- Checksum: PlaceDB: ec7ea4d2 ShapeSum: 3264b824 RouteDB: eed33fbe 
+open_checkpoint: Time (s): cpu = 00:00:50 ; elapsed = 00:01:16 . Memory (MB): peak = 3796.957 ; gain = 2027.078 ; free physical = 109 ; free virtual = 11353
+# set mm [get_cells -hier -filter {REF_NAME =~ MMCME*}]
+# if {[llength $mm] != 1} {error "expected one physical MMCM"}
+# set pin [get_pins $mm/CLKOUT0]
+# set orig_div [get_property CLKOUT0_DIVIDE_F $mm]
+# set mult [get_property CLKFBOUT_MULT_F $mm]
+# set input_div [get_property DIVCLK_DIVIDE $mm]
+# set base_clk [get_clocks -of_objects $pin]
+# if {[llength $base_clk] != 1 || abs($orig_div-6.0) > 0.00001} {error "unexpected original baseline"}
+# set orig_period [get_property PERIOD $base_clk]
+# set fp [open sweep.tsv w]
+# puts $fp [join {divider mmcm_ratio period_ns WNS_ns WHS_ns WPWS_ns pass_setup_hold_pulse setup_from setup_to hold_from hold_to} "\t"]
+# set scan {8.000 7.000 6.500 6.250 6.000 5.750 5.625 5.500 5.250 5.000}
+# set passing {}
+# foreach d $scan {
+#     set tag [string map {. _} $d]
+#     set_property CLKOUT0_DIVIDE_F $d $mm
+#     update_timing
+#     set clk [get_clocks -of_objects $pin]
+#     set period [get_property PERIOD $clk]
+#     if {abs($period - $orig_period * $d / $orig_div) > 0.002} {
+#         error "generated clock mismatch for CLKOUT0_DIVIDE_F=$d"
+#     }
+#     set mx [get_timing_paths -delay_type max -max_paths 1]
+#     set mn [get_timing_paths -delay_type min -max_paths 1]
+#     if {[llength $mx] != 1 || [llength $mn] != 1} {error "missing constrained path"}
+#     set su [get_property SLACK $mx]
+#     set ho [get_property SLACK $mn]
+#     set timing [report_timing_summary -return_string]
+#     # Use the all-domain WNS/TNS/WHS/THS/WPWS summary's ninth numeric field.
+#     set wp {}
+#     foreach line [split $timing "\n"] {
+#         if {[regexp {^\s*[-0-9]+\.[0-9]+\s+[-0-9]+\.[0-9]+\s+[0-9]+\s+[0-9]+\s+[-0-9]+\.[0-9]+\s+[-0-9]+\.[0-9]+\s+[0-9]+\s+[0-9]+\s+([-0-9]+\.[0-9]+)\s+} $line _ wp]} {break}
+#     }
+#     if {$wp eq {}} {error "could not identify WPWS at divider $d"}
+#     set out [open timing-$tag.rpt w]; puts $out $timing; close $out
+#     set ok [expr {$su >= 0 && $ho >= 0 && $wp >= 0}]
+#     puts $fp [join [list $d [expr {double($mult)/$input_div/$d}] $period $su $ho $wp $ok [get_property STARTPOINT_PIN $mx] [get_property ENDPOINT_PIN $mx] [get_property STARTPOINT_PIN $mn] [get_property ENDPOINT_PIN $mn]] "\t"]
+#     flush $fp
+#     if {$ok} {lappend passing $d}
+# }
+INFO: [Timing 38-2] Deriving generated clocks
+update_timing: Time (s): cpu = 00:00:20 ; elapsed = 00:00:12 . Memory (MB): peak = 3872.008 ; gain = 75.051 ; free physical = 66 ; free virtual = 11220
+INFO: [Timing 38-2] Deriving generated clocks
+INFO: [Timing 38-2] Deriving generated clocks
+INFO: [Timing 38-2] Deriving generated clocks
+INFO: [Timing 38-2] Deriving generated clocks
+INFO: [Timing 38-2] Deriving generated clocks
+INFO: [Timing 38-2] Deriving generated clocks
+INFO: [Timing 38-2] Deriving generated clocks
+INFO: [Timing 38-2] Deriving generated clocks
+INFO: [Timing 38-2] Deriving generated clocks
+# close $fp
+# set chosen {}
+# foreach d $passing {if {abs($d-$image_divider) < 0.000001} {set chosen $d}}
+# if {$chosen eq {}} {
+#     foreach d [lsort -real $passing] {
+#         if {$d > $image_divider} {set chosen $d; break}
+#     }
+#     if {$chosen ne {} && abs($chosen-$orig_div) < 0.00001} {set chosen {}}
+# }
+# if {$chosen ne {}} {
+#     set_property CLKOUT0_DIVIDE_F $chosen $mm
+#     update_timing
+#     set st [get_timing_paths -delay_type max -max_paths 1]
+#     set ht [get_timing_paths -delay_type min -max_paths 1]
+#     if {[get_property SLACK $st] < 0 || [get_property SLACK $ht] < 0} {error "timing did not repeat"}
+#     report_clocks -file clocks.rpt
+#     report_route_status -file route.rpt
+#     report_drc -file drc.rpt
+#     set drc [get_drc_violations -quiet -filter {SEVERITY == "Error" || SEVERITY == "Critical Warning"}]
+#     if {[llength $drc] != 0} {error "DRC errors or critical warnings present"}
+#     if {![regexp {nets with routing errors[^:]*:\s*0\s*:} [report_route_status -return_string]]} {error "routing errors"}
+#     write_checkpoint selected.dcp
+#     write_bitstream selected.bit
+#     puts "GENERATED_IMAGE divider=$chosen"
+# } else {
+#     puts "SWEEP_ONLY requested divider did not pass; baseline alone remains or all candidates failed"
+# }
+INFO: [Timing 38-2] Deriving generated clocks
+report_route_status: Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 3966.742 ; gain = 40.676 ; free physical = 85 ; free virtual = 11148
+Command: report_drc -file drc.rpt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/Vivado/2022.2/data/ip'.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /opt/vivado-installer/khh2-clock-sweep-01/out/drc.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 4068.707 ; gain = 101.961 ; free physical = 135 ; free virtual = 11111
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:13 ; elapsed = 00:00:07 . Memory (MB): peak = 4146.621 ; gain = 53.051 ; free physical = 85 ; free virtual = 11085
+INFO: [Common 17-1381] The checkpoint '/opt/vivado-installer/khh2-clock-sweep-01/out/selected.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:15 ; elapsed = 00:00:09 . Memory (MB): peak = 4146.629 ; gain = 77.898 ; free physical = 155 ; free virtual = 11098
+Command: write_bitstream selected.bit
+Attempting to get a license for feature 'Implementation' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xck26'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+WARNING: [DRC DPOP-3] PREG Output pipelining: DSP hp_bench_i/probe/inst/heads[0].tile/magnitude output hp_bench_i/probe/inst/heads[0].tile/magnitude/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-3] PREG Output pipelining: DSP hp_bench_i/probe/inst/heads[1].tile/magnitude output hp_bench_i/probe/inst/heads[1].tile/magnitude/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-3] PREG Output pipelining: DSP hp_bench_i/probe/inst/heads[2].tile/magnitude output hp_bench_i/probe/inst/heads[2].tile/magnitude/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-3] PREG Output pipelining: DSP hp_bench_i/probe/inst/heads[3].tile/magnitude output hp_bench_i/probe/inst/heads[3].tile/magnitude/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-4] MREG Output pipelining: DSP hp_bench_i/probe/inst/control/expected_length_reg multiplier stage hp_bench_i/probe/inst/control/expected_length_reg/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-4] MREG Output pipelining: DSP hp_bench_i/probe/inst/heads[0].tile/magnitude multiplier stage hp_bench_i/probe/inst/heads[0].tile/magnitude/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-4] MREG Output pipelining: DSP hp_bench_i/probe/inst/heads[1].tile/magnitude multiplier stage hp_bench_i/probe/inst/heads[1].tile/magnitude/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-4] MREG Output pipelining: DSP hp_bench_i/probe/inst/heads[2].tile/magnitude multiplier stage hp_bench_i/probe/inst/heads[2].tile/magnitude/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-4] MREG Output pipelining: DSP hp_bench_i/probe/inst/heads[3].tile/magnitude multiplier stage hp_bench_i/probe/inst/heads[3].tile/magnitude/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+INFO: [Vivado 12-3199] DRC finished with 0 Errors, 9 Warnings
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+INFO: [Designutils 20-2272] Running write_bitstream with 2 threads.
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Writing bitstream ./selected.bit...
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Project 1-1876] WebTalk data collection is mandatory when using a ULT device. To see the specific WebTalk data collected for your design, open the usage_statistics_webtalk.html or usage_statistics_webtalk.xml file in the implementation directory.
+INFO: [Common 17-83] Releasing license: Implementation
+17 Infos, 9 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:00:33 ; elapsed = 00:00:27 . Memory (MB): peak = 4371.840 ; gain = 225.211 ; free physical = 361 ; free virtual = 11110
+GENERATED_IMAGE divider=5.750
+INFO: [Common 17-206] Exiting Vivado at Sun Dec  6 14:36:25 2026...

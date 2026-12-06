@@ -19,6 +19,8 @@ A complete KHH2 image for the K26 met **200 MHz** in Vivado 2022.2 after routing
 
 [200 MHz build and STA](physical/khh2-img-04-offline/route-summary.json) · [Vivado timing](physical/khh2-img-04-offline/timing.rpt) · [source bundle](physical/khh2-img-04-offline/project-source.tar.gz) · [firmware, DTBO and shell descriptor](physical/khh2-img-04-offline/firmware.tar.gz) · [local checkpoint identifiers](physical/khh2-img-04-offline/checkpoints.sha256).
 
+The full-top MMCM sweep tested ten frequencies on the same routed placement. **208.696 MHz was the highest tested setting with positive setup, hold and pulse slack** (+0.088, +0.011 and +0.896 ns). The next tested setting, 213⅓ MHz, missed setup by 0.016 ns; 240 MHz missed by 0.536 ns. Six points passed. The selected bitstream differs from the 200 MHz reference. This sweep measures STA on the full FPGA design and has no board execution. [Per-frequency reports](physical/khh2-clock-sweep/summary.json) · [Vivado table](physical/khh2-clock-sweep/sweep.tsv) · [208.696 MHz firmware](physical/khh2-clock-sweep/firmware.tar.gz).
+
 ## Compute width and product-rate scenarios
 
 The isolated INT8 tree ran RTL simulation and generic UltraScale+ mapping for 16–512 lanes. Its reported DSP, LUT and FF use applies to that arithmetic block. Full-top timing, DDR stalls and scale conversion determine realized throughput. The two historical full-top reports measure 30.04 and 29.78 useful MAC/cycle at 200 and 213⅓ MHz respectively. [Source and lane sweep](capacity/README-capacity.md) · [mapping results](capacity/mapped-int8.csv) · [prior physical calibration](capacity/head-calibration.csv).
@@ -47,12 +49,12 @@ The direct-I/O projection kernel run reached physical optimization. Its first de
 
 ## Agent usage
 
-**119,024,430 known engineering tokens** are attributable to the archived offline tasks, including 117,448,032 reported cache reads. The Codex cutoff is 2026-12-06T13:47:20.000Z. Provider receipt ranges vary by task.
+**120,646,345 known engineering tokens** are attributable to the archived offline tasks, including 119,037,570 reported cache reads. The Codex cutoff is 2026-12-06T13:47:20.000Z. Provider receipt ranges vary by task.
 
 | Provider | Known engineering tokens | Cache reads included | CLI-reported USD from available sessions |
 |---|---:|---:|---:|
 | Codex | 102,967,875 | 102,417,024 | Unknown |
-| Claude | 6,267,608 | 5,831,464 | 4.648379 (QK session only) |
+| Claude | 7,889,523 | 7,421,002 | 4.648379 (QK session only) |
 | Antigravity | 9,788,947 | 9,199,544 | Unknown |
 
 The verifier deduplicates native response IDs and adds only the provider-specific nonoverlapping components. Reused context is counted on each call that reads it. The QK CLI valuation is reported by the tool. Actual account charges, subscription allocation, and true total campaign dollars are unknown. The first standalone Antigravity product-rate call was denied file access and its usage is included. [Sanitized receipts](usage) · [QK valuation](usage/claude-qk-implementation.json).

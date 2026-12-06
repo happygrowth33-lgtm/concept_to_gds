@@ -1,0 +1,9 @@
+{
+  "returncode": 0,
+  "elapsed_s": 213.51353693008423,
+  "top_or_checkpoint": [
+    "/opt/vivado-installer/khh2-img-04-offline/out/routed.dcp",
+    "5.625"
+  ],
+  "source_tar_sha256": "ed20f217b4f57184a211e9a901b93487549663429c76374b490d32ee57505205"
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "KHH2-STA-sweep/1",
+  "input_routed_dcp_sha256": "42638f796aaf8e2834c4999b9ca3e686a0160fdfcb2265a8a11c1f5ba050066d",
+  "selected_dcp_sha256": "7be94bfc22446bedf61945dcc0b8d0cf9f81853cf5a519aa11ae53f06ead4338",
+  "selected_bit_bin_sha256": "46c71a6018c5152fea5974bfa3b1065b610387af9f81083498c07a7c4f22c1ab",
+  "selected": {
+    "MHz_nominal": 208.69565217391303,
+    "divider": "5.750",
+    "WNS_ns": 0.088,
+    "WHS_ns": 0.011,
+    "WPWS_ns": 0.896,
+    "passes": true
+  },
+  "points": [
+    {
+      "MHz_nominal": 150.0,
+      "divider": "8.000",
+      "WNS_ns": 1.961,
+      "WHS_ns": 0.011,
+      "WPWS_ns": 1.833,
+      "passes": true
+    },
+    {
+      "MHz_nominal": 171.42857142857142,
+      "divider": "7.000",
+      "WNS_ns": 1.128,
+      "WHS_ns": 0.011,
+      "WPWS_ns": 1.417,
+      "passes": true
+    },
+    {
+      "MHz_nominal": 184.6153846153846,
+      "divider": "6.500",
+      "WNS_ns": 0.712,
+      "WHS_ns": 0.011,
+      "WPWS_ns": 1.208,
+      "passes": true
+    },
+    {
+      "MHz_nominal": 192.0,
+      "divider": "6.250",
+      "WNS_ns": 0.504,
+      "WHS_ns": 0.011,
+      "WPWS_ns": 1.104,
+      "passes": true
+    },
+    {
+      "MHz_nominal": 200.0,
+      "divider": "6.000",
+      "WNS_ns": 0.296,
+      "WHS_ns": 0.011,
+      "WPWS_ns": 1.0,
+      "passes": true
+    },
+    {
+      "MHz_nominal": 208.69565217391303,
+      "divider": "5.750",
+      "WNS_ns": 0.088,
+      "WHS_ns": 0.011,
+      "WPWS_ns": 0.896,
+      "passes": true
+    },
+    {
+      "MHz_nominal": 213.33333333333334,
+      "divider": "5.625",
+      "WNS_ns": -0.016,
+      "WHS_ns": 0.011,
+      "WPWS_ns": 0.844,
+      "passes": false
+    },
+    {
+      "MHz_nominal": 218.18181818181816,
+      "divider": "5.500",
+      "WNS_ns": -0.12,
+      "WHS_ns": 0.011,
+      "WPWS_ns": 0.792,
+      "passes": false
+    },
+    {
+      "MHz_nominal": 228.57142857142856,
+      "divider": "5.250",
+      "WNS_ns": -0.328,
+      "WHS_ns": 0.011,
+      "WPWS_ns": 0.687,
+      "passes": false
+    },
+    {
+      "MHz_nominal": 240.0,
+      "divider": "5.000",
+      "WNS_ns": -0.536,
+      "WHS_ns": 0.011,
+      "WPWS_ns": 0.583,
+      "passes": false
+    }
+  ],
+  "host_archive": "physical/khh2-clock-sweep/firmware.tar.gz",
+  "raw_checkpoint_local": "/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/khh2-clock-sweep-01/out/selected.dcp",
+  "board_tokens_s": null
+}
