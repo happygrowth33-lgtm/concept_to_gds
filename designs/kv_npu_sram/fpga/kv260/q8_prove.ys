@@ -1,0 +1,8 @@
+# Run from designs/kv_npu_sram/fpga/kv260.
+read_verilog -formal -sv ../../../kv_attention/rtl/kv_attention.v ../../rtl/*.v kv_npu_kv260.v q8_properties.sv
+prep -top q8_properties -flatten
+memory_map
+async2sync
+chformal -lower
+opt_clean
+sat -verify -set-assumes -prove-asserts -seq 10

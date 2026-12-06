@@ -32,3 +32,19 @@ the Linux-to-PL transaction path. Kernel cycle budgets are checked in RTL.
 | DOT-2 | Read 0x24 for unit ID 0x51384431 (Q8D1). Write zero to 0x24 to start a block or discard the previous one. In order, send eight pairs of words: write X to 0x28, then Y to 0x2c. Each word contains four consecutive bytes with the earliest in bits 7:0. The eighth Y acknowledgment publishes the four results at 0x30, 0x34, 0x38, 0x3c and increments the read-only 32-bit block counter at 0x44 modulo 2^32. |
 | DOT-3 | Premature result reads, out-of-order writes, wrong access direction and nonzero start commands return an error and zero data without side effects. Results remain readable until start/reset. Reset clears partial and completed state and the block counter. All other addresses retain their original behavior. |
 | DOT-4 | Check independent per-lane scalar calculations on signed extrema, unit impulses across each index, fixed-seed random blocks, reset/abandon and malformed transactions. The programmed accelerator must close routing and timing at 100 MHz. |
+
+Run `bash check_replay.sh /absolute/new-run-dir gemma-activations.json` to
+replay both the captured attention fixtures and the independent Q8 oracle.
+From this directory, `yosys -s q8_prove.ys` additionally checks the GPIO
+response protocol to a bound of ten rising edges, starting in reset. It
+assumes a single outstanding Q8 address and stable inputs until acknowledgment.
+The properties cover reset response, read-data/error retention, bounded
+acknowledgment latency, signature and zero data for writes/errors. This
+bounded run does not reach an entire 32-element block; arithmetic is checked
+by the directed and randomized block simulations.
+
+After the KV260 Vivado build, convert its `kv260-npu.bit` using ZynqMP
+bootgen with `-process_bitstream bin` and a BIF entry
+`[destination_device = pl] kv260-npu.bit`. Use
+`bash package_q8.sh kv260-npu.bit.bin new-package-directory` to generate the
+device tree and firmware manifest for the separate `kv260-gemma-dot` app.
