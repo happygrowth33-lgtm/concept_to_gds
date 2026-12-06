@@ -1,0 +1,10 @@
+ffn {'rows': 4096, 'beats': 174123, 'bytes': 2785968, 'cycles': 174134, 'first': 96, 'last': 174133}
+gate {'rows': 2048, 'beats': 87083, 'bytes': 1393328, 'cycles': 87094, 'first': 96, 'last': 87093}
+up {'rows': 2048, 'beats': 87083, 'bytes': 1393328, 'cycles': 87094, 'first': 96, 'last': 87093}
+qkv {'rows': 1536, 'beats': 65323, 'bytes': 1045168, 'cycles': 65334, 'first': 96, 'last': 65333}
+q {'rows': 1024, 'beats': 43563, 'bytes': 697008, 'cycles': 43574, 'first': 96, 'last': 43573}
+k {'rows': 256, 'beats': 10923, 'bytes': 174768, 'cycles': 10934, 'first': 96, 'last': 10933}
+v {'rows': 256, 'beats': 10923, 'bytes': 174768, 'cycles': 10934, 'first': 96, 'last': 10933}
+empty {'rows': 0, 'beats': 43, 'bytes': 688, 'cycles': 45, 'first': -1, 'last': -1}
+zero {'rows': 1, 'beats': 86, 'bytes': 1376, 'cycles': 118, 'first': 117, 'last': 117}
+signed_stalled_odd {'rows': 7, 'beats': 341, 'bytes': 5456, 'cycles': 466, 'first': 117, 'last': 465}

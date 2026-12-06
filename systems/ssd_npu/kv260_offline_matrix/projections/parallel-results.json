@@ -1,0 +1,390 @@
+[
+  {
+    "group": "ffn",
+    "rows": 4096,
+    "ports": 1,
+    "stall": false,
+    "cycles": 174134,
+    "input_bytes": 2785968,
+    "dense_output_bytes": 32768,
+    "weight_bytes": 2785280,
+    "peak_concurrent_result_commits": 1,
+    "per_port": [
+      {
+        "row_start": 0,
+        "row_count": 4096,
+        "beats": 174123,
+        "first_output_cycle": 96,
+        "last_output_cycle": 174133
+      }
+    ],
+    "fixed_mismatches": 0,
+    "global_fixed_output_sha256": "33b40bcead638eac9b966866c96343d54ec4a59b5f4abe280881ac6fc6c2ea02",
+    "speedup_over_1port_same_stall_mode": 1.0
+  },
+  {
+    "group": "ffn",
+    "rows": 4096,
+    "ports": 2,
+    "stall": false,
+    "cycles": 87094,
+    "input_bytes": 2786656,
+    "dense_output_bytes": 32768,
+    "weight_bytes": 2785280,
+    "peak_concurrent_result_commits": 2,
+    "per_port": [
+      {
+        "row_start": 0,
+        "row_count": 2048,
+        "beats": 87083,
+        "first_output_cycle": 96,
+        "last_output_cycle": 87093
+      },
+      {
+        "row_start": 2048,
+        "row_count": 2048,
+        "beats": 87083,
+        "first_output_cycle": 96,
+        "last_output_cycle": 87093
+      }
+    ],
+    "fixed_mismatches": 0,
+    "global_fixed_output_sha256": "33b40bcead638eac9b966866c96343d54ec4a59b5f4abe280881ac6fc6c2ea02",
+    "speedup_over_1port_same_stall_mode": 1.9993799802512229
+  },
+  {
+    "group": "ffn",
+    "rows": 4096,
+    "ports": 4,
+    "stall": false,
+    "cycles": 43574,
+    "input_bytes": 2788032,
+    "dense_output_bytes": 32768,
+    "weight_bytes": 2785280,
+    "peak_concurrent_result_commits": 4,
+    "per_port": [
+      {
+        "row_start": 0,
+        "row_count": 1024,
+        "beats": 43563,
+        "first_output_cycle": 96,
+        "last_output_cycle": 43573
+      },
+      {
+        "row_start": 1024,
+        "row_count": 1024,
+        "beats": 43563,
+        "first_output_cycle": 96,
+        "last_output_cycle": 43573
+      },
+      {
+        "row_start": 2048,
+        "row_count": 1024,
+        "beats": 43563,
+        "first_output_cycle": 96,
+        "last_output_cycle": 43573
+      },
+      {
+        "row_start": 3072,
+        "row_count": 1024,
+        "beats": 43563,
+        "first_output_cycle": 96,
+        "last_output_cycle": 43573
+      }
+    ],
+    "fixed_mismatches": 0,
+    "global_fixed_output_sha256": "33b40bcead638eac9b966866c96343d54ec4a59b5f4abe280881ac6fc6c2ea02",
+    "speedup_over_1port_same_stall_mode": 3.9962821866250517
+  },
+  {
+    "group": "qkv",
+    "rows": 1536,
+    "ports": 1,
+    "stall": false,
+    "cycles": 65334,
+    "input_bytes": 1045168,
+    "dense_output_bytes": 12288,
+    "weight_bytes": 1044480,
+    "peak_concurrent_result_commits": 1,
+    "per_port": [
+      {
+        "row_start": 0,
+        "row_count": 1536,
+        "beats": 65323,
+        "first_output_cycle": 96,
+        "last_output_cycle": 65333
+      }
+    ],
+    "fixed_mismatches": 0,
+    "global_fixed_output_sha256": "0eff18dd61e8e486511c5250654ed81773d9d44241423fe32cfd77cab5e11174",
+    "speedup_over_1port_same_stall_mode": 1.0
+  },
+  {
+    "group": "qkv",
+    "rows": 1536,
+    "ports": 2,
+    "stall": false,
+    "cycles": 32694,
+    "input_bytes": 1045856,
+    "dense_output_bytes": 12288,
+    "weight_bytes": 1044480,
+    "peak_concurrent_result_commits": 2,
+    "per_port": [
+      {
+        "row_start": 0,
+        "row_count": 768,
+        "beats": 32683,
+        "first_output_cycle": 96,
+        "last_output_cycle": 32693
+      },
+      {
+        "row_start": 768,
+        "row_count": 768,
+        "beats": 32683,
+        "first_output_cycle": 96,
+        "last_output_cycle": 32693
+      }
+    ],
+    "fixed_mismatches": 0,
+    "global_fixed_output_sha256": "0eff18dd61e8e486511c5250654ed81773d9d44241423fe32cfd77cab5e11174",
+    "speedup_over_1port_same_stall_mode": 1.998348320792806
+  },
+  {
+    "group": "qkv",
+    "rows": 1536,
+    "ports": 4,
+    "stall": false,
+    "cycles": 16374,
+    "input_bytes": 1047232,
+    "dense_output_bytes": 12288,
+    "weight_bytes": 1044480,
+    "peak_concurrent_result_commits": 4,
+    "per_port": [
+      {
+        "row_start": 0,
+        "row_count": 384,
+        "beats": 16363,
+        "first_output_cycle": 96,
+        "last_output_cycle": 16373
+      },
+      {
+        "row_start": 384,
+        "row_count": 384,
+        "beats": 16363,
+        "first_output_cycle": 96,
+        "last_output_cycle": 16373
+      },
+      {
+        "row_start": 768,
+        "row_count": 384,
+        "beats": 16363,
+        "first_output_cycle": 96,
+        "last_output_cycle": 16373
+      },
+      {
+        "row_start": 1152,
+        "row_count": 384,
+        "beats": 16363,
+        "first_output_cycle": 96,
+        "last_output_cycle": 16373
+      }
+    ],
+    "fixed_mismatches": 0,
+    "global_fixed_output_sha256": "0eff18dd61e8e486511c5250654ed81773d9d44241423fe32cfd77cab5e11174",
+    "speedup_over_1port_same_stall_mode": 3.990106266031513
+  },
+  {
+    "group": "ffn",
+    "rows": 4096,
+    "ports": 1,
+    "stall": true,
+    "cycles": 232056,
+    "input_bytes": 2785968,
+    "dense_output_bytes": 32768,
+    "weight_bytes": 2785280,
+    "peak_concurrent_result_commits": 1,
+    "per_port": [
+      {
+        "row_start": 0,
+        "row_count": 4096,
+        "beats": 174123,
+        "first_output_cycle": 117,
+        "last_output_cycle": 232055
+      }
+    ],
+    "fixed_mismatches": 0,
+    "global_fixed_output_sha256": "33b40bcead638eac9b966866c96343d54ec4a59b5f4abe280881ac6fc6c2ea02",
+    "speedup_over_1port_same_stall_mode": 1.0
+  },
+  {
+    "group": "ffn",
+    "rows": 4096,
+    "ports": 2,
+    "stall": true,
+    "cycles": 115999,
+    "input_bytes": 2786656,
+    "dense_output_bytes": 32768,
+    "weight_bytes": 2785280,
+    "peak_concurrent_result_commits": 2,
+    "per_port": [
+      {
+        "row_start": 0,
+        "row_count": 2048,
+        "beats": 87083,
+        "first_output_cycle": 117,
+        "last_output_cycle": 115998
+      },
+      {
+        "row_start": 2048,
+        "row_count": 2048,
+        "beats": 87083,
+        "first_output_cycle": 129,
+        "last_output_cycle": 115918
+      }
+    ],
+    "fixed_mismatches": 0,
+    "global_fixed_output_sha256": "33b40bcead638eac9b966866c96343d54ec4a59b5f4abe280881ac6fc6c2ea02",
+    "speedup_over_1port_same_stall_mode": 2.000500004310382
+  },
+  {
+    "group": "ffn",
+    "rows": 4096,
+    "ports": 4,
+    "stall": true,
+    "cycles": 58433,
+    "input_bytes": 2788032,
+    "dense_output_bytes": 32768,
+    "weight_bytes": 2785280,
+    "peak_concurrent_result_commits": 4,
+    "per_port": [
+      {
+        "row_start": 0,
+        "row_count": 1024,
+        "beats": 43563,
+        "first_output_cycle": 117,
+        "last_output_cycle": 57900
+      },
+      {
+        "row_start": 1024,
+        "row_count": 1024,
+        "beats": 43563,
+        "first_output_cycle": 129,
+        "last_output_cycle": 58027
+      },
+      {
+        "row_start": 2048,
+        "row_count": 1024,
+        "beats": 43563,
+        "first_output_cycle": 123,
+        "last_output_cycle": 58163
+      },
+      {
+        "row_start": 3072,
+        "row_count": 1024,
+        "beats": 43563,
+        "first_output_cycle": 129,
+        "last_output_cycle": 58432
+      }
+    ],
+    "fixed_mismatches": 0,
+    "global_fixed_output_sha256": "33b40bcead638eac9b966866c96343d54ec4a59b5f4abe280881ac6fc6c2ea02",
+    "speedup_over_1port_same_stall_mode": 3.9713175773963343
+  },
+  {
+    "group": "qkv",
+    "rows": 1536,
+    "ports": 1,
+    "stall": true,
+    "cycles": 86968,
+    "input_bytes": 1045168,
+    "dense_output_bytes": 12288,
+    "weight_bytes": 1044480,
+    "peak_concurrent_result_commits": 1,
+    "per_port": [
+      {
+        "row_start": 0,
+        "row_count": 1536,
+        "beats": 65323,
+        "first_output_cycle": 117,
+        "last_output_cycle": 86967
+      }
+    ],
+    "fixed_mismatches": 0,
+    "global_fixed_output_sha256": "0eff18dd61e8e486511c5250654ed81773d9d44241423fe32cfd77cab5e11174",
+    "speedup_over_1port_same_stall_mode": 1.0
+  },
+  {
+    "group": "qkv",
+    "rows": 1536,
+    "ports": 2,
+    "stall": true,
+    "cycles": 43399,
+    "input_bytes": 1045856,
+    "dense_output_bytes": 12288,
+    "weight_bytes": 1044480,
+    "peak_concurrent_result_commits": 2,
+    "per_port": [
+      {
+        "row_start": 0,
+        "row_count": 768,
+        "beats": 32683,
+        "first_output_cycle": 117,
+        "last_output_cycle": 43350
+      },
+      {
+        "row_start": 768,
+        "row_count": 768,
+        "beats": 32683,
+        "first_output_cycle": 129,
+        "last_output_cycle": 43398
+      }
+    ],
+    "fixed_mismatches": 0,
+    "global_fixed_output_sha256": "0eff18dd61e8e486511c5250654ed81773d9d44241423fe32cfd77cab5e11174",
+    "speedup_over_1port_same_stall_mode": 2.003917140947948
+  },
+  {
+    "group": "qkv",
+    "rows": 1536,
+    "ports": 4,
+    "stall": true,
+    "cycles": 21955,
+    "input_bytes": 1047232,
+    "dense_output_bytes": 12288,
+    "weight_bytes": 1044480,
+    "peak_concurrent_result_commits": 2,
+    "per_port": [
+      {
+        "row_start": 0,
+        "row_count": 384,
+        "beats": 16363,
+        "first_output_cycle": 117,
+        "last_output_cycle": 21762
+      },
+      {
+        "row_start": 384,
+        "row_count": 384,
+        "beats": 16363,
+        "first_output_cycle": 129,
+        "last_output_cycle": 21688
+      },
+      {
+        "row_start": 768,
+        "row_count": 384,
+        "beats": 16363,
+        "first_output_cycle": 123,
+        "last_output_cycle": 21844
+      },
+      {
+        "row_start": 1152,
+        "row_count": 384,
+        "beats": 16363,
+        "first_output_cycle": 129,
+        "last_output_cycle": 21954
+      }
+    ],
+    "fixed_mismatches": 0,
+    "global_fixed_output_sha256": "0eff18dd61e8e486511c5250654ed81773d9d44241423fe32cfd77cab5e11174",
+    "speedup_over_1port_same_stall_mode": 3.961193350034161
+  }
+]

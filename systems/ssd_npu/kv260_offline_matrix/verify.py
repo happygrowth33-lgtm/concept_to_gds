@@ -54,7 +54,7 @@ def replay():
         root = workspace / 'build/campaign'
         root.mkdir(parents=True)
         out = root / 'generated'
-        subprocess.run([sys.executable, HERE / 'analytic/model.py', out], check=True)
+        subprocess.run([sys.executable, HERE / 'analytic/model.py', out, HERE / 'analytic/review-input.json'], check=True)
         for name in ['matrix.json', 'attention.csv', 'kernels.csv']:
             if (out / name).read_bytes() != (HERE / 'analytic' / name).read_bytes():
                 raise ValueError(f'analytical replay differs: {name}')

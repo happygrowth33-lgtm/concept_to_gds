@@ -4,6 +4,7 @@
 import csv
 import hashlib
 import json
+import math
 from fractions import Fraction
 from pathlib import Path
 
@@ -140,55 +141,78 @@ def crosscheck_analytic_sibling(rows):
     if not attn_path.is_file() or not kernels_path.is_file():
         return {'analytic_sibling': 'not available'}
     by_shape = {(r['decode_length_including_newest'], r['tile_positions']): r for r in rows}
-    keyset = set()
+    clocks_rates = {('2', '213.33', '6.75'), ('4', '200', '10'), ('4', '200', '12.637'), ('4', '200', '12.8')}
+    lane_rates = {'16', '32', '64', '128', '1248'}
+
+    def metrics(candidate):
+        cfg = tuple(candidate[k] for k in ('ports', 'clock_mhz', 'rate_label'))
+        lanes = candidate['mac_per_cycle']
+        if cfg not in clocks_rates or lanes not in lane_rates:
+            raise ValueError(f'Unexpected provider rate or clock: {cfg}, {lanes}')
+        bandwidth = float(candidate['rate_gb_per_s']) * 1e9
+        clock_hz = float(cfg[1]) * 1e6
+        mem_ms = float(candidate['bytes']) / bandwidth * 1e3
+        mac_ms = float(candidate['mac']) / (int(lanes) * clock_hz) * 1e3
+        expected = {'stream_floor_ms': mem_ms, 'compute_floor_ms': mac_ms,
+                    'pl_floor_ms': max(mem_ms, mac_ms), 'cpu_stage_must_exceed_ms': max(mem_ms, mac_ms),
+                    'mac_per_cycle_to_match_stream': float(candidate['mac']) / float(candidate['bytes'])
+                    * bandwidth / clock_hz}
+        for k, value in expected.items():
+            if not math.isclose(float(candidate[k]), value, rel_tol=1e-5):
+                raise ValueError(f'Provider {k} {candidate[k]} disagrees with {value}: {cfg}, {lanes}')
+        if candidate['binding'] != ('bytes' if mem_ms >= mac_ms else 'mac'):
+            raise ValueError(f'Provider bottleneck mismatch: {cfg}, {lanes}')
+        return (*cfg, lanes)
+
+    keys = set()
     with attn_path.open(newline='') as source:
         for candidate in csv.DictReader(source):
-            key = tuple(candidate[k] for k in ('context', 'tile_positions', 'transport', 'kv_head', 'kv_storage'))
-            shape = tuple(map(int, key[:2]))
-            transport, kv_head, storage = key[2:]
-            if (key in keyset or transport not in ('2p213', '4p200')
-                    or kv_head not in ('shared', 'per query head') or storage not in ('cold', 'persistent')):
+            shape = tuple(int(candidate[k]) for k in ('context', 'tile_positions'))
+            kv_head, storage = candidate['kv_head'], candidate['kv_storage']
+            key = (*shape, kv_head, storage, *metrics(candidate))
+            if (key in keys or kv_head not in ('shared', 'per query head') or storage not in ('cold', 'persistent')):
                 raise ValueError(f'Invalid provider configuration {key}')
-            keyset.add(key)
+            keys.add(key)
             reference = by_shape[shape]
             repeats = 1 if kv_head == 'shared' else Q_HEADS
-            actual = {k: int(candidate[k]) for k in
-                      ('bytes', 'unpadded_bytes', 'mac', 'tiles', 'tile_buffer_bytes', 'resident_bytes')}
             one_tile_bytes = shape[1] * KV_HEADS * (KEY_DIM + VALUE_DIM) * KV_ELEMENT_BYTES
             kv_write_bytes = 18 * KV_HEADS * (KEY_DIM + VALUE_DIM) * KV_ELEMENT_BYTES
             expected = {
                 'bytes': reference['full_tile_KV_read_bytes'] * repeats if storage == 'cold' else kv_write_bytes,
-                'unpadded_bytes': reference['logical_KV_read_bytes'] * repeats,
+                'logical_bytes': reference['logical_KV_read_bytes'] * repeats if storage == 'cold' else kv_write_bytes,
+                'live_layer_positions': reference['live_layer_positions'],
                 'mac': reference['QK_plus_PV_macs'], 'tiles': reference['tiles_all_layers'],
-                'tile_buffer_bytes': one_tile_bytes, 'resident_bytes': reference['logical_KV_read_bytes'],
+                'tile_buffer_bytes': one_tile_bytes, 'resident_kv_bytes': reference['logical_KV_read_bytes'],
             }
+            actual = {k: int(candidate[k]) for k in expected}
             if actual != expected:
                 raise ValueError(f'Attention formula mismatch {key}: {actual} vs {expected}')
-    if len(keyset) != 96:
-        raise ValueError(f'Attention sibling returned {len(keyset)} distinct points')
+    if len(keys) != len(by_shape) * 4 * len(clocks_rates) * len(lane_rates):
+        raise ValueError(f'Attention sibling returned {len(keys)} distinct points')
 
     weights = {
-        'head': (262144 * 640, 1), 'ffn_gate_up': (18 * 2 * 640 * 2048, 36),
-        'ffn_down': (18 * 2048 * 640, 18), 'attn_qkv': (18 * 640 * (4 * 256 + 256 + 256), 54),
-        'attn_out': (18 * 4 * 256 * 640, 18),
+        'head_2port_khh1': (262144 * 640, 2 * 688, 1, 1), 'head_4port_khh2': (262144 * 640, 4 * 688, 1, 1),
+        'ffn_gate_up': (18 * 2 * 640 * 2048, 0, 36, 18), 'ffn_down': (18 * 2048 * 640, 0, 18, 18),
+        'attn_qkv': (18 * 640 * (4 * 256 + 256 + 256), 0, 54, 18), 'attn_out': (18 * 4 * 256 * 640, 0, 18, 18),
     }
     kernel_keys = set()
     with kernels_path.open(newline='') as source:
         for candidate in csv.DictReader(source):
-            name, transport = candidate['kernel'], candidate['transport']
-            if transport not in ('2p213', '4p200') or (name, transport) in kernel_keys:
-                raise ValueError(f'Invalid kernel configuration {name}/{transport}')
-            kernel_keys.add((name, transport))
-            mac, commands = weights[name]
-            if tuple(int(candidate[k]) for k in ('mac', 'bytes', 'commands_per_token')) != (
-                    mac, mac // 32 * 34, commands):
+            name = candidate['kernel']
+            key = (name, *metrics(candidate))
+            if key in kernel_keys or (name == 'head_2port_khh1' and candidate['ports'] != '2'):
+                raise ValueError(f'Invalid kernel configuration {key}')
+            kernel_keys.add(key)
+            mac, header, unfused, fused = weights[name]
+            if tuple(int(candidate[k]) for k in ('mac', 'bytes', 'commands_per_op', 'commands_fused')) != (
+                    mac, mac // 32 * 34 + header, unfused, fused):
                 raise ValueError(f'Q8_0 weight shape mismatch for {name}')
-    if len(kernel_keys) != 10:
+    if len(kernel_keys) != (1 + (len(weights) - 1) * len(clocks_rates)) * len(lane_rates):
         raise ValueError(f'Kernel sibling returned {len(kernel_keys)} distinct points')
     return {
-        'attention_csv_sha256': sha(attn_path), 'attention_structural_rows_equal': len(keyset),
+        'attention_csv_sha256': sha(attn_path), 'attention_structural_rows_equal': len(keys),
         'kernels_csv_sha256': sha(kernels_path), 'kernel_shape_rows_equal': len(kernel_keys),
-        'scope': 'Integer formula equality only. No timing, hardware feasibility, or numeric contract claimed.',
+        'scope': 'Integer work and declared roofline formula equality. No measured timing, hardware feasibility, or numeric contract claimed.',
     }
 
 

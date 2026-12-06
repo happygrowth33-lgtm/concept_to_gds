@@ -1,1 +1,1 @@
-PASS: 10 kernel rows and 96 attention rows; identities, calibration closure, bounds and monotonicity hold
+PASS: 105 kernel rows and 960 attention rows; identities, bound direction and monotonicity hold; head bytes, measured two-port counters, four-port read floors and 36 attention points agree with the independent review

@@ -1,0 +1,8 @@
+[ 7265.514730] Out of memory: Killed process 8032 (vivado) total-vm:4715808kB, anon-rss:3364352kB, file-rss:0kB, shmem-rss:0kB, UID:501 pgtables:8680kB oom_score_adj:1
+[19347.144546] vivado invoked oom-killer: gfp_mask=0x1100cca(GFP_HIGHUSER_MOVABLE), order=0, oom_score_adj=1
+[19347.149014] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=nerdctl-68eed31758372e07cac2634724c3e12b68d9f26a10956bb84ad846d5e444950e.scope,mems_allowed=0,global_oom,task_memcg=/user.slice/user-501.slice/user@501.service/user.slice/nerdctl-68eed31758372e07cac2634724c3e12b68d9f26a10956bb84ad846d5e444950e.scope,task=vivado,pid=27721,uid=501
+[19347.149460] Out of memory: Killed process 27721 (vivado) total-vm:5722756kB, anon-rss:1033112kB, file-rss:0kB, shmem-rss:0kB, UID:501 pgtables:10528kB oom_score_adj:1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda1        62G   43G   20G  69% /
+NAME                       TYPE SIZE   USED PRIO
+/var/tmp/kv260-vivado.swap file   4G 110.1M   -2

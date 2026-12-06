@@ -1,0 +1,981 @@
+
+-- Executing script file `induction.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/projections.v
+Parsing formal SystemVerilog input from `rtl/projections.v' to AST representation.
+Generating RTLIL representation for module `\projections'.
+Warning: Replacing memory \expo with list of registers. See rtl/projections.v:149
+Warning: Replacing memory \man with list of registers. See rtl/projections.v:148
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/kv_q8_block.v
+Parsing formal SystemVerilog input from `rtl/kv_q8_block.v' to AST representation.
+Generating RTLIL representation for module `\kv_q8_block'.
+Warning: Replacing memory \partial with list of registers. See rtl/kv_q8_block.v:43
+Warning: Replacing memory \pair with list of registers. See rtl/kv_q8_block.v:40
+Warning: Replacing memory \product with list of registers. See rtl/kv_q8_block.v:37
+Successfully finished Verilog frontend.
+
+3. Executing EXPOSE pass (exposing internal signals as outputs).
+New module port: projections/state
+
+4. Executing Verilog-2005 frontend: protocol.sv
+Parsing formal SystemVerilog input from `protocol.sv' to AST representation.
+Generating RTLIL representation for module `\protocol'.
+Successfully finished Verilog frontend.
+
+5. Executing PREP pass.
+
+5.1. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1.1. Analyzing design hierarchy..
+Top module:  \protocol
+Used module:     \projections
+Used module:         \kv_q8_block
+
+5.1.2. Analyzing design hierarchy..
+Top module:  \protocol
+Used module:     \projections
+Used module:         \kv_q8_block
+Removed 0 unused modules.
+Module protocol directly or indirectly contains formal properties -> setting "keep" attribute.
+
+5.2. Executing PROC pass (convert processes to netlists).
+
+5.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$protocol.sv:15$274 in module protocol.
+Marked 2 switch rules as full_case in process $proc$rtl/kv_q8_block.v:30$136 in module kv_q8_block.
+Marked 2 switch rules as full_case in process $proc$rtl/projections.v:191$105 in module projections.
+Marked 5 switch rules as full_case in process $proc$rtl/projections.v:63$32 in module projections.
+Removed a total of 0 dead cases.
+
+5.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 7 redundant assignments.
+Promoted 59 assignments to connections.
+
+5.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\protocol.$proc$protocol.sv:6$319'.
+  Set init value: \history = 1'0
+
+5.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+5.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~30 debug messages>
+
+5.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\protocol.$proc$protocol.sv:6$319'.
+Creating decoders for process `\protocol.$proc$protocol.sv:15$274'.
+     1/7: $assert$protocol.sv:29$314_EN
+     2/7: $assert$protocol.sv:28$310_EN
+     3/7: $assert$protocol.sv:25$307_EN
+     4/7: $assert$protocol.sv:24$304_EN
+     5/7: $assert$protocol.sv:22$297_EN
+     6/7: $assert$protocol.sv:20$287_EN
+     7/7: $assume$protocol.sv:17$284_EN
+Creating decoders for process `\protocol.$proc$protocol.sv:11$270'.
+     1/1: $assert$protocol.sv:11$271_EN
+Creating decoders for process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+     1/86: $1\i[31:0]
+     2/86: $1\extend$func$rtl/kv_q8_block.v:44$133.$result[31:0]$200
+     3/86: $1\extend$func$rtl/kv_q8_block.v:44$133.value[16:0]$201
+     4/86: $1\extend$func$rtl/kv_q8_block.v:44$132.$result[31:0]$198
+     5/86: $1\extend$func$rtl/kv_q8_block.v:44$132.value[16:0]$199
+     6/86: $1\extend$func$rtl/kv_q8_block.v:43$131.$result[31:0]$196
+     7/86: $1\extend$func$rtl/kv_q8_block.v:43$131.value[16:0]$197
+     8/86: $1\extend$func$rtl/kv_q8_block.v:43$130.$result[31:0]$194
+     9/86: $1\extend$func$rtl/kv_q8_block.v:43$130.value[16:0]$195
+    10/86: $1\extend$func$rtl/kv_q8_block.v:44$129.$result[31:0]$192
+    11/86: $1\extend$func$rtl/kv_q8_block.v:44$129.value[16:0]$193
+    12/86: $1\extend$func$rtl/kv_q8_block.v:44$128.$result[31:0]$190
+    13/86: $1\extend$func$rtl/kv_q8_block.v:44$128.value[16:0]$191
+    14/86: $1\extend$func$rtl/kv_q8_block.v:43$127.$result[31:0]$188
+    15/86: $1\extend$func$rtl/kv_q8_block.v:43$127.value[16:0]$189
+    16/86: $1\extend$func$rtl/kv_q8_block.v:43$126.$result[31:0]$186
+    17/86: $1\extend$func$rtl/kv_q8_block.v:43$126.value[16:0]$187
+    18/86: $1\extend$func$rtl/kv_q8_block.v:44$125.$result[31:0]$184
+    19/86: $1\extend$func$rtl/kv_q8_block.v:44$125.value[16:0]$185
+    20/86: $1\extend$func$rtl/kv_q8_block.v:44$124.$result[31:0]$182
+    21/86: $1\extend$func$rtl/kv_q8_block.v:44$124.value[16:0]$183
+    22/86: $1\extend$func$rtl/kv_q8_block.v:43$123.$result[31:0]$180
+    23/86: $1\extend$func$rtl/kv_q8_block.v:43$123.value[16:0]$181
+    24/86: $1\extend$func$rtl/kv_q8_block.v:43$122.$result[31:0]$178
+    25/86: $1\extend$func$rtl/kv_q8_block.v:43$122.value[16:0]$179
+    26/86: $1\extend$func$rtl/kv_q8_block.v:44$121.$result[31:0]$176
+    27/86: $1\extend$func$rtl/kv_q8_block.v:44$121.value[16:0]$177
+    28/86: $1\extend$func$rtl/kv_q8_block.v:44$120.$result[31:0]$174
+    29/86: $1\extend$func$rtl/kv_q8_block.v:44$120.value[16:0]$175
+    30/86: $1\extend$func$rtl/kv_q8_block.v:43$119.$result[31:0]$172
+    31/86: $1\extend$func$rtl/kv_q8_block.v:43$119.value[16:0]$173
+    32/86: $1\extend$func$rtl/kv_q8_block.v:43$118.$result[31:0]$170
+    33/86: $1\extend$func$rtl/kv_q8_block.v:43$118.value[16:0]$171
+    34/86: $0\partial[3][31:0]
+    35/86: $0\partial[2][31:0]
+    36/86: $0\partial[1][31:0]
+    37/86: $0\partial[0][31:0]
+    38/86: $0\pair[15][16:0]
+    39/86: $0\pair[14][16:0]
+    40/86: $0\pair[13][16:0]
+    41/86: $0\pair[12][16:0]
+    42/86: $0\pair[11][16:0]
+    43/86: $0\pair[10][16:0]
+    44/86: $0\pair[9][16:0]
+    45/86: $0\pair[8][16:0]
+    46/86: $0\pair[7][16:0]
+    47/86: $0\pair[6][16:0]
+    48/86: $0\pair[5][16:0]
+    49/86: $0\pair[4][16:0]
+    50/86: $0\pair[3][16:0]
+    51/86: $0\pair[2][16:0]
+    52/86: $0\pair[1][16:0]
+    53/86: $0\pair[0][16:0]
+    54/86: $0\product[31][15:0]
+    55/86: $0\product[30][15:0]
+    56/86: $0\product[29][15:0]
+    57/86: $0\product[28][15:0]
+    58/86: $0\product[27][15:0]
+    59/86: $0\product[26][15:0]
+    60/86: $0\product[25][15:0]
+    61/86: $0\product[24][15:0]
+    62/86: $0\product[23][15:0]
+    63/86: $0\product[22][15:0]
+    64/86: $0\product[21][15:0]
+    65/86: $0\product[20][15:0]
+    66/86: $0\product[19][15:0]
+    67/86: $0\product[18][15:0]
+    68/86: $0\product[17][15:0]
+    69/86: $0\product[16][15:0]
+    70/86: $0\product[15][15:0]
+    71/86: $0\product[14][15:0]
+    72/86: $0\product[13][15:0]
+    73/86: $0\product[12][15:0]
+    74/86: $0\product[11][15:0]
+    75/86: $0\product[10][15:0]
+    76/86: $0\product[9][15:0]
+    77/86: $0\product[8][15:0]
+    78/86: $0\product[7][15:0]
+    79/86: $0\product[6][15:0]
+    80/86: $0\product[5][15:0]
+    81/86: $0\product[4][15:0]
+    82/86: $0\product[3][15:0]
+    83/86: $0\product[2][15:0]
+    84/86: $0\product[1][15:0]
+    85/86: $0\product[0][15:0]
+    86/86: $0\valid[2:0]
+Creating decoders for process `\projections.$proc$rtl/projections.v:191$105'.
+     1/24: $0\flags[1:0] [1]
+     2/24: $0\flags[1:0] [0]
+     3/24: $0\term_valid[0:0]
+     4/24: $0\prod_valid[0:0]
+     5/24: $0\sum_valid[0:0]
+     6/24: $0\dot_stage[2:0]
+     7/24: $0\row_number[31:0]
+     8/24: $0\row_value[63:0]
+     9/24: $0\acc[63:0]
+    10/24: $0\term[63:0]
+    11/24: $0\term_flag[0:0]
+    12/24: $0\term_last[0:0]
+    13/24: $0\prod_expo[5:0]
+    14/24: $0\prod[43:0]
+    15/24: $0\prod_special[0:0]
+    16/24: $0\prod_last[0:0]
+    17/24: $0\sum_expo[5:0]
+    18/24: $0\sum_man[21:0]
+    19/24: $0\sum[20:0]
+    20/24: $0\sum_special[0:0]
+    21/24: $0\sum_negative[0:0]
+    22/24: $0\sum_last[0:0]
+    23/24: $0\rows_done[31:0]
+    24/24: $0\row_valid[0:0]
+Creating decoders for process `\projections.$proc$rtl/projections.v:147$89'.
+Creating decoders for process `\projections.$proc$rtl/projections.v:63$32'.
+     1/46: $5$memwr$\act_scale$rtl/projections.v:102$3_EN[17:0]$81
+     2/46: $5$memwr$\act_scale$rtl/projections.v:102$3_DATA[17:0]$80
+     3/46: $5$memwr$\act_scale$rtl/projections.v:102$3_ADDR[4:0]$79
+     4/46: $5$memwr$\act_values$rtl/projections.v:101$2_EN[255:0]$78
+     5/46: $5$memwr$\act_values$rtl/projections.v:101$2_DATA[255:0]$77
+     6/46: $5$memwr$\act_values$rtl/projections.v:101$2_ADDR[4:0]$76
+     7/46: $4$memwr$\act_scale$rtl/projections.v:102$3_EN[17:0]$72
+     8/46: $4$memwr$\act_scale$rtl/projections.v:102$3_DATA[17:0]$71
+     9/46: $4$memwr$\act_scale$rtl/projections.v:102$3_ADDR[4:0]$70
+    10/46: $4$memwr$\act_values$rtl/projections.v:101$2_EN[255:0]$69
+    11/46: $4$memwr$\act_values$rtl/projections.v:101$2_DATA[255:0]$68
+    12/46: $4$memwr$\act_values$rtl/projections.v:101$2_ADDR[4:0]$67
+    13/46: $3$memwr$\act_scale$rtl/projections.v:102$3_EN[17:0]$58
+    14/46: $3$memwr$\act_scale$rtl/projections.v:102$3_DATA[17:0]$57
+    15/46: $3$memwr$\act_scale$rtl/projections.v:102$3_ADDR[4:0]$56
+    16/46: $3$memwr$\act_values$rtl/projections.v:101$2_EN[255:0]$55
+    17/46: $3$memwr$\act_values$rtl/projections.v:101$2_DATA[255:0]$54
+    18/46: $3$memwr$\act_values$rtl/projections.v:101$2_ADDR[4:0]$53
+    19/46: $2$memwr$\act_scale$rtl/projections.v:102$3_EN[17:0]$52
+    20/46: $2$memwr$\act_scale$rtl/projections.v:102$3_DATA[17:0]$51
+    21/46: $2$memwr$\act_scale$rtl/projections.v:102$3_ADDR[4:0]$50
+    22/46: $2$memwr$\act_values$rtl/projections.v:101$2_EN[255:0]$49
+    23/46: $2$memwr$\act_values$rtl/projections.v:101$2_DATA[255:0]$48
+    24/46: $2$memwr$\act_values$rtl/projections.v:101$2_ADDR[4:0]$47
+    25/46: $0\blk_valid[0:0]
+    26/46: $0\done[0:0]
+    27/46: $1$memwr$\act_scale$rtl/projections.v:102$3_EN[17:0]$45
+    28/46: $1$memwr$\act_scale$rtl/projections.v:102$3_DATA[17:0]$44
+    29/46: $1$memwr$\act_scale$rtl/projections.v:102$3_ADDR[4:0]$43
+    30/46: $1$memwr$\act_values$rtl/projections.v:101$2_EN[255:0]$42
+    31/46: $1$memwr$\act_values$rtl/projections.v:101$2_DATA[255:0]$41
+    32/46: $1$memwr$\act_values$rtl/projections.v:101$2_ADDR[4:0]$40
+    33/46: $0\blk_xscale[17:0]
+    34/46: $0\blk_wscale[17:0]
+    35/46: $0\blk_act[255:0]
+    36/46: $0\blk_weights[255:0]
+    37/46: $0\blk_last[0:0]
+    38/46: $0\block_index[4:0]
+    39/46: $0\act_beats[5:0]
+    40/46: $0\count[6:0]
+    41/46: $0\bytes[511:0]
+    42/46: $0\base[31:0]
+    43/46: $0\rows_left[31:0]
+    44/46: $0\state[1:0]
+    45/46: $0\beats_in[31:0]
+    46/46: $0\busy[0:0]
+
+5.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+5.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\protocol.\history' using process `\protocol.$proc$protocol.sv:15$274'.
+  created $dff cell `$procdff$1252' with positive edge clock.
+Creating register for signal `\protocol.$past$protocol.sv:19$262$0' using process `\protocol.$proc$protocol.sv:15$274'.
+  created $dff cell `$procdff$1253' with positive edge clock.
+Creating register for signal `\protocol.$past$protocol.sv:21$263$0' using process `\protocol.$proc$protocol.sv:15$274'.
+  created $dff cell `$procdff$1254' with positive edge clock.
+Creating register for signal `\protocol.$past$protocol.sv:24$264$0' using process `\protocol.$proc$protocol.sv:15$274'.
+  created $dff cell `$procdff$1255' with positive edge clock.
+Creating register for signal `\protocol.$past$protocol.sv:24$265$0' using process `\protocol.$proc$protocol.sv:15$274'.
+  created $dff cell `$procdff$1256' with positive edge clock.
+Creating register for signal `\protocol.$past$protocol.sv:25$266$0' using process `\protocol.$proc$protocol.sv:15$274'.
+  created $dff cell `$procdff$1257' with positive edge clock.
+Creating register for signal `\protocol.$past$protocol.sv:25$267$0' using process `\protocol.$proc$protocol.sv:15$274'.
+  created $dff cell `$procdff$1258' with positive edge clock.
+Creating register for signal `\protocol.$past$protocol.sv:27$268$0' using process `\protocol.$proc$protocol.sv:15$274'.
+  created $dff cell `$procdff$1259' with positive edge clock.
+Creating register for signal `\protocol.$past$protocol.sv:29$269$0' using process `\protocol.$proc$protocol.sv:15$274'.
+  created $dff cell `$procdff$1260' with positive edge clock.
+Creating register for signal `\kv_q8_block.\i' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1261' with positive edge clock.
+Creating register for signal `\kv_q8_block.\valid' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1262' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[0]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1263' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[1]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1264' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[2]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1265' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[3]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1266' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[4]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1267' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[5]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1268' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[6]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1269' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[7]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1270' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[8]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1271' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[9]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1272' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[10]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1273' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[11]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1274' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[12]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1275' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[13]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1276' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[14]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1277' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[15]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1278' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[16]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1279' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[17]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1280' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[18]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1281' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[19]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1282' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[20]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1283' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[21]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1284' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[22]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1285' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[23]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1286' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[24]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1287' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[25]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1288' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[26]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1289' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[27]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1290' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[28]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1291' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[29]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1292' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[30]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1293' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[31]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1294' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[0]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1295' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[1]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1296' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[2]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1297' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[3]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1298' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[4]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1299' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[5]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1300' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[6]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1301' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[7]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1302' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[8]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1303' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[9]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1304' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[10]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1305' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[11]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1306' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[12]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1307' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[13]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1308' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[14]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1309' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[15]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1310' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[0]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1311' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[1]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1312' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[2]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1313' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[3]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+  created $dff cell `$procdff$1314' with positive edge clock.
+Creating register for signal `\projections.\flags' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1315' with positive edge clock.
+Creating register for signal `\projections.\rows_done' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1316' with positive edge clock.
+Creating register for signal `\projections.\dot_stage' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1317' with positive edge clock.
+Creating register for signal `\projections.\sum_valid' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1318' with positive edge clock.
+Creating register for signal `\projections.\prod_valid' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1319' with positive edge clock.
+Creating register for signal `\projections.\term_valid' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1320' with positive edge clock.
+Creating register for signal `\projections.\row_valid' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1321' with positive edge clock.
+Creating register for signal `\projections.\sum_last' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1322' with positive edge clock.
+Creating register for signal `\projections.\sum_negative' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1323' with positive edge clock.
+Creating register for signal `\projections.\sum_special' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1324' with positive edge clock.
+Creating register for signal `\projections.\sum' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1325' with positive edge clock.
+Creating register for signal `\projections.\sum_man' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1326' with positive edge clock.
+Creating register for signal `\projections.\sum_expo' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1327' with positive edge clock.
+Creating register for signal `\projections.\prod_last' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1328' with positive edge clock.
+Creating register for signal `\projections.\prod_special' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1329' with positive edge clock.
+Creating register for signal `\projections.\prod' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1330' with positive edge clock.
+Creating register for signal `\projections.\prod_expo' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1331' with positive edge clock.
+Creating register for signal `\projections.\term_last' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1332' with positive edge clock.
+Creating register for signal `\projections.\term_flag' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1333' with positive edge clock.
+Creating register for signal `\projections.\term' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1334' with positive edge clock.
+Creating register for signal `\projections.\acc' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1335' with positive edge clock.
+Creating register for signal `\projections.\row_value' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1336' with positive edge clock.
+Creating register for signal `\projections.\row_number' using process `\projections.$proc$rtl/projections.v:191$105'.
+  created $dff cell `$procdff$1337' with positive edge clock.
+Creating register for signal `\projections.\negative' using process `\projections.$proc$rtl/projections.v:147$89'.
+  created $dff cell `$procdff$1338' with positive edge clock.
+Creating register for signal `\projections.\special' using process `\projections.$proc$rtl/projections.v:147$89'.
+  created $dff cell `$procdff$1339' with positive edge clock.
+Creating register for signal `\projections.\last' using process `\projections.$proc$rtl/projections.v:147$89'.
+  created $dff cell `$procdff$1340' with positive edge clock.
+Creating register for signal `\projections.\k' using process `\projections.$proc$rtl/projections.v:147$89'.
+  created $dff cell `$procdff$1341' with positive edge clock.
+Creating register for signal `\projections.\man[1]' using process `\projections.$proc$rtl/projections.v:147$89'.
+  created $dff cell `$procdff$1342' with positive edge clock.
+Creating register for signal `\projections.\man[2]' using process `\projections.$proc$rtl/projections.v:147$89'.
+  created $dff cell `$procdff$1343' with positive edge clock.
+Creating register for signal `\projections.\man[3]' using process `\projections.$proc$rtl/projections.v:147$89'.
+  created $dff cell `$procdff$1344' with positive edge clock.
+Creating register for signal `\projections.\expo[1]' using process `\projections.$proc$rtl/projections.v:147$89'.
+  created $dff cell `$procdff$1345' with positive edge clock.
+Creating register for signal `\projections.\expo[2]' using process `\projections.$proc$rtl/projections.v:147$89'.
+  created $dff cell `$procdff$1346' with positive edge clock.
+Creating register for signal `\projections.\expo[3]' using process `\projections.$proc$rtl/projections.v:147$89'.
+  created $dff cell `$procdff$1347' with positive edge clock.
+Creating register for signal `\projections.\busy' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1348' with positive edge clock.
+Creating register for signal `\projections.\done' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1349' with positive edge clock.
+Creating register for signal `\projections.\beats_in' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1350' with positive edge clock.
+Creating register for signal `\projections.\state' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1351' with positive edge clock.
+Creating register for signal `\projections.\rows_left' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1352' with positive edge clock.
+Creating register for signal `\projections.\base' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1353' with positive edge clock.
+Creating register for signal `\projections.\blk_valid' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1354' with positive edge clock.
+Creating register for signal `\projections.\bytes' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1355' with positive edge clock.
+Creating register for signal `\projections.\count' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1356' with positive edge clock.
+Creating register for signal `\projections.\act_beats' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1357' with positive edge clock.
+Creating register for signal `\projections.\block_index' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1358' with positive edge clock.
+Creating register for signal `\projections.\blk_last' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1359' with positive edge clock.
+Creating register for signal `\projections.\blk_weights' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1360' with positive edge clock.
+Creating register for signal `\projections.\blk_act' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1361' with positive edge clock.
+Creating register for signal `\projections.\blk_wscale' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1362' with positive edge clock.
+Creating register for signal `\projections.\blk_xscale' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1363' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_values$rtl/projections.v:101$2_ADDR' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1364' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_values$rtl/projections.v:101$2_DATA' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1365' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_values$rtl/projections.v:101$2_EN' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1366' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_scale$rtl/projections.v:102$3_ADDR' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1367' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_scale$rtl/projections.v:102$3_DATA' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1368' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_scale$rtl/projections.v:102$3_EN' using process `\projections.$proc$rtl/projections.v:63$32'.
+  created $dff cell `$procdff$1369' with positive edge clock.
+
+5.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `protocol.$proc$protocol.sv:6$319'.
+Found and cleaned up 6 empty switches in `\protocol.$proc$protocol.sv:15$274'.
+Removing empty process `protocol.$proc$protocol.sv:15$274'.
+Found and cleaned up 1 empty switch in `\protocol.$proc$protocol.sv:11$270'.
+Removing empty process `protocol.$proc$protocol.sv:11$270'.
+Found and cleaned up 3 empty switches in `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+Removing empty process `kv_q8_block.$proc$rtl/kv_q8_block.v:30$136'.
+Found and cleaned up 7 empty switches in `\projections.$proc$rtl/projections.v:191$105'.
+Removing empty process `projections.$proc$rtl/projections.v:191$105'.
+Removing empty process `projections.$proc$rtl/projections.v:147$89'.
+Found and cleaned up 13 empty switches in `\projections.$proc$rtl/projections.v:63$32'.
+Removing empty process `projections.$proc$rtl/projections.v:63$32'.
+Cleaned up 30 empty switches.
+
+5.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+<suppressed ~6 debug messages>
+Optimizing module kv_q8_block.
+<suppressed ~1 debug messages>
+Optimizing module projections.
+<suppressed ~80 debug messages>
+
+5.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module kv_q8_block.
+Deleting now unused module projections.
+<suppressed ~2 debug messages>
+
+5.4. Executing FUTURE pass.
+
+5.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+<suppressed ~87 debug messages>
+
+5.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+Removed 334 unused cells and 1036 unused wires.
+<suppressed ~464 debug messages>
+
+5.7. Executing CHECK pass (checking for obvious problems).
+Checking module protocol...
+Found and reported 0 problems.
+
+5.8. Executing OPT pass (performing simple optimizations).
+
+5.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+
+5.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\protocol'.
+Computing hashes of 201 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Computing hashes of 189 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+<suppressed ~36 debug messages>
+Removed a total of 12 cells.
+
+5.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \protocol..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~131 debug messages>
+
+5.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \protocol.
+Performed a total of 0 changes.
+
+5.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\protocol'.
+Computing hashes of 189 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Computing hashes of 188 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Computing hashes of 187 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Computing hashes of 186 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+5.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+Removed 0 unused cells and 15 unused wires.
+<suppressed ~1 debug messages>
+
+5.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+
+5.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \protocol..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~127 debug messages>
+
+5.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \protocol.
+Performed a total of 0 changes.
+
+5.8.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\protocol'.
+Computing hashes of 186 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Removed a total of 0 cells.
+
+5.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+
+5.8.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+
+5.8.14. Finished fast OPT passes. (There is nothing left to do.)
+
+5.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 bits (of 32) from port B of cell protocol.$flatten\dut.$add$rtl/projections.v:239$111 ($add).
+Removed top 31 bits (of 32) from port B of cell protocol.$flatten\dut.$eq$rtl/projections.v:118$87 ($eq).
+Removed top 31 bits (of 32) from port B of cell protocol.$flatten\dut.$sub$rtl/projections.v:117$86 ($sub).
+Removed top 1 bits (of 2) from mux cell protocol.$flatten\dut.$ternary$rtl/projections.v:107$83 ($mux).
+Removed top 1 bits (of 2) from port B of cell protocol.$flatten\dut.$eq$rtl/projections.v:100$75 ($eq).
+Removed top 4 bits (of 5) from port B of cell protocol.$flatten\dut.$add$rtl/projections.v:99$73 ($add).
+Removed top 5 bits (of 6) from port B of cell protocol.$flatten\dut.$add$rtl/projections.v:96$66 ($add).
+Removed top 31 bits (of 32) from port B of cell protocol.$flatten\dut.$add$rtl/projections.v:94$64 ($add).
+Removed top 2 bits (of 7) from port B of cell protocol.$flatten\dut.$add$rtl/projections.v:92$62 ($add).
+Removed top 1 bits (of 7) from port B of cell protocol.$flatten\dut.$le$rtl/projections.v:42$20 ($le).
+Removed top 1 bits (of 7) from port B of cell protocol.$flatten\dut.$sub$rtl/projections.v:40$16 ($sub).
+Removed top 1 bits (of 7) from port B of cell protocol.$flatten\dut.$ge$rtl/projections.v:39$14 ($ge).
+Removed top 1 bits (of 2) from wire protocol.$flatten\dut.$ternary$rtl/projections.v:107$83_Y.
+
+5.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+5.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.12. Executing OPT pass (performing simple optimizations).
+
+5.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+
+5.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\protocol'.
+Computing hashes of 186 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Removed a total of 0 cells.
+
+5.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+
+5.12.4. Finished fast OPT passes.
+
+5.13. Executing SORT pass.
+
+5.14. Printing statistics.
+
+=== protocol ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      207 wires
+     1590 wire bits
+       59 public wires
+      621 public wire bits
+        7 ports
+      196 port bits
+      186 cells
+        7   $add
+        8   $check
+       30   $dff
+        8   $eq
+        1   $ge
+        1   $le
+       13   $logic_and
+        8   $logic_not
+        8   $logic_or
+       95   $mux
+        1   $ne
+        2   $reduce_bool
+        2   $scopeinfo
+        2   $sub
+
+5.15. Executing CHECK pass (checking for obvious problems).
+Checking module protocol...
+Found and reported 0 problems.
+
+6. Executing ASYNC2SYNC pass.
+
+7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+Removed 26 unused cells and 48 unused wires.
+<suppressed ~51 debug messages>
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\protocol'.
+Computing hashes of 200 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Computing hashes of 198 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \protocol..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~127 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \protocol.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\protocol'.
+Computing hashes of 198 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1407 ($dff) from module protocol (D = $procmux$326_Y, Q = $auto$async2sync.cc:107:execute$1405, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1401 ($dff) from module protocol (D = $procmux$331_Y, Q = $auto$async2sync.cc:107:execute$1399, rval = 1'0).
+Adding SRST signal on $flatten\dut.\dot.$procdff$1262 ($dff) from module protocol (D = { \dut.dot.valid [1:0] \dut.blk_valid }, Q = \dut.dot.valid, rval = 3'000).
+Adding EN signal on $flatten\dut.$procdff$1359 ($dff) from module protocol (D = \dut.last_block, Q = \dut.blk_last).
+Adding SRST signal on $flatten\dut.$procdff$1358 ($dff) from module protocol (D = $flatten\dut.$procmux$1112_Y, Q = \dut.block_index, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$1475 ($sdff) from module protocol (D = $flatten\dut.$procmux$1112_Y, Q = \dut.block_index).
+Adding SRST signal on $flatten\dut.$procdff$1357 ($dff) from module protocol (D = $flatten\dut.$procmux$1127_Y, Q = \dut.act_beats, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:337:slice$1485 ($sdff) from module protocol (D = $flatten\dut.$procmux$1127_Y, Q = \dut.act_beats).
+Adding SRST signal on $flatten\dut.$procdff$1356 ($dff) from module protocol (D = $flatten\dut.$procmux$1146_Y, Q = \dut.count, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:337:slice$1497 ($sdff) from module protocol (D = $flatten\dut.$procmux$1146_Y, Q = \dut.count).
+Adding SRST signal on $flatten\dut.$procdff$1354 ($dff) from module protocol (D = $flatten\dut.$procmux$985_Y, Q = \dut.blk_valid, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$1352 ($dff) from module protocol (D = $flatten\dut.$procmux$1192_Y, Q = \dut.rows_left, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1514 ($sdff) from module protocol (D = $flatten\dut.$procmux$1192_Y, Q = \dut.rows_left).
+Adding SRST signal on $flatten\dut.$procdff$1351 ($dff) from module protocol (D = $flatten\dut.$procmux$1219_Y, Q = \dut.state, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$1528 ($sdff) from module protocol (D = $flatten\dut.$procmux$1219_Y, Q = \dut.state).
+Adding SRST signal on $flatten\dut.$procdff$1350 ($dff) from module protocol (D = $flatten\dut.$procmux$1232_Y, Q = \beats_in, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1544 ($sdff) from module protocol (D = $flatten\dut.$procmux$1232_Y, Q = \beats_in).
+Adding SRST signal on $flatten\dut.$procdff$1349 ($dff) from module protocol (D = $flatten\dut.$procmux$997_Y, Q = \done, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$1348 ($dff) from module protocol (D = $flatten\dut.$procmux$1247_Y, Q = \busy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1561 ($sdff) from module protocol (D = $flatten\dut.$procmux$1247_Y, Q = \busy).
+Adding EN signal on $flatten\dut.$procdff$1332 ($dff) from module protocol (D = \dut.prod_last, Q = \dut.term_last).
+Adding EN signal on $flatten\dut.$procdff$1328 ($dff) from module protocol (D = \dut.sum_last, Q = \dut.prod_last).
+Adding EN signal on $flatten\dut.$procdff$1322 ($dff) from module protocol (D = \dut.last [2], Q = \dut.sum_last).
+Adding SRST signal on $flatten\dut.$procdff$1321 ($dff) from module protocol (D = $flatten\dut.$procmux$723_Y, Q = \dut.m_valid, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$1320 ($dff) from module protocol (D = \dut.prod_valid, Q = \dut.term_valid, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$1319 ($dff) from module protocol (D = \dut.sum_valid, Q = \dut.prod_valid, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$1318 ($dff) from module protocol (D = \dut.dot.valid [2], Q = \dut.sum_valid, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$1317 ($dff) from module protocol (D = { \dut.dot_stage [1:0] \dut.blk_valid }, Q = \dut.dot_stage, rval = 3'000).
+Adding SRST signal on $flatten\dut.$procdff$1316 ($dff) from module protocol (D = $flatten\dut.$procmux$715_Y, Q = \dut.rows_done, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1583 ($sdff) from module protocol (D = $flatten\dut.$add$rtl/projections.v:239$111_Y, Q = \dut.rows_done).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1383 ($dff) from module protocol (D = $procmux$355_Y, Q = $auto$async2sync.cc:107:execute$1381, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1389 ($dff) from module protocol (D = $procmux$347_Y, Q = $auto$async2sync.cc:107:execute$1387, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$1413 ($dff) from module protocol (D = $procmux$320_Y, Q = $auto$async2sync.cc:107:execute$1411, rval = 1'0).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+Removed 41 unused cells and 43 unused wires.
+<suppressed ~42 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+<suppressed ~13 debug messages>
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \protocol..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~76 debug messages>
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \protocol.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\protocol'.
+Computing hashes of 207 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Computing hashes of 191 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+<suppressed ~48 debug messages>
+Removed a total of 16 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+
+8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \protocol..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~76 debug messages>
+
+8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \protocol.
+Performed a total of 0 changes.
+
+8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\protocol'.
+Computing hashes of 191 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Removed a total of 0 cells.
+
+8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+
+8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+
+8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 191 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$1421 when $auto$async2sync.cc:107:execute$1417.
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1399 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1409 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1411 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1415 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1417 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1391 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1421 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1397 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1387 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1385 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1403 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1381 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1379 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1405 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1375 = 1'0
+Import set-constraint from init attribute: \history = 1'0
+Final init constraint equation: { \history $auto$async2sync.cc:107:execute$1375 $auto$async2sync.cc:107:execute$1405 $auto$async2sync.cc:116:execute$1379 $auto$async2sync.cc:107:execute$1381 $auto$async2sync.cc:116:execute$1403 $auto$async2sync.cc:116:execute$1385 $auto$async2sync.cc:107:execute$1387 $auto$async2sync.cc:116:execute$1397 $auto$async2sync.cc:116:execute$1421 $auto$async2sync.cc:116:execute$1391 $auto$async2sync.cc:107:execute$1417 $auto$async2sync.cc:116:execute$1415 $auto$async2sync.cc:107:execute$1411 $auto$async2sync.cc:116:execute$1409 $auto$async2sync.cc:107:execute$1399 } = 16'0001011011101010
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 191 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$1421 when $auto$async2sync.cc:107:execute$1417.
+Import proof for assert: $auto$async2sync.cc:116:execute$1379 when $auto$async2sync.cc:107:execute$1375.
+Import proof for assert: $auto$async2sync.cc:116:execute$1385 when $auto$async2sync.cc:107:execute$1381.
+Import proof for assert: $auto$async2sync.cc:116:execute$1391 when $auto$async2sync.cc:107:execute$1387.
+Import proof for assert: $auto$async2sync.cc:116:execute$1397 when $auto$async2sync.cc:107:execute$1399.
+Import proof for assert: $auto$async2sync.cc:116:execute$1403 when $auto$async2sync.cc:107:execute$1399.
+Import proof for assert: $auto$async2sync.cc:116:execute$1409 when $auto$async2sync.cc:107:execute$1405.
+Import proof for assert: $auto$async2sync.cc:116:execute$1415 when $auto$async2sync.cc:107:execute$1411.
+
+** Trying induction with length 1 **
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 191 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$1421 when $auto$async2sync.cc:107:execute$1417.
+Import proof for assert: $auto$async2sync.cc:116:execute$1379 when $auto$async2sync.cc:107:execute$1375.
+Import proof for assert: $auto$async2sync.cc:116:execute$1385 when $auto$async2sync.cc:107:execute$1381.
+Import proof for assert: $auto$async2sync.cc:116:execute$1391 when $auto$async2sync.cc:107:execute$1387.
+Import proof for assert: $auto$async2sync.cc:116:execute$1397 when $auto$async2sync.cc:107:execute$1399.
+Import proof for assert: $auto$async2sync.cc:116:execute$1403 when $auto$async2sync.cc:107:execute$1399.
+Import proof for assert: $auto$async2sync.cc:116:execute$1409 when $auto$async2sync.cc:107:execute$1405.
+Import proof for assert: $auto$async2sync.cc:116:execute$1415 when $auto$async2sync.cc:107:execute$1411.
+
+[base case 1] Solving problem with 12397 variables and 33408 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 191 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$1421 when $auto$async2sync.cc:107:execute$1417.
+Import proof for assert: $auto$async2sync.cc:116:execute$1379 when $auto$async2sync.cc:107:execute$1375.
+Import proof for assert: $auto$async2sync.cc:116:execute$1385 when $auto$async2sync.cc:107:execute$1381.
+Import proof for assert: $auto$async2sync.cc:116:execute$1391 when $auto$async2sync.cc:107:execute$1387.
+Import proof for assert: $auto$async2sync.cc:116:execute$1397 when $auto$async2sync.cc:107:execute$1399.
+Import proof for assert: $auto$async2sync.cc:116:execute$1403 when $auto$async2sync.cc:107:execute$1399.
+Import proof for assert: $auto$async2sync.cc:116:execute$1409 when $auto$async2sync.cc:107:execute$1405.
+Import proof for assert: $auto$async2sync.cc:116:execute$1415 when $auto$async2sync.cc:107:execute$1411.
+
+[induction step 1] Solving problem with 12374 variables and 33330 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                                       Dec       Hex                                 Bin
+  ---- ----------------------------------------- ----------- --------- -----------------------------------
+  init $auto$async2sync.cc:107:execute$1375                0         0                                   0
+  init $auto$async2sync.cc:107:execute$1381                0         0                                   0
+  init $auto$async2sync.cc:107:execute$1387                0         0                                   0
+  init $auto$async2sync.cc:107:execute$1399                0         0                                   0
+  init $auto$async2sync.cc:107:execute$1405                0         0                                   0
+  init $auto$async2sync.cc:107:execute$1411                0         0                                   0
+  init $auto$async2sync.cc:107:execute$1417                0         0                                   0
+  init $auto$async2sync.cc:116:execute$1379                0         0                                   0
+  init $auto$async2sync.cc:116:execute$1385                0         0                                   0
+  init $auto$async2sync.cc:116:execute$1391                0         0                                   0
+  init $auto$async2sync.cc:116:execute$1397                0         0                                   0
+  init $auto$async2sync.cc:116:execute$1403                0         0                                   0
+  init $auto$async2sync.cc:116:execute$1409                0         0                                   0
+  init $auto$async2sync.cc:116:execute$1415                0         0                                   0
+  init $auto$async2sync.cc:116:execute$1421                0         0                                   0
+  init $past$protocol.sv:19$262$0                          0         0                                   0
+  init $past$protocol.sv:21$263$0                          0         0                                   0
+  init $past$protocol.sv:24$264$0                          0         0    00000000000000000000000000000000
+  init $past$protocol.sv:24$265$0                          0         0                                   0
+  init $past$protocol.sv:25$266$0                      -1826  fffff8de    11111111111111111111100011011110
+  init $past$protocol.sv:25$267$0                          1         1                                   1
+  init $past$protocol.sv:29$269$0                          0         0                                   0
+  init \beats_in                                           0         0    00000000000000000000000000000000
+  init \busy                                               1         1                                   1
+  init \done                                               0         0                                   0
+  init \dut.act_beats                                     43        2b                              101011
+  init \dut.blk_last                                       0         0                                   0
+  init \dut.blk_valid                                      0         0                                   0
+  init \dut.block_index                                   31        1f                               11111
+  init \dut.count                                         34        22                             0100010
+  init \dut.dot.valid                                      0         0                                 000
+  init \dut.dot_stage                                      0         0                                 000
+  init \dut.last                                           0         0                                 000
+  init \dut.m_valid                                        1         1                                   1
+  init \dut.prod_last                                      0         0                                   0
+  init \dut.prod_valid                                     0         0                                   0
+  init \dut.rows_done                                     -1  ffffffff    11111111111111111111111111111111
+  init \dut.rows_left                             1073741824  40000000    01000000000000000000000000000000
+  init \dut.state                                          0         0                                  00
+  init \dut.sum_last                                       0         0                                   0
+  init \dut.sum_valid                                      0         0                                   0
+  init \dut.term_last                                      1         1                                   1
+  init \dut.term_valid                                     1         1                                   1
+  init \history                                            1         1                                   1
+
+** Trying induction with length 2 **
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 191 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$1421 when $auto$async2sync.cc:107:execute$1417.
+Import proof for assert: $auto$async2sync.cc:116:execute$1379 when $auto$async2sync.cc:107:execute$1375.
+Import proof for assert: $auto$async2sync.cc:116:execute$1385 when $auto$async2sync.cc:107:execute$1381.
+Import proof for assert: $auto$async2sync.cc:116:execute$1391 when $auto$async2sync.cc:107:execute$1387.
+Import proof for assert: $auto$async2sync.cc:116:execute$1397 when $auto$async2sync.cc:107:execute$1399.
+Import proof for assert: $auto$async2sync.cc:116:execute$1403 when $auto$async2sync.cc:107:execute$1399.
+Import proof for assert: $auto$async2sync.cc:116:execute$1409 when $auto$async2sync.cc:107:execute$1405.
+Import proof for assert: $auto$async2sync.cc:116:execute$1415 when $auto$async2sync.cc:107:execute$1411.
+
+[base case 2] Solving problem with 19899 variables and 54353 clauses..
+Base case for induction length 2 proven.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 191 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$1421 when $auto$async2sync.cc:107:execute$1417.
+Import proof for assert: $auto$async2sync.cc:116:execute$1379 when $auto$async2sync.cc:107:execute$1375.
+Import proof for assert: $auto$async2sync.cc:116:execute$1385 when $auto$async2sync.cc:107:execute$1381.
+Import proof for assert: $auto$async2sync.cc:116:execute$1391 when $auto$async2sync.cc:107:execute$1387.
+Import proof for assert: $auto$async2sync.cc:116:execute$1397 when $auto$async2sync.cc:107:execute$1399.
+Import proof for assert: $auto$async2sync.cc:116:execute$1403 when $auto$async2sync.cc:107:execute$1399.
+Import proof for assert: $auto$async2sync.cc:116:execute$1409 when $auto$async2sync.cc:107:execute$1405.
+Import proof for assert: $auto$async2sync.cc:116:execute$1415 when $auto$async2sync.cc:107:execute$1411.
+
+[induction step 2] Solving problem with 20540 variables and 56487 clauses..
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+Warnings: 5 unique messages, 5 total
+End of script. Logfile hash: b7db54307b, time: 0.34s, user: 0.28s, system: 0.03s, MEM: 57.05 MB peak
+Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)
+Time spent: 47% 1x sat (0 sec), 8% 5x read_verilog (0 sec), ...

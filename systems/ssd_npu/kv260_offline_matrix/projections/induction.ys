@@ -1,0 +1,9 @@
+read_verilog -sv -formal rtl/projections.v rtl/kv_q8_block.v
+expose projections/w:state
+read_verilog -sv -formal -DEXPOSE_STATE protocol.sv
+prep -top protocol -flatten
+async2sync
+chformal -lower
+opt_clean -purge
+opt
+sat -verify -tempinduct -maxsteps 8 -seq 1 -set-assumes -prove-asserts

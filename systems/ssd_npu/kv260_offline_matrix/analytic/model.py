@@ -1,188 +1,240 @@
-"""Analytical design-space matrix. See spec.md.
+"""Analytical design-space matrix, revision 2. See spec.md.
 
-    python3 model.py OUT_DIR        writes matrix.json, kernels.csv, attention.csv
-    python3 model.py --check        runs the validity checks only
+    python3 model.py OUT_DIR [REVIEW_RESULTS_JSON]
+
+Writes matrix.json, kernels.csv and attention.csv, then runs the checks,
+including a comparison with the independent review's results.json
+(default ../review/results.json).
 """
 import csv
+import hashlib
 import json
 import math
 import sys
 from pathlib import Path
 
-GB, MB = 1e9, 1e6
+GB = 1e9
 WIDTH, FFN, LAYERS, Q_HEADS, KV_HEADS, HEAD_DIM, VOCAB = 640, 2048, 18, 4, 1, 256, 262144
 LOCAL_LAYERS, GLOBAL_LAYERS, WINDOW = 15, 3, 512
-BEAT_BYTES = 16
-ACTIVATION_BYTES_PER_PORT = 688
+BEAT_BYTES, PREFIX_BYTES, ROW_BYTES = 16, 688, 680
 DSP = 1248
 MEMORY_BYTES = (144 * 36864 + 64 * 294912) // 8
-FP16 = 2
+KV_ROW_BYTES = HEAD_DIM * 2 * 2                      # one FP16 key row and one FP16 value row
 
-MEASURED = {"end_to_end_tokens_per_s": 11.383, "decode_tokens_per_s": 16.21, "inter_token_ms": 61.70,
+# Supplied by the campaign coordinator for the two-port 213.33 MHz image.
+SUPPLIED = {"end_to_end_tokens_per_s": 11.383, "decode_tokens_per_s": 16.21, "inter_token_ms": 61.70,
             "head_ioctl_ms": 26.45, "residual_ms": 35.25, "reported_read_gb_per_s": 6.75,
             "clock_mhz": 213.33, "ports": 2, "slack_ns": 0.032, "lut_fraction": 0.119}
+
+HEAD_BYTES_2PORT = 2 * (PREFIX_BYTES + ROW_BYTES * VOCAB // 2)      # KHH1 mode 3
+HEAD_BYTES_4PORT = 4 * (PREFIX_BYTES + ROW_BYTES * VOCAB // 4)      # KHH2 mode 4
+HYPOTHETICAL = 4 * BEAT_BYTES * 200e6 * (HEAD_BYTES_2PORT / (SUPPLIED["head_ioctl_ms"] * 1e-3)) / (
+    2 * BEAT_BYTES * SUPPLIED["clock_mhz"] * 1e6)
+
+# Sensitivity points. Only the first is tied to a measurement.
+RATES = [
+    {"label": "6.75", "bytes_per_s": 6.75e9, "ports": 2, "clock_mhz": 213.33, "basis": "derived",
+     "meaning": "rounded measured two-port fabric rate"},
+    {"label": "10", "bytes_per_s": 10e9, "ports": 4, "clock_mhz": 200.0, "basis": "projected",
+     "meaning": "sensitivity point, four ports, unmeasured"},
+    {"label": "12.637", "bytes_per_s": HYPOTHETICAL, "ports": 4, "clock_mhz": 200.0, "basis": "projected",
+     "meaning": "hypothetical: four ports at the two-port ioctl efficiency, unmeasured"},
+    {"label": "12.8", "bytes_per_s": 12.8e9, "ports": 4, "clock_mhz": 200.0, "basis": "projected",
+     "meaning": "exact wire ceiling of 4 x 16 bytes x 200 MHz; not reachable with any stall"},
+]
+# Effective MAC per cycle is a setting, not a property of the device.
+MAC_PER_CYCLE = [16, 32, 64, 128, DSP]
 
 
 def q8(rows, columns):
     return {"bytes": rows * (columns // 32) * 34, "mac": rows * columns}
 
 
-def add(*parts):
-    return {"bytes": sum(p["bytes"] for p in parts), "mac": sum(p["mac"] for p in parts)}
-
-
-def scale(part, count):
-    return {"bytes": part["bytes"] * count, "mac": part["mac"] * count}
+def total(parts, count=1):
+    return {"bytes": count * sum(p["bytes"] for p in parts), "mac": count * sum(p["mac"] for p in parts)}
 
 
 def weight_kernels():
-    q, k, v = q8(Q_HEADS * HEAD_DIM, WIDTH), q8(KV_HEADS * HEAD_DIM, WIDTH), q8(KV_HEADS * HEAD_DIM, WIDTH)
+    float_exact = "bit-exact float32 order required; no certificate"
+    q, kv = q8(Q_HEADS * HEAD_DIM, WIDTH), q8(KV_HEADS * HEAD_DIM, WIDTH)
+    head = q8(VOCAB, WIDTH)
     return {
-        "head": dict(q8(VOCAB, WIDTH), commands=1, exactness="certificate"),
-        "ffn_gate_up": dict(scale(add(q8(FFN, WIDTH), q8(FFN, WIDTH)), LAYERS), commands=2 * LAYERS,
-                            exactness="bit-exact float32 order required"),
-        "ffn_down": dict(scale(q8(WIDTH, FFN), LAYERS), commands=LAYERS,
-                         exactness="bit-exact float32 order required"),
-        "attn_qkv": dict(scale(add(q, k, v), LAYERS), commands=3 * LAYERS,
-                         exactness="bit-exact float32 order required"),
-        "attn_out": dict(scale(q8(WIDTH, Q_HEADS * HEAD_DIM), LAYERS), commands=LAYERS,
-                         exactness="bit-exact float32 order required"),
+        "head_2port_khh1": {"bytes": HEAD_BYTES_2PORT, "weight_bytes": head["bytes"], "mac": head["mac"],
+                            "commands_per_op": 1, "commands_fused": 1, "numeric": "q8", "exactness": "certificate"},
+        "head_4port_khh2": {"bytes": HEAD_BYTES_4PORT, "weight_bytes": head["bytes"], "mac": head["mac"],
+                            "commands_per_op": 1, "commands_fused": 1, "numeric": "q8", "exactness": "certificate"},
+        # Fused: one command per layer for matrices that share an input vector.
+        "ffn_gate_up": dict(total([q8(FFN, WIDTH)] * 2, LAYERS), commands_per_op=2 * LAYERS, commands_fused=LAYERS,
+                            numeric="q8", exactness=float_exact),
+        "ffn_down": dict(total([q8(WIDTH, FFN)], LAYERS), commands_per_op=LAYERS, commands_fused=LAYERS,
+                         numeric="q8", exactness=float_exact),
+        "attn_qkv": dict(total([q, kv, kv], LAYERS), commands_per_op=3 * LAYERS, commands_fused=LAYERS,
+                         numeric="q8", exactness=float_exact),
+        "attn_out": dict(total([q8(WIDTH, Q_HEADS * HEAD_DIM)], LAYERS), commands_per_op=LAYERS,
+                         commands_fused=LAYERS, numeric="q8", exactness=float_exact),
     }
 
 
-def transports():
-    theory2 = MEASURED["ports"] * BEAT_BYTES * MEASURED["clock_mhz"] * 1e6
-    head_bytes = q8(VOCAB, WIDTH)["bytes"] + MEASURED["ports"] * ACTIVATION_BYTES_PER_PORT
-    measured_rate = head_bytes / (MEASURED["head_ioctl_ms"] * 1e-3)
-    efficiency = measured_rate / theory2
-    theory4 = 4 * BEAT_BYTES * 200e6
-    return {
-        "2p213": {"ports": 2, "clock_mhz": 213.33, "ceiling_gb_per_s": theory2 / GB,
-                  "rate_gb_per_s": measured_rate / GB, "efficiency": efficiency, "basis": "measured"},
-        "4p200": {"ports": 4, "clock_mhz": 200.0, "ceiling_gb_per_s": theory4 / GB,
-                  "rate_gb_per_s": theory4 * efficiency / GB, "efficiency": efficiency, "basis": "projected"},
-    }
+def gate(name, numeric, mac_per_cycle, rate):
+    """Resource and timing evidence for running this arithmetic at this rate."""
+    if mac_per_cycle == DSP:
+        return "open: ideal of one MAC per DSP per cycle, unproven for any datapath"
+    if numeric == "fp16":
+        return "open: no FP16 MAC, softmax or masking datapath exists"
+    if name == "head_2port_khh1" and mac_per_cycle == 32 and rate["label"] == "6.75":
+        return "closed: two 16-lane tiles routed at 213.33 MHz and measured on the board"
+    if name.startswith("head"):
+        return "open: not routed or measured at this lane count and clock"
+    return "open: int8 lanes logic-mapped only; float32-exact scaling and accumulation not designed"
 
 
-def bound(part, transport):
-    """max(bytes / B, MAC / R) in ms, with R = one MAC per DSP per cycle."""
-    clock = transport["clock_mhz"] * 1e6
-    stream_ms = part["bytes"] / (transport["rate_gb_per_s"] * GB) * 1e3
-    compute_ms = part["mac"] / (DSP * clock) * 1e3
-    keep_up = part["mac"] / part["bytes"] * transport["ports"] * BEAT_BYTES
-    return {"stream_ms": stream_ms, "compute_ms": compute_ms, "lower_bound_ms": max(stream_ms, compute_ms),
-            "binding": "bytes" if stream_ms >= compute_ms else "mac",
-            "gmac_per_s_to_match_stream": part["mac"] / (stream_ms * 1e-3) / 1e9,
-            "multipliers_to_match_stream": math.ceil(keep_up)}
+def floors(part, rate, mac_per_cycle):
+    """PL time is at least max(bytes / B, MAC / R). Both terms are lower bounds."""
+    clock = rate["clock_mhz"] * 1e6
+    stream = part["bytes"] / rate["bytes_per_s"] * 1e3
+    compute = part["mac"] / (mac_per_cycle * clock) * 1e3
+    return {"rate_gb_per_s": rate["bytes_per_s"] / GB, "rate_label": rate["label"], "rate_basis": rate["basis"],
+            "ports": rate["ports"], "clock_mhz": rate["clock_mhz"], "mac_per_cycle": mac_per_cycle,
+            "stream_floor_ms": stream, "compute_floor_ms": compute, "pl_floor_ms": max(stream, compute),
+            "binding": "bytes" if stream >= compute else "mac",
+            "mac_per_cycle_to_match_stream": part["mac"] / part["bytes"] * rate["bytes_per_s"] / clock,
+            # Necessary, not sufficient: overhead, stalls and unproven arithmetic only raise the PL time.
+            "cpu_stage_must_exceed_ms": max(stream, compute)}
 
 
 def attention(context, tile, shared, persistent):
     positions = [min(context, WINDOW)] * LOCAL_LAYERS + [context] * GLOBAL_LAYERS
-    row_bytes = HEAD_DIM * FP16 * 2                     # one key row and one value row
     streams = 1 if shared else Q_HEADS
-    padded = [math.ceil(p / tile) * tile for p in positions]
-    mac = sum(2 * Q_HEADS * HEAD_DIM * p for p in positions)
-    resident = sum(positions) * row_bytes
-    if persistent:
-        step_bytes = LAYERS * row_bytes                 # append the new position only
-    else:
-        step_bytes = sum(padded) * row_bytes * streams
+    live = sum(positions)
+    logical = live * KV_ROW_BYTES * streams
+    padded = sum(math.ceil(p / tile) * tile for p in positions) * KV_ROW_BYTES * streams
+    resident = live * KV_ROW_BYTES
     return {"context": context, "tile_positions": tile, "kv_head": "shared" if shared else "per query head",
             "kv_storage": "persistent" if persistent else "cold",
-            "bytes": step_bytes, "unpadded_bytes": sum(positions) * row_bytes * streams, "mac": mac,
-            "tiles": sum(math.ceil(p / tile) for p in positions), "tile_buffer_bytes": tile * row_bytes,
-            "resident_bytes": resident, "resident_fits_pl_memory": resident <= MEMORY_BYTES,
-            "feasible": resident <= MEMORY_BYTES if persistent else True,
-            "within_measured_n_ctx": context <= 256,
-            "exactness": "bit-exact FP16/float32 reductions and softmax required"}
+            "live_layer_positions": live, "tiles": sum(math.ceil(p / tile) for p in positions),
+            "logical_bytes": LAYERS * KV_ROW_BYTES if persistent else logical,
+            "bytes": LAYERS * KV_ROW_BYTES if persistent else padded,
+            "mac": 2 * Q_HEADS * HEAD_DIM * live, "tile_buffer_bytes": tile * KV_ROW_BYTES,
+            "resident_kv_bytes": resident, "raw_bytes_fit_pl_memory": resident <= MEMORY_BYTES,
+            "within_measured_n_ctx": context <= 256, "numeric": "fp16",
+            "exactness": "bit-exact FP16 and float32 reductions, masks and softmax required; not designed"}
 
 
-def build():
-    links = transports()
-    kernels = weight_kernels()
-    rows = []
-    for name, kernel in kernels.items():
-        for label, link in links.items():
-            b = bound(kernel, link)
-            row = {"kernel": name, "transport": label, "bytes": kernel["bytes"], "mac": kernel["mac"],
-                   "commands_per_token": kernel["commands"], "exactness": kernel["exactness"], **b,
-                   "cpu_break_even_ms_overlap_0": b["lower_bound_ms"],
-                   "cpu_break_even_ms_overlap_0.5": b["lower_bound_ms"] * 0.5,
-                   "break_even_share_of_measured_residual": b["lower_bound_ms"] / MEASURED["residual_ms"],
-                   "basis": "measured" if name == "head" and label == "2p213" else
-                            ("derived" if label == "2p213" else "projected")}
-            if name == "head":
-                head_ms = (kernel["bytes"] + link["ports"] * ACTIVATION_BYTES_PER_PORT) / (link["rate_gb_per_s"] * GB) * 1e3
-                row["head_ms"] = head_ms
-                row["inter_token_ms"] = MEASURED["residual_ms"] + head_ms
-                row["decode_tokens_per_s"] = 1e3 / row["inter_token_ms"]
-            rows.append(row)
-    attention_rows = []
+def build(command_overhead_ms):
+    kernel_rows, attention_rows = [], []
+    for name, kernel in weight_kernels().items():
+        for rate in RATES:
+            if name == "head_2port_khh1" and rate["ports"] != 2:
+                continue
+            for setting in MAC_PER_CYCLE:
+                row = {"kernel": name, **{k: v for k, v in kernel.items() if k != "numeric"},
+                       **floors(kernel, rate, setting), "gate": gate(name, kernel["numeric"], setting, rate),
+                       "basis": rate["basis"]}
+                # Hypothetical: every command costs what the measured head command cost outside the fabric.
+                row["command_overhead_ms_per_op_hypothetical"] = kernel["commands_per_op"] * command_overhead_ms
+                row["command_overhead_ms_fused_hypothetical"] = kernel["commands_fused"] * command_overhead_ms
+                if name.startswith("head"):
+                    row["inter_token_floor_ms_if_residual_unchanged"] = SUPPLIED["residual_ms"] + row["pl_floor_ms"]
+                    row["decode_tokens_per_s_upper_bound"] = 1e3 / row["inter_token_floor_ms_if_residual_unchanged"]
+                kernel_rows.append(row)
     for context in (32, 512, 2048, 8192):
         for tile in (32, 64, 128):
             for shared in (True, False):
                 for persistent in (False, True):
                     case = attention(context, tile, shared, persistent)
-                    for label, link in links.items():
-                        b = bound(case, link)
-                        if persistent:      # no weight stream to keep up with; arithmetic is the only limit
-                            b["multipliers_to_match_stream"] = b["gmac_per_s_to_match_stream"] = None
-                        attention_rows.append({**case, "transport": label, **b,
-                                               "cpu_break_even_ms_overlap_0": b["lower_bound_ms"],
-                                               "cpu_break_even_ms_overlap_0.5": b["lower_bound_ms"] * 0.5,
-                                               "basis": "derived" if label == "2p213" else "projected"})
-    total = add(*[{"bytes": k["bytes"], "mac": k["mac"]} for k in kernels.values()])
-    return {"units": {"GB": 1e9, "MB": 1e6, "MAC": "one scalar multiply-accumulate", "time": "ms per decoded token"},
-            "measured": MEASURED, "transports": links, "weight_totals": total,
+                    for rate in RATES:
+                        for setting in MAC_PER_CYCLE:
+                            attention_rows.append({**{k: v for k, v in case.items() if k != "numeric"},
+                                                   **floors(case, rate, setting),
+                                                   "gate": gate("attention", "fp16", setting, rate),
+                                                   "basis": rate["basis"]})
+    return {"revision": 2,
+            "units": {"GB": 1e9, "MB": 1e6, "MAC": "one scalar multiply-accumulate", "time": "ms per decoded token"},
+            "supplied_calibration": SUPPLIED, "rates": RATES, "mac_per_cycle_settings": MAC_PER_CYCLE,
+            "head_stream_bytes": {"unique_weights": q8(VOCAB, WIDTH)["bytes"], "two_port_khh1": HEAD_BYTES_2PORT,
+                                  "four_port_khh2": HEAD_BYTES_4PORT},
             "pl_memory_bytes": MEMORY_BYTES, "dsp": DSP,
-            "largest_context_with_persistent_kv": max(n for n in range(1, 8193) if attention(n, 32, True, True)["feasible"]),
-            "head_zero_time_ceiling_tokens_per_s": 1e3 / MEASURED["residual_ms"],
-            "kernels": rows, "attention": attention_rows}
+            "largest_context_whose_raw_kv_bytes_fit": max(
+                n for n in range(1, 8193) if attention(n, 32, True, True)["raw_bytes_fit_pl_memory"]),
+            "decode_tokens_per_s_upper_bound_with_zero_time_head": 1e3 / SUPPLIED["residual_ms"],
+            "command_overhead_ms_measured_for_head_command": command_overhead_ms,
+            "kernels": kernel_rows, "attention": attention_rows}
 
 
-def check(matrix):
-    kernels = {(r["kernel"], r["transport"]): r for r in matrix["kernels"]}
-    links = matrix["transports"]
-    assert kernels[("head", "2p213")]["bytes"] == 178257920 and kernels[("head", "2p213")]["mac"] == 167772160
-    assert matrix["weight_totals"] == {"bytes": 284794880, "mac": 268042240}
-    assert all(abs(r["mac"] / r["bytes"] - 32 / 34) < 1e-12 for r in matrix["kernels"])
-    m = matrix["measured"]
-    assert abs(m["head_ioctl_ms"] + m["residual_ms"] - m["inter_token_ms"]) < 5e-3
-    assert abs(1e3 / m["inter_token_ms"] - m["decode_tokens_per_s"]) < 0.01
-    assert abs(links["2p213"]["rate_gb_per_s"] - m["reported_read_gb_per_s"]) / m["reported_read_gb_per_s"] < 0.01
-    assert 0.9 < links["2p213"]["efficiency"] <= 1.0
-    assert links["2p213"]["rate_gb_per_s"] <= links["2p213"]["ceiling_gb_per_s"]
-    assert abs(links["4p200"]["ceiling_gb_per_s"] - 12.8) < 1e-9
-    head = kernels[("head", "2p213")]
-    assert abs(head["head_ms"] - m["head_ioctl_ms"]) < 1e-6           # calibration closes
-    assert abs(head["decode_tokens_per_s"] - m["decode_tokens_per_s"]) < 0.01
-    for row in matrix["kernels"] + matrix["attention"]:
-        assert row["basis"] in ("measured", "derived", "projected")
-        assert row["lower_bound_ms"] >= row["stream_ms"] and row["lower_bound_ms"] >= row["compute_ms"]
-        assert all(math.isfinite(v) and v >= 0 for v in (row["stream_ms"], row["compute_ms"]))
-        if row["multipliers_to_match_stream"] is None:
-            assert row["kv_storage"] == "persistent" and row["binding"] == "mac"
-        else:
-            assert row["multipliers_to_match_stream"] <= matrix["dsp"]
-    for name in ("head", "ffn_gate_up", "ffn_down", "attn_qkv", "attn_out"):
-        assert kernels[(name, "4p200")]["lower_bound_ms"] < kernels[(name, "2p213")]["lower_bound_ms"]
-    assert sum(r["basis"] == "measured" for r in matrix["kernels"]) == 1
-    cold = [r for r in matrix["attention"] if r["kv_storage"] == "cold" and r["transport"] == "2p213"]
+def close(a, b, tolerance=1e-9):
+    return abs(a - b) <= tolerance * max(abs(a), abs(b), 1.0)
+
+
+def check(matrix, review):
+    kernels, rows = matrix["kernels"], matrix["kernels"] + matrix["attention"]
+    pick = lambda name, label, setting: next(r for r in kernels if (r["kernel"], r["rate_label"], r["mac_per_cycle"])
+                                             == (name, label, setting))
+    assert matrix["head_stream_bytes"] == {"unique_weights": 178257920, "two_port_khh1": 178259296,
+                                           "four_port_khh2": 178260672}
+    assert sum(k["weight_bytes"] if "weight_bytes" in k else k["bytes"] for n, k in weight_kernels().items()
+               if n != "head_4port_khh2") == 284794880
+    s = matrix["supplied_calibration"]
+    assert abs(s["head_ioctl_ms"] + s["residual_ms"] - s["inter_token_ms"]) < 5e-3
+    assert abs(1e3 / s["inter_token_ms"] - s["decode_tokens_per_s"]) < 0.01
+    assert abs(HYPOTHETICAL / GB - 12.637) < 5e-4 and HYPOTHETICAL < 12.8e9
+    for row in rows:
+        assert row["basis"] in ("derived", "projected") and row["gate"].split(":")[0] in ("open", "closed")
+        assert row["pl_floor_ms"] == max(row["stream_floor_ms"], row["compute_floor_ms"])
+        assert row["cpu_stage_must_exceed_ms"] >= row["pl_floor_ms"] > 0
+        assert all(math.isfinite(row[k]) for k in ("stream_floor_ms", "compute_floor_ms"))
+        assert not any("overlap" in key for key in row)
+        assert (row["binding"] == "mac") == (row["mac_per_cycle"] < row["mac_per_cycle_to_match_stream"])
+    assert sum(r["gate"].startswith("closed") for r in rows) == 1
+    for row in kernels:      # bounds tighten monotonically with rate and with MAC per cycle
+        assert row["commands_fused"] <= row["commands_per_op"]
+        if "decode_tokens_per_s_upper_bound" in row:
+            assert row["decode_tokens_per_s_upper_bound"] < matrix["decode_tokens_per_s_upper_bound_with_zero_time_head"]
+    for name in ("head_4port_khh2", "ffn_gate_up", "ffn_down", "attn_qkv", "attn_out"):
+        series = [pick(name, label, 128)["pl_floor_ms"] for label in ("6.75", "10", "12.637", "12.8")]
+        assert series == sorted(series, reverse=True)
+        series = [pick(name, "12.8", n)["compute_floor_ms"] for n in MAC_PER_CYCLE]
+        assert series == sorted(series, reverse=True)
+    assert (pick("ffn_gate_up", "10", 32)["commands_per_op"], pick("ffn_gate_up", "10", 32)["commands_fused"]) == (36, 18)
+    assert (pick("attn_qkv", "10", 32)["commands_per_op"], pick("attn_qkv", "10", 32)["commands_fused"]) == (54, 18)
+    assert matrix["largest_context_whose_raw_kv_bytes_fit"] == 164
+    cold = [r for r in matrix["attention"] if r["kv_storage"] == "cold"]
+    assert all(r["bytes"] >= r["logical_bytes"] for r in cold)
     for row in cold:
-        assert row["bytes"] >= row["unpadded_bytes"]
-        assert row["bytes"] - row["unpadded_bytes"] < LAYERS * row["tile_positions"] * 1024 * (1 if row["kv_head"] == "shared" else 4)
-    for tile in (32, 64, 128):
-        series = [r["bytes"] for r in cold if r["tile_positions"] == tile and r["kv_head"] == "shared"]
-        assert series == sorted(series)
-    shared = next(r for r in cold if r["context"] == 8192 and r["tile_positions"] == 32 and r["kv_head"] == "shared")
-    assert shared["unpadded_bytes"] == (15 * 512 + 3 * 8192) * 1024 and shared["mac"] == (15 * 512 + 3 * 8192) * 2048
-    split = next(r for r in cold if r["context"] == 8192 and r["tile_positions"] == 32 and r["kv_head"] != "shared")
-    assert split["bytes"] == 4 * shared["bytes"] and split["mac"] == shared["mac"]
-    limit = matrix["largest_context_with_persistent_kv"]
-    assert limit == 164 and not attention(limit + 1, 32, True, True)["feasible"]
-    assert all(r["feasible"] == (r["context"] <= limit) for r in matrix["attention"] if r["kv_storage"] == "persistent")
-    return "PASS: %d kernel rows and %d attention rows; identities, calibration closure, bounds and monotonicity hold" % (
-        len(matrix["kernels"]), len(matrix["attention"]))
+        twin = next(r for r in cold if r["kv_head"] != row["kv_head"] and all(
+            r[k] == row[k] for k in ("context", "tile_positions", "rate_label", "mac_per_cycle")))
+        assert row["mac"] == twin["mac"] and max(row["bytes"], twin["bytes"]) == 4 * min(row["bytes"], twin["bytes"])
+
+    # Independent review: measured counters and its own arithmetic.
+    seen = review["observed"]["213"]
+    assert seen["bytes_each"] == HEAD_BYTES_2PORT and seen["ports"] == 2
+    assert abs(seen["mean_ioctl_ms"] - s["head_ioctl_ms"]) < 0.01
+    assert abs(seen["weighted_fabric_GB_s"] - s["reported_read_gb_per_s"]) < 0.005
+    measured_rate = seen["weighted_fabric_GB_s"] * GB
+    floor_at_measured_rate = HEAD_BYTES_2PORT / measured_rate * 1e3
+    assert close(floor_at_measured_rate, seen["mean_fabric_ms"], 1e-6)       # the floor is met, not beaten
+    assert floor_at_measured_rate <= seen["mean_ioctl_ms"]
+    assert measured_rate <= 2 * BEAT_BYTES * seen["fabric_hz_derived"]
+    assert close(matrix["command_overhead_ms_measured_for_head_command"], seen["mean_non_fabric_ioctl_ms"])
+    four = review["unmeasured_head_four_port"]
+    assert four["stream_bytes"] == HEAD_BYTES_4PORT and four["full_head_unique_weights_bytes"] == 178257920
+    for label, key in (("6.75", "6.75"), ("10", "10.0"), ("12.8", "12.8")):
+        assert close(pick("head_4port_khh2", label, 128)["stream_floor_ms"], four["ideal_read_ms_by_decimal_GB_s"][key])
+    compared = 0
+    for theirs in review["attention_model"]["rows"]:
+        for label, key in (("6.75", "6.75"), ("10", "10.0"), ("12.8", "12.8")):
+            mine = next(r for r in cold if r["kv_head"] == "shared" and r["rate_label"] == label
+                        and r["mac_per_cycle"] == 128 and r["context"] == theirs["decode_length_including_newest"]
+                        and r["tile_positions"] == theirs["tile_positions"])
+            assert mine["live_layer_positions"] == theirs["live_layer_positions"]
+            assert mine["tiles"] == theirs["tiles_all_layers"] and mine["mac"] == theirs["QK_plus_PV_macs"]
+            assert mine["logical_bytes"] == theirs["logical_KV_read_bytes"]
+            assert mine["bytes"] == theirs["full_tile_KV_read_bytes"]
+            assert close(mine["stream_floor_ms"], theirs["ideal_padded_read_ms_by_decimal_GB_s"][key])
+            assert close(mine["logical_bytes"] / mine["rate_gb_per_s"] / 1e6, theirs["ideal_read_ms_by_decimal_GB_s"][key])
+            compared += 1
+    return ("PASS: %d kernel rows and %d attention rows; identities, bound direction and monotonicity hold; "
+            "head bytes, measured two-port counters, four-port read floors and %d attention points agree with the "
+            "independent review" % (len(kernels), len(matrix["attention"]), compared))
 
 
 def write_csv(path, rows):
@@ -197,12 +249,15 @@ def write_csv(path, rows):
 
 
 if __name__ == "__main__":
-    matrix = build()
-    verdict = check(matrix)
-    if sys.argv[1:] != ["--check"]:
-        out = Path(sys.argv[1])
-        out.mkdir(parents=True, exist_ok=True)
-        (out / "matrix.json").write_text(json.dumps(matrix, indent=1) + "\n")
-        write_csv(out / "kernels.csv", matrix["kernels"])
-        write_csv(out / "attention.csv", matrix["attention"])
+    out = Path(sys.argv[1])
+    review_path = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parent.parent / "review" / "results.json"
+    raw = review_path.read_bytes()
+    review = json.loads(raw)
+    matrix = build(review["observed"]["213"]["mean_non_fabric_ioctl_ms"])
+    matrix["review_results_sha256"] = hashlib.sha256(raw).hexdigest()
+    verdict = check(matrix, review)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "matrix.json").write_text(json.dumps(matrix, indent=1) + "\n")
+    write_csv(out / "kernels.csv", matrix["kernels"])
+    write_csv(out / "attention.csv", matrix["attention"])
     print(verdict)

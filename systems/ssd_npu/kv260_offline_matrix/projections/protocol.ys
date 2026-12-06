@@ -1,0 +1,7 @@
+read_verilog -sv -formal rtl/projections.v rtl/kv_q8_block.v protocol.sv
+prep -top protocol -flatten
+async2sync
+chformal -lower
+opt_clean -purge
+opt
+sat -verify -seq 12 -set-assumes -prove-asserts

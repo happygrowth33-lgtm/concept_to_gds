@@ -1,52 +1,46 @@
 # Offline analytical design-space matrix for the KV260 Gemma accelerator
 
-Scope: Gemma 3 270M Q8_0, warm, batch one, greedy decode. Arithmetic only.
-No board, no Vivado, no timing of any stage. Every output value carries a
-basis of `measured`, `derived` or `projected`.
+Revision 2, after independent review. Scope: Gemma 3 270M Q8_0, warm, batch
+one, greedy decode. Arithmetic only. No board, no Vivado, no stage timing.
 
 ## Requirements
 
 | ID | Requirement |
 | --- | --- |
-| AM-1 | Units. 1 GB = 10^9 bytes, 1 MB = 10^6 bytes. A MAC is one scalar multiply-accumulate. Rates are GB/s and GMAC/s (10^9 MAC/s). Times are milliseconds per decoded token. |
-| AM-2 | Model shape, from the pinned GGUF: width 640, FFN 2,048, 18 layers, 4 query heads, 1 KV head, head dimension 256, vocabulary 262,144, output head tied to the embedding. 15 layers attend to at most 512 cached positions and 3 layers attend to all. |
-| AM-3 | Q8_0 weights are blocks of 34 bytes for 32 values. A matrix of r rows and k columns is `r * (k / 32) * 34` bytes and `r * k` MAC at batch one. |
-| AM-4 | Kernels: output head, FFN gate plus up, FFN down, attention Q plus K plus V projections, attention output projection, and attention over the KV cache. |
-| AM-5 | Attention over the cache at context n (cached positions). A layer attends to `min(n, 512)` positions if local and `n` if global. Keys and values are FP16, 256 values per position. With the shared KV head, one key row serves all 4 query heads: bytes are counted once and MAC four times. The unshared convention streams each row once per query head. MAC per layer is `2 * 4 * 256 * positions` (scores and weighted values). |
-| AM-6 | KV tiles of T = 32, 64 or 128 cached positions within one decode step. Streamed positions round up to a multiple of T. Report tile count, padded bytes and tile buffer bytes. |
-| AM-7 | Cold KV: every attended row is read from DDR each step. Persistent KV: rows stay in PL memory and only the new position is written each step. Report whether the resident rows fit the device's block and UltraRAM. |
-| AM-8 | Transport configurations. `2p213`: two 128-bit ports at 213.33 MHz, calibrated to the measured head. `4p200`: four ports at 200 MHz, projected with the same efficiency. Efficiency is measured bytes per second divided by `ports * 16 bytes * clock`. |
-| AM-9 | Lower bound per kernel: `max(bytes / B, MAC / R)`. R is the device ceiling of one MAC per DSP per cycle. Also report the multipliers needed for arithmetic to keep up with the stream. |
-| AM-10 | Break-even. For each kernel and configuration, report the CPU time that the replaced stage must exceed for the offload to win, at overlap 0 and 0.5. No CPU stage time is assumed. Overlap is the unknown fraction of PL time hidden behind independent CPU work. |
-| AM-11 | Output head only: project the inter-token latency from the measured residual, and report the ceiling with a zero-time head. |
-| AM-12 | Exactness class per kernel: certificate available, or bit-exact floating point required. |
+| AM-1 | Units. 1 GB = 10^9 bytes, 1 MB = 10^6 bytes. A MAC is one scalar multiply-accumulate. Times are milliseconds per decoded token. |
+| AM-2 | Model shape: width 640, FFN 2,048, 18 layers, 4 query heads, 1 KV head, head dimension 256, vocabulary 262,144, tied output head. 15 layers attend to at most 512 positions and 3 attend to all. |
+| AM-3 | A Q8_0 matrix of r rows and k columns is `r * (k / 32) * 34` bytes and `r * k` MAC. |
+| AM-4 | Kernels: output head, FFN gate plus up, FFN down, attention Q plus K plus V, attention output projection, attention over the KV cache. |
+| AM-5 | Head stream bytes are the physical command bytes, activation prefixes included: two ports `2 * (688 + 680 * 131072)`, four ports `4 * (688 + 680 * 65536)`. |
+| AM-6 | Every time is a lower bound on PL time: `max(bytes / B, MAC / R)`. A CPU stage must take longer than the bound for an offload to win. This is necessary and not sufficient. No overlap credit is applied. |
+| AM-7 | B takes four sensitivity values: 6.75 GB/s (rounded measured two-port rate), 10 GB/s, 12.637 GB/s (hypothetical: four ports at the two-port ioctl efficiency) and 12.8 GB/s (exact wire ceiling of four ports at 200 MHz). Only the first is tied to a measurement. |
+| AM-8 | R is `mac_per_cycle * clock`. `mac_per_cycle` is a setting with values 16, 32, 64, 128 and 1,248. The last is one MAC per DSP per cycle and is an ideal. Each row carries a `gate` stating whether routed timing and resources are proven for that arithmetic at that rate. |
+| AM-9 | Commands per token are reported two ways: one per matrix, and fused to one per layer for matrices that share an input (gate with up; Q with K and V). Command overhead is reported separately as a hypothetical, using the measured non-fabric time of one head command. |
+| AM-10 | Attention at context n: a layer attends to `min(n, 512)` positions if local and n if global. FP16 keys and values, 1,024 bytes per position per layer with the shared KV head, read once for all four query heads. The unshared convention reads four times. MAC per position per layer is 2,048 (scores and weighted values). Softmax, masks and rescaling are outside the MAC count. |
+| AM-11 | KV tiles of 32, 64 or 128 cached positions within one decode step. Report logical bytes, bytes padded to whole tiles, tile count and buffer size. |
+| AM-12 | Cold KV reads every attended row each step. Persistent KV keeps rows in the PL and writes the new position. Report only whether the raw resident bytes fit block and UltraRAM. That is a capacity fact, not a feasibility claim. |
+| AM-13 | Output head only: with the supplied residual unchanged, report the inter-token floor and the decode-rate upper bound. |
+| AM-14 | Every row has a basis of `derived` or `projected`. Measured values appear only as calibration inputs and in checks. |
+| AM-15 | The model must agree with the independent review's `results.json` on head bytes, the measured two-port counters, the four-port read floors and every attention point the review lists. |
 
 ## Calibration inputs
 
-Supplied by the campaign coordinator on December 6, 2026 for the two-port
-213.33 MHz image. They were not re-read from raw board records here.
+Supplied by the campaign coordinator for the two-port 213.33 MHz image:
+11.383 tokens/s end to end, 16.21 tokens/s decode, 61.70 ms inter-token,
+26.45 ms head ioctl, 35.25 ms residual, 6.75 GB/s, +0.032 ns slack, 11.9% LUT.
 
-| Quantity | Value |
-| --- | ---: |
-| End-to-end rate | 11.383 tokens/s |
-| Decode rate | 16.21 tokens/s |
-| Inter-token latency | 61.70 ms |
-| Head ioctl time | 26.45 ms |
-| Residual | 35.25 ms |
-| Reported read rate | 6.75 GB/s |
-| Clock and slack | 213.33 MHz, +0.032 ns |
-| LUT use | 11.9% |
+Read from the independent review (`../review/results.json`, 96 pooled head
+calls at 213.33 MHz): 178,259,296 bytes per call, 6.7511 GB/s fabric rate,
+26.404 ms fabric time, 26.444 ms ioctl, 0.0393 ms non-fabric ioctl time.
 
 ## Assumptions and open questions
 
-- `4p200` assumes DDR and the four HP ports sustain the same efficiency as
-  two ports. This is unmeasured.
-- Context lengths above 256 exceed the runtime's current `n_ctx`. Those rows
-  describe the model, not the measured configuration.
-- Per-command overhead (ioctl, DMA setup, cache synchronization) is inside
-  the calibrated efficiency for the head and unknown for other kernels. FFN
-  and projections need 18 to 72 commands per token.
-- Overlap between PL work and CPU work is unknown.
-- KV cache storage is taken as FP16 as stated for this study.
-- Device memory: 144 RAMB36 at 36,864 bits and 64 URAM at 294,912 bits,
-  parity bits included.
+- Four-port DDR efficiency is unmeasured.
+- No CPU stage time is used. The matrix cannot say which kernel or which
+  context length is worth building.
+- The supplied 35.25 ms residual contains the CPU attention and FFN stages.
+  A PL time for one of them must replace part of the residual, not add to it.
+- Command overhead for kernels other than the head is unmeasured.
+- Overlap between PL and CPU work is unknown and is given no credit.
+- Contexts above 256 exceed the measured runtime's setting.
+- Device memory: 144 RAMB36 and 64 URAM, 3,022,848 bytes with parity bits.

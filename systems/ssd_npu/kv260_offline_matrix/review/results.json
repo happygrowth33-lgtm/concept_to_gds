@@ -462,10 +462,10 @@
     "scope": "Analytic dense QK and PV arithmetic for grouped shared KV, with no logits/weight reads, no softmax, scheduling, host costs, KV writes or achieved implementation rate. Read ms is an optimistic floor, not an estimated end-to-end time."
   },
   "provider_analytic_crosscheck": {
-    "attention_csv_sha256": "4e948d16319810b52d1a053468f8bfff722907383cd8837618dda7402eac215e",
-    "attention_structural_rows_equal": 96,
-    "kernels_csv_sha256": "ac02d8c3587de0b30ce8b9521f2e871b50aaf9b9c8e2cdbc14fba9a16def9212",
-    "kernel_shape_rows_equal": 10,
-    "scope": "Integer formula equality only. No timing, hardware feasibility, or numeric contract claimed."
+    "attention_csv_sha256": "4b8e071e3fdd245e666bceaa2fe56179e5332c26a4a9dc8875f467218698e149",
+    "attention_structural_rows_equal": 960,
+    "kernels_csv_sha256": "2ffe9b9abe07dcce330a8f2934b16fe05c9e17277e3b86be6e6bb9a541a8b549",
+    "kernel_shape_rows_equal": 105,
+    "scope": "Integer work and declared roofline formula equality. No measured timing, hardware feasibility, or numeric contract claimed."
   }
 }

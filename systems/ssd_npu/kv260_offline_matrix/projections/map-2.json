@@ -1,0 +1,69 @@
+{
+   "creator": "Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\projections_parallel": {
+         "num_wires":         5256,
+         "num_wire_bits":     31992,
+         "num_pub_wires":     286,
+         "num_pub_wire_bits": 8789,
+         "num_ports":         16,
+         "num_port_bits":     719,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         12127,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$scopeinfo": 4,
+            "CARRY4": 398,
+            "DSP48E2": 70,
+            "FDRE": 4821,
+            "INV": 344,
+            "LUT1": 147,
+            "LUT2": 1781,
+            "LUT3": 1551,
+            "LUT4": 284,
+            "LUT5": 635,
+            "LUT6": 1475,
+            "MUXF7": 389,
+            "MUXF8": 90,
+            "MUXF9": 38,
+            "RAM32M16": 36,
+            "SRL16E": 64
+         }
+      }
+   },
+      "design": {
+         "num_wires":         5256,
+         "num_wire_bits":     31992,
+         "num_pub_wires":     286,
+         "num_pub_wire_bits": 8789,
+         "num_ports":         16,
+         "num_port_bits":     719,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         12127,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$scopeinfo": 4,
+            "CARRY4": 398,
+            "DSP48E2": 70,
+            "FDRE": 4821,
+            "INV": 344,
+            "LUT1": 147,
+            "LUT2": 1781,
+            "LUT3": 1551,
+            "LUT4": 284,
+            "LUT5": 635,
+            "LUT6": 1475,
+            "MUXF7": 389,
+            "MUXF8": 90,
+            "MUXF9": 38,
+            "RAM32M16": 36,
+            "SRL16E": 64
+         }
+      }
+}
+
