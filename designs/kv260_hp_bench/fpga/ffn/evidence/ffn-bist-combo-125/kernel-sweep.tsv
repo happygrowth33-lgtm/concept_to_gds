@@ -1,0 +1,5 @@
+period_ns	setup_ns	hold_ns	setup_start	setup_end	hold_start	hold_end
+8.000	2.284	0.010	dut/engine[1].tile/sum_reg[-1111111109]/C	dut/engine[1].tile/prod_reg[42]/D	dut/engine[0].tile/aw_data_reg[188]/C	dut/engine[0].tile/store/mem_reg_0_31_182_195/RAMD/I
+6.667	0.951	0.010	dut/engine[1].tile/sum_reg[-1111111109]/C	dut/engine[1].tile/prod_reg[42]/D	dut/engine[0].tile/aw_data_reg[188]/C	dut/engine[0].tile/store/mem_reg_0_31_182_195/RAMD/I
+5.714	-0.002	0.010	dut/engine[1].tile/sum_reg[-1111111109]/C	dut/engine[1].tile/prod_reg[42]/D	dut/engine[0].tile/aw_data_reg[188]/C	dut/engine[0].tile/store/mem_reg_0_31_182_195/RAMD/I
+5.000	-0.716	0.010	dut/engine[1].tile/sum_reg[-1111111109]/C	dut/engine[1].tile/prod_reg[42]/D	dut/engine[0].tile/aw_data_reg[188]/C	dut/engine[0].tile/store/mem_reg_0_31_182_195/RAMD/I
