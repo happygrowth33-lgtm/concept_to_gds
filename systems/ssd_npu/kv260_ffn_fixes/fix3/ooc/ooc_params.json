@@ -1,0 +1,44 @@
+{
+  "task_id": "FFN-FIX3-20261207",
+  "part": "xck26-sfvc784-2LV-c",
+  "clock_port": "clk",
+  "primary_clock_period_ns": 8.0,
+  "primary_clock_mhz": 125.0,
+  "retime_sweep_periods_ns": [8.0, 6.667, 5.714, 5.0],
+  "retime_sweep_mhz": [125.0, 150.0, 175.0, 200.0],
+  "ooc_wrapped_top": "prefill_ws_timing",
+  "operator_kernel_top": "prefill_ws_proj",
+  "immutable_ooc_rtl_dir": "ooc_rtl",
+  "kernel_rtl_sources": [
+    "rtl/kv_q8_block.v",
+    "rtl/prefill_ws_sdp_ram.v",
+    "rtl/prefill_ws_q40_lane.v",
+    "rtl/prefill_ws_proj.v"
+  ],
+  "ooc_harness_sources": [
+    "ooc/scan_boundary.v",
+    "ooc/prefill_ws_timing.v"
+  ],
+  "recommended_ooc_candidates": [
+    {
+      "name": "fix3_ws_b8_l1_same_budget",
+      "description": "Same 1-datapath / 1-port compute & I/O budget as B=1 baseline, MAX_BATCH=8 weight-stationary",
+      "generics": {"MAX_BATCH": 8, "TOK_LANES": 1},
+      "physical_tcl_single_arg": "TOK_LANES=1"
+    },
+    {
+      "name": "fix3_ws_b8_l4_parallel_mac",
+      "description": "4 parallel prompt-token Q40 MAC lanes fed by 1 stationary 128-bit weight port, MAX_BATCH=8",
+      "generics": {"MAX_BATCH": 8, "TOK_LANES": 4},
+      "physical_tcl_single_arg": "TOK_LANES=4"
+    },
+    {
+      "name": "fix3_ws_b32_l4_optional",
+      "description": "Optional MAX_BATCH=32 activation buffer with 4 parallel token lanes",
+      "generics": {"MAX_BATCH": 32, "TOK_LANES": 4},
+      "ooc_timing_tcl_args": ["MAX_BATCH=32", "TOK_LANES=4"]
+    }
+  ],
+  "compatible_with_common_physical_tcl": true,
+  "common_physical_tcl_invocation": "vivado -mode batch -source ../../physical/common/physical.tcl -tclargs prefill_ws_timing <abs_path_to_fix3>/ooc_rtl TOK_LANES=1"
+}

@@ -1,0 +1,21 @@
+TASK_ID=FFN-FIX3-20261207
+STATUS=RTL_READY
+PART=xck26-sfvc784-2LV-c
+CLOCK_PORT=clk
+PRIMARY_PERIOD_NS=8.000
+SWEEP_PERIODS_NS=8.000,6.667,5.714,5.000
+OOC_WRAPPED_TOP=prefill_ws_timing
+KERNEL_TOP=prefill_ws_proj
+IMMUTABLE_OOC_RTL_DIR=/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/ffn-fixes/fix3/ooc_rtl
+OOC_TCL=/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/ffn-fixes/fix3/ooc/ooc_timing.tcl
+OOC_PARAMS_JSON=/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/ffn-fixes/fix3/ooc/ooc_params.json
+COMMON_PHYSICAL_TCL_CMD=vivado -mode batch -source /Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/ffn-fixes/physical/common/physical.tcl -tclargs prefill_ws_timing /Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/ffn-fixes/fix3/ooc_rtl TOK_LANES=1
+PARALLEL_4LANE_OOC_CMD=vivado -mode batch -source /Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/ffn-fixes/physical/common/physical.tcl -tclargs prefill_ws_timing /Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-max-campaign/ffn-fixes/fix3/ooc_rtl TOK_LANES=4
+
+SHA256_MANIFEST:
+ebcf08bbf2e82c9a8c9703c85cb15e9bc622519bc026ee863d2366f7c4fb5baa  ooc_rtl/kv_q8_block.v
+2128305d449c8fb36ceb709ac9241c96e42b61dcbcaaf238bc523713cc0d3e3d  ooc_rtl/prefill_ws_proj.v
+4a035eb9fa4c22e2ad7ad77d102f77fc7d7f40d313eceafcd4edb02cc1c0f1d3  ooc_rtl/prefill_ws_q40_lane.v
+2f765c7aaad9971bb9aae2c688c7bb2cd8c12161f4fd3116768773ae8cba0300  ooc_rtl/prefill_ws_sdp_ram.v
+b7087c4d22fa8b0bd3786e8a46595746049b2a616b26627fe54251780602c625  ooc_rtl/prefill_ws_timing.v
+8a8c091c3294245ad0e9149a052205bf7df91d54c1ce56b518f401275b5ff935  ooc_rtl/scan_boundary.v

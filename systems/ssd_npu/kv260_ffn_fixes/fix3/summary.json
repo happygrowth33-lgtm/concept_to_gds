@@ -1,0 +1,52 @@
+{
+  "all_requirements_pass": true,
+  "headline_ffn_gate_up_4096rows_b8_distinct_prompt_tokens": {
+    "b1_sanity_no_gain_speedup": 0.9999,
+    "cpu_float32_tolerance_failures": 0,
+    "heavy_ddr_stall_25pct_duty": {
+      "repeated_scalar_8x_b1_cycles": 5562968,
+      "ws_parallel_l4_cycles": 696503,
+      "ws_parallel_l4_speedup": 7.987,
+      "ws_same_budget_l1_cycles": 725512,
+      "ws_same_budget_l1_speedup": 7.6676
+    },
+    "nostall_continuous": {
+      "input_byte_reduction_ratio": 7.9862,
+      "input_bytes_scalar_vs_ws": [
+        22287744,
+        2790784
+      ],
+      "l8_vs_l4_single_port_saturation_ratio": 1.0001,
+      "repeated_scalar_8x_b1_cycles": 1393072,
+      "ws_parallel_l4_cycles": 174483,
+      "ws_parallel_l4_speedup": 7.984,
+      "ws_parallel_l8_cycles": 174463,
+      "ws_parallel_l8_speedup": 7.9849,
+      "ws_same_budget_l1_cycles": 655766,
+      "ws_same_budget_l1_speedup": 2.1243
+    },
+    "outputs_verified_per_run": 32768,
+    "q40_bit_mismatches": 0
+  },
+  "task_id": "FFN-FIX3-20261207",
+  "yosys_xcup_summary": {
+    "baseline_b1_projections": {
+      "BRAM_primitives": 0,
+      "DSP48E2": 35,
+      "FF": 2413,
+      "LUT1_6": 2948
+    },
+    "fix3_ws_b8_l1_same_budget": {
+      "BRAM_primitives": 4,
+      "DSP48E2": 37,
+      "FF": 3253,
+      "LUT1_6": 4140
+    },
+    "fix3_ws_b8_l4_parallel_mac": {
+      "BRAM_primitives": 0,
+      "DSP48E2": 142,
+      "FF": 9133,
+      "LUT1_6": 7499
+    }
+  }
+}
