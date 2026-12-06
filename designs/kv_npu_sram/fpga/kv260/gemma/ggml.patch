@@ -1,0 +1,33 @@
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -1112,6 +1112,8 @@
+ 
+ // ggml_compute_forward_mul_mat
+ 
++#include "kv260_gemma_dot.h"
++
+ static void ggml_compute_forward_mul_mat_one_chunk(
+     const struct ggml_compute_params * params,
+     struct ggml_tensor * dst,
+@@ -1138,6 +1140,10 @@
+ 
+     //printf("ir0_start = %6lld, ir0_end = %6lld, ir1_start = %6lld, ir1_end = %6lld\n", ir0_start, ir0_end, ir1_start, ir1_end);
+ 
++    const bool use_dot = dot_active && ir0_start == 0 && ne11 == 1 &&
++        num_rows_per_vec_dot == 1 && type == GGML_TYPE_Q8_0 &&
++        strcmp(src0->name, "blk.0.attn_q.weight") == 0;
++
+     // threads with no work simply yield (not sure if it helps)
+     if (ir0_start >= ir0_end || ir1_start >= ir1_end) {
+         return;
+@@ -1191,6 +1197,10 @@
+                 //}
+ 
+                 for (int64_t ir0 = iir0; ir0 < iir0 + blck_0 && ir0 < ir0_end; ir0 += num_rows_per_vec_dot) {
++                    if (use_dot && ir0 == 0) {
++                        tmp[0] = gemma_dot_row(ne00, src0_row, src1_col);
++                        continue;
++                    }
+                     vec_dot(ne00, &tmp[ir0 - iir0], (num_rows_per_vec_dot > 1 ? 16 : 0), src0_row + ir0 * nb01, (num_rows_per_vec_dot > 1 ? nb01 : 0), src1_col, (num_rows_per_vec_dot > 1 ? src1_col_stride : 0), num_rows_per_vec_dot);
+                 }
+ 

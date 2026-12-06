@@ -89,7 +89,7 @@ owner-held cases for generalization before product selection.
 
 For a physical FPGA acceptance run, package the bitstream with Bootgen for
 ZynqMP and compile the supplied overlay with `dtc -@`. On the KV260 compile
-`test_npu.c`, copy `acceptance.txt` as `vectors.txt`, and run the board test
+`test_npu.c` alongside `kv_gpio.h`, copy `acceptance.txt` as `vectors.txt`, and run the board test
 with the package SHA256SUMS. The board runner checks the firmware identity,
 replays the transactions, logs exact observed results and restores the starter
 configuration. Record the board log against the bitstream hash. Hardware

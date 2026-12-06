@@ -7,6 +7,21 @@ if [[ $EUID != 0 ]]; then
 fi
 
 app=kv260-npu
+bench_user=
+if (( $# > 0 )); then
+    if [[ $1 != --gemma-dot || $# != 3 || ! -x $2 || $2 != /* || ! $3 =~ ^[1-4]$ ]]; then
+        echo 'usage: run_board_test.sh [--gemma-dot /absolute/campaign.sh threads]' >&2
+        exit 2
+    fi
+    app=kv260-gemma-dot
+    bench=$2
+    threads=$3
+    bench_user=${SUDO_USER:?launch using sudo from the board benchmark user}
+    if [[ $(id -u "$bench_user") == 0 ]]; then
+        echo 'The inference process requires an unprivileged benchmark user.' >&2
+        exit 2
+    fi
+fi
 previous=k26-starter-kits
 region=/proc/device-tree/fpga-full
 overlays=/sys/kernel/config/device-tree/overlays
@@ -109,7 +124,12 @@ for ((attempt = 0; attempt < 20; attempt++)); do
         esac
     done
     if [[ -n "$cmd_chip" && -n "$data_chip" ]]; then
-        ./test_npu "$cmd_chip" "$data_chip" vectors.txt
+        if [[ -n "$bench_user" ]]; then
+            setfacl -m "u:$bench_user:rw" "$cmd_chip" "$data_chip"
+            runuser -u "$bench_user" -- env KV260_DOT_CMD="$cmd_chip" KV260_DOT_DATA="$data_chip" "$bench" "$threads"
+        else
+            ./test_npu "$cmd_chip" "$data_chip" vectors.txt
+        fi
         exit 0
     fi
     sleep 0.25
