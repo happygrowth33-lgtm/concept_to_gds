@@ -4,11 +4,13 @@ The common workload is the Gemma 3 270M Q8_0 feed-forward network. This campaign
 
 | Experiment | Implementation owner | Controlled comparison | Evidence stage |
 |---|---|---|---|
-| Fix 1. Projection timing | Claude | Frozen operator and input workload, matched 125 MHz FPGA timing harness | In progress |
+| [Fix 1. Projection timing](fix1/README.md) | Claude | Frozen score/byte contract plus continuous-valid command boundaries. Matched 125 MHz physical harness | RTL, protocol and logic mapping published. Matched Vivado route pending. |
 | [Fix 2. Compact packed gearbox](fix2/README.md) | Codex | Same Q8_0 bytes, score oracle, engine counts, stall patterns and completion clocks | RTL and logic mapping verified. Matched Vivado route pending. |
 | Fix 3. Prefill weight reuse | Antigravity | Several token positions per weight tile, scalar reference for each output and actual transfers counted | In progress |
 
 Each provider owns a different engineering hypothesis. Differences across the three runs combine task and implementation choices, so these measurements support candidate decisions. A comparison of the models themselves would require each provider to solve the same assignment on matched budgets.
+
+Fix 1 reproduced 45,064 oracle and baseline row results with equal accepted bytes across 22 replay cases. Four-engine gate/up cycles were unchanged. A continuously valid source exposed one excess accepted beat on the baseline command boundary; the candidate passed all four directed modes. The zero-row command gained one cycle, and one stalled QKV replay finished two cycles earlier. In the separate four-engine Yosys map, Fix 1 used **8,408 LUTs and 11,741 FFs** against 11,499 LUTs and 9,641 FFs on the baseline. [Command-boundary observation, scope and timing hypothesis](fix1/README.md).
 
 The fixed gearbox completed the simulated replay in exactly the same cycles as the baseline. Twelve full jobs checked 33,792 values, with 38 additional directed command checks. Under identical Yosys pre-placement mapping, four engines used **11,499 → 9,606 LUTs** and **9,641 → 9,201 FFs**, with 140 DSPs in both. These LUT counts come from generic primitive mapping and have a separate measurement boundary from the subsequent Vivado reports. [Replay, proof depth and mapped resources](fix2/README.md).
 
@@ -24,9 +26,9 @@ Each span runs from task dispatch to the last attributable native response or pr
 
 | Workstream | Responses | Known engineering tokens | Observed wall span (s) | Last event (UTC) |
 |---|---:|---:|---:|---|
-| [fix1-claude](usage/fix1-claude.json) | 13 | 1,395,864 | 362.3 | 2026-12-06T18:04:50.946Z |
+| [fix1-claude](usage/fix1-claude.json) | 21 | 2,584,961 | 641.5 | 2026-12-06T18:09:30.080Z |
 | [fix2-codex](usage/fix2-codex.json) | 31 | 5,862,110 | 434.5 | 2026-12-06T18:05:23.550Z |
-| [fix3-antigravity](usage/fix3-antigravity.json) | 9 | 2,867,452 | 384.2 | 2026-12-06T18:05:13.134Z |
+| [fix3-antigravity](usage/fix3-antigravity.json) | 13 | 4,312,456 | 633.2 | 2026-12-06T18:09:22.107Z |
 
 ## Reproduction
 

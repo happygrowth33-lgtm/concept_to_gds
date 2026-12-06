@@ -1,0 +1,4 @@
+PASS fix1 stall=0 idle_gap=0 commands=40 beats=8531 rows=160
+PASS fix1 stall=0 idle_gap=3 commands=40 beats=8531 rows=160
+PASS fix1 stall=1 idle_gap=0 commands=40 beats=8531 rows=160
+PASS fix1 stall=1 idle_gap=3 commands=40 beats=8531 rows=160

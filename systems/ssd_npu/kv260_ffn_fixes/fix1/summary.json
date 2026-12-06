@@ -1,0 +1,369 @@
+{
+  "id": "FFN-FIX1-20261207",
+  "revision": 1,
+  "top": "projections_parallel",
+  "lanes": 4,
+  "reset": "synchronous active-low resetn",
+  "vivado_run": false,
+  "board_run": false,
+  "timing_verified": false,
+  "previous_ooc_reference": {
+    "run": "khh2-ooc-proj4-registered-01",
+    "125MHz": {
+      "setup_ns": 0.392,
+      "hold_ns": -0.083
+    },
+    "200MHz": {
+      "setup_ns": -2.608,
+      "hold_ns": -0.083
+    },
+    "setup_path": "count_reg[3] -> bytes_reg[212]/D, 7.533 ns, 6 LUT levels, 84% routing",
+    "hold_path": "bytes_reg[41] -> act_values RAM data input"
+  },
+  "rtl_sha256": {
+    "ffn_act_store.v": "d5c6c21223dce3593de590b96aff73c70cfb10e676697a700cfc22ebda1e39ba",
+    "ffn_gearbox34.v": "7db934006663793f0a886659075919b1a87657136178f186844969c647850277",
+    "kv_q8_block.v": "f06326251dd66a29d267f4a00638ccfcfc5f08d87ef38e94b00c9500bc96474f",
+    "projections.v": "f77bc7e1861f90653c3580beff49d97ab5cbc6e16db4e1e60d519f334c8febf2",
+    "projections_parallel.v": "fc45c60e73ae098867e35f63f33d6f2df0294145d53929985d9a4e659d3b1493"
+  },
+  "unchanged_files": [
+    "kv_q8_block.v",
+    "projections_parallel.v"
+  ],
+  "replay": {
+    "checked": {
+      "single_engine_runs": 10,
+      "parallel_runs": 12,
+      "rows_compared": 45064,
+      "mismatches": 0
+    },
+    "single_engine": [
+      {
+        "fixture": "ffn",
+        "engines": 1,
+        "stall": false,
+        "rows": 4096,
+        "mac": 2621440,
+        "accepted_bytes": 2785968,
+        "outputs": 4096,
+        "cycles_original": 174134,
+        "cycles_fix1": 174134,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "gate",
+        "engines": 1,
+        "stall": false,
+        "rows": 2048,
+        "mac": 1310720,
+        "accepted_bytes": 1393328,
+        "outputs": 2048,
+        "cycles_original": 87094,
+        "cycles_fix1": 87094,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "up",
+        "engines": 1,
+        "stall": false,
+        "rows": 2048,
+        "mac": 1310720,
+        "accepted_bytes": 1393328,
+        "outputs": 2048,
+        "cycles_original": 87094,
+        "cycles_fix1": 87094,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "qkv",
+        "engines": 1,
+        "stall": false,
+        "rows": 1536,
+        "mac": 983040,
+        "accepted_bytes": 1045168,
+        "outputs": 1536,
+        "cycles_original": 65334,
+        "cycles_fix1": 65334,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "q",
+        "engines": 1,
+        "stall": false,
+        "rows": 1024,
+        "mac": 655360,
+        "accepted_bytes": 697008,
+        "outputs": 1024,
+        "cycles_original": 43574,
+        "cycles_fix1": 43574,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "k",
+        "engines": 1,
+        "stall": false,
+        "rows": 256,
+        "mac": 163840,
+        "accepted_bytes": 174768,
+        "outputs": 256,
+        "cycles_original": 10934,
+        "cycles_fix1": 10934,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "v",
+        "engines": 1,
+        "stall": false,
+        "rows": 256,
+        "mac": 163840,
+        "accepted_bytes": 174768,
+        "outputs": 256,
+        "cycles_original": 10934,
+        "cycles_fix1": 10934,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "empty",
+        "engines": 1,
+        "stall": false,
+        "rows": 0,
+        "mac": 0,
+        "accepted_bytes": 688,
+        "outputs": 0,
+        "cycles_original": 45,
+        "cycles_fix1": 46,
+        "cycle_delta": 1
+      },
+      {
+        "fixture": "zero",
+        "engines": 1,
+        "stall": true,
+        "rows": 1,
+        "mac": 640,
+        "accepted_bytes": 1376,
+        "outputs": 1,
+        "cycles_original": 118,
+        "cycles_fix1": 118,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "signed_stalled_odd",
+        "engines": 1,
+        "stall": true,
+        "rows": 7,
+        "mac": 4480,
+        "accepted_bytes": 5456,
+        "outputs": 7,
+        "cycles_original": 466,
+        "cycles_fix1": 466,
+        "cycle_delta": 0
+      }
+    ],
+    "parallel": [
+      {
+        "fixture": "ffn",
+        "engines": 1,
+        "stall": false,
+        "rows": 4096,
+        "mac": 2621440,
+        "accepted_bytes": 2785968,
+        "outputs": 4096,
+        "cycles_original": 174134,
+        "cycles_fix1": 174134,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "ffn",
+        "engines": 2,
+        "stall": false,
+        "rows": 4096,
+        "mac": 2621440,
+        "accepted_bytes": 2786656,
+        "outputs": 4096,
+        "cycles_original": 87094,
+        "cycles_fix1": 87094,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "ffn",
+        "engines": 4,
+        "stall": false,
+        "rows": 4096,
+        "mac": 2621440,
+        "accepted_bytes": 2788032,
+        "outputs": 4096,
+        "cycles_original": 43574,
+        "cycles_fix1": 43574,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "qkv",
+        "engines": 1,
+        "stall": false,
+        "rows": 1536,
+        "mac": 983040,
+        "accepted_bytes": 1045168,
+        "outputs": 1536,
+        "cycles_original": 65334,
+        "cycles_fix1": 65334,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "qkv",
+        "engines": 2,
+        "stall": false,
+        "rows": 1536,
+        "mac": 983040,
+        "accepted_bytes": 1045856,
+        "outputs": 1536,
+        "cycles_original": 32694,
+        "cycles_fix1": 32694,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "qkv",
+        "engines": 4,
+        "stall": false,
+        "rows": 1536,
+        "mac": 983040,
+        "accepted_bytes": 1047232,
+        "outputs": 1536,
+        "cycles_original": 16374,
+        "cycles_fix1": 16374,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "ffn",
+        "engines": 1,
+        "stall": true,
+        "rows": 4096,
+        "mac": 2621440,
+        "accepted_bytes": 2785968,
+        "outputs": 4096,
+        "cycles_original": 232056,
+        "cycles_fix1": 232056,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "ffn",
+        "engines": 2,
+        "stall": true,
+        "rows": 4096,
+        "mac": 2621440,
+        "accepted_bytes": 2786656,
+        "outputs": 4096,
+        "cycles_original": 115999,
+        "cycles_fix1": 115999,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "ffn",
+        "engines": 4,
+        "stall": true,
+        "rows": 4096,
+        "mac": 2621440,
+        "accepted_bytes": 2788032,
+        "outputs": 4096,
+        "cycles_original": 58433,
+        "cycles_fix1": 58433,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "qkv",
+        "engines": 1,
+        "stall": true,
+        "rows": 1536,
+        "mac": 983040,
+        "accepted_bytes": 1045168,
+        "outputs": 1536,
+        "cycles_original": 86968,
+        "cycles_fix1": 86966,
+        "cycle_delta": -2
+      },
+      {
+        "fixture": "qkv",
+        "engines": 2,
+        "stall": true,
+        "rows": 1536,
+        "mac": 983040,
+        "accepted_bytes": 1045856,
+        "outputs": 1536,
+        "cycles_original": 43399,
+        "cycles_fix1": 43399,
+        "cycle_delta": 0
+      },
+      {
+        "fixture": "qkv",
+        "engines": 4,
+        "stall": true,
+        "rows": 1536,
+        "mac": 983040,
+        "accepted_bytes": 1047232,
+        "outputs": 1536,
+        "cycles_original": 21955,
+        "cycles_fix1": 21955,
+        "cycle_delta": 0
+      }
+    ]
+  },
+  "multi_command_check": {
+    "commands": 40,
+    "beats": 8531,
+    "rows": 160,
+    "modes": 4,
+    "result": "PASS",
+    "original_rtl_same_test": "FAIL: accepts one beat past the end of a command (87 instead of 86 for rows=1)"
+  },
+  "protocol_formal": {
+    "bounded_12_cycles": "SUCCESS",
+    "temporal_induction": "SUCCESS at length 2",
+    "scope": "reset, launch, beat and row counters, busy encoding, done pulse; not arithmetic"
+  },
+  "yosys_xcup_mapping": [
+    {
+      "rtl": "original",
+      "engines": 1,
+      "DSP48E2": 35,
+      "flip_flops": 2411,
+      "LUT1_to_LUT6": 2851,
+      "distributed_ram_cells": 18,
+      "CARRY8": 0,
+      "MUXF": 148,
+      "block_ram": 0
+    },
+    {
+      "rtl": "original",
+      "engines": 4,
+      "DSP48E2": 140,
+      "flip_flops": 9641,
+      "LUT1_to_LUT6": 11499,
+      "distributed_ram_cells": 72,
+      "CARRY8": 0,
+      "MUXF": 620,
+      "block_ram": 0
+    },
+    {
+      "rtl": "fix1",
+      "engines": 1,
+      "DSP48E2": 35,
+      "flip_flops": 2936,
+      "LUT1_to_LUT6": 2110,
+      "distributed_ram_cells": 20,
+      "CARRY8": 0,
+      "MUXF": 123,
+      "block_ram": 0
+    },
+    {
+      "rtl": "fix1",
+      "engines": 4,
+      "DSP48E2": 140,
+      "flip_flops": 11741,
+      "LUT1_to_LUT6": 8408,
+      "distributed_ram_cells": 80,
+      "CARRY8": 0,
+      "MUXF": 492,
+      "block_ram": 0
+    }
+  ]
+}

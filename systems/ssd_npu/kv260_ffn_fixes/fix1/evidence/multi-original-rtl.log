@@ -1,0 +1,6 @@
+command=0 rows=0 beats=43 cycles=45
+FATAL: tb/multi_tb.sv:66: command 1 final counts index=130 expect=129 beats_in=87
+       Time: 1476000  Scope: multi_tb
+command=0 rows=0 beats=43 cycles=59
+FATAL: tb/multi_tb.sv:66: command 1 final counts index=130 expect=129 beats_in=87
+       Time: 1886000  Scope: multi_tb

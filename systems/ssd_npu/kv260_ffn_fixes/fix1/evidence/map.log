@@ -1,0 +1,4 @@
+{'rtl': 'original', 'engines': 1, 'DSP48E2': 35, 'flip_flops': 2411, 'LUT1_to_LUT6': 2851, 'distributed_ram_cells': 18, 'CARRY8': 0, 'MUXF': 148, 'block_ram': 0}
+{'rtl': 'original', 'engines': 4, 'DSP48E2': 140, 'flip_flops': 9641, 'LUT1_to_LUT6': 11499, 'distributed_ram_cells': 72, 'CARRY8': 0, 'MUXF': 620, 'block_ram': 0}
+{'rtl': 'fix1', 'engines': 1, 'DSP48E2': 35, 'flip_flops': 2936, 'LUT1_to_LUT6': 2110, 'distributed_ram_cells': 20, 'CARRY8': 0, 'MUXF': 123, 'block_ram': 0}
+{'rtl': 'fix1', 'engines': 4, 'DSP48E2': 140, 'flip_flops': 11741, 'LUT1_to_LUT6': 8408, 'distributed_ram_cells': 80, 'CARRY8': 0, 'MUXF': 492, 'block_ram': 0}

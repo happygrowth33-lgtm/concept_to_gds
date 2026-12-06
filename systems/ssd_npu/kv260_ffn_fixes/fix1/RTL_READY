@@ -1,0 +1,11 @@
+FFN-FIX1 RTL ready for the physical owner. Revision 1, December 7, 2026.
+Top: projections_parallel, LANES=4. Reset: synchronous, active-low resetn. Ports unchanged.
+First valid replay: evidence/replay-rev1.log (10 single-engine and 12 parallel runs, 45,064 rows, 0 mismatches).
+Not run: Vivado, board. Timing is unverified.
+SHA-256 of the files to read into Vivado (all of rtl/):
+d5c6c21223dce3593de590b96aff73c70cfb10e676697a700cfc22ebda1e39ba  rtl/ffn_act_store.v
+7db934006663793f0a886659075919b1a87657136178f186844969c647850277  rtl/ffn_gearbox34.v
+f06326251dd66a29d267f4a00638ccfcfc5f08d87ef38e94b00c9500bc96474f  rtl/kv_q8_block.v
+fc45c60e73ae098867e35f63f33d6f2df0294145d53929985d9a4e659d3b1493  rtl/projections_parallel.v
+f77bc7e1861f90653c3580beff49d97ab5cbc6e16db4e1e60d519f334c8febf2  rtl/projections.v
+Unchanged from the original: rtl/kv_q8_block.v, rtl/projections_parallel.v

@@ -4,9 +4,9 @@
   "anchor_sha256": "4a30a219a9d7663fdd35c0a5df49c8d55018f13a0c53e10dd8efe8f7e4cc5d89",
   "session_sha256": "9268beeec273e71eac785c504c3ab377d8891d6fc045b00317613130173f93f0",
   "first_task_event_utc": "2026-12-06T17:58:48.917Z",
-  "last_attributable_observation_utc": "2026-12-06T18:05:13.134Z",
-  "observed_wall_span_s": 384.217,
-  "receipt_count": 9,
+  "last_attributable_observation_utc": "2026-12-06T18:09:22.107Z",
+  "observed_wall_span_s": 633.19,
+  "receipt_count": 13,
   "models": [
     "gemini-4-carbon"
   ],
@@ -16,23 +16,23 @@
     "output_tokens"
   ],
   "known_additive_subtotals": {
-    "input_tokens": 337067,
-    "cache_read_tokens": 2505811,
-    "output_tokens": 24574
+    "input_tokens": 371810,
+    "cache_read_tokens": 3892545,
+    "output_tokens": 48101
   },
   "missing_additive_fields_by_count": {
     "input_tokens": 0,
     "cache_read_tokens": 1,
     "output_tokens": 0
   },
-  "known_engineering_tokens": 2867452,
+  "known_engineering_tokens": 4312456,
   "usage": {
-    "input_tokens": 337067,
-    "output_tokens": 24574,
+    "input_tokens": 371810,
+    "output_tokens": 48101,
     "cache_write_tokens": null,
     "cache_read_tokens": null,
-    "thinking_output_tokens": 18262,
-    "response_output_tokens": 6312
+    "thinking_output_tokens": 27138,
+    "response_output_tokens": 20963
   },
   "records": [
     {
@@ -159,6 +159,62 @@
         "cache_read_tokens": 323510,
         "thinking_output_tokens": 8752,
         "response_output_tokens": 3984
+      }
+    },
+    {
+      "response_sha256": "60ea18aba544ed772e755451a9a95d501332a52222bc604014601841b26035d6",
+      "timestamp_utc": "2026-12-06T18:06:56.128Z",
+      "step_index": 481,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 13134,
+        "output_tokens": 9995,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 330243,
+        "thinking_output_tokens": 6253,
+        "response_output_tokens": 3742
+      }
+    },
+    {
+      "response_sha256": "5708e8a8cf779a2ca86e17fc4775f82304bceea36e262cf2997b69433f879848",
+      "timestamp_utc": "2026-12-06T18:08:16.253Z",
+      "step_index": 486,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 10092,
+        "output_tokens": 8281,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 343358,
+        "thinking_output_tokens": 1450,
+        "response_output_tokens": 6831
+      }
+    },
+    {
+      "response_sha256": "f878a8c686723c5f7c575782c97b22c4c3aeb9b791a26a33ceb2ae91c0420c3f",
+      "timestamp_utc": "2026-12-06T18:08:29.261Z",
+      "step_index": 488,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 8320,
+        "output_tokens": 472,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 353431,
+        "thinking_output_tokens": 60,
+        "response_output_tokens": 412
+      }
+    },
+    {
+      "response_sha256": "f303edd6072e279b4452f0ace965b5e36192be1d778b57b6a43edf09c7cbbb1a",
+      "timestamp_utc": "2026-12-06T18:09:22.107Z",
+      "step_index": 490,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 3197,
+        "output_tokens": 4779,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 359702,
+        "thinking_output_tokens": 1113,
+        "response_output_tokens": 3666
       }
     }
   ],

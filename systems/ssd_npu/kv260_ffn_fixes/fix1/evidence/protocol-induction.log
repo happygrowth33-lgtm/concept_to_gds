@@ -1,0 +1,2492 @@
+
+-- Executing script file `build/induction.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/projections.v
+Parsing formal SystemVerilog input from `rtl/projections.v' to AST representation.
+Generating RTLIL representation for module `\projections'.
+Warning: Replacing memory \expo with list of registers. See rtl/projections.v:141
+Warning: Replacing memory \man with list of registers. See rtl/projections.v:140
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/ffn_gearbox34.v
+Parsing formal SystemVerilog input from `rtl/ffn_gearbox34.v' to AST representation.
+Generating RTLIL representation for module `\ffn_gearbox34'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/ffn_act_store.v
+Parsing formal SystemVerilog input from `rtl/ffn_act_store.v' to AST representation.
+Generating RTLIL representation for module `\ffn_act_store'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/kv_q8_block.v
+Parsing formal SystemVerilog input from `rtl/kv_q8_block.v' to AST representation.
+Generating RTLIL representation for module `\kv_q8_block'.
+Warning: Replacing memory \partial with list of registers. See rtl/kv_q8_block.v:43
+Warning: Replacing memory \pair with list of registers. See rtl/kv_q8_block.v:40
+Warning: Replacing memory \product with list of registers. See rtl/kv_q8_block.v:37
+Successfully finished Verilog frontend.
+
+5. Executing EXPOSE pass (exposing internal signals as outputs).
+New module port: projections/state
+
+6. Executing Verilog-2005 frontend: tb/protocol.sv
+Parsing formal SystemVerilog input from `tb/protocol.sv' to AST representation.
+Generating RTLIL representation for module `\protocol'.
+Successfully finished Verilog frontend.
+
+7. Executing PREP pass.
+
+7.1. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1.1. Analyzing design hierarchy..
+Top module:  \protocol
+Used module:     \projections
+Used module:         \kv_q8_block
+Used module:         \ffn_act_store
+Used module:         \ffn_gearbox34
+
+7.1.2. Analyzing design hierarchy..
+Top module:  \protocol
+Used module:     \projections
+Used module:         \kv_q8_block
+Used module:         \ffn_act_store
+Used module:         \ffn_gearbox34
+Removed 0 unused modules.
+Module protocol directly or indirectly contains formal properties -> setting "keep" attribute.
+
+7.2. Executing PROC pass (convert processes to netlists).
+
+7.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 297 empty switches in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:57$332'.
+Cleaned up 297 empty switches.
+
+7.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$tb/protocol.sv:15$928 in module protocol.
+Marked 2 switch rules as full_case in process $proc$rtl/kv_q8_block.v:30$790 in module kv_q8_block.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_act_store.v:14$761 in module ffn_act_store.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$758 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$756 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$754 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$752 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$750 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$748 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$746 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$744 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$742 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$740 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$738 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$736 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$734 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$732 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$730 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$728 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$726 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$724 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$722 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$720 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$718 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$716 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$714 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$712 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$710 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$708 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$706 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$704 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$702 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$700 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$698 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$696 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$694 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$692 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$690 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$688 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$686 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$684 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$682 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$680 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$678 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$676 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$674 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$672 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$670 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$668 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$666 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$664 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$662 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$660 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$658 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$656 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$654 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$652 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$650 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$648 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$646 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$644 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$642 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$640 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$638 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$636 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$634 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$632 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$630 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$628 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$626 in module ffn_gearbox34.
+Marked 1 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:174$624 in module ffn_gearbox34.
+Marked 3 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:96$606 in module ffn_gearbox34.
+Marked 17 switch rules as full_case in process $proc$rtl/ffn_gearbox34.v:57$332 in module ffn_gearbox34.
+Marked 2 switch rules as full_case in process $proc$rtl/projections.v:183$44 in module projections.
+Marked 4 switch rules as full_case in process $proc$rtl/projections.v:73$16 in module projections.
+Removed a total of 0 dead cases.
+
+7.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 12 redundant assignments.
+Promoted 148 assignments to connections.
+
+7.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\protocol.$proc$tb/protocol.sv:6$973'.
+  Set init value: \history = 1'0
+
+7.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+7.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~192 debug messages>
+
+7.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\protocol.$proc$tb/protocol.sv:6$973'.
+Creating decoders for process `\protocol.$proc$tb/protocol.sv:15$928'.
+     1/7: $assert$tb/protocol.sv:29$968_EN
+     2/7: $assert$tb/protocol.sv:28$964_EN
+     3/7: $assert$tb/protocol.sv:25$961_EN
+     4/7: $assert$tb/protocol.sv:24$958_EN
+     5/7: $assert$tb/protocol.sv:22$951_EN
+     6/7: $assert$tb/protocol.sv:20$941_EN
+     7/7: $assume$tb/protocol.sv:17$938_EN
+Creating decoders for process `\protocol.$proc$tb/protocol.sv:11$924'.
+     1/1: $assert$tb/protocol.sv:11$925_EN
+Creating decoders for process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+     1/86: $1\i[31:0]
+     2/86: $1\extend$func$rtl/kv_q8_block.v:44$787.$result[31:0]$854
+     3/86: $1\extend$func$rtl/kv_q8_block.v:44$787.value[16:0]$855
+     4/86: $1\extend$func$rtl/kv_q8_block.v:44$786.$result[31:0]$852
+     5/86: $1\extend$func$rtl/kv_q8_block.v:44$786.value[16:0]$853
+     6/86: $1\extend$func$rtl/kv_q8_block.v:43$785.$result[31:0]$850
+     7/86: $1\extend$func$rtl/kv_q8_block.v:43$785.value[16:0]$851
+     8/86: $1\extend$func$rtl/kv_q8_block.v:43$784.$result[31:0]$848
+     9/86: $1\extend$func$rtl/kv_q8_block.v:43$784.value[16:0]$849
+    10/86: $1\extend$func$rtl/kv_q8_block.v:44$783.$result[31:0]$846
+    11/86: $1\extend$func$rtl/kv_q8_block.v:44$783.value[16:0]$847
+    12/86: $1\extend$func$rtl/kv_q8_block.v:44$782.$result[31:0]$844
+    13/86: $1\extend$func$rtl/kv_q8_block.v:44$782.value[16:0]$845
+    14/86: $1\extend$func$rtl/kv_q8_block.v:43$781.$result[31:0]$842
+    15/86: $1\extend$func$rtl/kv_q8_block.v:43$781.value[16:0]$843
+    16/86: $1\extend$func$rtl/kv_q8_block.v:43$780.$result[31:0]$840
+    17/86: $1\extend$func$rtl/kv_q8_block.v:43$780.value[16:0]$841
+    18/86: $1\extend$func$rtl/kv_q8_block.v:44$779.$result[31:0]$838
+    19/86: $1\extend$func$rtl/kv_q8_block.v:44$779.value[16:0]$839
+    20/86: $1\extend$func$rtl/kv_q8_block.v:44$778.$result[31:0]$836
+    21/86: $1\extend$func$rtl/kv_q8_block.v:44$778.value[16:0]$837
+    22/86: $1\extend$func$rtl/kv_q8_block.v:43$777.$result[31:0]$834
+    23/86: $1\extend$func$rtl/kv_q8_block.v:43$777.value[16:0]$835
+    24/86: $1\extend$func$rtl/kv_q8_block.v:43$776.$result[31:0]$832
+    25/86: $1\extend$func$rtl/kv_q8_block.v:43$776.value[16:0]$833
+    26/86: $1\extend$func$rtl/kv_q8_block.v:44$775.$result[31:0]$830
+    27/86: $1\extend$func$rtl/kv_q8_block.v:44$775.value[16:0]$831
+    28/86: $1\extend$func$rtl/kv_q8_block.v:44$774.$result[31:0]$828
+    29/86: $1\extend$func$rtl/kv_q8_block.v:44$774.value[16:0]$829
+    30/86: $1\extend$func$rtl/kv_q8_block.v:43$773.$result[31:0]$826
+    31/86: $1\extend$func$rtl/kv_q8_block.v:43$773.value[16:0]$827
+    32/86: $1\extend$func$rtl/kv_q8_block.v:43$772.$result[31:0]$824
+    33/86: $1\extend$func$rtl/kv_q8_block.v:43$772.value[16:0]$825
+    34/86: $0\partial[3][31:0]
+    35/86: $0\partial[2][31:0]
+    36/86: $0\partial[1][31:0]
+    37/86: $0\partial[0][31:0]
+    38/86: $0\pair[15][16:0]
+    39/86: $0\pair[14][16:0]
+    40/86: $0\pair[13][16:0]
+    41/86: $0\pair[12][16:0]
+    42/86: $0\pair[11][16:0]
+    43/86: $0\pair[10][16:0]
+    44/86: $0\pair[9][16:0]
+    45/86: $0\pair[8][16:0]
+    46/86: $0\pair[7][16:0]
+    47/86: $0\pair[6][16:0]
+    48/86: $0\pair[5][16:0]
+    49/86: $0\pair[4][16:0]
+    50/86: $0\pair[3][16:0]
+    51/86: $0\pair[2][16:0]
+    52/86: $0\pair[1][16:0]
+    53/86: $0\pair[0][16:0]
+    54/86: $0\product[31][15:0]
+    55/86: $0\product[30][15:0]
+    56/86: $0\product[29][15:0]
+    57/86: $0\product[28][15:0]
+    58/86: $0\product[27][15:0]
+    59/86: $0\product[26][15:0]
+    60/86: $0\product[25][15:0]
+    61/86: $0\product[24][15:0]
+    62/86: $0\product[23][15:0]
+    63/86: $0\product[22][15:0]
+    64/86: $0\product[21][15:0]
+    65/86: $0\product[20][15:0]
+    66/86: $0\product[19][15:0]
+    67/86: $0\product[18][15:0]
+    68/86: $0\product[17][15:0]
+    69/86: $0\product[16][15:0]
+    70/86: $0\product[15][15:0]
+    71/86: $0\product[14][15:0]
+    72/86: $0\product[13][15:0]
+    73/86: $0\product[12][15:0]
+    74/86: $0\product[11][15:0]
+    75/86: $0\product[10][15:0]
+    76/86: $0\product[9][15:0]
+    77/86: $0\product[8][15:0]
+    78/86: $0\product[7][15:0]
+    79/86: $0\product[6][15:0]
+    80/86: $0\product[5][15:0]
+    81/86: $0\product[4][15:0]
+    82/86: $0\product[3][15:0]
+    83/86: $0\product[2][15:0]
+    84/86: $0\product[1][15:0]
+    85/86: $0\product[0][15:0]
+    86/86: $0\valid[2:0]
+Creating decoders for process `\ffn_act_store.$proc$rtl/ffn_act_store.v:14$761'.
+     1/3: $1$memwr$\mem$rtl/ffn_act_store.v:16$760_EN[273:0]$767
+     2/3: $1$memwr$\mem$rtl/ffn_act_store.v:16$760_DATA[273:0]$766
+     3/3: $1$memwr$\mem$rtl/ffn_act_store.v:16$760_ADDR[4:0]$765
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$759'.
+     1/1: $0\buf_b[271:264]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$758'.
+     1/1: $1\bank[1].byte_q[33].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$757'.
+     1/1: $0\buf_b[263:256]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$756'.
+     1/1: $1\bank[1].byte_q[32].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$755'.
+     1/1: $0\buf_b[255:248]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$754'.
+     1/1: $1\bank[1].byte_q[31].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$753'.
+     1/1: $0\buf_b[247:240]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$752'.
+     1/1: $1\bank[1].byte_q[30].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$751'.
+     1/1: $0\buf_b[239:232]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$750'.
+     1/1: $1\bank[1].byte_q[29].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$749'.
+     1/1: $0\buf_b[231:224]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$748'.
+     1/1: $1\bank[1].byte_q[28].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$747'.
+     1/1: $0\buf_b[223:216]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$746'.
+     1/1: $1\bank[1].byte_q[27].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$745'.
+     1/1: $0\buf_b[215:208]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$744'.
+     1/1: $1\bank[1].byte_q[26].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$743'.
+     1/1: $0\buf_b[207:200]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$742'.
+     1/1: $1\bank[1].byte_q[25].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$741'.
+     1/1: $0\buf_b[199:192]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$740'.
+     1/1: $1\bank[1].byte_q[24].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$739'.
+     1/1: $0\buf_b[191:184]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$738'.
+     1/1: $1\bank[1].byte_q[23].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$737'.
+     1/1: $0\buf_b[183:176]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$736'.
+     1/1: $1\bank[1].byte_q[22].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$735'.
+     1/1: $0\buf_b[175:168]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$734'.
+     1/1: $1\bank[1].byte_q[21].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$733'.
+     1/1: $0\buf_b[167:160]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$732'.
+     1/1: $1\bank[1].byte_q[20].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$731'.
+     1/1: $0\buf_b[159:152]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$730'.
+     1/1: $1\bank[1].byte_q[19].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$729'.
+     1/1: $0\buf_b[151:144]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$728'.
+     1/1: $1\bank[1].byte_q[18].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$727'.
+     1/1: $0\buf_b[143:136]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$726'.
+     1/1: $1\bank[1].byte_q[17].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$725'.
+     1/1: $0\buf_b[135:128]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$724'.
+     1/1: $1\bank[1].byte_q[16].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$723'.
+     1/1: $0\buf_b[127:120]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$722'.
+     1/1: $1\bank[1].byte_q[15].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$721'.
+     1/1: $0\buf_b[119:112]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$720'.
+     1/1: $1\bank[1].byte_q[14].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$719'.
+     1/1: $0\buf_b[111:104]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$718'.
+     1/1: $1\bank[1].byte_q[13].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$717'.
+     1/1: $0\buf_b[103:96]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$716'.
+     1/1: $1\bank[1].byte_q[12].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$715'.
+     1/1: $0\buf_b[95:88]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$714'.
+     1/1: $1\bank[1].byte_q[11].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$713'.
+     1/1: $0\buf_b[87:80]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$712'.
+     1/1: $1\bank[1].byte_q[10].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$711'.
+     1/1: $0\buf_b[79:72]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$710'.
+     1/1: $1\bank[1].byte_q[9].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$709'.
+     1/1: $0\buf_b[71:64]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$708'.
+     1/1: $1\bank[1].byte_q[8].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$707'.
+     1/1: $0\buf_b[63:56]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$706'.
+     1/1: $1\bank[1].byte_q[7].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$705'.
+     1/1: $0\buf_b[55:48]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$704'.
+     1/1: $1\bank[1].byte_q[6].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$703'.
+     1/1: $0\buf_b[47:40]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$702'.
+     1/1: $1\bank[1].byte_q[5].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$701'.
+     1/1: $0\buf_b[39:32]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$700'.
+     1/1: $1\bank[1].byte_q[4].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$699'.
+     1/1: $0\buf_b[31:24]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$698'.
+     1/1: $1\bank[1].byte_q[3].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$697'.
+     1/1: $0\buf_b[23:16]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$696'.
+     1/1: $1\bank[1].byte_q[2].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$695'.
+     1/1: $0\buf_b[15:8]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$694'.
+     1/1: $1\bank[1].byte_q[1].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$693'.
+     1/1: $0\buf_b[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$692'.
+     1/1: $1\bank[1].byte_q[0].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$691'.
+     1/1: $0\buf_a[271:264]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$690'.
+     1/1: $1\bank[0].byte_q[33].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$689'.
+     1/1: $0\buf_a[263:256]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$688'.
+     1/1: $1\bank[0].byte_q[32].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$687'.
+     1/1: $0\buf_a[255:248]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$686'.
+     1/1: $1\bank[0].byte_q[31].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$685'.
+     1/1: $0\buf_a[247:240]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$684'.
+     1/1: $1\bank[0].byte_q[30].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$683'.
+     1/1: $0\buf_a[239:232]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$682'.
+     1/1: $1\bank[0].byte_q[29].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$681'.
+     1/1: $0\buf_a[231:224]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$680'.
+     1/1: $1\bank[0].byte_q[28].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$679'.
+     1/1: $0\buf_a[223:216]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$678'.
+     1/1: $1\bank[0].byte_q[27].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$677'.
+     1/1: $0\buf_a[215:208]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$676'.
+     1/1: $1\bank[0].byte_q[26].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$675'.
+     1/1: $0\buf_a[207:200]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$674'.
+     1/1: $1\bank[0].byte_q[25].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$673'.
+     1/1: $0\buf_a[199:192]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$672'.
+     1/1: $1\bank[0].byte_q[24].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$671'.
+     1/1: $0\buf_a[191:184]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$670'.
+     1/1: $1\bank[0].byte_q[23].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$669'.
+     1/1: $0\buf_a[183:176]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$668'.
+     1/1: $1\bank[0].byte_q[22].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$667'.
+     1/1: $0\buf_a[175:168]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$666'.
+     1/1: $1\bank[0].byte_q[21].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$665'.
+     1/1: $0\buf_a[167:160]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$664'.
+     1/1: $1\bank[0].byte_q[20].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$663'.
+     1/1: $0\buf_a[159:152]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$662'.
+     1/1: $1\bank[0].byte_q[19].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$661'.
+     1/1: $0\buf_a[151:144]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$660'.
+     1/1: $1\bank[0].byte_q[18].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$659'.
+     1/1: $0\buf_a[143:136]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$658'.
+     1/1: $1\bank[0].byte_q[17].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$657'.
+     1/1: $0\buf_a[135:128]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$656'.
+     1/1: $1\bank[0].byte_q[16].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$655'.
+     1/1: $0\buf_a[127:120]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$654'.
+     1/1: $1\bank[0].byte_q[15].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$653'.
+     1/1: $0\buf_a[119:112]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$652'.
+     1/1: $1\bank[0].byte_q[14].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$651'.
+     1/1: $0\buf_a[111:104]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$650'.
+     1/1: $1\bank[0].byte_q[13].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$649'.
+     1/1: $0\buf_a[103:96]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$648'.
+     1/1: $1\bank[0].byte_q[12].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$647'.
+     1/1: $0\buf_a[95:88]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$646'.
+     1/1: $1\bank[0].byte_q[11].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$645'.
+     1/1: $0\buf_a[87:80]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$644'.
+     1/1: $1\bank[0].byte_q[10].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$643'.
+     1/1: $0\buf_a[79:72]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$642'.
+     1/1: $1\bank[0].byte_q[9].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$641'.
+     1/1: $0\buf_a[71:64]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$640'.
+     1/1: $1\bank[0].byte_q[8].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$639'.
+     1/1: $0\buf_a[63:56]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$638'.
+     1/1: $1\bank[0].byte_q[7].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$637'.
+     1/1: $0\buf_a[55:48]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$636'.
+     1/1: $1\bank[0].byte_q[6].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$635'.
+     1/1: $0\buf_a[47:40]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$634'.
+     1/1: $1\bank[0].byte_q[5].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$633'.
+     1/1: $0\buf_a[39:32]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$632'.
+     1/1: $1\bank[0].byte_q[4].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$631'.
+     1/1: $0\buf_a[31:24]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$630'.
+     1/1: $1\bank[0].byte_q[3].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$629'.
+     1/1: $0\buf_a[23:16]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$628'.
+     1/1: $1\bank[0].byte_q[2].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$627'.
+     1/1: $0\buf_a[15:8]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$626'.
+     1/1: $1\bank[0].byte_q[1].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$625'.
+     1/1: $0\buf_a[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$624'.
+     1/1: $1\bank[0].byte_q[0].d[7:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+     1/16: $0\out_valid[0:0]
+     2/16: $0\st_we[67:0]
+     3/16: $0\st_valid[0:0]
+     4/16: $0\index[4:0]
+     5/16: $0\st_act[0:0]
+     6/16: $0\st_finbuf[0:0]
+     7/16: $0\st_fin[0:0]
+     8/16: $0\st_sel_b[1:0]
+     9/16: $0\st_sel_a[1:0]
+    10/16: $0\st_data[127:0]
+    11/16: $0\in_rows[31:0]
+    12/16: $0\ph[16:0]
+    13/16: $0\pos[6:0]
+    14/16: $0\in_act[0:0]
+    15/16: $0\in_open[0:0]
+    16/16: $0\beats_in[31:0]
+Creating decoders for process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:57$332'.
+     1/613: $20\we_n[67:52] [15]
+     2/613: $11\finbuf_n[0:0]
+     3/613: $16\fin_n[0:0]
+     4/613: $148\sel_b_n[1:0]
+     5/613: $147\sel_b_n[1:0]
+     6/613: $146\sel_b_n[1:0]
+     7/613: $145\sel_b_n[1:0]
+     8/613: $144\sel_b_n[1:0]
+     9/613: $143\sel_b_n[1:0]
+    10/613: $142\sel_b_n[1:0]
+    11/613: $141\sel_b_n[1:0]
+    12/613: $140\sel_b_n[1:0]
+    13/613: $139\sel_b_n[1:0]
+    14/613: $138\sel_b_n[1:0]
+    15/613: $137\sel_b_n[1:0]
+    16/613: $136\sel_b_n[1:0]
+    17/613: $135\sel_b_n[1:0]
+    18/613: $134\sel_b_n[1:0]
+    19/613: $133\sel_b_n[1:0]
+    20/613: $10\finbuf_n[0:0]
+    21/613: $15\fin_n[0:0]
+    22/613: $17\b[31:0]
+    23/613: $132\sel_b_n[1:0]
+    24/613: $20\we_n[67:52] [14]
+    25/613: $20\we_n[67:52] [13]
+    26/613: $20\we_n[67:52] [12]
+    27/613: $20\we_n[67:52] [11]
+    28/613: $20\we_n[67:52] [10]
+    29/613: $20\we_n[67:52] [9]
+    30/613: $20\we_n[67:52] [8]
+    31/613: $20\we_n[67:52] [7]
+    32/613: $20\we_n[67:52] [6]
+    33/613: $20\we_n[67:52] [5]
+    34/613: $20\we_n[67:52] [4]
+    35/613: $20\we_n[67:52] [3]
+    36/613: $20\we_n[67:52] [2]
+    37/613: $20\we_n[67:52] [1]
+    38/613: $20\we_n[67:52] [0]
+    39/613: $12\finbuf_n[0:0]
+    40/613: $19\we_n[51:36] [15]
+    41/613: $130\sel_b_n[1:0]
+    42/613: $129\sel_b_n[1:0]
+    43/613: $128\sel_b_n[1:0]
+    44/613: $127\sel_b_n[1:0]
+    45/613: $126\sel_b_n[1:0]
+    46/613: $125\sel_b_n[1:0]
+    47/613: $124\sel_b_n[1:0]
+    48/613: $123\sel_b_n[1:0]
+    49/613: $122\sel_b_n[1:0]
+    50/613: $121\sel_b_n[1:0]
+    51/613: $120\sel_b_n[1:0]
+    52/613: $119\sel_b_n[1:0]
+    53/613: $118\sel_b_n[1:0]
+    54/613: $117\sel_b_n[1:0]
+    55/613: $116\sel_b_n[1:0]
+    56/613: $16\b[31:0]
+    57/613: $115\sel_b_n[1:0]
+    58/613: $19\we_n[51:36] [14]
+    59/613: $19\we_n[51:36] [13]
+    60/613: $19\we_n[51:36] [12]
+    61/613: $19\we_n[51:36] [11]
+    62/613: $19\we_n[51:36] [10]
+    63/613: $19\we_n[51:36] [9]
+    64/613: $19\we_n[51:36] [8]
+    65/613: $19\we_n[51:36] [7]
+    66/613: $19\we_n[51:36] [6]
+    67/613: $19\we_n[51:36] [5]
+    68/613: $19\we_n[51:36] [4]
+    69/613: $19\we_n[51:36] [3]
+    70/613: $19\we_n[51:36] [2]
+    71/613: $19\we_n[51:36] [1]
+    72/613: $19\we_n[51:36] [0]
+    73/613: $131\sel_b_n[1:0]
+    74/613: $18\we_n[35:20] [15]
+    75/613: $114\sel_b_n[1:0]
+    76/613: $113\sel_b_n[1:0]
+    77/613: $148\sel_a_n[1:0]
+    78/613: $147\sel_a_n[1:0]
+    79/613: $146\sel_a_n[1:0]
+    80/613: $145\sel_a_n[1:0]
+    81/613: $144\sel_a_n[1:0]
+    82/613: $143\sel_a_n[1:0]
+    83/613: $142\sel_a_n[1:0]
+    84/613: $141\sel_a_n[1:0]
+    85/613: $140\sel_a_n[1:0]
+    86/613: $139\sel_a_n[1:0]
+    87/613: $138\sel_a_n[1:0]
+    88/613: $137\sel_a_n[1:0]
+    89/613: $136\sel_a_n[1:0]
+    90/613: $135\sel_a_n[1:0]
+    91/613: $13\fin_n[0:0]
+    92/613: $15\b[31:0]
+    93/613: $112\sel_b_n[1:0]
+    94/613: $18\we_n[35:20] [14]
+    95/613: $18\we_n[35:20] [13]
+    96/613: $134\sel_a_n[1:0]
+    97/613: $18\we_n[35:20] [12]
+    98/613: $18\we_n[35:20] [11]
+    99/613: $18\we_n[35:20] [10]
+   100/613: $18\we_n[35:20] [9]
+   101/613: $18\we_n[35:20] [8]
+   102/613: $18\we_n[35:20] [7]
+   103/613: $18\we_n[35:20] [6]
+   104/613: $18\we_n[35:20] [5]
+   105/613: $18\we_n[35:20] [4]
+   106/613: $18\we_n[35:20] [3]
+   107/613: $18\we_n[35:20] [2]
+   108/613: $18\we_n[35:20] [1]
+   109/613: $18\we_n[35:20] [0]
+   110/613: $14\fin_n[0:0]
+   111/613: $17\we_n[19:4] [15]
+   112/613: $132\sel_a_n[1:0]
+   113/613: $131\sel_a_n[1:0]
+   114/613: $130\sel_a_n[1:0]
+   115/613: $129\sel_a_n[1:0]
+   116/613: $128\sel_a_n[1:0]
+   117/613: $127\sel_a_n[1:0]
+   118/613: $126\sel_a_n[1:0]
+   119/613: $125\sel_a_n[1:0]
+   120/613: $124\sel_a_n[1:0]
+   121/613: $123\sel_a_n[1:0]
+   122/613: $122\sel_a_n[1:0]
+   123/613: $121\sel_a_n[1:0]
+   124/613: $120\sel_a_n[1:0]
+   125/613: $119\sel_a_n[1:0]
+   126/613: $118\sel_a_n[1:0]
+   127/613: $14\b[31:0]
+   128/613: $117\sel_a_n[1:0]
+   129/613: $17\we_n[19:4] [14]
+   130/613: $17\we_n[19:4] [13]
+   131/613: $17\we_n[19:4] [12]
+   132/613: $17\we_n[19:4] [11]
+   133/613: $17\we_n[19:4] [10]
+   134/613: $17\we_n[19:4] [9]
+   135/613: $17\we_n[19:4] [8]
+   136/613: $17\we_n[19:4] [7]
+   137/613: $17\we_n[19:4] [6]
+   138/613: $17\we_n[19:4] [5]
+   139/613: $17\we_n[19:4] [4]
+   140/613: $17\we_n[19:4] [3]
+   141/613: $17\we_n[19:4] [2]
+   142/613: $17\we_n[19:4] [1]
+   143/613: $17\we_n[19:4] [0]
+   144/613: $133\sel_a_n[1:0]
+   145/613: $16\we_n[67:56] [11]
+   146/613: $8\finbuf_n[0:0]
+   147/613: $12\fin_n[0:0]
+   148/613: $116\sel_a_n[1:0]
+   149/613: $115\sel_a_n[1:0]
+   150/613: $114\sel_a_n[1:0]
+   151/613: $113\sel_a_n[1:0]
+   152/613: $111\sel_b_n[1:0]
+   153/613: $110\sel_b_n[1:0]
+   154/613: $109\sel_b_n[1:0]
+   155/613: $108\sel_b_n[1:0]
+   156/613: $107\sel_b_n[1:0]
+   157/613: $106\sel_b_n[1:0]
+   158/613: $105\sel_b_n[1:0]
+   159/613: $104\sel_b_n[1:0]
+   160/613: $103\sel_b_n[1:0]
+   161/613: $102\sel_b_n[1:0]
+   162/613: $101\sel_b_n[1:0]
+   163/613: $100\sel_b_n[1:0]
+   164/613: $7\finbuf_n[0:0]
+   165/613: $11\fin_n[0:0]
+   166/613: $13\b[31:0]
+   167/613: $112\sel_a_n[1:0]
+   168/613: $15\we_n[3:0] [2]
+   169/613: $15\we_n[3:0] [1]
+   170/613: $15\we_n[3:0] [0]
+   171/613: $9\finbuf_n[0:0]
+   172/613: $99\sel_b_n[1:0]
+   173/613: $16\we_n[67:56] [10]
+   174/613: $16\we_n[67:56] [9]
+   175/613: $16\we_n[67:56] [8]
+   176/613: $16\we_n[67:56] [7]
+   177/613: $16\we_n[67:56] [6]
+   178/613: $16\we_n[67:56] [5]
+   179/613: $16\we_n[67:56] [4]
+   180/613: $16\we_n[67:56] [3]
+   181/613: $16\we_n[67:56] [2]
+   182/613: $16\we_n[67:56] [1]
+   183/613: $16\we_n[67:56] [0]
+   184/613: $15\we_n[3:0] [3]
+   185/613: $14\we_n[55:40] [15]
+   186/613: $97\sel_b_n[1:0]
+   187/613: $96\sel_b_n[1:0]
+   188/613: $95\sel_b_n[1:0]
+   189/613: $94\sel_b_n[1:0]
+   190/613: $93\sel_b_n[1:0]
+   191/613: $92\sel_b_n[1:0]
+   192/613: $91\sel_b_n[1:0]
+   193/613: $90\sel_b_n[1:0]
+   194/613: $89\sel_b_n[1:0]
+   195/613: $88\sel_b_n[1:0]
+   196/613: $87\sel_b_n[1:0]
+   197/613: $86\sel_b_n[1:0]
+   198/613: $85\sel_b_n[1:0]
+   199/613: $84\sel_b_n[1:0]
+   200/613: $83\sel_b_n[1:0]
+   201/613: $12\b[31:0]
+   202/613: $82\sel_b_n[1:0]
+   203/613: $14\we_n[55:40] [14]
+   204/613: $14\we_n[55:40] [13]
+   205/613: $14\we_n[55:40] [12]
+   206/613: $14\we_n[55:40] [11]
+   207/613: $14\we_n[55:40] [10]
+   208/613: $14\we_n[55:40] [9]
+   209/613: $14\we_n[55:40] [8]
+   210/613: $14\we_n[55:40] [7]
+   211/613: $14\we_n[55:40] [6]
+   212/613: $14\we_n[55:40] [5]
+   213/613: $14\we_n[55:40] [4]
+   214/613: $14\we_n[55:40] [3]
+   215/613: $14\we_n[55:40] [2]
+   216/613: $14\we_n[55:40] [1]
+   217/613: $14\we_n[55:40] [0]
+   218/613: $98\sel_b_n[1:0]
+   219/613: $13\we_n[39:24] [15]
+   220/613: $81\sel_b_n[1:0]
+   221/613: $80\sel_b_n[1:0]
+   222/613: $79\sel_b_n[1:0]
+   223/613: $78\sel_b_n[1:0]
+   224/613: $77\sel_b_n[1:0]
+   225/613: $76\sel_b_n[1:0]
+   226/613: $111\sel_a_n[1:0]
+   227/613: $110\sel_a_n[1:0]
+   228/613: $109\sel_a_n[1:0]
+   229/613: $108\sel_a_n[1:0]
+   230/613: $107\sel_a_n[1:0]
+   231/613: $106\sel_a_n[1:0]
+   232/613: $105\sel_a_n[1:0]
+   233/613: $104\sel_a_n[1:0]
+   234/613: $103\sel_a_n[1:0]
+   235/613: $102\sel_a_n[1:0]
+   236/613: $9\fin_n[0:0]
+   237/613: $11\b[31:0]
+   238/613: $75\sel_b_n[1:0]
+   239/613: $13\we_n[39:24] [14]
+   240/613: $13\we_n[39:24] [13]
+   241/613: $13\we_n[39:24] [12]
+   242/613: $13\we_n[39:24] [11]
+   243/613: $13\we_n[39:24] [10]
+   244/613: $13\we_n[39:24] [9]
+   245/613: $101\sel_a_n[1:0]
+   246/613: $13\we_n[39:24] [8]
+   247/613: $13\we_n[39:24] [7]
+   248/613: $13\we_n[39:24] [6]
+   249/613: $13\we_n[39:24] [5]
+   250/613: $13\we_n[39:24] [4]
+   251/613: $13\we_n[39:24] [3]
+   252/613: $13\we_n[39:24] [2]
+   253/613: $13\we_n[39:24] [1]
+   254/613: $13\we_n[39:24] [0]
+   255/613: $10\fin_n[0:0]
+   256/613: $12\we_n[23:8] [15]
+   257/613: $99\sel_a_n[1:0]
+   258/613: $98\sel_a_n[1:0]
+   259/613: $97\sel_a_n[1:0]
+   260/613: $96\sel_a_n[1:0]
+   261/613: $95\sel_a_n[1:0]
+   262/613: $94\sel_a_n[1:0]
+   263/613: $93\sel_a_n[1:0]
+   264/613: $92\sel_a_n[1:0]
+   265/613: $91\sel_a_n[1:0]
+   266/613: $90\sel_a_n[1:0]
+   267/613: $89\sel_a_n[1:0]
+   268/613: $88\sel_a_n[1:0]
+   269/613: $87\sel_a_n[1:0]
+   270/613: $86\sel_a_n[1:0]
+   271/613: $85\sel_a_n[1:0]
+   272/613: $10\b[31:0]
+   273/613: $84\sel_a_n[1:0]
+   274/613: $12\we_n[23:8] [14]
+   275/613: $12\we_n[23:8] [13]
+   276/613: $12\we_n[23:8] [12]
+   277/613: $12\we_n[23:8] [11]
+   278/613: $12\we_n[23:8] [10]
+   279/613: $12\we_n[23:8] [9]
+   280/613: $12\we_n[23:8] [8]
+   281/613: $12\we_n[23:8] [7]
+   282/613: $12\we_n[23:8] [6]
+   283/613: $12\we_n[23:8] [5]
+   284/613: $12\we_n[23:8] [4]
+   285/613: $12\we_n[23:8] [3]
+   286/613: $12\we_n[23:8] [2]
+   287/613: $12\we_n[23:8] [1]
+   288/613: $12\we_n[23:8] [0]
+   289/613: $100\sel_a_n[1:0]
+   290/613: $11\we_n[67:60] [7]
+   291/613: $5\finbuf_n[0:0]
+   292/613: $8\fin_n[0:0]
+   293/613: $83\sel_a_n[1:0]
+   294/613: $82\sel_a_n[1:0]
+   295/613: $81\sel_a_n[1:0]
+   296/613: $80\sel_a_n[1:0]
+   297/613: $79\sel_a_n[1:0]
+   298/613: $78\sel_a_n[1:0]
+   299/613: $77\sel_a_n[1:0]
+   300/613: $76\sel_a_n[1:0]
+   301/613: $74\sel_b_n[1:0]
+   302/613: $73\sel_b_n[1:0]
+   303/613: $72\sel_b_n[1:0]
+   304/613: $71\sel_b_n[1:0]
+   305/613: $70\sel_b_n[1:0]
+   306/613: $69\sel_b_n[1:0]
+   307/613: $68\sel_b_n[1:0]
+   308/613: $67\sel_b_n[1:0]
+   309/613: $4\finbuf_n[0:0]
+   310/613: $7\fin_n[0:0]
+   311/613: $9\b[31:0]
+   312/613: $75\sel_a_n[1:0]
+   313/613: $10\we_n[7:0] [6]
+   314/613: $10\we_n[7:0] [5]
+   315/613: $10\we_n[7:0] [4]
+   316/613: $10\we_n[7:0] [3]
+   317/613: $10\we_n[7:0] [2]
+   318/613: $10\we_n[7:0] [1]
+   319/613: $10\we_n[7:0] [0]
+   320/613: $6\finbuf_n[0:0]
+   321/613: $66\sel_b_n[1:0]
+   322/613: $11\we_n[67:60] [6]
+   323/613: $11\we_n[67:60] [5]
+   324/613: $11\we_n[67:60] [4]
+   325/613: $11\we_n[67:60] [3]
+   326/613: $11\we_n[67:60] [2]
+   327/613: $11\we_n[67:60] [1]
+   328/613: $11\we_n[67:60] [0]
+   329/613: $10\we_n[7:0] [7]
+   330/613: $9\we_n[59:44] [15]
+   331/613: $64\sel_b_n[1:0]
+   332/613: $63\sel_b_n[1:0]
+   333/613: $62\sel_b_n[1:0]
+   334/613: $61\sel_b_n[1:0]
+   335/613: $60\sel_b_n[1:0]
+   336/613: $59\sel_b_n[1:0]
+   337/613: $58\sel_b_n[1:0]
+   338/613: $57\sel_b_n[1:0]
+   339/613: $56\sel_b_n[1:0]
+   340/613: $55\sel_b_n[1:0]
+   341/613: $54\sel_b_n[1:0]
+   342/613: $53\sel_b_n[1:0]
+   343/613: $52\sel_b_n[1:0]
+   344/613: $51\sel_b_n[1:0]
+   345/613: $50\sel_b_n[1:0]
+   346/613: $8\b[31:0]
+   347/613: $49\sel_b_n[1:0]
+   348/613: $9\we_n[59:44] [14]
+   349/613: $9\we_n[59:44] [13]
+   350/613: $9\we_n[59:44] [12]
+   351/613: $9\we_n[59:44] [11]
+   352/613: $9\we_n[59:44] [10]
+   353/613: $9\we_n[59:44] [9]
+   354/613: $9\we_n[59:44] [8]
+   355/613: $9\we_n[59:44] [7]
+   356/613: $9\we_n[59:44] [6]
+   357/613: $9\we_n[59:44] [5]
+   358/613: $9\we_n[59:44] [4]
+   359/613: $9\we_n[59:44] [3]
+   360/613: $9\we_n[59:44] [2]
+   361/613: $9\we_n[59:44] [1]
+   362/613: $9\we_n[59:44] [0]
+   363/613: $65\sel_b_n[1:0]
+   364/613: $8\we_n[43:28] [15]
+   365/613: $48\sel_b_n[1:0]
+   366/613: $47\sel_b_n[1:0]
+   367/613: $46\sel_b_n[1:0]
+   368/613: $45\sel_b_n[1:0]
+   369/613: $44\sel_b_n[1:0]
+   370/613: $43\sel_b_n[1:0]
+   371/613: $42\sel_b_n[1:0]
+   372/613: $41\sel_b_n[1:0]
+   373/613: $40\sel_b_n[1:0]
+   374/613: $39\sel_b_n[1:0]
+   375/613: $74\sel_a_n[1:0]
+   376/613: $73\sel_a_n[1:0]
+   377/613: $72\sel_a_n[1:0]
+   378/613: $71\sel_a_n[1:0]
+   379/613: $70\sel_a_n[1:0]
+   380/613: $69\sel_a_n[1:0]
+   381/613: $5\fin_n[0:0]
+   382/613: $7\b[31:0]
+   383/613: $38\sel_b_n[1:0]
+   384/613: $8\we_n[43:28] [14]
+   385/613: $8\we_n[43:28] [13]
+   386/613: $8\we_n[43:28] [12]
+   387/613: $8\we_n[43:28] [11]
+   388/613: $8\we_n[43:28] [10]
+   389/613: $8\we_n[43:28] [9]
+   390/613: $8\we_n[43:28] [8]
+   391/613: $8\we_n[43:28] [7]
+   392/613: $8\we_n[43:28] [6]
+   393/613: $8\we_n[43:28] [5]
+   394/613: $68\sel_a_n[1:0]
+   395/613: $8\we_n[43:28] [4]
+   396/613: $8\we_n[43:28] [3]
+   397/613: $8\we_n[43:28] [2]
+   398/613: $8\we_n[43:28] [1]
+   399/613: $8\we_n[43:28] [0]
+   400/613: $6\fin_n[0:0]
+   401/613: $7\we_n[27:12] [15]
+   402/613: $66\sel_a_n[1:0]
+   403/613: $65\sel_a_n[1:0]
+   404/613: $64\sel_a_n[1:0]
+   405/613: $63\sel_a_n[1:0]
+   406/613: $62\sel_a_n[1:0]
+   407/613: $61\sel_a_n[1:0]
+   408/613: $60\sel_a_n[1:0]
+   409/613: $59\sel_a_n[1:0]
+   410/613: $58\sel_a_n[1:0]
+   411/613: $57\sel_a_n[1:0]
+   412/613: $56\sel_a_n[1:0]
+   413/613: $55\sel_a_n[1:0]
+   414/613: $54\sel_a_n[1:0]
+   415/613: $53\sel_a_n[1:0]
+   416/613: $52\sel_a_n[1:0]
+   417/613: $6\b[31:0]
+   418/613: $51\sel_a_n[1:0]
+   419/613: $7\we_n[27:12] [14]
+   420/613: $7\we_n[27:12] [13]
+   421/613: $7\we_n[27:12] [12]
+   422/613: $7\we_n[27:12] [11]
+   423/613: $7\we_n[27:12] [10]
+   424/613: $7\we_n[27:12] [9]
+   425/613: $7\we_n[27:12] [8]
+   426/613: $7\we_n[27:12] [7]
+   427/613: $7\we_n[27:12] [6]
+   428/613: $7\we_n[27:12] [5]
+   429/613: $7\we_n[27:12] [4]
+   430/613: $7\we_n[27:12] [3]
+   431/613: $7\we_n[27:12] [2]
+   432/613: $7\we_n[27:12] [1]
+   433/613: $7\we_n[27:12] [0]
+   434/613: $67\sel_a_n[1:0]
+   435/613: $6\we_n[67:64] [3]
+   436/613: $2\finbuf_n[0:0]
+   437/613: $4\fin_n[0:0]
+   438/613: $50\sel_a_n[1:0]
+   439/613: $49\sel_a_n[1:0]
+   440/613: $48\sel_a_n[1:0]
+   441/613: $47\sel_a_n[1:0]
+   442/613: $46\sel_a_n[1:0]
+   443/613: $45\sel_a_n[1:0]
+   444/613: $44\sel_a_n[1:0]
+   445/613: $43\sel_a_n[1:0]
+   446/613: $42\sel_a_n[1:0]
+   447/613: $41\sel_a_n[1:0]
+   448/613: $40\sel_a_n[1:0]
+   449/613: $39\sel_a_n[1:0]
+   450/613: $37\sel_b_n[1:0]
+   451/613: $36\sel_b_n[1:0]
+   452/613: $35\sel_b_n[1:0]
+   453/613: $34\sel_b_n[1:0]
+   454/613: $1\finbuf_n[0:0]
+   455/613: $3\fin_n[0:0]
+   456/613: $5\b[31:0]
+   457/613: $38\sel_a_n[1:0]
+   458/613: $5\we_n[11:0] [10]
+   459/613: $5\we_n[11:0] [9]
+   460/613: $5\we_n[11:0] [8]
+   461/613: $5\we_n[11:0] [7]
+   462/613: $5\we_n[11:0] [6]
+   463/613: $5\we_n[11:0] [5]
+   464/613: $5\we_n[11:0] [4]
+   465/613: $5\we_n[11:0] [3]
+   466/613: $5\we_n[11:0] [2]
+   467/613: $5\we_n[11:0] [1]
+   468/613: $5\we_n[11:0] [0]
+   469/613: $3\finbuf_n[0:0]
+   470/613: $33\sel_b_n[1:0]
+   471/613: $6\we_n[67:64] [2]
+   472/613: $6\we_n[67:64] [1]
+   473/613: $6\we_n[67:64] [0]
+   474/613: $5\we_n[11:0] [11]
+   475/613: $4\we_n[63:48] [15]
+   476/613: $31\sel_b_n[1:0]
+   477/613: $30\sel_b_n[1:0]
+   478/613: $29\sel_b_n[1:0]
+   479/613: $28\sel_b_n[1:0]
+   480/613: $27\sel_b_n[1:0]
+   481/613: $26\sel_b_n[1:0]
+   482/613: $25\sel_b_n[1:0]
+   483/613: $24\sel_b_n[1:0]
+   484/613: $23\sel_b_n[1:0]
+   485/613: $22\sel_b_n[1:0]
+   486/613: $21\sel_b_n[1:0]
+   487/613: $20\sel_b_n[1:0]
+   488/613: $19\sel_b_n[1:0]
+   489/613: $18\sel_b_n[1:0]
+   490/613: $17\sel_b_n[1:0]
+   491/613: $4\b[31:0]
+   492/613: $16\sel_b_n[1:0]
+   493/613: $4\we_n[63:48] [14]
+   494/613: $4\we_n[63:48] [13]
+   495/613: $4\we_n[63:48] [12]
+   496/613: $4\we_n[63:48] [11]
+   497/613: $4\we_n[63:48] [10]
+   498/613: $4\we_n[63:48] [9]
+   499/613: $4\we_n[63:48] [8]
+   500/613: $4\we_n[63:48] [7]
+   501/613: $4\we_n[63:48] [6]
+   502/613: $4\we_n[63:48] [5]
+   503/613: $4\we_n[63:48] [4]
+   504/613: $4\we_n[63:48] [3]
+   505/613: $4\we_n[63:48] [2]
+   506/613: $4\we_n[63:48] [1]
+   507/613: $4\we_n[63:48] [0]
+   508/613: $32\sel_b_n[1:0]
+   509/613: $3\we_n[47:32] [15]
+   510/613: $15\sel_b_n[1:0]
+   511/613: $14\sel_b_n[1:0]
+   512/613: $13\sel_b_n[1:0]
+   513/613: $12\sel_b_n[1:0]
+   514/613: $11\sel_b_n[1:0]
+   515/613: $10\sel_b_n[1:0]
+   516/613: $9\sel_b_n[1:0]
+   517/613: $8\sel_b_n[1:0]
+   518/613: $7\sel_b_n[1:0]
+   519/613: $6\sel_b_n[1:0]
+   520/613: $5\sel_b_n[1:0]
+   521/613: $4\sel_b_n[1:0]
+   522/613: $3\sel_b_n[1:0]
+   523/613: $2\sel_b_n[1:0]
+   524/613: $37\sel_a_n[1:0]
+   525/613: $36\sel_a_n[1:0]
+   526/613: $1\fin_n[0:0]
+   527/613: $3\b[31:0]
+   528/613: $1\sel_b_n[1:0]
+   529/613: $3\we_n[47:32] [14]
+   530/613: $3\we_n[47:32] [13]
+   531/613: $3\we_n[47:32] [12]
+   532/613: $3\we_n[47:32] [11]
+   533/613: $3\we_n[47:32] [10]
+   534/613: $3\we_n[47:32] [9]
+   535/613: $3\we_n[47:32] [8]
+   536/613: $3\we_n[47:32] [7]
+   537/613: $3\we_n[47:32] [6]
+   538/613: $3\we_n[47:32] [5]
+   539/613: $3\we_n[47:32] [4]
+   540/613: $3\we_n[47:32] [3]
+   541/613: $3\we_n[47:32] [2]
+   542/613: $3\we_n[47:32] [1]
+   543/613: $35\sel_a_n[1:0]
+   544/613: $3\we_n[47:32] [0]
+   545/613: $2\fin_n[0:0]
+   546/613: $2\we_n[31:16] [15]
+   547/613: $33\sel_a_n[1:0]
+   548/613: $32\sel_a_n[1:0]
+   549/613: $31\sel_a_n[1:0]
+   550/613: $30\sel_a_n[1:0]
+   551/613: $29\sel_a_n[1:0]
+   552/613: $28\sel_a_n[1:0]
+   553/613: $27\sel_a_n[1:0]
+   554/613: $26\sel_a_n[1:0]
+   555/613: $25\sel_a_n[1:0]
+   556/613: $24\sel_a_n[1:0]
+   557/613: $23\sel_a_n[1:0]
+   558/613: $22\sel_a_n[1:0]
+   559/613: $21\sel_a_n[1:0]
+   560/613: $20\sel_a_n[1:0]
+   561/613: $19\sel_a_n[1:0]
+   562/613: $2\b[31:0]
+   563/613: $18\sel_a_n[1:0]
+   564/613: $2\we_n[31:16] [14]
+   565/613: $2\we_n[31:16] [13]
+   566/613: $2\we_n[31:16] [12]
+   567/613: $2\we_n[31:16] [11]
+   568/613: $2\we_n[31:16] [10]
+   569/613: $2\we_n[31:16] [9]
+   570/613: $2\we_n[31:16] [8]
+   571/613: $2\we_n[31:16] [7]
+   572/613: $2\we_n[31:16] [6]
+   573/613: $2\we_n[31:16] [5]
+   574/613: $2\we_n[31:16] [4]
+   575/613: $2\we_n[31:16] [3]
+   576/613: $2\we_n[31:16] [2]
+   577/613: $2\we_n[31:16] [1]
+   578/613: $2\we_n[31:16] [0]
+   579/613: $34\sel_a_n[1:0]
+   580/613: $1\we_n[15:0] [15]
+   581/613: $16\sel_a_n[1:0]
+   582/613: $15\sel_a_n[1:0]
+   583/613: $14\sel_a_n[1:0]
+   584/613: $13\sel_a_n[1:0]
+   585/613: $12\sel_a_n[1:0]
+   586/613: $11\sel_a_n[1:0]
+   587/613: $10\sel_a_n[1:0]
+   588/613: $9\sel_a_n[1:0]
+   589/613: $8\sel_a_n[1:0]
+   590/613: $7\sel_a_n[1:0]
+   591/613: $6\sel_a_n[1:0]
+   592/613: $5\sel_a_n[1:0]
+   593/613: $4\sel_a_n[1:0]
+   594/613: $3\sel_a_n[1:0]
+   595/613: $2\sel_a_n[1:0]
+   596/613: $1\b[31:0]
+   597/613: $1\sel_a_n[1:0]
+   598/613: $1\we_n[15:0] [14]
+   599/613: $1\we_n[15:0] [13]
+   600/613: $1\we_n[15:0] [12]
+   601/613: $1\we_n[15:0] [11]
+   602/613: $1\we_n[15:0] [10]
+   603/613: $1\we_n[15:0] [9]
+   604/613: $1\we_n[15:0] [8]
+   605/613: $1\we_n[15:0] [7]
+   606/613: $1\we_n[15:0] [6]
+   607/613: $1\we_n[15:0] [5]
+   608/613: $1\we_n[15:0] [4]
+   609/613: $1\we_n[15:0] [3]
+   610/613: $1\we_n[15:0] [2]
+   611/613: $1\we_n[15:0] [1]
+   612/613: $1\we_n[15:0] [0]
+   613/613: $17\sel_a_n[1:0]
+Creating decoders for process `\projections.$proc$rtl/projections.v:183$44'.
+     1/24: $0\flags[1:0] [1]
+     2/24: $0\flags[1:0] [0]
+     3/24: $0\term_valid[0:0]
+     4/24: $0\prod_valid[0:0]
+     5/24: $0\sum_valid[0:0]
+     6/24: $0\dot_stage[2:0]
+     7/24: $0\row_number[31:0]
+     8/24: $0\row_value[63:0]
+     9/24: $0\acc[63:0]
+    10/24: $0\term[63:0]
+    11/24: $0\term_flag[0:0]
+    12/24: $0\term_last[0:0]
+    13/24: $0\prod_expo[5:0]
+    14/24: $0\prod[43:0]
+    15/24: $0\prod_special[0:0]
+    16/24: $0\prod_last[0:0]
+    17/24: $0\sum_expo[5:0]
+    18/24: $0\sum_man[21:0]
+    19/24: $0\sum[20:0]
+    20/24: $0\sum_special[0:0]
+    21/24: $0\sum_negative[0:0]
+    22/24: $0\sum_last[0:0]
+    23/24: $0\rows_done[31:0]
+    24/24: $0\row_valid[0:0]
+Creating decoders for process `\projections.$proc$rtl/projections.v:139$28'.
+Creating decoders for process `\projections.$proc$rtl/projections.v:73$16'.
+     1/8: $0\aw_enable[0:0]
+     2/8: $0\blk_is_act[0:0]
+     3/8: $0\blk_valid[0:0]
+     4/8: $0\done[0:0]
+     5/8: $0\base[31:0]
+     6/8: $0\rows_left[31:0]
+     7/8: $0\state[1:0]
+     8/8: $0\busy[0:0]
+Creating decoders for process `\projections.$proc$rtl/projections.v:45$11'.
+
+7.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[33].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$758'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[32].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$756'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[31].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$754'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[30].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$752'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[29].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$750'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[28].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$748'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[27].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$746'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[26].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$744'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[25].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$742'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[24].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$740'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[23].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$738'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[22].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$736'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[21].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$734'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[20].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$732'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[19].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$730'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[18].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$728'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[17].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$726'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[16].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$724'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[15].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$722'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[14].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$720'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[13].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$718'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[12].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$716'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[11].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$714'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[10].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$712'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[9].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$710'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[8].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$708'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[7].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$706'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[6].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$704'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[5].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$702'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[4].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$700'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[3].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$698'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[2].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$696'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[1].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$694'.
+No latch inferred for signal `\ffn_gearbox34.\bank[1].byte_q[0].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$692'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[33].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$690'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[32].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$688'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[31].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$686'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[30].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$684'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[29].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$682'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[28].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$680'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[27].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$678'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[26].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$676'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[25].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$674'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[24].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$672'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[23].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$670'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[22].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$668'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[21].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$666'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[20].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$664'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[19].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$662'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[18].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$660'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[17].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$658'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[16].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$656'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[15].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$654'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[14].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$652'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[13].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$650'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[12].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$648'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[11].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$646'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[10].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$644'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[9].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$642'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[8].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$640'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[7].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$638'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[6].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$636'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[5].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$634'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[4].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$632'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[3].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$630'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[2].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$628'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[1].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$626'.
+No latch inferred for signal `\ffn_gearbox34.\bank[0].byte_q[0].d' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$624'.
+No latch inferred for signal `\ffn_gearbox34.\we_n' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:57$332'.
+No latch inferred for signal `\ffn_gearbox34.\sel_a_n' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:57$332'.
+No latch inferred for signal `\ffn_gearbox34.\sel_b_n' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:57$332'.
+No latch inferred for signal `\ffn_gearbox34.\fin_n' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:57$332'.
+No latch inferred for signal `\ffn_gearbox34.\finbuf_n' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:57$332'.
+No latch inferred for signal `\ffn_gearbox34.\p' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:57$332'.
+Latch inferred for signal `\ffn_gearbox34.\b' from process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:57$332': $auto$proc_dlatch.cc:432:proc_dlatch$3903
+No latch inferred for signal `\projections.\beats_in' from process `\projections.$proc$rtl/projections.v:45$11'.
+
+7.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\protocol.\history' using process `\protocol.$proc$tb/protocol.sv:15$928'.
+  created $dff cell `$procdff$4042' with positive edge clock.
+Creating register for signal `\protocol.$past$tb/protocol.sv:19$916$0' using process `\protocol.$proc$tb/protocol.sv:15$928'.
+  created $dff cell `$procdff$4043' with positive edge clock.
+Creating register for signal `\protocol.$past$tb/protocol.sv:21$917$0' using process `\protocol.$proc$tb/protocol.sv:15$928'.
+  created $dff cell `$procdff$4044' with positive edge clock.
+Creating register for signal `\protocol.$past$tb/protocol.sv:24$918$0' using process `\protocol.$proc$tb/protocol.sv:15$928'.
+  created $dff cell `$procdff$4045' with positive edge clock.
+Creating register for signal `\protocol.$past$tb/protocol.sv:24$919$0' using process `\protocol.$proc$tb/protocol.sv:15$928'.
+  created $dff cell `$procdff$4046' with positive edge clock.
+Creating register for signal `\protocol.$past$tb/protocol.sv:25$920$0' using process `\protocol.$proc$tb/protocol.sv:15$928'.
+  created $dff cell `$procdff$4047' with positive edge clock.
+Creating register for signal `\protocol.$past$tb/protocol.sv:25$921$0' using process `\protocol.$proc$tb/protocol.sv:15$928'.
+  created $dff cell `$procdff$4048' with positive edge clock.
+Creating register for signal `\protocol.$past$tb/protocol.sv:27$922$0' using process `\protocol.$proc$tb/protocol.sv:15$928'.
+  created $dff cell `$procdff$4049' with positive edge clock.
+Creating register for signal `\protocol.$past$tb/protocol.sv:29$923$0' using process `\protocol.$proc$tb/protocol.sv:15$928'.
+  created $dff cell `$procdff$4050' with positive edge clock.
+Creating register for signal `\kv_q8_block.\i' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4051' with positive edge clock.
+Creating register for signal `\kv_q8_block.\valid' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4052' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[0]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4053' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[1]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4054' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[2]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4055' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[3]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4056' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[4]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4057' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[5]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4058' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[6]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4059' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[7]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4060' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[8]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4061' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[9]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4062' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[10]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4063' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[11]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4064' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[12]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4065' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[13]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4066' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[14]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4067' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[15]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4068' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[16]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4069' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[17]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4070' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[18]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4071' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[19]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4072' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[20]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4073' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[21]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4074' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[22]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4075' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[23]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4076' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[24]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4077' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[25]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4078' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[26]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4079' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[27]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4080' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[28]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4081' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[29]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4082' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[30]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4083' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[31]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4084' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[0]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4085' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[1]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4086' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[2]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4087' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[3]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4088' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[4]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4089' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[5]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4090' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[6]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4091' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[7]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4092' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[8]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4093' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[9]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4094' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[10]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4095' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[11]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4096' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[12]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4097' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[13]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4098' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[14]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4099' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[15]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4100' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[0]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4101' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[1]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4102' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[2]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4103' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[3]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+  created $dff cell `$procdff$4104' with positive edge clock.
+Creating register for signal `\ffn_act_store.$memwr$\mem$rtl/ffn_act_store.v:16$760_ADDR' using process `\ffn_act_store.$proc$rtl/ffn_act_store.v:14$761'.
+  created $dff cell `$procdff$4105' with positive edge clock.
+Creating register for signal `\ffn_act_store.$memwr$\mem$rtl/ffn_act_store.v:16$760_DATA' using process `\ffn_act_store.$proc$rtl/ffn_act_store.v:14$761'.
+  created $dff cell `$procdff$4106' with positive edge clock.
+Creating register for signal `\ffn_act_store.$memwr$\mem$rtl/ffn_act_store.v:16$760_EN' using process `\ffn_act_store.$proc$rtl/ffn_act_store.v:14$761'.
+  created $dff cell `$procdff$4107' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [271:264]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$759'.
+  created $dff cell `$procdff$4108' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [263:256]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$757'.
+  created $dff cell `$procdff$4109' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [255:248]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$755'.
+  created $dff cell `$procdff$4110' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [247:240]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$753'.
+  created $dff cell `$procdff$4111' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [239:232]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$751'.
+  created $dff cell `$procdff$4112' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [231:224]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$749'.
+  created $dff cell `$procdff$4113' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [223:216]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$747'.
+  created $dff cell `$procdff$4114' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [215:208]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$745'.
+  created $dff cell `$procdff$4115' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [207:200]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$743'.
+  created $dff cell `$procdff$4116' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [199:192]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$741'.
+  created $dff cell `$procdff$4117' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [191:184]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$739'.
+  created $dff cell `$procdff$4118' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [183:176]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$737'.
+  created $dff cell `$procdff$4119' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [175:168]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$735'.
+  created $dff cell `$procdff$4120' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [167:160]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$733'.
+  created $dff cell `$procdff$4121' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [159:152]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$731'.
+  created $dff cell `$procdff$4122' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [151:144]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$729'.
+  created $dff cell `$procdff$4123' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [143:136]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$727'.
+  created $dff cell `$procdff$4124' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [135:128]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$725'.
+  created $dff cell `$procdff$4125' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [127:120]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$723'.
+  created $dff cell `$procdff$4126' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [119:112]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$721'.
+  created $dff cell `$procdff$4127' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [111:104]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$719'.
+  created $dff cell `$procdff$4128' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [103:96]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$717'.
+  created $dff cell `$procdff$4129' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [95:88]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$715'.
+  created $dff cell `$procdff$4130' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [87:80]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$713'.
+  created $dff cell `$procdff$4131' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [79:72]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$711'.
+  created $dff cell `$procdff$4132' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [71:64]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$709'.
+  created $dff cell `$procdff$4133' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [63:56]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$707'.
+  created $dff cell `$procdff$4134' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [55:48]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$705'.
+  created $dff cell `$procdff$4135' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [47:40]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$703'.
+  created $dff cell `$procdff$4136' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [39:32]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$701'.
+  created $dff cell `$procdff$4137' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [31:24]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$699'.
+  created $dff cell `$procdff$4138' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [23:16]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$697'.
+  created $dff cell `$procdff$4139' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [15:8]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$695'.
+  created $dff cell `$procdff$4140' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_b [7:0]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$693'.
+  created $dff cell `$procdff$4141' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [271:264]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$691'.
+  created $dff cell `$procdff$4142' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [263:256]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$689'.
+  created $dff cell `$procdff$4143' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [255:248]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$687'.
+  created $dff cell `$procdff$4144' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [247:240]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$685'.
+  created $dff cell `$procdff$4145' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [239:232]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$683'.
+  created $dff cell `$procdff$4146' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [231:224]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$681'.
+  created $dff cell `$procdff$4147' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [223:216]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$679'.
+  created $dff cell `$procdff$4148' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [215:208]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$677'.
+  created $dff cell `$procdff$4149' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [207:200]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$675'.
+  created $dff cell `$procdff$4150' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [199:192]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$673'.
+  created $dff cell `$procdff$4151' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [191:184]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$671'.
+  created $dff cell `$procdff$4152' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [183:176]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$669'.
+  created $dff cell `$procdff$4153' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [175:168]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$667'.
+  created $dff cell `$procdff$4154' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [167:160]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$665'.
+  created $dff cell `$procdff$4155' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [159:152]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$663'.
+  created $dff cell `$procdff$4156' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [151:144]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$661'.
+  created $dff cell `$procdff$4157' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [143:136]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$659'.
+  created $dff cell `$procdff$4158' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [135:128]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$657'.
+  created $dff cell `$procdff$4159' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [127:120]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$655'.
+  created $dff cell `$procdff$4160' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [119:112]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$653'.
+  created $dff cell `$procdff$4161' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [111:104]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$651'.
+  created $dff cell `$procdff$4162' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [103:96]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$649'.
+  created $dff cell `$procdff$4163' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [95:88]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$647'.
+  created $dff cell `$procdff$4164' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [87:80]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$645'.
+  created $dff cell `$procdff$4165' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [79:72]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$643'.
+  created $dff cell `$procdff$4166' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [71:64]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$641'.
+  created $dff cell `$procdff$4167' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [63:56]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$639'.
+  created $dff cell `$procdff$4168' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [55:48]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$637'.
+  created $dff cell `$procdff$4169' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [47:40]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$635'.
+  created $dff cell `$procdff$4170' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [39:32]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$633'.
+  created $dff cell `$procdff$4171' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [31:24]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$631'.
+  created $dff cell `$procdff$4172' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [23:16]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$629'.
+  created $dff cell `$procdff$4173' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [15:8]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$627'.
+  created $dff cell `$procdff$4174' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\buf_a [7:0]' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$625'.
+  created $dff cell `$procdff$4175' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\beats_in' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4176' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\out_valid' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4177' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\out_index' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4178' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\out_act' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4179' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\out_last' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4180' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\in_open' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4181' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\in_act' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4182' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\pos' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4183' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\ph' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4184' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\in_rows' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4185' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\st_valid' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4186' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\st_data' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4187' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\st_we' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4188' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\st_sel_a' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4189' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\st_sel_b' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4190' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\st_fin' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4191' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\st_finbuf' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4192' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\st_act' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4193' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\out_sel' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4194' with positive edge clock.
+Creating register for signal `\ffn_gearbox34.\index' using process `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+  created $dff cell `$procdff$4195' with positive edge clock.
+Creating register for signal `\projections.\flags' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4196' with positive edge clock.
+Creating register for signal `\projections.\rows_done' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4197' with positive edge clock.
+Creating register for signal `\projections.\dot_stage' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4198' with positive edge clock.
+Creating register for signal `\projections.\sum_valid' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4199' with positive edge clock.
+Creating register for signal `\projections.\prod_valid' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4200' with positive edge clock.
+Creating register for signal `\projections.\term_valid' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4201' with positive edge clock.
+Creating register for signal `\projections.\row_valid' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4202' with positive edge clock.
+Creating register for signal `\projections.\sum_last' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4203' with positive edge clock.
+Creating register for signal `\projections.\sum_negative' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4204' with positive edge clock.
+Creating register for signal `\projections.\sum_special' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4205' with positive edge clock.
+Creating register for signal `\projections.\sum' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4206' with positive edge clock.
+Creating register for signal `\projections.\sum_man' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4207' with positive edge clock.
+Creating register for signal `\projections.\sum_expo' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4208' with positive edge clock.
+Creating register for signal `\projections.\prod_last' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4209' with positive edge clock.
+Creating register for signal `\projections.\prod_special' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4210' with positive edge clock.
+Creating register for signal `\projections.\prod' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4211' with positive edge clock.
+Creating register for signal `\projections.\prod_expo' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4212' with positive edge clock.
+Creating register for signal `\projections.\term_last' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4213' with positive edge clock.
+Creating register for signal `\projections.\term_flag' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4214' with positive edge clock.
+Creating register for signal `\projections.\term' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4215' with positive edge clock.
+Creating register for signal `\projections.\acc' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4216' with positive edge clock.
+Creating register for signal `\projections.\row_value' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4217' with positive edge clock.
+Creating register for signal `\projections.\row_number' using process `\projections.$proc$rtl/projections.v:183$44'.
+  created $dff cell `$procdff$4218' with positive edge clock.
+Creating register for signal `\projections.\negative' using process `\projections.$proc$rtl/projections.v:139$28'.
+  created $dff cell `$procdff$4219' with positive edge clock.
+Creating register for signal `\projections.\special' using process `\projections.$proc$rtl/projections.v:139$28'.
+  created $dff cell `$procdff$4220' with positive edge clock.
+Creating register for signal `\projections.\last' using process `\projections.$proc$rtl/projections.v:139$28'.
+  created $dff cell `$procdff$4221' with positive edge clock.
+Creating register for signal `\projections.\k' using process `\projections.$proc$rtl/projections.v:139$28'.
+  created $dff cell `$procdff$4222' with positive edge clock.
+Creating register for signal `\projections.\man[1]' using process `\projections.$proc$rtl/projections.v:139$28'.
+  created $dff cell `$procdff$4223' with positive edge clock.
+Creating register for signal `\projections.\man[2]' using process `\projections.$proc$rtl/projections.v:139$28'.
+  created $dff cell `$procdff$4224' with positive edge clock.
+Creating register for signal `\projections.\man[3]' using process `\projections.$proc$rtl/projections.v:139$28'.
+  created $dff cell `$procdff$4225' with positive edge clock.
+Creating register for signal `\projections.\expo[1]' using process `\projections.$proc$rtl/projections.v:139$28'.
+  created $dff cell `$procdff$4226' with positive edge clock.
+Creating register for signal `\projections.\expo[2]' using process `\projections.$proc$rtl/projections.v:139$28'.
+  created $dff cell `$procdff$4227' with positive edge clock.
+Creating register for signal `\projections.\expo[3]' using process `\projections.$proc$rtl/projections.v:139$28'.
+  created $dff cell `$procdff$4228' with positive edge clock.
+Creating register for signal `\projections.\busy' using process `\projections.$proc$rtl/projections.v:73$16'.
+  created $dff cell `$procdff$4229' with positive edge clock.
+Creating register for signal `\projections.\done' using process `\projections.$proc$rtl/projections.v:73$16'.
+  created $dff cell `$procdff$4230' with positive edge clock.
+Creating register for signal `\projections.\state' using process `\projections.$proc$rtl/projections.v:73$16'.
+  created $dff cell `$procdff$4231' with positive edge clock.
+Creating register for signal `\projections.\rows_left' using process `\projections.$proc$rtl/projections.v:73$16'.
+  created $dff cell `$procdff$4232' with positive edge clock.
+Creating register for signal `\projections.\base' using process `\projections.$proc$rtl/projections.v:73$16'.
+  created $dff cell `$procdff$4233' with positive edge clock.
+Creating register for signal `\projections.\blk_valid' using process `\projections.$proc$rtl/projections.v:73$16'.
+  created $dff cell `$procdff$4234' with positive edge clock.
+Creating register for signal `\projections.\aw_enable' using process `\projections.$proc$rtl/projections.v:73$16'.
+  created $dff cell `$procdff$4235' with positive edge clock.
+Creating register for signal `\projections.\aw_index' using process `\projections.$proc$rtl/projections.v:73$16'.
+  created $dff cell `$procdff$4236' with positive edge clock.
+Creating register for signal `\projections.\aw_data' using process `\projections.$proc$rtl/projections.v:73$16'.
+  created $dff cell `$procdff$4237' with positive edge clock.
+Creating register for signal `\projections.\blk_last' using process `\projections.$proc$rtl/projections.v:73$16'.
+  created $dff cell `$procdff$4238' with positive edge clock.
+Creating register for signal `\projections.\blk_is_act' using process `\projections.$proc$rtl/projections.v:73$16'.
+  created $dff cell `$procdff$4239' with positive edge clock.
+Creating register for signal `\projections.\blk_index' using process `\projections.$proc$rtl/projections.v:73$16'.
+  created $dff cell `$procdff$4240' with positive edge clock.
+Creating register for signal `\projections.\blk_weights' using process `\projections.$proc$rtl/projections.v:73$16'.
+  created $dff cell `$procdff$4241' with positive edge clock.
+Creating register for signal `\projections.\blk_act' using process `\projections.$proc$rtl/projections.v:73$16'.
+  created $dff cell `$procdff$4242' with positive edge clock.
+Creating register for signal `\projections.\blk_wscale' using process `\projections.$proc$rtl/projections.v:73$16'.
+  created $dff cell `$procdff$4243' with positive edge clock.
+Creating register for signal `\projections.\blk_xscale' using process `\projections.$proc$rtl/projections.v:73$16'.
+  created $dff cell `$procdff$4244' with positive edge clock.
+
+7.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `protocol.$proc$tb/protocol.sv:6$973'.
+Found and cleaned up 6 empty switches in `\protocol.$proc$tb/protocol.sv:15$928'.
+Removing empty process `protocol.$proc$tb/protocol.sv:15$928'.
+Found and cleaned up 1 empty switch in `\protocol.$proc$tb/protocol.sv:11$924'.
+Removing empty process `protocol.$proc$tb/protocol.sv:11$924'.
+Found and cleaned up 3 empty switches in `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+Removing empty process `kv_q8_block.$proc$rtl/kv_q8_block.v:30$790'.
+Found and cleaned up 1 empty switch in `\ffn_act_store.$proc$rtl/ffn_act_store.v:14$761'.
+Removing empty process `ffn_act_store.$proc$rtl/ffn_act_store.v:14$761'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$759'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$759'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$758'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$758'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$757'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$757'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$756'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$756'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$755'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$755'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$754'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$754'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$753'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$753'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$752'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$752'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$751'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$751'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$750'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$750'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$749'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$749'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$748'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$748'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$747'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$747'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$746'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$746'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$745'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$745'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$744'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$744'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$743'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$743'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$742'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$742'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$741'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$741'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$740'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$740'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$739'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$739'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$738'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$738'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$737'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$737'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$736'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$736'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$735'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$735'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$734'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$734'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$733'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$733'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$732'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$732'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$731'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$731'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$730'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$730'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$729'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$729'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$728'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$728'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$727'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$727'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$726'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$726'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$725'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$725'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$724'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$724'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$723'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$723'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$722'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$722'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$721'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$721'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$720'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$720'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$719'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$719'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$718'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$718'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$717'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$717'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$716'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$716'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$715'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$715'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$714'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$714'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$713'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$713'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$712'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$712'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$711'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$711'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$710'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$710'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$709'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$709'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$708'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$708'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$707'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$707'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$706'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$706'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$705'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$705'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$704'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$704'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$703'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$703'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$702'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$702'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$701'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$701'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$700'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$700'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$699'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$699'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$698'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$698'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$697'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$697'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$696'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$696'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$695'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$695'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$694'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$694'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$693'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:185$693'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$692'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$692'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$691'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$691'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$690'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$690'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$689'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$689'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$688'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$688'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$687'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$687'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$686'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$686'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$685'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$685'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$684'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$684'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$683'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$683'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$682'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$682'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$681'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$681'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$680'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$680'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$679'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$679'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$678'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$678'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$677'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$677'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$676'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$676'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$675'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$675'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$674'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$674'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$673'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$673'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$672'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$672'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$671'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$671'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$670'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$670'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$669'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$669'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$668'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$668'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$667'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$667'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$666'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$666'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$665'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$665'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$664'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$664'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$663'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$663'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$662'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$662'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$661'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$661'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$660'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$660'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$659'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$659'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$658'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$658'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$657'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$657'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$656'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$656'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$655'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$655'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$654'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$654'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$653'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$653'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$652'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$652'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$651'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$651'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$650'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$650'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$649'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$649'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$648'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$648'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$647'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$647'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$646'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$646'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$645'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$645'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$644'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$644'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$643'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$643'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$642'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$642'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$641'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$641'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$640'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$640'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$639'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$639'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$638'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$638'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$637'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$637'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$636'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$636'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$635'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$635'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$634'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$634'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$633'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$633'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$632'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$632'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$631'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$631'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$630'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$630'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$629'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$629'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$628'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$628'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$627'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$627'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$626'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$626'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$625'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:183$625'.
+Found and cleaned up 1 empty switch in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$624'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:174$624'.
+Found and cleaned up 11 empty switches in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:96$606'.
+Found and cleaned up 17 empty switches in `\ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:57$332'.
+Removing empty process `ffn_gearbox34.$proc$rtl/ffn_gearbox34.v:57$332'.
+Found and cleaned up 7 empty switches in `\projections.$proc$rtl/projections.v:183$44'.
+Removing empty process `projections.$proc$rtl/projections.v:183$44'.
+Removing empty process `projections.$proc$rtl/projections.v:139$28'.
+Found and cleaned up 10 empty switches in `\projections.$proc$rtl/projections.v:73$16'.
+Removing empty process `projections.$proc$rtl/projections.v:73$16'.
+Removing empty process `projections.$proc$rtl/projections.v:45$11'.
+Cleaned up 192 empty switches.
+
+7.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+<suppressed ~6 debug messages>
+Optimizing module kv_q8_block.
+<suppressed ~1 debug messages>
+Optimizing module ffn_act_store.
+Optimizing module ffn_gearbox34.
+<suppressed ~404 debug messages>
+Optimizing module projections.
+<suppressed ~42 debug messages>
+
+7.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module kv_q8_block.
+Deleting now unused module ffn_act_store.
+Deleting now unused module ffn_gearbox34.
+Deleting now unused module projections.
+<suppressed ~4 debug messages>
+
+7.4. Executing FUTURE pass.
+
+7.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+<suppressed ~87 debug messages>
+
+7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+Removed 1256 unused cells and 3504 unused wires.
+<suppressed ~1547 debug messages>
+
+7.7. Executing CHECK pass (checking for obvious problems).
+Checking module protocol...
+Found and reported 0 problems.
+
+7.8. Executing OPT pass (performing simple optimizations).
+
+7.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+
+7.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\protocol'.
+Computing hashes of 234 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Computing hashes of 220 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Computing hashes of 219 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+<suppressed ~45 debug messages>
+Removed a total of 15 cells.
+
+7.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \protocol..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\dut.\gearbox.$procmux$1835: \dut.gearbox.in_act -> 1'0
+      Replacing known input bits on port A of cell $flatten\dut.\gearbox.$procmux$1833: \dut.gearbox.in_act -> 1'1
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\dut.\gearbox.$procmux$2200.
+    dead port 2/2 on $mux $flatten\dut.\gearbox.$procmux$3181.
+    dead port 2/2 on $mux $flatten\dut.\gearbox.$procmux$2746.
+    dead port 2/2 on $mux $flatten\dut.\gearbox.$procmux$3505.
+    dead port 2/2 on $mux $flatten\dut.\gearbox.$procmux$1879.
+    dead port 2/2 on $mux $flatten\dut.\gearbox.$procmux$2311.
+    dead port 2/2 on $mux $flatten\dut.\gearbox.$procmux$2635.
+    dead port 2/2 on $mux $flatten\dut.\gearbox.$procmux$3070.
+Removed 8 multiplexer ports.
+<suppressed ~150 debug messages>
+
+7.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \protocol.
+Performed a total of 0 changes.
+
+7.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\protocol'.
+Computing hashes of 211 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Computing hashes of 210 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Computing hashes of 209 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Computing hashes of 208 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+7.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+Removed 0 unused cells and 26 unused wires.
+<suppressed ~1 debug messages>
+
+7.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+
+7.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \protocol..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~138 debug messages>
+
+7.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \protocol.
+Performed a total of 0 changes.
+
+7.8.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\protocol'.
+Computing hashes of 208 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Removed a total of 0 cells.
+
+7.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+
+7.8.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+
+7.8.14. Finished fast OPT passes. (There is nothing left to do.)
+
+7.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 7) from port B of cell protocol.$flatten\dut.\gearbox.$eq$rtl/ffn_gearbox34.v:41$329 ($eq).
+Removed top 31 bits (of 32) from port B of cell protocol.$flatten\dut.\gearbox.$add$rtl/ffn_gearbox34.v:119$608 ($add).
+Removed top 6 bits (of 7) from port B of cell protocol.$flatten\dut.\gearbox.$add$rtl/ffn_gearbox34.v:121$609 ($add).
+Removed top 31 bits (of 32) from port B of cell protocol.$flatten\dut.\gearbox.$sub$rtl/ffn_gearbox34.v:134$613 ($sub).
+Removed top 31 bits (of 32) from port B of cell protocol.$flatten\dut.\gearbox.$eq$rtl/ffn_gearbox34.v:135$614 ($eq).
+Removed top 4 bits (of 5) from port B of cell protocol.$flatten\dut.\gearbox.$add$rtl/ffn_gearbox34.v:148$621 ($add).
+Removed top 31 bits (of 32) from port B of cell protocol.$flatten\dut.$add$rtl/projections.v:231$50 ($add).
+Removed top 31 bits (of 32) from port B of cell protocol.$flatten\dut.$eq$rtl/projections.v:111$26 ($eq).
+Removed top 31 bits (of 32) from port B of cell protocol.$flatten\dut.$sub$rtl/projections.v:110$25 ($sub).
+Removed top 1 bits (of 2) from port B of cell protocol.$flatten\dut.$eq$rtl/projections.v:104$22 ($eq).
+
+7.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+
+7.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+7.12. Executing OPT pass (performing simple optimizations).
+
+7.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+
+7.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\protocol'.
+Computing hashes of 208 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Removed a total of 0 cells.
+
+7.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+
+7.12.4. Finished fast OPT passes.
+
+7.13. Executing SORT pass.
+
+7.14. Printing statistics.
+
+=== protocol ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      242 wires
+     2022 wire bits
+       81 public wires
+      930 public wire bits
+        7 ports
+      196 port bits
+      208 cells
+        6   $add
+        8   $check
+       39   $dff
+       10   $eq
+       14   $logic_and
+       11   $logic_not
+        7   $logic_or
+      105   $mux
+        2   $reduce_bool
+        4   $scopeinfo
+        2   $sub
+
+7.15. Executing CHECK pass (checking for obvious problems).
+Checking module protocol...
+Found and reported 0 problems.
+
+8. Executing ASYNC2SYNC pass.
+
+9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+Removed 28 unused cells and 63 unused wires.
+<suppressed ~68 debug messages>
+
+10. Executing OPT pass (performing simple optimizations).
+
+10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+
+10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\protocol'.
+Computing hashes of 220 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Computing hashes of 218 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \protocol..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~138 debug messages>
+
+10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \protocol.
+Performed a total of 0 changes.
+
+10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\protocol'.
+Computing hashes of 218 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Removed a total of 0 cells.
+
+10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$async2sync.cc:110:execute$4282 ($dff) from module protocol (D = $procmux$980_Y, Q = $auto$async2sync.cc:107:execute$4280, rval = 1'0).
+Adding SRST signal on $flatten\dut.\gearbox.$procdff$4195 ($dff) from module protocol (D = $flatten\dut.\gearbox.$procmux$1774_Y, Q = \dut.gearbox.index, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$4339 ($sdff) from module protocol (D = $flatten\dut.\gearbox.$procmux$1774_Y, Q = \dut.gearbox.index).
+Adding EN signal on $flatten\dut.\gearbox.$procdff$4193 ($dff) from module protocol (D = \dut.gearbox.in_act, Q = \dut.gearbox.st_act).
+Adding EN signal on $flatten\dut.\gearbox.$procdff$4191 ($dff) from module protocol (D = \dut.gearbox.fin_n, Q = \dut.gearbox.st_fin).
+Adding SRST signal on $auto$ff.cc:337:slice$4344 ($dffe) from module protocol (D = $flatten\dut.\gearbox.$1\fin_n[0:0], Q = \dut.gearbox.st_fin, rval = 1'1).
+Adding SRST signal on $flatten\dut.\gearbox.$procdff$4186 ($dff) from module protocol (D = \dut.gearbox.accept, Q = \dut.gearbox.st_valid, rval = 1'0).
+Adding SRST signal on $flatten\dut.\gearbox.$procdff$4185 ($dff) from module protocol (D = $flatten\dut.\gearbox.$procmux$1799_Y, Q = \dut.gearbox.in_rows, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$4349 ($sdff) from module protocol (D = $flatten\dut.\gearbox.$procmux$1799_Y, Q = \dut.gearbox.in_rows).
+Adding SRST signal on $flatten\dut.\gearbox.$procdff$4184 ($dff) from module protocol (D = $flatten\dut.\gearbox.$procmux$1809_Y, Q = \dut.gearbox.ph, rval = 17'00000000000000001).
+Adding EN signal on $auto$ff.cc:337:slice$4359 ($sdff) from module protocol (D = $flatten\dut.\gearbox.$procmux$1807_Y, Q = \dut.gearbox.ph).
+Adding SRST signal on $flatten\dut.\gearbox.$procdff$4183 ($dff) from module protocol (D = $flatten\dut.\gearbox.$procmux$1824_Y, Q = \dut.gearbox.pos, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:337:slice$4365 ($sdff) from module protocol (D = $flatten\dut.\gearbox.$procmux$1822_Y, Q = \dut.gearbox.pos).
+Adding SRST signal on $flatten\dut.\gearbox.$procdff$4182 ($dff) from module protocol (D = $flatten\dut.\gearbox.$procmux$1840_Y, Q = \dut.gearbox.in_act, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$4371 ($sdff) from module protocol (D = $flatten\dut.\gearbox.$procmux$1840_Y, Q = \dut.gearbox.in_act).
+Adding SRST signal on $flatten\dut.\gearbox.$procdff$4181 ($dff) from module protocol (D = $flatten\dut.\gearbox.$procmux$1859_Y, Q = \dut.gearbox.in_open, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$4375 ($sdff) from module protocol (D = $flatten\dut.\gearbox.$procmux$1859_Y, Q = \dut.gearbox.in_open).
+Adding SRST signal on $flatten\dut.\gearbox.$procdff$4177 ($dff) from module protocol (D = $flatten\dut.\gearbox.$logic_and$rtl/ffn_gearbox34.v:146$616_Y, Q = \dut.g_valid, rval = 1'0).
+Adding SRST signal on $flatten\dut.\gearbox.$procdff$4176 ($dff) from module protocol (D = $flatten\dut.\gearbox.$procmux$1864_Y, Q = \beats_in, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$4390 ($sdff) from module protocol (D = $flatten\dut.\gearbox.$add$rtl/ffn_gearbox34.v:119$608_Y, Q = \beats_in).
+Adding SRST signal on $flatten\dut.\dot.$procdff$4052 ($dff) from module protocol (D = { \dut.dot.valid [1:0] \dut.blk_valid }, Q = \dut.dot.valid, rval = 3'000).
+Adding SRST signal on $flatten\dut.$procdff$4234 ($dff) from module protocol (D = $flatten\dut.$logic_and$rtl/projections.v:94$19_Y, Q = \dut.blk_valid, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$4232 ($dff) from module protocol (D = $flatten\dut.$procmux$3859_Y, Q = \dut.rows_left, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$4398 ($sdff) from module protocol (D = $flatten\dut.$procmux$3859_Y, Q = \dut.rows_left).
+Adding SRST signal on $flatten\dut.$procdff$4231 ($dff) from module protocol (D = $flatten\dut.$procmux$3883_Y, Q = \dut.state, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$4410 ($sdff) from module protocol (D = $flatten\dut.$procmux$3883_Y, Q = \dut.state).
+Adding SRST signal on $flatten\dut.$procdff$4230 ($dff) from module protocol (D = $flatten\dut.$procmux$3827_Y, Q = \done, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$4229 ($dff) from module protocol (D = $flatten\dut.$procmux$3898_Y, Q = \busy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$4433 ($sdff) from module protocol (D = $flatten\dut.$procmux$3898_Y, Q = \busy).
+Adding EN signal on $flatten\dut.$procdff$4213 ($dff) from module protocol (D = \dut.prod_last, Q = \dut.term_last).
+Adding EN signal on $flatten\dut.$procdff$4209 ($dff) from module protocol (D = \dut.sum_last, Q = \dut.prod_last).
+Adding EN signal on $flatten\dut.$procdff$4203 ($dff) from module protocol (D = \dut.last [2], Q = \dut.sum_last).
+Adding SRST signal on $flatten\dut.$procdff$4202 ($dff) from module protocol (D = $flatten\dut.$procmux$3811_Y, Q = \dut.m_valid, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$4201 ($dff) from module protocol (D = \dut.prod_valid, Q = \dut.term_valid, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$4200 ($dff) from module protocol (D = \dut.sum_valid, Q = \dut.prod_valid, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$4199 ($dff) from module protocol (D = \dut.dot.valid [2], Q = \dut.sum_valid, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$4198 ($dff) from module protocol (D = { \dut.dot_stage [1:0] \dut.blk_valid }, Q = \dut.dot_stage, rval = 3'000).
+Adding SRST signal on $flatten\dut.$procdff$4197 ($dff) from module protocol (D = $flatten\dut.$procmux$3803_Y, Q = \dut.rows_done, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$4455 ($sdff) from module protocol (D = $flatten\dut.$add$rtl/projections.v:231$50_Y, Q = \dut.rows_done).
+Adding SRST signal on $auto$async2sync.cc:110:execute$4258 ($dff) from module protocol (D = $procmux$1009_Y, Q = $auto$async2sync.cc:107:execute$4256, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$4264 ($dff) from module protocol (D = $procmux$1001_Y, Q = $auto$async2sync.cc:107:execute$4262, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$4288 ($dff) from module protocol (D = $procmux$974_Y, Q = $auto$async2sync.cc:107:execute$4286, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$4270 ($dff) from module protocol (D = $procmux$985_Y, Q = $auto$async2sync.cc:107:execute$4268, rval = 1'0).
+
+10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+Removed 53 unused cells and 55 unused wires.
+<suppressed ~55 debug messages>
+
+10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+<suppressed ~11 debug messages>
+
+10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \protocol..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~71 debug messages>
+
+10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \protocol.
+Performed a total of 0 changes.
+
+10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\protocol'.
+Computing hashes of 210 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Computing hashes of 200 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Computing hashes of 197 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+<suppressed ~39 debug messages>
+Removed a total of 13 cells.
+
+10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+Removed 0 unused cells and 13 unused wires.
+<suppressed ~1 debug messages>
+
+10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+
+10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \protocol..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~71 debug messages>
+
+10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \protocol.
+Performed a total of 0 changes.
+
+10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\protocol'.
+Computing hashes of 197 cells of `\protocol'.
+Finding duplicate cells in `\protocol'.
+Removed a total of 0 cells.
+
+10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \protocol..
+
+10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module protocol.
+
+10.23. Finished fast OPT passes. (There is nothing left to do.)
+
+11. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 197 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$4296 when $auto$async2sync.cc:107:execute$4292.
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$4250 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$4254 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$4256 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$4260 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$4262 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$4266 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$4268 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$4272 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$4278 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$4280 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$4284 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$4286 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$4290 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$4292 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$4296 = 1'1
+Import set-constraint from init attribute: \history = 1'0
+Final init constraint equation: { \history $auto$async2sync.cc:116:execute$4296 $auto$async2sync.cc:107:execute$4292 $auto$async2sync.cc:116:execute$4290 $auto$async2sync.cc:107:execute$4286 $auto$async2sync.cc:116:execute$4284 $auto$async2sync.cc:107:execute$4280 $auto$async2sync.cc:116:execute$4278 $auto$async2sync.cc:116:execute$4272 $auto$async2sync.cc:107:execute$4268 $auto$async2sync.cc:116:execute$4266 $auto$async2sync.cc:107:execute$4262 $auto$async2sync.cc:116:execute$4260 $auto$async2sync.cc:107:execute$4256 $auto$async2sync.cc:116:execute$4254 $auto$async2sync.cc:107:execute$4250 } = 16'0101010110101010
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 197 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$4296 when $auto$async2sync.cc:107:execute$4292.
+Import proof for assert: $auto$async2sync.cc:116:execute$4290 when $auto$async2sync.cc:107:execute$4286.
+Import proof for assert: $auto$async2sync.cc:116:execute$4254 when $auto$async2sync.cc:107:execute$4250.
+Import proof for assert: $auto$async2sync.cc:116:execute$4260 when $auto$async2sync.cc:107:execute$4256.
+Import proof for assert: $auto$async2sync.cc:116:execute$4266 when $auto$async2sync.cc:107:execute$4262.
+Import proof for assert: $auto$async2sync.cc:116:execute$4272 when $auto$async2sync.cc:107:execute$4268.
+Import proof for assert: $auto$async2sync.cc:116:execute$4278 when $auto$async2sync.cc:107:execute$4268.
+Import proof for assert: $auto$async2sync.cc:116:execute$4284 when $auto$async2sync.cc:107:execute$4280.
+
+** Trying induction with length 1 **
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 197 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$4296 when $auto$async2sync.cc:107:execute$4292.
+Import proof for assert: $auto$async2sync.cc:116:execute$4290 when $auto$async2sync.cc:107:execute$4286.
+Import proof for assert: $auto$async2sync.cc:116:execute$4254 when $auto$async2sync.cc:107:execute$4250.
+Import proof for assert: $auto$async2sync.cc:116:execute$4260 when $auto$async2sync.cc:107:execute$4256.
+Import proof for assert: $auto$async2sync.cc:116:execute$4266 when $auto$async2sync.cc:107:execute$4262.
+Import proof for assert: $auto$async2sync.cc:116:execute$4272 when $auto$async2sync.cc:107:execute$4268.
+Import proof for assert: $auto$async2sync.cc:116:execute$4278 when $auto$async2sync.cc:107:execute$4268.
+Import proof for assert: $auto$async2sync.cc:116:execute$4284 when $auto$async2sync.cc:107:execute$4280.
+
+[base case 1] Solving problem with 12703 variables and 34395 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 197 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$4296 when $auto$async2sync.cc:107:execute$4292.
+Import proof for assert: $auto$async2sync.cc:116:execute$4290 when $auto$async2sync.cc:107:execute$4286.
+Import proof for assert: $auto$async2sync.cc:116:execute$4254 when $auto$async2sync.cc:107:execute$4250.
+Import proof for assert: $auto$async2sync.cc:116:execute$4260 when $auto$async2sync.cc:107:execute$4256.
+Import proof for assert: $auto$async2sync.cc:116:execute$4266 when $auto$async2sync.cc:107:execute$4262.
+Import proof for assert: $auto$async2sync.cc:116:execute$4272 when $auto$async2sync.cc:107:execute$4268.
+Import proof for assert: $auto$async2sync.cc:116:execute$4278 when $auto$async2sync.cc:107:execute$4268.
+Import proof for assert: $auto$async2sync.cc:116:execute$4284 when $auto$async2sync.cc:107:execute$4280.
+
+[induction step 1] Solving problem with 12680 variables and 34317 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                                       Dec       Hex                                 Bin
+  ---- ----------------------------------------- ----------- --------- -----------------------------------
+  init $auto$async2sync.cc:107:execute$4250                0         0                                   0
+  init $auto$async2sync.cc:107:execute$4256                0         0                                   0
+  init $auto$async2sync.cc:107:execute$4262                0         0                                   0
+  init $auto$async2sync.cc:107:execute$4268                0         0                                   0
+  init $auto$async2sync.cc:107:execute$4280                0         0                                   0
+  init $auto$async2sync.cc:107:execute$4286                0         0                                   0
+  init $auto$async2sync.cc:107:execute$4292                0         0                                   0
+  init $auto$async2sync.cc:116:execute$4254                0         0                                   0
+  init $auto$async2sync.cc:116:execute$4260                0         0                                   0
+  init $auto$async2sync.cc:116:execute$4266                0         0                                   0
+  init $auto$async2sync.cc:116:execute$4272                0         0                                   0
+  init $auto$async2sync.cc:116:execute$4278                0         0                                   0
+  init $auto$async2sync.cc:116:execute$4284                0         0                                   0
+  init $auto$async2sync.cc:116:execute$4290                0         0                                   0
+  init $auto$async2sync.cc:116:execute$4296                0         0                                   0
+  init $past$tb/protocol.sv:19$916$0                       1         1                                   1
+  init $past$tb/protocol.sv:21$917$0                       1         1                                   1
+  init $past$tb/protocol.sv:24$918$0                       0         0    00000000000000000000000000000000
+  init $past$tb/protocol.sv:24$919$0                       0         0                                   0
+  init $past$tb/protocol.sv:25$920$0                       1         1    00000000000000000000000000000001
+  init $past$tb/protocol.sv:25$921$0                       0         0                                   0
+  init $past$tb/protocol.sv:29$923$0                       1         1                                   1
+  init \beats_in                                           0         0    00000000000000000000000000000000
+  init \busy                                               1         1                                   1
+  init \done                                               1         1                                   1
+  init \dut.blk_last                                       0         0                                   0
+  init \dut.blk_valid                                      0         0                                   0
+  init \dut.dot.valid                                      0         0                                 000
+  init \dut.dot_stage                                      0         0                                 000
+  init \dut.g_act                                          1         1                                   1
+  init \dut.g_last                                         0         0                                   0
+  init \dut.g_valid                                        0         0                                   0
+  init \dut.gearbox.in_act                                 0         0                                   0
+  init \dut.gearbox.in_open                                0         0                                   0
+  init \dut.gearbox.in_rows                       1073741824  40000000    01000000000000000000000000000000
+  init \dut.gearbox.index                                 31        1f                               11111
+  init \dut.gearbox.ph                                     0         0                   00000000000000000
+  init \dut.gearbox.pos                                   42        2a                             0101010
+  init \dut.gearbox.st_act                                 0         0                                   0
+  init \dut.gearbox.st_fin                                 0         0                                   0
+  init \dut.gearbox.st_valid                               0         0                                   0
+  init \dut.last                                           0         0                                 000
+  init \dut.m_valid                                        0         0                                   0
+  init \dut.prod_last                                      0         0                                   0
+  init \dut.prod_valid                                     0         0                                   0
+  init \dut.rows_done                                      0         0    00000000000000000000000000000000
+  init \dut.rows_left                             1073741824  40000000    01000000000000000000000000000000
+  init \dut.state                                          0         0                                  00
+  init \dut.sum_last                                       0         0                                   0
+  init \dut.sum_valid                                      0         0                                   0
+  init \dut.term_last                                      1         1                                   1
+  init \dut.term_valid                                     1         1                                   1
+  init \history                                            1         1                                   1
+
+** Trying induction with length 2 **
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 197 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$4296 when $auto$async2sync.cc:107:execute$4292.
+Import proof for assert: $auto$async2sync.cc:116:execute$4290 when $auto$async2sync.cc:107:execute$4286.
+Import proof for assert: $auto$async2sync.cc:116:execute$4254 when $auto$async2sync.cc:107:execute$4250.
+Import proof for assert: $auto$async2sync.cc:116:execute$4260 when $auto$async2sync.cc:107:execute$4256.
+Import proof for assert: $auto$async2sync.cc:116:execute$4266 when $auto$async2sync.cc:107:execute$4262.
+Import proof for assert: $auto$async2sync.cc:116:execute$4272 when $auto$async2sync.cc:107:execute$4268.
+Import proof for assert: $auto$async2sync.cc:116:execute$4278 when $auto$async2sync.cc:107:execute$4268.
+Import proof for assert: $auto$async2sync.cc:116:execute$4284 when $auto$async2sync.cc:107:execute$4280.
+
+[base case 2] Solving problem with 20704 variables and 56948 clauses..
+Base case for induction length 2 proven.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 197 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$4296 when $auto$async2sync.cc:107:execute$4292.
+Import proof for assert: $auto$async2sync.cc:116:execute$4290 when $auto$async2sync.cc:107:execute$4286.
+Import proof for assert: $auto$async2sync.cc:116:execute$4254 when $auto$async2sync.cc:107:execute$4250.
+Import proof for assert: $auto$async2sync.cc:116:execute$4260 when $auto$async2sync.cc:107:execute$4256.
+Import proof for assert: $auto$async2sync.cc:116:execute$4266 when $auto$async2sync.cc:107:execute$4262.
+Import proof for assert: $auto$async2sync.cc:116:execute$4272 when $auto$async2sync.cc:107:execute$4268.
+Import proof for assert: $auto$async2sync.cc:116:execute$4278 when $auto$async2sync.cc:107:execute$4268.
+Import proof for assert: $auto$async2sync.cc:116:execute$4284 when $auto$async2sync.cc:107:execute$4280.
+
+[induction step 2] Solving problem with 21498 variables and 59592 clauses..
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+Warnings: 5 unique messages, 5 total
+End of script. Logfile hash: 9409327e75, time: 0.66s, user: 0.56s, system: 0.05s, MEM: 59.88 MB peak
+Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)
+Time spent: 36% 7x read_verilog (0 sec), 32% 1x sat (0 sec), ...

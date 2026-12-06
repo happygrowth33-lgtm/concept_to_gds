@@ -1,0 +1,23 @@
+single ffn 0 174134 174134
+single gate 0 87094 87094
+single up 0 87094 87094
+single qkv 0 65334 65334
+single q 0 43574 43574
+single k 0 10934 10934
+single v 0 10934 10934
+single empty 0 45 46
+single zero 1 118 118
+single signed_stalled_odd 1 466 466
+parallel ffn-1p-0s 174134 174134
+parallel ffn-2p-0s 87094 87094
+parallel ffn-4p-0s 43574 43574
+parallel qkv-1p-0s 65334 65334
+parallel qkv-2p-0s 32694 32694
+parallel qkv-4p-0s 16374 16374
+parallel ffn-1p-1s 232056 232056
+parallel ffn-2p-1s 115999 115999
+parallel ffn-4p-1s 58433 58433
+parallel qkv-1p-1s 86968 86966
+parallel qkv-2p-1s 43399 43399
+parallel qkv-4p-1s 21955 21955
+PASS {'single_engine_runs': 10, 'parallel_runs': 12, 'rows_compared': 45064, 'mismatches': 0}
