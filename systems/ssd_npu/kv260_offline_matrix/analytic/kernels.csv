@@ -1,0 +1,11 @@
+kernel,transport,bytes,mac,commands_per_token,exactness,stream_ms,compute_ms,lower_bound_ms,binding,gmac_per_s_to_match_stream,multipliers_to_match_stream,cpu_break_even_ms_overlap_0,cpu_break_even_ms_overlap_0.5,break_even_share_of_measured_residual,basis,head_ms,inter_token_ms,decode_tokens_per_s
+head,2p213,178257920,167772160,1,certificate,26.4498,0.630164,26.4498,bytes,6.34304,31,26.4498,13.2249,0.750349,measured,26.45,61.7,16.2075
+head,4p200,178257920,167772160,1,certificate,14.1063,0.672164,14.1063,bytes,11.8934,61,14.1063,7.05317,0.40018,projected,14.1066,49.3566,20.2607
+ffn_gate_up,2p213,50135040,47185920,36,bit-exact float32 order required,7.43901,0.177234,7.43901,bytes,6.34304,31,7.43901,3.7195,0.211036,derived,,,
+ffn_gate_up,4p200,50135040,47185920,36,bit-exact float32 order required,3.96741,0.189046,3.96741,bytes,11.8934,61,3.96741,1.9837,0.112551,projected,,,
+ffn_down,2p213,25067520,23592960,18,bit-exact float32 order required,3.7195,0.0886168,3.7195,bytes,6.34304,31,3.7195,1.85975,0.105518,derived,,,
+ffn_down,4p200,25067520,23592960,18,bit-exact float32 order required,1.9837,0.0945231,1.9837,bytes,11.8934,61,1.9837,0.991852,0.0562753,projected,,,
+attn_qkv,2p213,18800640,17694720,54,bit-exact float32 order required,2.78963,0.0664626,2.78963,bytes,6.34304,31,2.78963,1.39481,0.0791384,derived,,,
+attn_qkv,4p200,18800640,17694720,54,bit-exact float32 order required,1.48778,0.0708923,1.48778,bytes,11.8934,61,1.48778,0.743889,0.0422065,projected,,,
+attn_out,2p213,12533760,11796480,18,bit-exact float32 order required,1.85975,0.0443084,1.85975,bytes,6.34304,31,1.85975,0.929876,0.0527589,derived,,,
+attn_out,4p200,12533760,11796480,18,bit-exact float32 order required,0.991852,0.0472615,0.991852,bytes,11.8934,61,0.991852,0.495926,0.0281376,projected,,,

@@ -1,0 +1,471 @@
+{
+  "calibration_scope": "Physical KHH1 full output-head, two ports, pooled search prefill+decode, warmup/holdout excluded.",
+  "observed": {
+    "200": {
+      "trace_sha256": "27b7e29ef6f51244c3ecbe4e8f3aafc3cd64a77d38e5baaf7430eb8d0848e4a0",
+      "trace_relative": "khh1-img-01/physical/model/runs.jsonl",
+      "timed_search_calls": 96,
+      "fabric_hz_derived": 199999998.0,
+      "ports": 2,
+      "bytes_each": 178259296,
+      "weighted_bytes_per_cycle": 31.92287221428587,
+      "port_ceiling_fraction": 0.9975897566964335,
+      "weighted_fabric_GB_s": 6.38457437901143,
+      "mean_fabric_ms": 27.920310018786434,
+      "mean_ioctl_ms": 27.97166771875,
+      "mean_non_fabric_ioctl_ms": 0.05135769996356584,
+      "mean_non_ioctl_application_ms_per_output": 61.35701394791667,
+      "mean_application_ms_per_output": 89.32868166666667,
+      "total_timed_search": {
+        "calls": 96,
+        "cycles": 536069947,
+        "ioctl_ns": 2685280101,
+        "driver_ns": 2683281157,
+        "bytes": 17112892416
+      }
+    },
+    "213": {
+      "trace_sha256": "13af5e76f28b21d4e3150316af8aaf512695aa9ca7b479cd322a0909cf5f6564",
+      "trace_relative": "khh1-img-02-213m/physical/model/runs.jsonl",
+      "timed_search_calls": 96,
+      "fabric_hz_derived": 213333331.2,
+      "ports": 2,
+      "bytes_each": 178259296,
+      "weighted_bytes_per_cycle": 31.645896886268268,
+      "port_ceiling_fraction": 0.9889342776958834,
+      "weighted_fabric_GB_s": 6.751124601559317,
+      "mean_fabric_ms": 26.40438542029386,
+      "mean_ioctl_ms": 26.443705614583333,
+      "mean_non_fabric_ioctl_ms": 0.0393201942894735,
+      "mean_non_ioctl_application_ms_per_output": 61.49541319791666,
+      "mean_application_ms_per_output": 87.9391188125,
+      "total_timed_search": {
+        "calls": 96,
+        "cycles": 540761808,
+        "ioctl_ns": 2538595739,
+        "driver_ns": 2536529299,
+        "bytes": 17112892416
+      }
+    }
+  },
+  "leave_one_clock_out_validation": [
+    {
+      "fit_clock_only": "200",
+      "held_out_clock": "213",
+      "predicted_fabric_ms": 26.175290642612282,
+      "actual_fabric_ms": 26.40438542029386,
+      "fabric_predicted_minus_actual_ms": -0.2290947776815777,
+      "fabric_relative_error_pct": -0.8676391214373802,
+      "predicted_ioctl_ms": 26.22664834257585,
+      "actual_ioctl_ms": 26.443705614583333,
+      "ioctl_predicted_minus_actual_ms": -0.2170572720074837,
+      "predicted_pooled_application_tok_s": 11.417654547069025,
+      "actual_pooled_application_tok_s": 11.371503529983704
+    },
+    {
+      "fit_clock_only": "213",
+      "held_out_clock": "200",
+      "predicted_fabric_ms": 28.164677781646784,
+      "actual_fabric_ms": 27.920310018786434,
+      "fabric_predicted_minus_actual_ms": 0.24436776286034956,
+      "fabric_relative_error_pct": 0.8752329852208751,
+      "predicted_ioctl_ms": 28.203997975936257,
+      "actual_ioctl_ms": 27.97166771875,
+      "ioctl_predicted_minus_actual_ms": 0.2323302571862591,
+      "predicted_pooled_application_tok_s": 11.148345199968231,
+      "actual_pooled_application_tok_s": 11.19461276425793
+    }
+  ],
+  "unmeasured_head_four_port": {
+    "full_head_unique_weights_bytes": 178257920,
+    "stream_bytes": 178260672,
+    "nominal_port_ceiling_GB_s": 12.8,
+    "ideal_read_ms_by_decimal_GB_s": {
+      "6.75": 26.408988444444443,
+      "10.0": 17.8260672,
+      "12.8": 13.926615
+    },
+    "scope": "Bandwidth sensitivity only. Four-port DDR efficiency and measured E2E are unknown."
+  },
+  "attention_model": {
+    "layers_local": 15,
+    "layers_global": 3,
+    "local_window": 512,
+    "query_heads": 4,
+    "KV_heads": 1,
+    "K_dim": 256,
+    "V_dim": 256,
+    "KV_element_bytes": 2,
+    "batch": 1,
+    "rows": [
+      {
+        "decode_length_including_newest": 32,
+        "tile_positions": 32,
+        "local_tokens_per_layer": 32,
+        "global_tokens_per_layer": 32,
+        "live_layer_positions": 576,
+        "tiles_all_layers": 18,
+        "logical_KV_read_bytes": 589824,
+        "full_tile_KV_read_bytes": 589824,
+        "query_key_macs": 589824,
+        "probability_value_macs": 589824,
+        "QK_plus_PV_macs": 1179648,
+        "QK_plus_PV_flops_2_per_mac": 2359296,
+        "logical_normalized_probabilities": 2304,
+        "ideal_read_ms_by_decimal_GB_s": {
+          "6.75": 0.08738133333333334,
+          "10.0": 0.0589824,
+          "12.8": 0.04608
+        },
+        "ideal_padded_read_ms_by_decimal_GB_s": {
+          "6.75": 0.08738133333333334,
+          "10.0": 0.0589824,
+          "12.8": 0.04608
+        },
+        "cpu_attention_only_break_even_min_ms": {
+          "6.75": 0.08738133333333334,
+          "10.0": 0.0589824,
+          "12.8": 0.04608
+        }
+      },
+      {
+        "decode_length_including_newest": 32,
+        "tile_positions": 64,
+        "local_tokens_per_layer": 32,
+        "global_tokens_per_layer": 32,
+        "live_layer_positions": 576,
+        "tiles_all_layers": 18,
+        "logical_KV_read_bytes": 589824,
+        "full_tile_KV_read_bytes": 1179648,
+        "query_key_macs": 589824,
+        "probability_value_macs": 589824,
+        "QK_plus_PV_macs": 1179648,
+        "QK_plus_PV_flops_2_per_mac": 2359296,
+        "logical_normalized_probabilities": 2304,
+        "ideal_read_ms_by_decimal_GB_s": {
+          "6.75": 0.08738133333333334,
+          "10.0": 0.0589824,
+          "12.8": 0.04608
+        },
+        "ideal_padded_read_ms_by_decimal_GB_s": {
+          "6.75": 0.17476266666666668,
+          "10.0": 0.1179648,
+          "12.8": 0.09216
+        },
+        "cpu_attention_only_break_even_min_ms": {
+          "6.75": 0.08738133333333334,
+          "10.0": 0.0589824,
+          "12.8": 0.04608
+        }
+      },
+      {
+        "decode_length_including_newest": 32,
+        "tile_positions": 128,
+        "local_tokens_per_layer": 32,
+        "global_tokens_per_layer": 32,
+        "live_layer_positions": 576,
+        "tiles_all_layers": 18,
+        "logical_KV_read_bytes": 589824,
+        "full_tile_KV_read_bytes": 2359296,
+        "query_key_macs": 589824,
+        "probability_value_macs": 589824,
+        "QK_plus_PV_macs": 1179648,
+        "QK_plus_PV_flops_2_per_mac": 2359296,
+        "logical_normalized_probabilities": 2304,
+        "ideal_read_ms_by_decimal_GB_s": {
+          "6.75": 0.08738133333333334,
+          "10.0": 0.0589824,
+          "12.8": 0.04608
+        },
+        "ideal_padded_read_ms_by_decimal_GB_s": {
+          "6.75": 0.34952533333333335,
+          "10.0": 0.2359296,
+          "12.8": 0.18432
+        },
+        "cpu_attention_only_break_even_min_ms": {
+          "6.75": 0.08738133333333334,
+          "10.0": 0.0589824,
+          "12.8": 0.04608
+        }
+      },
+      {
+        "decode_length_including_newest": 512,
+        "tile_positions": 32,
+        "local_tokens_per_layer": 512,
+        "global_tokens_per_layer": 512,
+        "live_layer_positions": 9216,
+        "tiles_all_layers": 288,
+        "logical_KV_read_bytes": 9437184,
+        "full_tile_KV_read_bytes": 9437184,
+        "query_key_macs": 9437184,
+        "probability_value_macs": 9437184,
+        "QK_plus_PV_macs": 18874368,
+        "QK_plus_PV_flops_2_per_mac": 37748736,
+        "logical_normalized_probabilities": 36864,
+        "ideal_read_ms_by_decimal_GB_s": {
+          "6.75": 1.3981013333333334,
+          "10.0": 0.9437184,
+          "12.8": 0.73728
+        },
+        "ideal_padded_read_ms_by_decimal_GB_s": {
+          "6.75": 1.3981013333333334,
+          "10.0": 0.9437184,
+          "12.8": 0.73728
+        },
+        "cpu_attention_only_break_even_min_ms": {
+          "6.75": 1.3981013333333334,
+          "10.0": 0.9437184,
+          "12.8": 0.73728
+        }
+      },
+      {
+        "decode_length_including_newest": 512,
+        "tile_positions": 64,
+        "local_tokens_per_layer": 512,
+        "global_tokens_per_layer": 512,
+        "live_layer_positions": 9216,
+        "tiles_all_layers": 144,
+        "logical_KV_read_bytes": 9437184,
+        "full_tile_KV_read_bytes": 9437184,
+        "query_key_macs": 9437184,
+        "probability_value_macs": 9437184,
+        "QK_plus_PV_macs": 18874368,
+        "QK_plus_PV_flops_2_per_mac": 37748736,
+        "logical_normalized_probabilities": 36864,
+        "ideal_read_ms_by_decimal_GB_s": {
+          "6.75": 1.3981013333333334,
+          "10.0": 0.9437184,
+          "12.8": 0.73728
+        },
+        "ideal_padded_read_ms_by_decimal_GB_s": {
+          "6.75": 1.3981013333333334,
+          "10.0": 0.9437184,
+          "12.8": 0.73728
+        },
+        "cpu_attention_only_break_even_min_ms": {
+          "6.75": 1.3981013333333334,
+          "10.0": 0.9437184,
+          "12.8": 0.73728
+        }
+      },
+      {
+        "decode_length_including_newest": 512,
+        "tile_positions": 128,
+        "local_tokens_per_layer": 512,
+        "global_tokens_per_layer": 512,
+        "live_layer_positions": 9216,
+        "tiles_all_layers": 72,
+        "logical_KV_read_bytes": 9437184,
+        "full_tile_KV_read_bytes": 9437184,
+        "query_key_macs": 9437184,
+        "probability_value_macs": 9437184,
+        "QK_plus_PV_macs": 18874368,
+        "QK_plus_PV_flops_2_per_mac": 37748736,
+        "logical_normalized_probabilities": 36864,
+        "ideal_read_ms_by_decimal_GB_s": {
+          "6.75": 1.3981013333333334,
+          "10.0": 0.9437184,
+          "12.8": 0.73728
+        },
+        "ideal_padded_read_ms_by_decimal_GB_s": {
+          "6.75": 1.3981013333333334,
+          "10.0": 0.9437184,
+          "12.8": 0.73728
+        },
+        "cpu_attention_only_break_even_min_ms": {
+          "6.75": 1.3981013333333334,
+          "10.0": 0.9437184,
+          "12.8": 0.73728
+        }
+      },
+      {
+        "decode_length_including_newest": 2048,
+        "tile_positions": 32,
+        "local_tokens_per_layer": 512,
+        "global_tokens_per_layer": 2048,
+        "live_layer_positions": 13824,
+        "tiles_all_layers": 432,
+        "logical_KV_read_bytes": 14155776,
+        "full_tile_KV_read_bytes": 14155776,
+        "query_key_macs": 14155776,
+        "probability_value_macs": 14155776,
+        "QK_plus_PV_macs": 28311552,
+        "QK_plus_PV_flops_2_per_mac": 56623104,
+        "logical_normalized_probabilities": 55296,
+        "ideal_read_ms_by_decimal_GB_s": {
+          "6.75": 2.097152,
+          "10.0": 1.4155776,
+          "12.8": 1.10592
+        },
+        "ideal_padded_read_ms_by_decimal_GB_s": {
+          "6.75": 2.097152,
+          "10.0": 1.4155776,
+          "12.8": 1.10592
+        },
+        "cpu_attention_only_break_even_min_ms": {
+          "6.75": 2.097152,
+          "10.0": 1.4155776,
+          "12.8": 1.10592
+        }
+      },
+      {
+        "decode_length_including_newest": 2048,
+        "tile_positions": 64,
+        "local_tokens_per_layer": 512,
+        "global_tokens_per_layer": 2048,
+        "live_layer_positions": 13824,
+        "tiles_all_layers": 216,
+        "logical_KV_read_bytes": 14155776,
+        "full_tile_KV_read_bytes": 14155776,
+        "query_key_macs": 14155776,
+        "probability_value_macs": 14155776,
+        "QK_plus_PV_macs": 28311552,
+        "QK_plus_PV_flops_2_per_mac": 56623104,
+        "logical_normalized_probabilities": 55296,
+        "ideal_read_ms_by_decimal_GB_s": {
+          "6.75": 2.097152,
+          "10.0": 1.4155776,
+          "12.8": 1.10592
+        },
+        "ideal_padded_read_ms_by_decimal_GB_s": {
+          "6.75": 2.097152,
+          "10.0": 1.4155776,
+          "12.8": 1.10592
+        },
+        "cpu_attention_only_break_even_min_ms": {
+          "6.75": 2.097152,
+          "10.0": 1.4155776,
+          "12.8": 1.10592
+        }
+      },
+      {
+        "decode_length_including_newest": 2048,
+        "tile_positions": 128,
+        "local_tokens_per_layer": 512,
+        "global_tokens_per_layer": 2048,
+        "live_layer_positions": 13824,
+        "tiles_all_layers": 108,
+        "logical_KV_read_bytes": 14155776,
+        "full_tile_KV_read_bytes": 14155776,
+        "query_key_macs": 14155776,
+        "probability_value_macs": 14155776,
+        "QK_plus_PV_macs": 28311552,
+        "QK_plus_PV_flops_2_per_mac": 56623104,
+        "logical_normalized_probabilities": 55296,
+        "ideal_read_ms_by_decimal_GB_s": {
+          "6.75": 2.097152,
+          "10.0": 1.4155776,
+          "12.8": 1.10592
+        },
+        "ideal_padded_read_ms_by_decimal_GB_s": {
+          "6.75": 2.097152,
+          "10.0": 1.4155776,
+          "12.8": 1.10592
+        },
+        "cpu_attention_only_break_even_min_ms": {
+          "6.75": 2.097152,
+          "10.0": 1.4155776,
+          "12.8": 1.10592
+        }
+      },
+      {
+        "decode_length_including_newest": 8192,
+        "tile_positions": 32,
+        "local_tokens_per_layer": 512,
+        "global_tokens_per_layer": 8192,
+        "live_layer_positions": 32256,
+        "tiles_all_layers": 1008,
+        "logical_KV_read_bytes": 33030144,
+        "full_tile_KV_read_bytes": 33030144,
+        "query_key_macs": 33030144,
+        "probability_value_macs": 33030144,
+        "QK_plus_PV_macs": 66060288,
+        "QK_plus_PV_flops_2_per_mac": 132120576,
+        "logical_normalized_probabilities": 129024,
+        "ideal_read_ms_by_decimal_GB_s": {
+          "6.75": 4.893354666666666,
+          "10.0": 3.3030144,
+          "12.8": 2.58048
+        },
+        "ideal_padded_read_ms_by_decimal_GB_s": {
+          "6.75": 4.893354666666666,
+          "10.0": 3.3030144,
+          "12.8": 2.58048
+        },
+        "cpu_attention_only_break_even_min_ms": {
+          "6.75": 4.893354666666666,
+          "10.0": 3.3030144,
+          "12.8": 2.58048
+        }
+      },
+      {
+        "decode_length_including_newest": 8192,
+        "tile_positions": 64,
+        "local_tokens_per_layer": 512,
+        "global_tokens_per_layer": 8192,
+        "live_layer_positions": 32256,
+        "tiles_all_layers": 504,
+        "logical_KV_read_bytes": 33030144,
+        "full_tile_KV_read_bytes": 33030144,
+        "query_key_macs": 33030144,
+        "probability_value_macs": 33030144,
+        "QK_plus_PV_macs": 66060288,
+        "QK_plus_PV_flops_2_per_mac": 132120576,
+        "logical_normalized_probabilities": 129024,
+        "ideal_read_ms_by_decimal_GB_s": {
+          "6.75": 4.893354666666666,
+          "10.0": 3.3030144,
+          "12.8": 2.58048
+        },
+        "ideal_padded_read_ms_by_decimal_GB_s": {
+          "6.75": 4.893354666666666,
+          "10.0": 3.3030144,
+          "12.8": 2.58048
+        },
+        "cpu_attention_only_break_even_min_ms": {
+          "6.75": 4.893354666666666,
+          "10.0": 3.3030144,
+          "12.8": 2.58048
+        }
+      },
+      {
+        "decode_length_including_newest": 8192,
+        "tile_positions": 128,
+        "local_tokens_per_layer": 512,
+        "global_tokens_per_layer": 8192,
+        "live_layer_positions": 32256,
+        "tiles_all_layers": 252,
+        "logical_KV_read_bytes": 33030144,
+        "full_tile_KV_read_bytes": 33030144,
+        "query_key_macs": 33030144,
+        "probability_value_macs": 33030144,
+        "QK_plus_PV_macs": 66060288,
+        "QK_plus_PV_flops_2_per_mac": 132120576,
+        "logical_normalized_probabilities": 129024,
+        "ideal_read_ms_by_decimal_GB_s": {
+          "6.75": 4.893354666666666,
+          "10.0": 3.3030144,
+          "12.8": 2.58048
+        },
+        "ideal_padded_read_ms_by_decimal_GB_s": {
+          "6.75": 4.893354666666666,
+          "10.0": 3.3030144,
+          "12.8": 2.58048
+        },
+        "cpu_attention_only_break_even_min_ms": {
+          "6.75": 4.893354666666666,
+          "10.0": 3.3030144,
+          "12.8": 2.58048
+        }
+      }
+    ],
+    "scope": "Analytic dense QK and PV arithmetic for grouped shared KV, with no logits/weight reads, no softmax, scheduling, host costs, KV writes or achieved implementation rate. Read ms is an optimistic floor, not an estimated end-to-end time."
+  },
+  "provider_analytic_crosscheck": {
+    "attention_csv_sha256": "4e948d16319810b52d1a053468f8bfff722907383cd8837618dda7402eac215e",
+    "attention_structural_rows_equal": 96,
+    "kernels_csv_sha256": "ac02d8c3587de0b30ce8b9521f2e871b50aaf9b9c8e2cdbc14fba9a16def9212",
+    "kernel_shape_rows_equal": 10,
+    "scope": "Integer formula equality only. No timing, hardware feasibility, or numeric contract claimed."
+  }
+}

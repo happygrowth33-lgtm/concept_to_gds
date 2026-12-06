@@ -1,0 +1,15 @@
+{
+  "analytic/README.md": "30718031b8316f79ceda0ec87da09656ffc918e1f74db64ba5bc03b851587c74",
+  "analytic/attention.csv": "4e948d16319810b52d1a053468f8bfff722907383cd8837618dda7402eac215e",
+  "analytic/check.log": "ac94b89ec83d9ad55d95d3374b42359f1da7a10921195c9e76c33d3c14dabddc",
+  "analytic/kernels.csv": "ac02d8c3587de0b30ce8b9521f2e871b50aaf9b9c8e2cdbc14fba9a16def9212",
+  "analytic/matrix.json": "75310183c56b8f3d9dddda23aa8dd09445bed967a0679e34294b8de6dd0e0e1f",
+  "analytic/model.py": "54d0687a5f04456f8c24d53ba4451c4aa083784f109bb2ccba1ca1c4c6622a9d",
+  "analytic/spec.md": "ffe034e9379da3515cfcf6e9b61af89756765b14f6988936fef23d8e8d6f6334",
+  "discussion/antigravity.txt": "da795c7428a8551a20fbe634b7ab3fcb7bed3fba87f8bedc1fb691e181201680",
+  "discussion/claude-correction.txt": "60fdbdc293dd366fb6be5f9197044d92d3c3951e8799bd8c10c275e0a719bc03",
+  "discussion/claude.txt": "dd41d1daf4afee0dfed45fd026f9e6f89fca42bd6fd314f4acf5eebe2b1f5286",
+  "review/README.md": "e33b226b5c90da010d2473a0787f01db4f02790fde0bf441e334816c2acda6cc",
+  "review/check.py": "509455bd88513b937c0df3fbd5ff7504daeeace179b2ac8950a4bcc5d578f80c",
+  "review/results.json": "dab91e9abad3f4f4d4dba7fb392a7e221d5c189a13cc71b8f43b832299f78297"
+}

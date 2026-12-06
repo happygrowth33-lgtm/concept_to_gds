@@ -1,0 +1,12 @@
+• 4-HP Head (178MB, 200MHz, ~22% LUT): Staggered HP0..3 (HP1/HP2 share S4) hits ~12GB/s, cutting head to ~15ms (~13 E2E tok/s),
+  capped by 35.25ms CPU + prefill.
+  • Dual Gate+Up (50MB) & QKV (19MB) (+Down/O 38MB): Same 4-HP engine (~32% LUT, 256 pipelined DSPs @ 200MHz, fixing 0.032ns slack)
+  shares Q8_1 inputs; beats 35.25ms CPU (~9ms DDR, ~28ms ITL, ~21 E2E) only via queued descriptors (1 ioctl/tok).
+  • Attention & Tiles (32/64/128): 15 local layers cap KV at ~8MB; 3 global add ~3MB/1K: CPU wins <=2K, streamed softmax helps >=8K.
+  64-token tiles win (64x weight reuse, fits BRAM/URAM, ~4x faster prefill); 32 under-reuses DDR, 128 strains URAM/timing.
+  • Optimum: 200MHz 4-HP queued GEMM + 64-tile prefill (<=2K); add 3-global streamed KV >=8K.
+  • Bounds & Correctness: 285MB at 12.8GB/s sets a 22.3ms decode floor (5.6ms prefill, 256 MAC/cyc); enforce exact Q8_0xQ8_1 FP32
+  order + 4KiB/stall checks.
+  • Test: Verify 4-HP staggered head >=11.2GB/s and CPU GEMMs >=25ms/tok.
+
+  REVIEW-END
