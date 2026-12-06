@@ -1,0 +1,38 @@
+{
+  "schema": "kv260-max-contract/v1",
+  "issued_at": "2026-12-06",
+  "hardware": "AMD Kria KV260 revB",
+  "purpose": "maximize application-visible exact Gemma throughput on this board",
+  "hardware_inference_contract": {
+    "board": "KV260 revB",
+    "model": "Gemma 3 270M",
+    "model_and_tokenizer_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+    "quant": "Q8_0",
+    "runtime_revision": "5f7e166cbf7b9ca928c7fad990098ef32358ac75",
+    "clock_khz": 1333333,
+    "governor": "userspace",
+    "prompts_sha256": "8da7146a00f0342a59e947e9bee913d417cd13674162671baf84dc15d1aad06b",
+    "spec_sha256": "3505b3372747c9fe7a1fc7af8dc034ab1da55760fef18e32b1d181347cf9bad6",
+    "timer_client_sha256": "fdb52dfd26731e273c9cf8e5590aa3e53c6c2a8f29a259a7ea916fc650ea5103",
+    "scope": "warm_resident_batch1",
+    "max_new_tokens": 16,
+    "metric": "aggregate delivered tokens / sum of prompt-to-local-consumer wall times"
+  },
+  "model_repository_revision": "360e988e4c99209d62d171ca1a46aceb4b224791",
+  "references_sha256": {
+    "../gemma_board/contract.json": "8f9df68ed6def613d26515cb23f27d4586bb49917d07ebed59c08cc03c1b1bca",
+    "../gemma_board/prompts.json": "8da7146a00f0342a59e947e9bee913d417cd13674162671baf84dc15d1aad06b",
+    "../gemma_board/spec.md": "3505b3372747c9fe7a1fc7af8dc034ab1da55760fef18e32b1d181347cf9bad6"
+  },
+  "transport_sha256": "4544113eceb8f56305bc0583e50aec886b333042a39ac544126d24cba67cad3a",
+  "physical_target_clock_hz": 200000000,
+  "primary": "median of three round-level rates, each sum of delivered tokens / sum of prompt-to-local-consumer times over both prompts",
+  "requirements": [
+    "Match input and output token IDs and delivered bytes to independent frozen reference on both arms.",
+    "Hardware result must be consumed in the timed inference loop, with completed work counters and selected device identity.",
+    "Only compare candidates against remeasured equivalent parent runs with identical model, benchmark and clocks; explicitly vary the measured experimental factor.",
+    "Record routed setup/hold slack, actual programmed clock and physical resource consumption separately from board throughput.",
+    "Measure DDR transport and exact dot32 as stage milestones; reserve model tokens/s for complete timed inference."
+  ],
+  "immutable": "Archive a new version for semantics changes and start a new comparison cohort."
+}

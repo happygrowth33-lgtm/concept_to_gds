@@ -1,0 +1,23 @@
+# KV260 Gemma campaign ledger
+
+Started 2026-12-06. Integration parent `cf70dc54ed156a69b05277fd0d496288e9a1ca12`. Frozen [experiment contract](contract.json) SHA-256 `f7b0db97130fc019d865eb868a32c31247fd443d51b43c5500c2547ca8ade95c`. The product metric is delivered model tokens per second on one physical KV260, including prefill and output consumption. Resource counts and transport throughput diagnose bottlenecks. They have their own units and measurement boundaries.
+
+## Live experiment register
+
+| Experiment | Owner or worktree | Evidence requested | Status |
+|---|---|---|---|
+| Exact integer Q8 dot32 | Claude compute role | Signed reference comparisons, stalls, fitted DSP/LUT/FF and routed slack | Assigned |
+| DDR bulk reader | Antigravity reader role | AXI boundary/response/backpressure tests, bytes, checksum and PL cycles per port | Assigned |
+| Dual-port shell and route | Codex integration and controller roles | Validated image identity, all utilization resources, route status, timing at target and wall-clock frequency readback | Assigned |
+| Runtime and board | Host and board owners | Held-out correctness, per-arm outputs, timed inference and in-path counters, board restore | Awaiting qualified image |
+| Campaign measurement | Evidence role on branch `evidence/kv260-max-campaign` | Immutable manifests, result provenance, exact sanitized commands and artifact digests | Recording |
+
+The initial table lists planned experiments; result rows will be linked as acquired. Campaign resource counts, routed timing, hardware throughput, energy, run-specific agent tokens and actual billed USD are currently unknown. Report observation time, role, candidate and parent, Git/RTL/tool identity, command, input and output digests and stage for each recorded outcome. Retain rejected and incomplete runs. Where a provider omits a usage or billing field it stays unknown. Count each provider/session identity once across evidence imports.
+
+## Measurement sequence
+
+1. Pin the [full-model benchmark](../gemma_board/spec.md), original oracle, [model/prompt/timer identities](../gemma_board/contract.json) and [transport interface](transport-v1.md).
+2. Record independent RTL and formal checks on exact compute and transport behavior. Tag whether evidence came from simulation, formal or generic synthesis.
+3. Fit the selected integration in Vivado. Record utilized/available LUTs, FFs, DSPs, BRAM and URAM, setup/hold slack, clocks, route status and bitstream/overlay hashes.
+4. Use one board owner for image readback, DMA bytes, cycles, checksum, error status, physical clock and restoration. Record wall times, unique buffer sizes and repeat counts alongside PL counters.
+5. Measure application tokens/s only under the frozen benchmark after full-model in-path execution is evidenced. Log failed attempts, unavailable measurements and subsequent remediation.
