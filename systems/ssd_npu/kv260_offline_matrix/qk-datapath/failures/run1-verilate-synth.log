@@ -1,0 +1,21 @@
+RESULT PASS P=4 mode=0 frames=202 k_cycles=15106 total_cycles=15203 err_frame=0
+RESULT PASS P=4 mode=1 frames=202 k_cycles=30266 total_cycles=30438 err_frame=0
+RESULT PASS P=4 mode=2 frames=202 k_cycles=15106 total_cycles=15219 err_frame=0
+RESULT PASS P=4 mode=3 frames=202 k_cycles=119265 total_cycles=119854 err_frame=0
+RESULT PASS P=8 mode=0 frames=202 k_cycles=7586 total_cycles=7652 err_frame=0
+RESULT PASS P=8 mode=1 frames=202 k_cycles=15202 total_cycles=15313 err_frame=0
+RESULT PASS P=8 mode=2 frames=202 k_cycles=7936 total_cycles=8011 err_frame=0
+RESULT PASS P=8 mode=3 frames=202 k_cycles=58402 total_cycles=58737 err_frame=0
+build/verilator_build_p8.log:11
+build/verilator_build_p4.log:11
+   1 %Warning-INITIALDLY
+   4 %Warning-TIMESCALEMOD
+   3 %Warning-WIDTHEXPAND
+   3 %Warning-UNUSEDSIGNAL
+   3 %Warning-WIDTHEXPAND
+yosys P=4 dsp done: build/yosys_p4_dsp
+yosys P=4 nodsp done: build/yosys_p4_nodsp
+yosys P=8 dsp done: build/yosys_p8_dsp
+yosys P=8 nodsp done: build/yosys_p8_nodsp
+python3 scripts/collect_metrics.py --build build --out results/metrics.json
+wrote results/metrics.json missing: ['vivado OOC runs (owner-scheduled)']

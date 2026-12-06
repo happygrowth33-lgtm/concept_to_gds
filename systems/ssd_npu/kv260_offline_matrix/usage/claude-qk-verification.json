@@ -1,0 +1,106 @@
+{
+  "provider": "Claude",
+  "purpose": "claude-qk-verification",
+  "model": "claude-fable-5-2",
+  "session_sha256": "0752cf0b4f04ec0b0935d9ee14ec68214af70fec544351e221e6418b0736c31c",
+  "anchor_sha256": "230b6f8f044bb5bd7d45d9c0cb3dc82384b9ccfcd4d480a46d8150308a7cc683",
+  "attribution": "Unique requested user message, until next independent user text or snapshot. Only the same session main chain is included. Compaction can restart parentUuid chains within a task. The latest provider-native usage snapshot per unique assistant response ID is used; reasoning is included in output.",
+  "units": "tokens",
+  "usage": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 1338766,
+    "cache_creation_input_tokens": 41871,
+    "output_tokens": 7958,
+    "reasoning_output_tokens": 2819,
+    "known_total_tokens": 1388611
+  },
+  "additive_token_fields": [
+    "input_tokens",
+    "cache_read_input_tokens",
+    "cache_creation_input_tokens",
+    "output_tokens"
+  ],
+  "messages": [
+    {
+      "message_sha256": "ada07363a8f7511f4787cb4794b40d56095a0cdbcd2a368362f968cfc67995b9",
+      "timestamp": "2026-12-06T13:30:19.345Z",
+      "usage": {
+        "input_tokens": 4,
+        "cache_read_input_tokens": 176377,
+        "cache_creation_input_tokens": 188,
+        "output_tokens": 236,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "message_sha256": "9aaafa44477dbc06e0626e4c55c64dc39c78aa1d5a5fbdab0cf772fb7573edaa",
+      "timestamp": "2026-12-06T13:30:21.771Z",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 176565,
+        "cache_creation_input_tokens": 1590,
+        "output_tokens": 165,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "message_sha256": "b15f34e923eb9c548355b524a445af9476b87a0e8f52322d89bd737f567d7f52",
+      "timestamp": "2026-12-06T13:30:25.765Z",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 178155,
+        "cache_creation_input_tokens": 1110,
+        "output_tokens": 360,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "message_sha256": "34acc6bae86994d1addf2d5bc7a575587e0aed47c1a50cebac2e6e90eab8f1e5",
+      "timestamp": "2026-12-06T13:30:28.989Z",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 179265,
+        "cache_creation_input_tokens": 28541,
+        "output_tokens": 264,
+        "reasoning_output_tokens": 27
+      }
+    },
+    {
+      "message_sha256": "75d9e392cd2852ee88a7386cef1897d573886c0560e9e2cc0d9790b19b5ce75c",
+      "timestamp": "2026-12-06T13:33:41.734Z",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 207806,
+        "cache_creation_input_tokens": 1703,
+        "output_tokens": 458,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "message_sha256": "9e196bae44e510eb7d58d7b6f059eb65a41d86938f8c9f90ed06cada1daee362",
+      "timestamp": "2026-12-06T13:35:28.620Z",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 209509,
+        "cache_creation_input_tokens": 1580,
+        "output_tokens": 2376,
+        "reasoning_output_tokens": 1961
+      }
+    },
+    {
+      "message_sha256": "edbc5de396e4b194e3b274b9b08a29b82de4d90f5f62043a009884bc30ea29c0",
+      "timestamp": "2026-12-06T13:36:03.759Z",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 211089,
+        "cache_creation_input_tokens": 7159,
+        "output_tokens": 4099,
+        "reasoning_output_tokens": 831
+      }
+    }
+  ],
+  "actual_paid_usd": null,
+  "subscription_allocation_usd": null,
+  "provider_reported_usd": null,
+  "metadata": {}
+}

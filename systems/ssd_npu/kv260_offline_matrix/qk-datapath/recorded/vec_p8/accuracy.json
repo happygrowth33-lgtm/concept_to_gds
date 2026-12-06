@@ -1,0 +1,29 @@
+{
+  "what": "abs error of the expected binary32 score vs the exact dot product of the unquantized float32 source vectors; includes FP16 storage rounding",
+  "data": "synthetic except group 'real'",
+  "p": 8,
+  "d": 256,
+  "h": 4,
+  "seed": 1,
+  "scale_shift": 0,
+  "groups": {
+    "gauss": {
+      "n": 128,
+      "max_abs": 0.011642202098591466,
+      "max_rel_to_sum_abs_terms": 6.837876746361913e-05,
+      "mean_abs": 0.0034332499073940655
+    },
+    "qknorm_like": {
+      "n": 128,
+      "max_abs": 0.11384486085420276,
+      "max_rel_to_sum_abs_terms": 7.607797748838487e-05,
+      "mean_abs": 0.024043444281189392
+    },
+    "wide_dynamic": {
+      "n": 128,
+      "max_abs": 78.59304807727497,
+      "max_rel_to_sum_abs_terms": 0.0005685224594407958,
+      "mean_abs": 6.348361441369253
+    }
+  }
+}

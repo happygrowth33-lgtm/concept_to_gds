@@ -1,0 +1,73 @@
+{
+   "creator": "Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\qk_score_unit": {
+         "num_wires":         7001,
+         "num_wire_bits":     47939,
+         "num_pub_wires":     480,
+         "num_pub_wire_bits": 18015,
+         "num_ports":         15,
+         "num_port_bits":     463,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         20937,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$scopeinfo": 21,
+            "CARRY4": 754,
+            "DSP48E2": 16,
+            "FDRE": 8190,
+            "FDSE": 2,
+            "IBUF": 327,
+            "INV": 1947,
+            "LUT2": 2685,
+            "LUT3": 6031,
+            "LUT4": 27,
+            "LUT5": 164,
+            "LUT6": 452,
+            "MUXF7": 11,
+            "MUXF8": 3,
+            "OBUF": 136,
+            "RAM32M16": 10,
+            "RAM64M8": 37,
+            "SRL16E": 124
+         }
+      }
+   },
+      "design": {
+         "num_wires":         7001,
+         "num_wire_bits":     47939,
+         "num_pub_wires":     480,
+         "num_pub_wire_bits": 18015,
+         "num_ports":         15,
+         "num_port_bits":     463,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         20937,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$scopeinfo": 21,
+            "CARRY4": 754,
+            "DSP48E2": 16,
+            "FDRE": 8190,
+            "FDSE": 2,
+            "IBUF": 327,
+            "INV": 1947,
+            "LUT2": 2685,
+            "LUT3": 6031,
+            "LUT4": 27,
+            "LUT5": 164,
+            "LUT6": 452,
+            "MUXF7": 11,
+            "MUXF8": 3,
+            "OBUF": 136,
+            "RAM32M16": 10,
+            "RAM64M8": 37,
+            "SRL16E": 124
+         }
+      }
+}
+

@@ -1,0 +1,6 @@
+WARNING: tb/qk_score_unit_tb.sv:65: $readmemh(build/vec_p8/plan.hex): Not enough words in the file for the requested range [0:2047].
+WARNING: tb/qk_score_unit_tb.sv:66: $readmemh(build/vec_p8/q.hex): Not enough words in the file for the requested range [0:65535].
+WARNING: tb/qk_score_unit_tb.sv:67: $readmemh(build/vec_p8/k.hex): Not enough words in the file for the requested range [0:65535].
+WARNING: tb/qk_score_unit_tb.sv:68: $readmemh(build/vec_p8/exp.hex): Not enough words in the file for the requested range [0:2047].
+RESULT PASS P=8 mode=0 frames=202 k_cycles=7586 total_cycles=7653 err_frame=0
+tb/qk_score_unit_tb.sv:226: $finish called at 38267500 (1ps)

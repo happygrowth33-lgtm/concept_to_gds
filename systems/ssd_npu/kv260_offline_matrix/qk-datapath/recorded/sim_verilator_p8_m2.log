@@ -1,0 +1,5 @@
+RESULT PASS P=8 mode=2 frames=202 k_cycles=7936 total_cycles=8011 err_frame=0
+- tb/qk_score_unit_tb.sv:226: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 40us; walltime 0.022 s; speed 1.795 ms/s
+- Verilator: cpu 0.022 s on 1 threads; allocated 7 MB

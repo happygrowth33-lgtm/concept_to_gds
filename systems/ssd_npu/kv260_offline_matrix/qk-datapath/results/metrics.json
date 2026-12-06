@@ -1,0 +1,220 @@
+{
+  "accuracy": {
+    "vec_p4": {
+      "d": 256,
+      "data": "synthetic except group 'real'",
+      "groups": {
+        "gauss": {
+          "max_abs": 0.011642202098591466,
+          "max_rel_to_sum_abs_terms": 6.837876746361913e-05,
+          "mean_abs": 0.0034332499073940655,
+          "n": 128
+        },
+        "qknorm_like": {
+          "max_abs": 0.11384486085420276,
+          "max_rel_to_sum_abs_terms": 7.607797748838487e-05,
+          "mean_abs": 0.024043444281189392,
+          "n": 128
+        },
+        "wide_dynamic": {
+          "max_abs": 78.59304807727497,
+          "max_rel_to_sum_abs_terms": 0.0005685224594407958,
+          "mean_abs": 6.348361441369253,
+          "n": 128
+        }
+      },
+      "h": 4,
+      "p": 4,
+      "scale_shift": 0,
+      "seed": 1,
+      "what": "abs error of the expected binary32 score vs the exact dot product of the unquantized float32 source vectors; includes FP16 storage rounding"
+    },
+    "vec_p8": {
+      "d": 256,
+      "data": "synthetic except group 'real'",
+      "groups": {
+        "gauss": {
+          "max_abs": 0.011642202098591466,
+          "max_rel_to_sum_abs_terms": 6.837876746361913e-05,
+          "mean_abs": 0.0034332499073940655,
+          "n": 128
+        },
+        "qknorm_like": {
+          "max_abs": 0.11384486085420276,
+          "max_rel_to_sum_abs_terms": 7.607797748838487e-05,
+          "mean_abs": 0.024043444281189392,
+          "n": 128
+        },
+        "wide_dynamic": {
+          "max_abs": 78.59304807727497,
+          "max_rel_to_sum_abs_terms": 0.0005685224594407958,
+          "mean_abs": 6.348361441369253,
+          "n": 128
+        }
+      },
+      "h": 4,
+      "p": 8,
+      "scale_shift": 0,
+      "seed": 1,
+      "what": "abs error of the expected binary32 score vs the exact dot product of the unquantized float32 source vectors; includes FP16 storage rounding"
+    }
+  },
+  "missing": [
+    "vivado OOC runs (owner-scheduled)"
+  ],
+  "scope": "QK dot-product unit only; not complete attention",
+  "simulation": {
+    "sim_iverilog_p4_badlast.log": "RESULT PASS P=4 mode=1 frames=202 k_cycles=30465 total_cycles=30624 err_frame=1",
+    "sim_iverilog_p4_m0.log": "RESULT PASS P=4 mode=0 frames=202 k_cycles=15106 total_cycles=15204 err_frame=0",
+    "sim_iverilog_p4_m1.log": "RESULT PASS P=4 mode=1 frames=202 k_cycles=30322 total_cycles=30500 err_frame=0",
+    "sim_iverilog_p4_m2.log": "RESULT PASS P=4 mode=2 frames=202 k_cycles=15116 total_cycles=15218 err_frame=0",
+    "sim_iverilog_p4_m3.log": "RESULT PASS P=4 mode=3 frames=202 k_cycles=120633 total_cycles=121145 err_frame=0",
+    "sim_iverilog_p8_badlast.log": "RESULT PASS P=8 mode=1 frames=202 k_cycles=15278 total_cycles=15372 err_frame=1",
+    "sim_iverilog_p8_m0.log": "RESULT PASS P=8 mode=0 frames=202 k_cycles=7586 total_cycles=7653 err_frame=0",
+    "sim_iverilog_p8_m1.log": "RESULT PASS P=8 mode=1 frames=202 k_cycles=15256 total_cycles=15359 err_frame=0",
+    "sim_iverilog_p8_m2.log": "RESULT PASS P=8 mode=2 frames=202 k_cycles=8083 total_cycles=8155 err_frame=0",
+    "sim_iverilog_p8_m3.log": "RESULT PASS P=8 mode=3 frames=202 k_cycles=60075 total_cycles=60312 err_frame=0",
+    "sim_verilator_p4_m0.log": "RESULT PASS P=4 mode=0 frames=202 k_cycles=15106 total_cycles=15203 err_frame=0",
+    "sim_verilator_p4_m1.log": "RESULT PASS P=4 mode=1 frames=202 k_cycles=30266 total_cycles=30438 err_frame=0",
+    "sim_verilator_p4_m2.log": "RESULT PASS P=4 mode=2 frames=202 k_cycles=15106 total_cycles=15219 err_frame=0",
+    "sim_verilator_p4_m3.log": "RESULT PASS P=4 mode=3 frames=202 k_cycles=119265 total_cycles=119854 err_frame=0",
+    "sim_verilator_p8_m0.log": "RESULT PASS P=8 mode=0 frames=202 k_cycles=7586 total_cycles=7652 err_frame=0",
+    "sim_verilator_p8_m1.log": "RESULT PASS P=8 mode=1 frames=202 k_cycles=15202 total_cycles=15313 err_frame=0",
+    "sim_verilator_p8_m2.log": "RESULT PASS P=8 mode=2 frames=202 k_cycles=7936 total_cycles=8011 err_frame=0",
+    "sim_verilator_p8_m3.log": "RESULT PASS P=8 mode=3 frames=202 k_cycles=58402 total_cycles=58737 err_frame=0"
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "verilator": "Verilator 5.046 2026-02-28 rev vUNKNOWN-built20260228",
+    "yosys": "Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)"
+  },
+  "vivado_ooc": {},
+  "yosys_synth_xilinx": {
+    "yosys_p4_dsp": {
+      "cells": {
+        "$scopeinfo": 21,
+        "CARRY4": 754,
+        "DSP48E2": 16,
+        "FDRE": 8190,
+        "FDSE": 2,
+        "IBUF": 327,
+        "INV": 1947,
+        "LUT2": 2685,
+        "LUT3": 6031,
+        "LUT4": 27,
+        "LUT5": 164,
+        "LUT6": 452,
+        "MUXF7": 11,
+        "MUXF8": 3,
+        "OBUF": 136,
+        "RAM32M16": 10,
+        "RAM64M8": 37,
+        "SRL16E": 124
+      },
+      "summary": {
+        "bram": 0,
+        "carry": 754,
+        "dsp": 16,
+        "ff": 8192,
+        "lut": 9359,
+        "lutram": 47,
+        "muxf": 14,
+        "srl": 124
+      }
+    },
+    "yosys_p4_nodsp": {
+      "cells": {
+        "$scopeinfo": 21,
+        "CARRY4": 850,
+        "FDRE": 8190,
+        "FDSE": 2,
+        "IBUF": 327,
+        "INV": 1947,
+        "LUT2": 3380,
+        "LUT3": 6320,
+        "LUT4": 312,
+        "LUT5": 499,
+        "LUT6": 2951,
+        "MUXF7": 738,
+        "MUXF8": 162,
+        "MUXF9": 33,
+        "OBUF": 136,
+        "RAM32M16": 10,
+        "RAM64M8": 37,
+        "SRL16E": 124
+      },
+      "summary": {
+        "bram": 0,
+        "carry": 850,
+        "dsp": 0,
+        "ff": 8192,
+        "lut": 13462,
+        "lutram": 47,
+        "muxf": 933,
+        "srl": 124
+      }
+    },
+    "yosys_p8_dsp": {
+      "cells": {
+        "$scopeinfo": 37,
+        "CARRY4": 1466,
+        "DSP48E2": 32,
+        "FDRE": 14685,
+        "FDSE": 2,
+        "IBUF": 647,
+        "INV": 3787,
+        "LUT2": 4971,
+        "LUT3": 11590,
+        "LUT4": 40,
+        "LUT5": 249,
+        "LUT6": 490,
+        "MUXF7": 40,
+        "MUXF8": 4,
+        "OBUF": 136,
+        "RAM32M16": 47,
+        "SRL16E": 236
+      },
+      "summary": {
+        "bram": 0,
+        "carry": 1466,
+        "dsp": 32,
+        "ff": 14687,
+        "lut": 17340,
+        "lutram": 47,
+        "muxf": 44,
+        "srl": 236
+      }
+    },
+    "yosys_p8_nodsp": {
+      "cells": {
+        "$scopeinfo": 37,
+        "CARRY4": 1658,
+        "FDRE": 14685,
+        "FDSE": 2,
+        "IBUF": 647,
+        "INV": 3787,
+        "LUT2": 6318,
+        "LUT3": 12066,
+        "LUT4": 570,
+        "LUT5": 986,
+        "LUT6": 5616,
+        "MUXF7": 1466,
+        "MUXF8": 334,
+        "MUXF9": 71,
+        "OBUF": 136,
+        "RAM32M16": 47,
+        "SRL16E": 236
+      },
+      "summary": {
+        "bram": 0,
+        "carry": 1658,
+        "dsp": 0,
+        "ff": 14687,
+        "lut": 25556,
+        "lutram": 47,
+        "muxf": 1871,
+        "srl": 236
+      }
+    }
+  }
+}

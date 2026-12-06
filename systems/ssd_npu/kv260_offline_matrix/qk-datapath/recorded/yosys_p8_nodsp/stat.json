@@ -1,0 +1,71 @@
+{
+   "creator": "Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\qk_score_unit": {
+         "num_wires":         18281,
+         "num_wire_bits":     105946,
+         "num_pub_wires":     800,
+         "num_pub_wire_bits": 32213,
+         "num_ports":         15,
+         "num_port_bits":     783,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         48662,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$scopeinfo": 37,
+            "CARRY4": 1658,
+            "FDRE": 14685,
+            "FDSE": 2,
+            "IBUF": 647,
+            "INV": 3787,
+            "LUT2": 6318,
+            "LUT3": 12066,
+            "LUT4": 570,
+            "LUT5": 986,
+            "LUT6": 5616,
+            "MUXF7": 1466,
+            "MUXF8": 334,
+            "MUXF9": 71,
+            "OBUF": 136,
+            "RAM32M16": 47,
+            "SRL16E": 236
+         }
+      }
+   },
+      "design": {
+         "num_wires":         18281,
+         "num_wire_bits":     105946,
+         "num_pub_wires":     800,
+         "num_pub_wire_bits": 32213,
+         "num_ports":         15,
+         "num_port_bits":     783,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         48662,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$scopeinfo": 37,
+            "CARRY4": 1658,
+            "FDRE": 14685,
+            "FDSE": 2,
+            "IBUF": 647,
+            "INV": 3787,
+            "LUT2": 6318,
+            "LUT3": 12066,
+            "LUT4": 570,
+            "LUT5": 986,
+            "LUT6": 5616,
+            "MUXF7": 1466,
+            "MUXF8": 334,
+            "MUXF9": 71,
+            "OBUF": 136,
+            "RAM32M16": 47,
+            "SRL16E": 236
+         }
+      }
+}
+

@@ -25,6 +25,8 @@ The projection rows replay actual Gemma activation captures against an independe
 
 The layer-0 software substitution then inserted the reference fixed-point projection outputs into the live CPU inference graph. The remaining layers ran for 16 generated tokens on each of two prompts. The CPU baseline and substitution produced the same greedy IDs on these traces. An injected zero-output control changed logits, confirming that the replacement reached the model output. This experiment measured numerical propagation. [Shadow replay and limitations](shadow/README.md) · [per-step results](shadow/raw.json).
 
+A separate QK RTL block consumes four query heads against a half-input key vector and returns dot-product scores. Its generated vectors, independent finite-precision oracle, frame error injection, stalls and Yosys mappings cover four and eight input lanes. All 18 archived simulation invocations passed. The score oracle tests defined arithmetic; the input precision must still match a real Gemma layer. The independently executing software attention model includes additional work such as softmax and weighted value accumulation. [QK requirements](qk-datapath/spec.md) · [simulation and primitive reports](qk-datapath/results/metrics.json) · [first failed attempt](qk-datapath/failures/run1-first-attempt.log).
+
 Standalone Vivado attempt 02 stopped during KHH2 synthesis when the guest kernel killed Vivado for memory exhaustion. The integration owner restarted the same source with a larger swap file under attempt 03. [Raw kernel diagnostic](physical/attempt-02/memory.txt) · [Vivado log](physical/attempt-02/vivado.log) · [source hashes](physical/attempt-02/sources.sha256).
 
 ## Agent usage
