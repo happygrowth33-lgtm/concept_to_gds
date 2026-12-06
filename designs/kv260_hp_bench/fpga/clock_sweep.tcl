@@ -47,6 +47,14 @@ foreach d $scan {
 close $fp
 set chosen {}
 foreach d $passing {if {abs($d-$image_divider) < 0.000001} {set chosen $d}}
+# Prefer the requested candidate, otherwise package the fastest passing
+# lower-frequency alternative. The original baseline already has a package.
+if {$chosen eq {}} {
+    foreach d [lsort -real $passing] {
+        if {$d > $image_divider} {set chosen $d; break}
+    }
+    if {$chosen ne {} && abs($chosen-$orig_div) < 0.00001} {set chosen {}}
+}
 if {$chosen ne {}} {
     set_property CLKOUT0_DIVIDE_F $chosen $mm
     update_timing
@@ -63,5 +71,5 @@ if {$chosen ne {}} {
     write_bitstream selected.bit
     puts "GENERATED_IMAGE divider=$chosen"
 } else {
-    puts "SWEEP_ONLY requested image divider $image_divider did not satisfy full timing"
+    puts "SWEEP_ONLY requested divider did not pass; baseline alone remains or all candidates failed"
 }
