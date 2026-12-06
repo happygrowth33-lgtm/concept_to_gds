@@ -30,7 +30,9 @@ synth_design -mode out_of_context -top $top -part $part {*}$options
 opt_design
 place_design
 phys_opt_design
-route_design
+write_checkpoint placed-200.dcp
+report_timing_summary -file placed.rpt
+route_design -directive Quick
 write_checkpoint routed-200.dcp
 report_route_status -file route.rpt
 report_drc -file drc.rpt
