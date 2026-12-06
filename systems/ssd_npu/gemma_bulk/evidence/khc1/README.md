@@ -13,3 +13,23 @@ D=systems/ssd_npu/gemma_bulk
 python3 "$D/check_bw.py" "$D/evidence/khc1/bandwidth.jsonl" \
   --verified-fabric-hz 199999998 --clock-evidence "$D/evidence/khc1/clock.json"
 ```
+
+During the first round, two board-to-host copies archived 8.2 MB each of executable artifacts. File timestamps put the transfers at approximately 12:41:24–29 UTC, within the lifetime of the first short-prompt PL process. The runner reports total process completion and the application interval duration separately. The exact overlap with the application timer is unknown. All rounds are retained. The full-head candidate has a separate campaign.
+
+## Full-model replay on KHC1
+
+The board ran one native-shadow qualification and all 21 timed queries across three arms. The independent oracle matched every output token ID and delivered byte, including the held-out prompt. The physical head projection offloaded its first row of 640 Q8 weights; the native ARM runtime evaluated the other 262,143 rows and applied the scales to the recovered four partials per block. Timed PL work aggregated across the six primary requests was 96 submitted rows, 1,920 blocks, 122,880 bytes and 12,746 device cycles. Separate warm-up counters are excluded.
+
+| Arm | Round 1 | Round 2 | Round 3 | Median delivered tokens/s |
+| --- | ---: | ---: | ---: | ---: |
+| External tuned CPU | 9.2242 | 9.2104 | 9.2573 | 9.2242 |
+| Patched runtime, CPU control | 9.0507 | 9.1782 | 9.2104 | 9.1782 |
+| Patched runtime, one FPGA row | 8.2542 | 9.1603 | 9.2057 | 9.1603 |
+
+Median paired changes were −0.56% versus the external CPU and −0.20% versus the matched CPU control. All three external-CPU pairs were slower. The candidate missed the declared promotion threshold. The loader confirmed quiescence after the test and restored the starter image with exit code 0. This physical test supports a transfer of one exact projection row end to end; the wider head has its own image and experiment.
+
+The application clock starts at prefill and ends when final text bytes are delivered. At batch one, each process runs a pre-tokenized prompt and 16 greedy generated tokens. The statistic combines two prompt timings per round, weighted by their 32 total tokens. SD loading, tokenizer, process setup and the one-token warm-up precede the interval. CPU staging and FPGA requests made during the application interval count toward latency.
+
+```sh
+python3 systems/ssd_npu/gemma_bulk/analyze_model.py systems/ssd_npu/gemma_bulk/evidence/khc1/model
+```

@@ -1,0 +1,96 @@
+{
+  "threads": 4,
+  "prompt_ids": [
+    2,
+    818,
+    5279,
+    529,
+    7001,
+    563
+  ],
+  "output_ids": [
+    9079,
+    236761,
+    1030,
+    563,
+    506,
+    1346,
+    13896,
+    3207,
+    528,
+    506,
+    1902,
+    236761,
+    1030,
+    563,
+    506,
+    1346
+  ],
+  "delivered_hex": "2050617269732e20497420697320746865206d6f73742076697369746564206369747920696e2074686520776f726c642e20497420697320746865206d6f7374",
+  "eog": false,
+  "prefill_s": 0.213986966,
+  "ttft_s": 0.215223576,
+  "elapsed_s": 1.445540603,
+  "arm": "pl",
+  "round": 0,
+  "prompt": "short",
+  "verified_native": true,
+  "oracle_pass": true,
+  "hook": {
+    "warmup": {
+      "tensor": "token_embd.weight",
+      "K": 640,
+      "N": 262144,
+      "row": 0,
+      "rows": 1,
+      "blocks": 20,
+      "verified_rows": 1,
+      "wall_ns": 780598
+    },
+    "prefill": {
+      "tensor": "token_embd.weight",
+      "K": 640,
+      "N": 262144,
+      "row": 0,
+      "rows": 1,
+      "blocks": 20,
+      "verified_rows": 1,
+      "wall_ns": 156072
+    },
+    "decode": {
+      "tensor": "token_embd.weight",
+      "K": 640,
+      "N": 262144,
+      "row": 0,
+      "rows": 15,
+      "blocks": 300,
+      "verified_rows": 15,
+      "wall_ns": 1895491
+    }
+  },
+  "dma": {
+    "warmup": {
+      "calls": 1,
+      "bytes": 1280,
+      "blocks": 20,
+      "cycles": 130,
+      "ioctl_ns": 52451
+    },
+    "prefill": {
+      "calls": 1,
+      "bytes": 1280,
+      "blocks": 20,
+      "cycles": 130,
+      "ioctl_ns": 113601
+    },
+    "decode": {
+      "calls": 15,
+      "bytes": 19200,
+      "blocks": 300,
+      "cycles": 2023,
+      "ioctl_ns": 1289968
+    }
+  },
+  "staging": [],
+  "finished_at": "2026-12-06T12:41:14.655150+00:00"
+}
