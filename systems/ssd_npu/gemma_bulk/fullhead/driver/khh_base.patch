@@ -1,0 +1,81 @@
+--- khb.c
++++ khh_base.c
+@@ -19,6 +19,7 @@
+ #include <linux/uaccess.h>
+ #include <linux/wait.h>
+ #include "khb.h"
++#include "khh.h"
+ 
+ enum {
+     CONTROL = 0x00, ID = 0x04, MODE = 0x08, BASE0 = 0x0c,
+@@ -31,7 +32,7 @@
+ #define ROW_BYTES 1280U
+ #define TIMEOUT_US 2000000
+ 
+-static unsigned int buffer_mib = 32;
++static unsigned int buffer_mib = 176;
+ module_param(buffer_mib, uint, 0444);
+ MODULE_PARM_DESC(buffer_mib, "Coherent low-DDR buffer in MiB (1..192)");
+ 
+@@ -139,10 +140,12 @@
+     if ((status & BUSY) || (d->pending && !(status & DONE)))
+         return -EBUSY;
+     d->pending = true;
++    if (run->mode == 3)
++        writel((run->length[0] - KHH_HEADER_BYTES) / KHH_ROW_BYTES, d->regs + 0x38);
+     writel(run->mode, d->regs + MODE);
+     writel(lower_32_bits(d->dma + run->offset[0]), d->regs + BASE0);
+     writel(run->length[0], d->regs + LEN0);
+-    writel(run->mode == 1 ? lower_32_bits(d->dma + run->offset[1]) : 0, d->regs + BASE1);
++    writel(run->length[1] ? lower_32_bits(d->dma + run->offset[1]) : 0, d->regs + BASE1);
+     writel(run->length[1], d->regs + LEN1);
+     dma_wmb();
+     writel(1, d->regs + CONTROL);
+@@ -237,6 +240,8 @@
+     return copy_to_user(arg, &q, sizeof(q)) ? -EFAULT : 0;
+ }
+ 
++#include "khh_head.inc"
++
+ static long khb_ioctl(struct file *file, unsigned int cmd, unsigned long value)
+ {
+     struct khb_dev *d = file->private_data;
+@@ -248,7 +253,7 @@
+         return -ERESTARTSYS;
+     if (d->removing)
+         err = -ENODEV;
+-    else if ((cmd == KHB_RUN || cmd == KHC_DOT) && !(file->f_mode & FMODE_WRITE))
++    else if ((cmd == KHB_RUN || cmd == KHC_DOT || cmd == KHH_HEAD) && !(file->f_mode & FMODE_WRITE))
+         err = -EBADF;
+     else if (cmd == KHB_GET_INFO)
+         err = copy_to_user(arg, &d->info, sizeof(d->info)) ? -EFAULT : 0;
+@@ -257,6 +262,8 @@
+         err = copy_to_user(arg, &hz, sizeof(hz)) ? -EFAULT : 0;
+     } else if (cmd == KHB_QUIESCENT)
+         err = khb_quiescent(d, arg);
++    else if (cmd == KHH_HEAD)
++        err = khh_head(d, arg);
+     else if (cmd == KHB_RUN)
+         err = khb_run(d, arg);
+     else if (cmd == KHC_DOT)
+@@ -315,8 +322,7 @@
+         return PTR_ERR(d->regs);
+     d->info.device_id = readl(d->regs + ID);
+     d->info.features = readl(d->regs + FEATURES);
+-    if (!((d->info.device_id == KHB_DEVICE_ID && d->info.features == 1) ||
+-          (d->info.device_id == KHC_DEVICE_ID && d->info.features == 3)))
++    if (d->info.device_id != KHH_DEVICE_ID || d->info.features != 5)
+         return dev_err_probe(dev, -ENODEV, "unrecognized image ID/features\n");
+     if (readl(d->regs + CONTROL) & BUSY)
+         return -EBUSY;
+@@ -382,8 +388,8 @@
+ MODULE_DEVICE_TABLE(of, khb_of_match);
+ static struct platform_driver khb_driver = {
+     .probe = khb_probe, .remove = khb_remove,
+-    .driver = { .name = "kv260-hp-bench", .of_match_table = khb_of_match },
++    .driver = { .name = "kv260-hp-head", .of_match_table = khb_of_match },
+ };
+ module_platform_driver(khb_driver);
+ MODULE_LICENSE("GPL");
+-MODULE_DESCRIPTION("KV260 checked low-DDR HP reads and Q8 row commands");
++MODULE_DESCRIPTION("KV260 checked dual-HP vocabulary top-four commands");

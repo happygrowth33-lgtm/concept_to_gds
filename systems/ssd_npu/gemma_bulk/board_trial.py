@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 
 p=argparse.ArgumentParser()
+p.add_argument("--kind",choices=("KHC1","KHH1"),default="KHC1")
 p.add_argument("--out",type=Path,required=True)
 p.add_argument("--bitstream-sha256",required=True)
 args=p.parse_args()
@@ -20,8 +21,10 @@ if digest(model)!="e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694
     raise RuntimeError("model digest mismatch")
 args.out.mkdir(parents=True,exist_ok=False)
 cpu=root.parent/"evolution-v1/a53"
-patched=root/"khc1"
-plugin=root/"libkhc_user.so"
+is_head = args.kind == "KHH1"
+patched=root/args.kind.lower()
+prefix="KHH" if is_head else "KHC"
+plugin=root/("lib"+prefix.lower()+"_user.so")
 frozen=json.loads((root/"binary-manifest.json").read_text())["a53"]
 if {q.name:digest(q) for q in [cpu/"client",*sorted(cpu.glob("*.so"))]} != frozen:
     raise RuntimeError("external CPU binary identity mismatch")
@@ -30,8 +33,9 @@ oracle["holdout"]=json.loads((root/"holdout.json").read_text())
 clock=Path("/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq")
 if clock.with_name("scaling_governor").read_text().strip()!="userspace": raise RuntimeError("wrong governor")
 amps=[cpu/"client",*sorted(cpu.glob("*.so")),patched/"client",*sorted(patched.glob("*.so")),plugin,root/"ollama.json",root/"holdout.json",root/"board_trial.py",root/"bw",
-      root/"driver/khb.ko",root/"driver/khb_quiescent",root/"driver/khb_negative"]
-meta=dict(board=Path("/sys/firmware/devicetree/base/model").read_text().strip("\0"),
+      root/("fullhead/driver/khh.ko" if is_head else "driver/khb.ko"),root/"driver/khb_quiescent",
+      root/("fullhead/user/check_small" if is_head else "driver/khb_negative")]
+meta=dict(kind=args.kind,board=Path("/sys/firmware/devicetree/base/model").read_text().strip("\0"),
           bitstream_sha256=args.bitstream_sha256,artifact_sha256={str(f.relative_to(root.parent)):digest(f) for f in amps})
 (args.out/"manifest.json").write_text(json.dumps(meta,indent=2)+"\n")
 
@@ -48,11 +52,11 @@ def counters(stderr, key):
 def measure(arm,rnd,name,verify=False):
     if clock.read_text().strip()!="1333333": raise RuntimeError("CPU clock changed")
     rt=cpu if arm=="external_cpu" else patched
-    env={k:v for k,v in os.environ.items() if not k.startswith(("KHC_", "GEMMA_", "KV260_DOT", "LD_PRELOAD"))}
+    env={k:v for k,v in os.environ.items() if not k.startswith(("KHC_", "KHH_", "GEMMA_", "KV260_DOT", "LD_PRELOAD"))}
     env.update(LD_LIBRARY_PATH=str(rt),GEMMA_SAMPLER="neon",GEMMA_BATCH_THREADS="4",
                GEMMA_FLASH="auto",GEMMA_UBATCH="128")
     if arm=="pl":
-        env.update(LD_PRELOAD=str(plugin),KHC_ENABLE="1",KHC_VERIFY="1" if verify else "0")
+        env.update({"LD_PRELOAD":str(plugin),prefix+"_ENABLE":"1",prefix+"_VERIFY":"1" if verify else "0"})
     prompt=oracle[name]["request"]["prompt"]
     proc=subprocess.run([str(rt/"client"),str(model),"4",prompt,"16"],env=env,capture_output=True,text=True,timeout=90)
     label=("qualify" if verify else str(rnd))+"-"+arm+"-"+name
@@ -63,9 +67,19 @@ def measure(arm,rnd,name,verify=False):
     if (not (0<item["prefill_s"]<=item["ttft_s"]<item["elapsed_s"]) or item["eog"] or item["threads"]!=4 or len(item["output_ids"])!=16 or item["prompt_ids"][0]!=2 or
         ref["context"]!=item["prompt_ids"][1:]+item["output_ids"] or ref["response"].encode().hex()!=item["delivered_hex"]):
         raise RuntimeError("independent token or bytes mismatch: "+label)
-    h=counters(proc.stderr,"KHC1_HOOK");d=counters(proc.stderr,"KHC_DMA")
+    h=counters(proc.stderr,"KHH_HOOK" if is_head else "KHC1_HOOK");d=counters(proc.stderr,prefix+"_DMA")
+    stage=[ln for ln in proc.stderr.splitlines() if ln.startswith("KHH_STAGE ")]
+    if is_head and arm=="pl":
+        if len(stage)!=1 or "unique_weight_bytes=178257920 " not in stage[0] or "layout_bytes=178259296 " not in stage[0]:
+            raise RuntimeError("weight cache staging mismatch")
     for phase,num in [("warmup",1),("prefill",1),("decode",15)]:
-        if arm=="pl":
+        if arm=="pl" and is_head:
+            a,b=h[phase],d[phase]
+            if (a["calls"]!=num or a["certified"]+a["fallback"]!=num or a["errors"]!=0 or
+                a["checked"]!=(a["certified"] if verify else 0) or b["calls"]!=num or
+                b["bytes"]!=178259296*num or b["rows"]!=262144*num or min(b["cycles"],b["ioctl_ns"])<=0):
+                raise RuntimeError("invalid full-head hardware counters: "+label)
+        elif arm=="pl":
             a,b=h[phase],d[phase]
             if (a["tensor"] not in ("token_embd.weight","output.weight") or
                 (a["K"],a["N"],a["row"],a["rows"],a["blocks"],a["verified_rows"])!=(640,262144,0,num,20*num,num if verify else 0)
@@ -73,7 +87,7 @@ def measure(arm,rnd,name,verify=False):
                 min(b["cycles"],b["ioctl_ns"])<=0):
                 raise RuntimeError("invalid phase counters: "+label)
         elif h or d: raise RuntimeError("CPU control reported PL work")
-    return dict(item,arm=arm,round=rnd,prompt=name,verified_native=verify,oracle_pass=True,hook=h,dma=d,
+    return dict(item,arm=arm,round=rnd,prompt=name,verified_native=verify,oracle_pass=True,hook=h,dma=d,staging=stage,
                 finished_at=datetime.datetime.now(datetime.timezone.utc).isoformat())
 
 q=measure("pl",0,"short",verify=True)
