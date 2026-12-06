@@ -1,0 +1,218 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2022.2 (lin64) Build 3671981 Fri Oct 14 04:59:54 MDT 2022
+| Date              : Sun Dec  6 14:50:12 2026
+| Host              : 68eed3175837 running 64-bit unknown
+| Command           : report_timing -delay_type max -from [all_registers -output_pins] -to [all_registers -data_pins] -max_paths 3 -file internal-5_000.rpt
+| Design            : projection4_timing
+| Device            : xck26-sfvc784
+| Speed File        : -2LV  PRODUCTION 1.30 05-15-2022
+| Temperature Grade : C
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -2.608ns  (required time - arrival time)
+  Source:                 dut/engine[0].tile/count_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dut/engine[0].tile/bytes_reg[212]/D
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        7.533ns  (logic 1.168ns (15.505%)  route 6.365ns (84.495%))
+  Logic Levels:           6  (LUT3=2 LUT5=2 LUT6=2)
+  Clock Path Skew:        -0.083ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.466ns = ( 7.466 - 5.000 ) 
+    Source Clock Delay      (SCD):    2.728ns
+    Clock Pessimism Removal (CPR):    0.179ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=12641, unset)        2.728     2.728    dut/engine[0].tile/clk
+    SLICE_X47Y114        FDRE                                         r  dut/engine[0].tile/count_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y114        FDRE (Prop_EFF2_SLICEL_C_Q)
+                                                      0.116     2.844 f  dut/engine[0].tile/count_reg[3]/Q
+                         net (fo=14, routed)          0.335     3.179    dut/engine[0].tile/count__0[3]
+    SLICE_X47Y114        LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.151     3.330 r  dut/engine[0].tile/state[1]_i_6/O
+                         net (fo=13, routed)          0.240     3.569    dut/engine[0].tile/state[1]_i_6_n_0
+    SLICE_X46Y116        LUT3 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.188     3.757 r  dut/engine[0].tile/bytes[511]_i_4/O
+                         net (fo=117, routed)         0.464     4.221    dut/engine[0].tile/bytes[511]_i_4_n_0
+    SLICE_X47Y112        LUT5 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.153     4.374 r  dut/engine[0].tile/s_ready[0]_INST_0_i_5/O
+                         net (fo=384, routed)         1.780     6.154    dut/engine[0].tile/s_ready[0]_INST_0_i_5_n_0
+    SLICE_X47Y109        LUT6 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.187     6.341 r  dut/engine[0].tile/s_ready[0]_INST_0_i_1/O
+                         net (fo=6, routed)           0.143     6.484    dut/engine[0].tile/s_ready[0]
+    SLICE_X47Y107        LUT3 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.224     6.708 f  dut/engine[0].tile/bytes[239]_i_3/O
+                         net (fo=129, routed)         3.309    10.016    dut/engine[0].tile/bytes[239]_i_3_n_0
+    SLICE_X53Y116        LUT5 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.149    10.165 r  dut/engine[0].tile/bytes[212]_i_1/O
+                         net (fo=1, routed)           0.095    10.260    dut/engine[0].tile/bytes[212]_i_1_n_0
+    SLICE_X53Y116        FDRE                                         r  dut/engine[0].tile/bytes_reg[212]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=12641, unset)        2.466     7.466    dut/engine[0].tile/clk
+    SLICE_X53Y116        FDRE                                         r  dut/engine[0].tile/bytes_reg[212]/C
+                         clock pessimism              0.179     7.645    
+                         clock uncertainty           -0.035     7.610    
+    SLICE_X53Y116        FDRE (Setup_FFF_SLICEM_C_D)
+                                                      0.043     7.653    dut/engine[0].tile/bytes_reg[212]
+  -------------------------------------------------------------------
+                         required time                          7.653    
+                         arrival time                         -10.260    
+  -------------------------------------------------------------------
+                         slack                                 -2.608    
+
+Slack (VIOLATED) :        -2.527ns  (required time - arrival time)
+  Source:                 dut/engine[0].tile/count_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dut/engine[0].tile/bytes_reg[183]/D
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        7.452ns  (logic 1.101ns (14.775%)  route 6.351ns (85.225%))
+  Logic Levels:           6  (LUT3=2 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.083ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.466ns = ( 7.466 - 5.000 ) 
+    Source Clock Delay      (SCD):    2.728ns
+    Clock Pessimism Removal (CPR):    0.179ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=12641, unset)        2.728     2.728    dut/engine[0].tile/clk
+    SLICE_X47Y114        FDRE                                         r  dut/engine[0].tile/count_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y114        FDRE (Prop_EFF2_SLICEL_C_Q)
+                                                      0.116     2.844 f  dut/engine[0].tile/count_reg[3]/Q
+                         net (fo=14, routed)          0.335     3.179    dut/engine[0].tile/count__0[3]
+    SLICE_X47Y114        LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.151     3.330 r  dut/engine[0].tile/state[1]_i_6/O
+                         net (fo=13, routed)          0.240     3.569    dut/engine[0].tile/state[1]_i_6_n_0
+    SLICE_X46Y116        LUT3 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.188     3.757 r  dut/engine[0].tile/bytes[511]_i_4/O
+                         net (fo=117, routed)         0.464     4.221    dut/engine[0].tile/bytes[511]_i_4_n_0
+    SLICE_X47Y112        LUT5 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.153     4.374 r  dut/engine[0].tile/s_ready[0]_INST_0_i_5/O
+                         net (fo=384, routed)         1.780     6.154    dut/engine[0].tile/s_ready[0]_INST_0_i_5_n_0
+    SLICE_X47Y109        LUT6 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.187     6.341 r  dut/engine[0].tile/s_ready[0]_INST_0_i_1/O
+                         net (fo=6, routed)           0.143     6.484    dut/engine[0].tile/s_ready[0]
+    SLICE_X47Y107        LUT3 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.224     6.708 f  dut/engine[0].tile/bytes[239]_i_3/O
+                         net (fo=129, routed)         3.310    10.017    dut/engine[0].tile/bytes[239]_i_3_n_0
+    SLICE_X53Y116        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.082    10.099 r  dut/engine[0].tile/bytes[183]_i_1/O
+                         net (fo=1, routed)           0.080    10.179    dut/engine[0].tile/bytes[183]_i_1_n_0
+    SLICE_X53Y116        FDRE                                         r  dut/engine[0].tile/bytes_reg[183]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=12641, unset)        2.466     7.466    dut/engine[0].tile/clk
+    SLICE_X53Y116        FDRE                                         r  dut/engine[0].tile/bytes_reg[183]/C
+                         clock pessimism              0.179     7.645    
+                         clock uncertainty           -0.035     7.610    
+    SLICE_X53Y116        FDRE (Setup_GFF_SLICEM_C_D)
+                                                      0.043     7.653    dut/engine[0].tile/bytes_reg[183]
+  -------------------------------------------------------------------
+                         required time                          7.653    
+                         arrival time                         -10.179    
+  -------------------------------------------------------------------
+                         slack                                 -2.527    
+
+Slack (VIOLATED) :        -2.457ns  (required time - arrival time)
+  Source:                 dut/engine[0].tile/count_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dut/engine[0].tile/bytes_reg[116]/D
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        7.369ns  (logic 1.171ns (15.890%)  route 6.198ns (84.110%))
+  Logic Levels:           6  (LUT3=2 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.096ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.452ns = ( 7.452 - 5.000 ) 
+    Source Clock Delay      (SCD):    2.728ns
+    Clock Pessimism Removal (CPR):    0.179ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=12641, unset)        2.728     2.728    dut/engine[0].tile/clk
+    SLICE_X47Y114        FDRE                                         r  dut/engine[0].tile/count_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y114        FDRE (Prop_EFF2_SLICEL_C_Q)
+                                                      0.116     2.844 f  dut/engine[0].tile/count_reg[3]/Q
+                         net (fo=14, routed)          0.335     3.179    dut/engine[0].tile/count__0[3]
+    SLICE_X47Y114        LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.151     3.330 r  dut/engine[0].tile/state[1]_i_6/O
+                         net (fo=13, routed)          0.240     3.569    dut/engine[0].tile/state[1]_i_6_n_0
+    SLICE_X46Y116        LUT3 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.188     3.757 r  dut/engine[0].tile/bytes[511]_i_4/O
+                         net (fo=117, routed)         0.464     4.221    dut/engine[0].tile/bytes[511]_i_4_n_0
+    SLICE_X47Y112        LUT5 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.153     4.374 r  dut/engine[0].tile/s_ready[0]_INST_0_i_5/O
+                         net (fo=384, routed)         1.780     6.154    dut/engine[0].tile/s_ready[0]_INST_0_i_5_n_0
+    SLICE_X47Y109        LUT6 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.187     6.341 r  dut/engine[0].tile/s_ready[0]_INST_0_i_1/O
+                         net (fo=6, routed)           0.143     6.484    dut/engine[0].tile/s_ready[0]
+    SLICE_X47Y107        LUT3 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.224     6.708 f  dut/engine[0].tile/bytes[239]_i_3/O
+                         net (fo=129, routed)         3.170     9.878    dut/engine[0].tile/bytes[239]_i_3_n_0
+    SLICE_X51Y117        LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.152    10.030 r  dut/engine[0].tile/bytes[116]_i_1/O
+                         net (fo=1, routed)           0.067    10.097    dut/engine[0].tile/bytes[116]_i_1_n_0
+    SLICE_X51Y117        FDRE                                         r  dut/engine[0].tile/bytes_reg[116]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=12641, unset)        2.452     7.452    dut/engine[0].tile/clk
+    SLICE_X51Y117        FDRE                                         r  dut/engine[0].tile/bytes_reg[116]/C
+                         clock pessimism              0.179     7.631    
+                         clock uncertainty           -0.035     7.596    
+    SLICE_X51Y117        FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.044     7.640    dut/engine[0].tile/bytes_reg[116]
+  -------------------------------------------------------------------
+                         required time                          7.640    
+                         arrival time                         -10.097    
+  -------------------------------------------------------------------
+                         slack                                 -2.457    
+
+
+
+

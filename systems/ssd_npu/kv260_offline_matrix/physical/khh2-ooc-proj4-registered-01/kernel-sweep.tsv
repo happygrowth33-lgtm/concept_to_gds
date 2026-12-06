@@ -1,0 +1,5 @@
+period_ns	setup_ns	hold_ns	setup_start	setup_end	hold_start	hold_end
+6.667	-0.941	-0.083	dut/engine[0].tile/count_reg[3]/C	dut/engine[0].tile/bytes_reg[212]/D	dut/engine[3].tile/bytes_reg[41]/C	dut/engine[3].tile/act_values_reg_0_31_25_25/SP/I
+5.000	-2.608	-0.083	dut/engine[0].tile/count_reg[3]/C	dut/engine[0].tile/bytes_reg[212]/D	dut/engine[3].tile/bytes_reg[41]/C	dut/engine[3].tile/act_values_reg_0_31_25_25/SP/I
+4.688	-2.920	-0.083	dut/engine[0].tile/count_reg[3]/C	dut/engine[0].tile/bytes_reg[212]/D	dut/engine[3].tile/bytes_reg[41]/C	dut/engine[3].tile/act_values_reg_0_31_25_25/SP/I
+4.000	-3.608	-0.083	dut/engine[0].tile/count_reg[3]/C	dut/engine[0].tile/bytes_reg[212]/D	dut/engine[3].tile/bytes_reg[41]/C	dut/engine[3].tile/act_values_reg_0_31_25_25/SP/I

@@ -49,6 +49,8 @@ The direct-I/O projection kernel run reached physical optimization. Its first de
 
 The registered eight-lane QK kernel routed all 21,751 nets. At 200 MHz its own register paths missed setup by **2.555 ns** and hold by **0.185 ns**. The launch/capture wrapper also has an external input hold violation. All four tested periods from about 150 to 250 MHz failed timing. QK alone used 13,615 LUTs, 13,080 FFs and 32 DSPs. The limiting setup path runs from the key-word counter to the query-register clock enable, which identifies a concrete redesign target. The job took 384 s. [Standalone route, source, translated constraints and checksums](physical/khh2-ooc-qk8-registered-01/summary.json) · [operator-only timing paths](physical/khh2-ooc-qk8-registered-01/kernel-sweep.tsv).
 
+The four-lane projection kernel routed **25,859 of 25,859 nets** with zero routing errors in 479 s. Its internal 200 MHz setup and hold slacks were **−2.608 and −0.083 ns**. The first failing setup path runs from the tile byte counter to a data register. The original operator used 17,206 LUTs, 9,364 FFs and 8 DSPs. All four periods from roughly 150 to 250 MHz also failed timing for this kernel. [Placement, raw timing and resources](physical/khh2-ooc-proj4-registered-01/summary.json) · [operator-only endpoints](physical/khh2-ooc-proj4-registered-01/kernel-sweep.tsv).
+
 ## Agent usage
 
 **120,646,345 known engineering tokens** are attributable to the archived offline tasks, including 119,037,570 reported cache reads. The Codex cutoff is 2026-12-06T13:47:20.000Z. Provider receipt ranges vary by task.
