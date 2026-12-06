@@ -1,0 +1,49 @@
+{
+  "scope": "first real storage-prefill positions, complete layer0 gate+up, one input port",
+  "host_clock_or_board_included": false,
+  "oracle_sha256": "618b7e57874ddf4eac215841176b7f4bee557dac200b42b682bf78c0170a2308",
+  "candidate_rtl_sha256": {
+    "kv_q8_block.v": "ebcf08bbf2e82c9a8c9703c85cb15e9bc622519bc026ee863d2366f7c4fb5baa",
+    "prefill_ws_proj.v": "2128305d449c8fb36ceb709ac9241c96e42b61dcbcaaf238bc523713cc0d3e3d",
+    "prefill_ws_q40_lane.v": "4a035eb9fa4c22e2ad7ad77d102f77fc7d7f40d313eceafcd4edb02cc1c0f1d3",
+    "prefill_ws_sdp_ram.v": "2f765c7aaad9971bb9aae2c688c7bb2cd8c12161f4fd3116768773ae8cba0300"
+  },
+  "candidate_bench_sha256": "13b06bec61c4eef6c5b24d1a3245edb0ab5812f5f0bd354d567f25d00a8c8bd9",
+  "runs": [],
+  "batches": [
+    {
+      "token_lanes": 1,
+      "batch": 1,
+      "seeded_stalls": false,
+      "cycles": 174155,
+      "hardware_cycles": 174155,
+      "beats": 174123,
+      "weight_beats": 174080,
+      "act_beats": 43,
+      "outputs": 4096,
+      "source_stall": 0,
+      "weight_buffer_stall": 0,
+      "compute_active": 81920,
+      "packed_trace_sha256": "a5cc6c80ffe5ef135756e0e20347390d11140ffca22540bed8d791c5f2cfbefa",
+      "expected_global_q40_sha256": "618b7e57874ddf4eac215841176b7f4bee557dac200b42b682bf78c0170a2308",
+      "simulator_sha256": "8b22b81c426a05a775605f4bd60f8f619aac55567b6c470da8627c78ceba5ec0"
+    },
+    {
+      "token_lanes": 1,
+      "batch": 1,
+      "seeded_stalls": true,
+      "cycles": 232077,
+      "hardware_cycles": 232077,
+      "beats": 174123,
+      "weight_beats": 174080,
+      "act_beats": 43,
+      "outputs": 4096,
+      "source_stall": 57922,
+      "weight_buffer_stall": 0,
+      "compute_active": 81920,
+      "packed_trace_sha256": "9a2aa7cc0e0c5c7827f0442b0387904d5807fcc963c604bd5dae252188afcf2c",
+      "expected_global_q40_sha256": "618b7e57874ddf4eac215841176b7f4bee557dac200b42b682bf78c0170a2308",
+      "simulator_sha256": "8b22b81c426a05a775605f4bd60f8f619aac55567b6c470da8627c78ceba5ec0"
+    }
+  ]
+}

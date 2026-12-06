@@ -1,0 +1,49 @@
+{
+  "scope": "first real storage-prefill positions, complete layer0 gate+up, one input port",
+  "host_clock_or_board_included": false,
+  "oracle_sha256": "8d9bc26e2012bc7b461fe1e28b8c555737ecba583b50f61f3e7e2019d9d748d7",
+  "candidate_rtl_sha256": {
+    "kv_q8_block.v": "ebcf08bbf2e82c9a8c9703c85cb15e9bc622519bc026ee863d2366f7c4fb5baa",
+    "prefill_ws_proj.v": "2128305d449c8fb36ceb709ac9241c96e42b61dcbcaaf238bc523713cc0d3e3d",
+    "prefill_ws_q40_lane.v": "4a035eb9fa4c22e2ad7ad77d102f77fc7d7f40d313eceafcd4edb02cc1c0f1d3",
+    "prefill_ws_sdp_ram.v": "2f765c7aaad9971bb9aae2c688c7bb2cd8c12161f4fd3116768773ae8cba0300"
+  },
+  "candidate_bench_sha256": "13b06bec61c4eef6c5b24d1a3245edb0ab5812f5f0bd354d567f25d00a8c8bd9",
+  "runs": [],
+  "batches": [
+    {
+      "token_lanes": 4,
+      "batch": 6,
+      "seeded_stalls": false,
+      "cycles": 174395,
+      "hardware_cycles": 174395,
+      "beats": 174338,
+      "weight_beats": 174080,
+      "act_beats": 258,
+      "outputs": 24576,
+      "source_stall": 0,
+      "weight_buffer_stall": 0,
+      "compute_active": 163840,
+      "packed_trace_sha256": "9295a933f89c4e17e53dc8a1391e965fbf9063564095be9ff3b99a130e995a82",
+      "expected_global_q40_sha256": "8d9bc26e2012bc7b461fe1e28b8c555737ecba583b50f61f3e7e2019d9d748d7",
+      "simulator_sha256": "209af0789c5a1dfb5ee07cc259697c428d05229d6998efe2aa5a63eb61fbe255"
+    },
+    {
+      "token_lanes": 4,
+      "batch": 6,
+      "seeded_stalls": true,
+      "cycles": 232409,
+      "hardware_cycles": 232409,
+      "beats": 174338,
+      "weight_beats": 174080,
+      "act_beats": 258,
+      "outputs": 24576,
+      "source_stall": 58014,
+      "weight_buffer_stall": 0,
+      "compute_active": 163840,
+      "packed_trace_sha256": "31e6437a29942026cb7c0a7fed6e62805172b85a4224c7103ca1348205554e8a",
+      "expected_global_q40_sha256": "8d9bc26e2012bc7b461fe1e28b8c555737ecba583b50f61f3e7e2019d9d748d7",
+      "simulator_sha256": "209af0789c5a1dfb5ee07cc259697c428d05229d6998efe2aa5a63eb61fbe255"
+    }
+  ]
+}

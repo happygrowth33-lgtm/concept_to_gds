@@ -1,0 +1,53 @@
+{
+  "rtl_sha256": {
+    "projections_parallel.v": "fc45c60e73ae098867e35f63f33d6f2df0294145d53929985d9a4e659d3b1493",
+    "projections.v": "e67883b69eceb467d28fa93c52e3a0e59491c4eb476d42a49a2be071c8d9ab2b",
+    "kv_q8_block.v": "f06326251dd66a29d267f4a00638ccfcfc5f08d87ef38e94b00c9500bc96474f"
+  },
+  "cases": [
+    {
+      "seeded_stalls": false,
+      "idle_gap_cycles": 0,
+      "simulator_exit": 1,
+      "status": "command_boundary_failure",
+      "command": 1,
+      "accepted_total": 130,
+      "expected_total": 129,
+      "accepted_delta": 1,
+      "reported_beats_in": 87
+    },
+    {
+      "seeded_stalls": false,
+      "idle_gap_cycles": 3,
+      "simulator_exit": 1,
+      "status": "command_boundary_failure",
+      "command": 1,
+      "accepted_total": 130,
+      "expected_total": 129,
+      "accepted_delta": 1,
+      "reported_beats_in": 87
+    },
+    {
+      "seeded_stalls": true,
+      "idle_gap_cycles": 0,
+      "simulator_exit": 1,
+      "status": "command_boundary_failure",
+      "command": 1,
+      "accepted_total": 130,
+      "expected_total": 129,
+      "accepted_delta": 1,
+      "reported_beats_in": 87
+    },
+    {
+      "seeded_stalls": true,
+      "idle_gap_cycles": 3,
+      "simulator_exit": 1,
+      "status": "command_boundary_failure",
+      "command": 1,
+      "accepted_total": 130,
+      "expected_total": 129,
+      "accepted_delta": 1,
+      "reported_beats_in": 87
+    }
+  ]
+}

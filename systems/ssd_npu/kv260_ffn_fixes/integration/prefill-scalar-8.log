@@ -1,0 +1,20 @@
+[
+  {
+    "token_lanes": 1,
+    "batch": 8,
+    "seeded_stalls": false,
+    "cycles": 1393072,
+    "weight_beats": 1392640,
+    "act_beats": 344,
+    "outputs": 32768
+  },
+  {
+    "token_lanes": 1,
+    "batch": 8,
+    "seeded_stalls": true,
+    "cycles": 1856448,
+    "weight_beats": 1392640,
+    "act_beats": 344,
+    "outputs": 32768
+  }
+]

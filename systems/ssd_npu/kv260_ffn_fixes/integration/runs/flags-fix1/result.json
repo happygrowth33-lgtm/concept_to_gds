@@ -1,0 +1,18 @@
+{
+  "nonfinite_scale": {
+    "flags": 2,
+    "stream_sha256": "4f3407a4964071f344e899217337f7fbd469709abfd6aee523068693dd599d5d"
+  },
+  "single_scaled_term_overflow": {
+    "flags": 1,
+    "stream_sha256": "184b0ad2a054113d1575fd97329c5301f5f82470d7d01862efb6365d8408508b"
+  },
+  "row_sum_overflow": {
+    "flags": 1,
+    "stream_sha256": "78a4e0ddc16269cdd50853d6bf4e035684fee57b5911897ce4df531a93bcc772"
+  },
+  "same_range_valid_control": {
+    "flags": 0,
+    "stream_sha256": "61554da731f963de9a36eadee946fc521217adc2297e11d99fd2582b297e3ef3"
+  }
+}

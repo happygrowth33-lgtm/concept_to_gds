@@ -1,0 +1,211 @@
+{
+  "llama_cpp_commit": "5f7e166cbf7b9ca928c7fad990098ef32358ac75",
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "native_capture_sha256": "0117f1d27d6d0b88914bfa26c904153acdd964c71216b9442d022f6a776219f2",
+  "prompt_ids_source_sha256": "06704ab9e9aba2290e2dd606cd20d3fc2f4df8891605dc2d58da47738d0850db",
+  "graph": 0,
+  "phase": "prefill",
+  "prompt": "An SSD controller reads a page of key and value tensors from storage into memory. To compute attention for the next token, the accelerator must",
+  "quantization": "Q8_0, 32 lanes per binary16 scale. codes use FP32 absmax/127, FP32 inverse, round-to-even.",
+  "q40": "floor each scaled 32-lane integer dot separately in Q40; sum 20 int64 terms per row.",
+  "gguf_weight_tensor_file_offsets": {
+    "blk.0.ffn_gate.weight": 187923648,
+    "blk.0.ffn_up.weight": 189318848
+  },
+  "n_positions": 28,
+  "rows_per_projection": 2048,
+  "native_fp32_bit_matches": 114688,
+  "independent_q40_term_matches": 2293760,
+  "files": {
+    "activations.q8": {
+      "sha256": "01bab644abf1808188772ffe6ce6160c5c9f642e3e41693a26de7d3cce7c825a",
+      "bytes": 19040
+    },
+    "weights.q8": {
+      "sha256": "41f8ba32c5bdf02ac6dae66aa7c17db6adef4d601f946e9c9e108882854ef9fd",
+      "bytes": 2785280
+    },
+    "expected.q40le": {
+      "sha256": "dac3616208e7baec2d4d2c6581b6d05b4375c8606961bc37c4d322915c266c23",
+      "bytes": 917504
+    },
+    "input.f32le": {
+      "sha256": "e5264845d98b669e3603bb3701ea3f1fc47318f2ea9b2489e5f5aac9e0f24c83",
+      "bytes": 71680
+    },
+    "native.f32le": {
+      "sha256": "5a3b7d97383d18ea9e421d7690eb5ee26c19fb4dabd735d7a39357707b1cf6d4",
+      "bytes": 458752
+    }
+  },
+  "positions": [
+    {
+      "position": 0,
+      "token_id": 2,
+      "sha256_q8": "d2b0539945076fc1de9fcb5d86817397473bd2b6f9e1cab089dcfb03cf72aaf5",
+      "q40_sha256": "618b7e57874ddf4eac215841176b7f4bee557dac200b42b682bf78c0170a2308"
+    },
+    {
+      "position": 1,
+      "token_id": 2267,
+      "sha256_q8": "1779d799832a34fccb07d453cfd27e7a181ce8c672a37a5c5a6b4dca52382214",
+      "q40_sha256": "8619ff1d19919ba9bd5298465d8c09cca286d01b40e15c38055580764b539890"
+    },
+    {
+      "position": 2,
+      "token_id": 47801,
+      "sha256_q8": "268f9b9436f82c8ac15962f5063d2ed81afd1b34d002673b0a73ebfe77be936a",
+      "q40_sha256": "d9356d6daf66066b5ca245773d1cc9b98818f925bdf3c2025a8806c7be1a3749"
+    },
+    {
+      "position": 3,
+      "token_id": 13372,
+      "sha256_q8": "eee39d344f8d5f7a0fc9414b44d7dc4b2420cc63379991ad75886e7c17a471d4",
+      "q40_sha256": "53d4eb98aca8ebea13691b939c8ab7b3e5b1511da982744143ea666d1184df25"
+    },
+    {
+      "position": 4,
+      "token_id": 20838,
+      "sha256_q8": "2f5fbb4bea9ceaaa3b46e5dc45ee65395e5d46716339fcc853b510799bcff268",
+      "q40_sha256": "ad1b9bd8f7952fa3d6e8c18ea0a1d1ac4d5066a42b422508cc6484f9b86b4954"
+    },
+    {
+      "position": 5,
+      "token_id": 496,
+      "sha256_q8": "d3fbe461591c48e0dd209afc1df8ade550242717a8e95548226e110b54aa7e28",
+      "q40_sha256": "9e7371a1ce998de1a495c5ae7390cd1e82a947307a867ce184b316a2e9f4c5bf"
+    },
+    {
+      "position": 6,
+      "token_id": 3104,
+      "sha256_q8": "f7dd82e7eb9dc52e98685ebdb3fd369c421d1a6818afd7cda5e67a6397db4fd6",
+      "q40_sha256": "ed70289e0b55939ba4d60c4232d6b92c6e1ab60004a6088f68ca5a7e3cc9f1db"
+    },
+    {
+      "position": 7,
+      "token_id": 529,
+      "sha256_q8": "12d965b1e4f648c286968c0790c664169c4b52e7a0581cba16445dff878b276a",
+      "q40_sha256": "9554a6c3a92553e9a0a6541dce3ffcdf463e6456cf9b158b28406cf766ed9b2f"
+    },
+    {
+      "position": 8,
+      "token_id": 2307,
+      "sha256_q8": "1a3f26f2ca692fd67ef504096e67dd4a3e8aa0c31fef5d176a4b569f54d4dc90",
+      "q40_sha256": "363dc1d017ffcaad6e0666355f7800d259a03b46b31f9c6b022e92201b7ae97c"
+    },
+    {
+      "position": 9,
+      "token_id": 532,
+      "sha256_q8": "76be76bf2d35a40c18d9b5ad977ba9968e8a206042e1990d6cca2689e114d825",
+      "q40_sha256": "81004cba5363bf8a32c6c078c79c2c16a5e05d5996cee00245791c5fe524dd21"
+    },
+    {
+      "position": 10,
+      "token_id": 1550,
+      "sha256_q8": "e5b2ca3cea247308053b3a48a75a294c3c19d2a8a2ec61977dad9e08a90798ed",
+      "q40_sha256": "85f4458011b2f787507d50426c46467da124f2345de0fa8d462f0bec647591b3"
+    },
+    {
+      "position": 11,
+      "token_id": 102372,
+      "sha256_q8": "711fc46ea2d9eaf87607f321ee67097fad1ed58531005a26a40b8394764a8804",
+      "q40_sha256": "1b2252f8f6fe499de4b559315ae5b1a715c02181e2b9d2f35db68c44b135c710"
+    },
+    {
+      "position": 12,
+      "token_id": 699,
+      "sha256_q8": "1463e14c1ddb6f01e8a23f2310551d1247cc28351d5ef57cf2824ebfcca9cd20",
+      "q40_sha256": "ce2ab49a9025cf62dfbeee8687129e4bbcd38111206b97c6ace20482da74bedd"
+    },
+    {
+      "position": 13,
+      "token_id": 6310,
+      "sha256_q8": "4e7093b8a1a3d28b6236243c48aeca2eb0cf08c538b40cb9a474fad0172c267b",
+      "q40_sha256": "d98e1b3ee23809b3da0bbdc05dfa18dcb1f1bb589da68f4dbbb640b197a05115"
+    },
+    {
+      "position": 14,
+      "token_id": 1131,
+      "sha256_q8": "d8ff2b4c53e04e256d5cca307224ad301fef788896c582a539a1b842d83062aa",
+      "q40_sha256": "c401042a8a1d96c8a00f7942f25cdd92a908e9450f15494a13a4e2e7dec67d23"
+    },
+    {
+      "position": 15,
+      "token_id": 6571,
+      "sha256_q8": "c5094962df20382b37c93899101773dc8011539cc2ac192d01aa45aed87a9d19",
+      "q40_sha256": "7f823eea17abd432c602375b7b6fbb9dc62c3276e7d85bf0697bfdac8153a877"
+    },
+    {
+      "position": 16,
+      "token_id": 236761,
+      "sha256_q8": "d1931f4fa06f003c151af1bbe1b4c9f7bb44fdd4eddde537488387e31887d4a0",
+      "q40_sha256": "c8ce51c801ec316f9f36f96d85827840a418b6fb9d519a8f293da5fe51f1ab47"
+    },
+    {
+      "position": 17,
+      "token_id": 2282,
+      "sha256_q8": "578748f0e8328ea500d5237b0357947de37d054d502fde77f8238cefa7a541bb",
+      "q40_sha256": "b2d01876ff3aa7c742283a7b4e21a2836107db52d0a071af7511cf99925f84d7"
+    },
+    {
+      "position": 18,
+      "token_id": 16333,
+      "sha256_q8": "bd6075eb8182fc646a7ed0a75a68e6f03cdc8b1ff6a75d307a018eb590a79e0d",
+      "q40_sha256": "034a4d1e904887e1d11b5b4890f5cb6a289177bdbfa2ab83aa41134ca4411b16"
+    },
+    {
+      "position": 19,
+      "token_id": 5700,
+      "sha256_q8": "546053fc369540300569276c572faff4840da6a2a5b13dff361a52451e9dd07d",
+      "q40_sha256": "c6dbbec0b36e2dc2d8dbe292c512b492a2dbfdf863ab0b6220a7209f481f9983"
+    },
+    {
+      "position": 20,
+      "token_id": 573,
+      "sha256_q8": "5015fcc25c6538c8abb86ab16f287aebfee38b5ebec71ae751f23f99901f4881",
+      "q40_sha256": "4509386ced714f67a12a3f4e9dfb29fc34b4f67c3e1822ec6438b7d588b4d243"
+    },
+    {
+      "position": 21,
+      "token_id": 506,
+      "sha256_q8": "025aea6fa958c5a650fcb6170c8382b3ae8a5e512effeb1de3c1edf24e07573f",
+      "q40_sha256": "11d886302080f1acff4caf011df50f418e7b48c11ce59dfe0a7c35cce12ccb4b"
+    },
+    {
+      "position": 22,
+      "token_id": 2148,
+      "sha256_q8": "142144aa55e3e46d4d6273431a4824abaf6b7e00ee3018e42a833681f3339c65",
+      "q40_sha256": "885c9659f2d73888a7e8e9e25b575bbf5d9c92595dbe7172ca7df78281aa2d7d"
+    },
+    {
+      "position": 23,
+      "token_id": 8369,
+      "sha256_q8": "c7a5db928b20a9eb3f4632b7a22dade42d810fdf8b020eee52313a7c43bc87fa",
+      "q40_sha256": "45df6d80e67a6d623046a2f0d4e746f25e797829d36033a1e9f5274c6e714f37"
+    },
+    {
+      "position": 24,
+      "token_id": 236764,
+      "sha256_q8": "f3388768feb1368646b225b3103e3d54bc2b8e0def39985bd6dd9d8dc872c8d9",
+      "q40_sha256": "5515575b243ccc5a1cc6998b772bbe3bc4a917d2bfd5ae1590b3cbf97c1c6558"
+    },
+    {
+      "position": 25,
+      "token_id": 506,
+      "sha256_q8": "8cbc48af804d30cd66def1be6a8b50fe5a12a3444507484fe5b62193ad5c1462",
+      "q40_sha256": "733a6ac066a932fe5e4b00d8fb0c181d16e85829374b32651a0a5086beafe371"
+    },
+    {
+      "position": 26,
+      "token_id": 54534,
+      "sha256_q8": "f9b74b61351f3d9ac8402841c2bf10abded538ddeb0646c39ea432dcc26bee33",
+      "q40_sha256": "5013e5fbaa44244dbb931154aff641a2fbc89eb13cae57af16d8c3147ae984b2"
+    },
+    {
+      "position": 27,
+      "token_id": 1921,
+      "sha256_q8": "4dd9ea7c1b7d3160713e86f8cf29c7667c8058e8c8aa669550a8224d2cf9386d",
+      "q40_sha256": "feec1edb18ad493cc18bbcfa6da8329dc357b62087edf18d76774afd55253657"
+    }
+  ]
+}

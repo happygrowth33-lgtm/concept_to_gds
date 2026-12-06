@@ -1,0 +1,4 @@
+01bab644abf1808188772ffe6ce6160c5c9f642e3e41693a26de7d3cce7c825a  fixtures/fix3-prefill/activations.q8
+41f8ba32c5bdf02ac6dae66aa7c17db6adef4d601f946e9c9e108882854ef9fd  fixtures/fix3-prefill/weights.q8
+dac3616208e7baec2d4d2c6581b6d05b4375c8606961bc37c4d322915c266c23  fixtures/fix3-prefill/expected.q40le
+3bb038cb8e87fa38cc21e18aea1bb3b731b67114588210373b8634a558686144  fixtures/fix3-prefill/manifest.json

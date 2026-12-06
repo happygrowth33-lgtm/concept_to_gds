@@ -6,7 +6,7 @@ The common workload is the Gemma 3 270M Q8_0 feed-forward network. This campaign
 |---|---|---|---|
 | [Fix 1. Projection timing](fix1/README.md) | Claude | Frozen score/byte contract plus continuous-valid command boundaries. Matched 125 MHz physical harness | RTL, protocol and logic mapping published. Matched Vivado route pending. |
 | [Fix 2. Compact packed gearbox](fix2/README.md) | Codex | Same Q8_0 bytes, score oracle, engine counts, stall patterns and completion clocks | Rev 1 fails continuous command boundary. [Guarded rev 2](fix2/guarded/README.md) verified in simulation and logic mapping. Matched Vivado route targets rev 1. |
-| Fix 3. Prefill weight reuse | Antigravity | Several token positions per weight tile, scalar reference for each output and actual transfers counted | In progress |
+| Fix 3. Prefill weight reuse | Antigravity | Several prompt positions per weight tile; compare exact outputs and actual transfers | [Independent RTL replay](integration/README.md) published. Provider bundle and timing pending. |
 
 Each provider owns a different engineering hypothesis. Differences across the three runs combine task and implementation choices, so these measurements support candidate decisions. A comparison of the models themselves would require each provider to solve the same assignment on matched budgets.
 
@@ -15,6 +15,12 @@ Fix 1 reproduced 45,064 oracle and baseline row results with equal accepted byte
 The fixed gearbox completed the simulated replay in exactly the same cycles as the baseline. Twelve full jobs checked 33,792 values, with 38 additional directed command checks. Under identical Yosys pre-placement mapping, four engines used **11,499 → 9,606 LUTs** and **9,641 → 9,201 FFs**, with 140 DSPs in both. These LUT counts come from generic primitive mapping and have a separate measurement boundary from the subsequent Vivado reports. [Replay, proof depth and mapped resources](fix2/README.md).
 
 The continuous-valid test later found that Fix 2 revision 1 accepted one extra beat at a descriptor boundary, as did the baseline. **Guarded Fix 2 revision 2** passed all four 40-command modes, preserved all 33,792 checked outputs and the bounded-source cycle counts. Adding the guard cost 84 mapped LUTs (9,606 → 9,690), with unchanged FF/DSP counts. A physical result for revision 1 cannot establish timing for the guarded revision. [Directed regression, sources and proof scope](fix2/guarded/README.md).
+
+## Independent comparison and product interpretation
+
+The independent assessor replayed the baseline, Fix 1, two Fix 2 revisions and a combined implementation using the same real model rows. The four-engine combo delivered the same exact results in **43,573 cycles** with continuous source data and **58,432 cycles** with seeded stalls, one cycle below the original in each case. It passed all four continuous-valid command modes. The separately frozen Fix 3 handles prefill: eight positions × 4,096 outputs were checked against an integer oracle. The four-token-lane version used **174,483 ideal-source cycles**, with **174,080 weight beats** for the eight positions. [Five-way scalar and batched prefill comparisons](integration/README.md).
+
+For the earlier physical Gemma workload, a 3% end-to-end rate improvement requires shortening the median two-request round by roughly **81.88 ms**. Under a hypothetical 125 MHz B8/L4 offload and the study’s prompt scheduling assumptions, at least **86.241 ms** of CPU layer-0 gate/up service would need to be removed across both prompts, before other exposed costs. The board trace contains no direct measurement of that CPU phase. [Application break-even analysis and derivation](model/application-rate.md).
 
 ## Matched Vivado measurements
 

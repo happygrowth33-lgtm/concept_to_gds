@@ -1,0 +1,43 @@
+{
+  "rtl_sha256": {
+    "projections_parallel.v": "fc45c60e73ae098867e35f63f33d6f2df0294145d53929985d9a4e659d3b1493",
+    "projections.v": "f77bc7e1861f90653c3580beff49d97ab5cbc6e16db4e1e60d519f334c8febf2",
+    "kv_q8_block.v": "f06326251dd66a29d267f4a00638ccfcfc5f08d87ef38e94b00c9500bc96474f",
+    "ffn_act_store.v": "d5c6c21223dce3593de590b96aff73c70cfb10e676697a700cfc22ebda1e39ba",
+    "ffn_gearbox34.v": "f441ac2ae741da83dabdf2ea355bd032fce5443f066146d1d31f31666ab06e3c"
+  },
+  "cases": [
+    {
+      "seeded_stalls": false,
+      "idle_gap_cycles": 0,
+      "simulator_exit": 0,
+      "status": "pass",
+      "row_results": 160,
+      "exact_beats": 8531
+    },
+    {
+      "seeded_stalls": false,
+      "idle_gap_cycles": 3,
+      "simulator_exit": 0,
+      "status": "pass",
+      "row_results": 160,
+      "exact_beats": 8531
+    },
+    {
+      "seeded_stalls": true,
+      "idle_gap_cycles": 0,
+      "simulator_exit": 0,
+      "status": "pass",
+      "row_results": 160,
+      "exact_beats": 8531
+    },
+    {
+      "seeded_stalls": true,
+      "idle_gap_cycles": 3,
+      "simulator_exit": 0,
+      "status": "pass",
+      "row_results": 160,
+      "exact_beats": 8531
+    }
+  ]
+}
