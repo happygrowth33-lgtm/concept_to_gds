@@ -1,0 +1,9 @@
+{
+  "returncode": 0,
+  "elapsed_s": 470.2775480747223,
+  "top_or_checkpoint": [
+    "projection4_timing",
+    "../rtl"
+  ],
+  "source_tar_sha256": "04a0d52fc000ed00993b15e9e9c314e84bf1ac5387e34b1ff511ea01a0c1b3bf"
+}

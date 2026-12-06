@@ -1,0 +1,79 @@
+{
+  "primary_implementation_only": {
+    "known_engineering_tokens": 32073068,
+    "known_input_cache_reads": 30746217,
+    "unique_responses": 123,
+    "actual_billed_usd": null
+  },
+  "optional_pipeline": {
+    "known_engineering_tokens": 1489045,
+    "known_input_cache_reads": 1457296,
+    "unique_responses": 9,
+    "actual_billed_usd": null
+  },
+  "all_implementation_calls": {
+    "known_engineering_tokens": 33562113,
+    "known_input_cache_reads": 32203513,
+    "unique_responses": 132,
+    "actual_billed_usd": null
+  },
+  "scope": "Engineering proposal + implementation on the three assigned worker sessions; Fix2 includes guarded rev2. The distinct optional Claude pipeline call range is itemized. Coordination, independent review, earlier campaigns and external tool charges are outside these subtotals. These values are usage, not generated Gemma output tokens.",
+  "cache_semantics": "Claude native input, cache read, cache creation and output components are disjoint. Codex native input includes cache reads; output includes reasoning. Antigravity native input, cache read and output are disjoint; thinking and response are subsets of output. Unreported optional fields are unknown, including the first AGY response\u2019s cache read; the published AGY sum is a lower bound.",
+  "wall_semantics": "Elapsed UTC spans extend through the latest in-scope native response, may include tool waits and overlap across providers. The Fix2 span includes the rev2 follow-up and can include the interval between its sub-missions. Implementation wall time and Vivado job durations are measured separately.",
+  "edacost_usd": null,
+  "actual_billed_usd": null,
+  "scopes": [
+    {
+      "study": "fix1-claude",
+      "provider": "Claude",
+      "models": [
+        "claude-fable-5-2"
+      ],
+      "first_task_event_utc": "2026-12-06T17:58:48.624Z",
+      "last_attributable_observation_utc": "2026-12-06T18:09:30.080Z",
+      "observed_wall_span_s": 641.456,
+      "receipt_count": 21,
+      "known_engineering_tokens": 2584961,
+      "known_input_cache_reads": 2406190
+    },
+    {
+      "study": "fix1-fallback-claude",
+      "provider": "Claude",
+      "models": [
+        "claude-fable-5-2"
+      ],
+      "first_task_event_utc": "2026-12-06T18:32:02.031Z",
+      "last_attributable_observation_utc": "2026-12-06T18:38:03.908Z",
+      "observed_wall_span_s": 361.877,
+      "receipt_count": 9,
+      "known_engineering_tokens": 1489045,
+      "known_input_cache_reads": 1457296
+    },
+    {
+      "study": "fix2-codex",
+      "provider": "Codex",
+      "models": [
+        "gpt-6.2-astra"
+      ],
+      "first_task_event_utc": "2026-12-06T17:58:09.093Z",
+      "last_attributable_observation_utc": "2026-12-06T18:15:32.655Z",
+      "observed_wall_span_s": 1043.562,
+      "receipt_count": 56,
+      "known_engineering_tokens": 11161208,
+      "known_input_cache_reads": 11099776
+    },
+    {
+      "study": "fix3-antigravity",
+      "provider": "Antigravity",
+      "models": [
+        "gemini-4-carbon"
+      ],
+      "first_task_event_utc": "2026-12-06T17:58:48.917Z",
+      "last_attributable_observation_utc": "2026-12-06T18:30:58.939Z",
+      "observed_wall_span_s": 1930.022,
+      "receipt_count": 46,
+      "known_engineering_tokens": 18326899,
+      "known_input_cache_reads": 17240251
+    }
+  ]
+}

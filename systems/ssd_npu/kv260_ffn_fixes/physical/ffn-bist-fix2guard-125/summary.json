@@ -1,0 +1,76 @@
+{
+  "scope": "Single clock input, self-driven registered operator wrapper, one placed and routed implementation constrained at four periods. No PS, DDR, board performance or firmware.",
+  "top": "projection4_timing",
+  "place_route_target_mhz": 125,
+  "part": "xck26-sfvc784-2LV-c",
+  "elapsed_runner_s": 470.2775480747223,
+  "route": {
+    "routable nets": 26796,
+    "fully routed nets": 26796,
+    "nets with routing errors": 0
+  },
+  "wrapped_top": {
+    "lut": 17420.0,
+    "ff": 11080.0,
+    "dsp": 8.0,
+    "bram_tiles": 0.0,
+    "uram": 0.0
+  },
+  "dut_resources": {
+    "lut": 16762.0,
+    "ff": 8958.0,
+    "dsp": 8.0,
+    "bram_tiles": 0.0,
+    "uram": 0.0
+  },
+  "sweep": [
+    {
+      "period_ns": 8.0,
+      "constraint_mhz": 125.0,
+      "worst_setup_ns": 2.623,
+      "worst_hold_ns": 0.01,
+      "worst_pulse_width_ns": 3.238,
+      "dut_internal_setup_ns": 2.623,
+      "dut_internal_hold_ns": 0.011,
+      "all_sta_met": true
+    },
+    {
+      "period_ns": 6.667,
+      "constraint_mhz": 149.99250037498126,
+      "worst_setup_ns": 1.29,
+      "worst_hold_ns": 0.01,
+      "worst_pulse_width_ns": 2.571,
+      "dut_internal_setup_ns": 1.29,
+      "dut_internal_hold_ns": 0.011,
+      "all_sta_met": true
+    },
+    {
+      "period_ns": 5.714,
+      "constraint_mhz": 175.00875043752185,
+      "worst_setup_ns": 0.337,
+      "worst_hold_ns": 0.01,
+      "worst_pulse_width_ns": 2.095,
+      "dut_internal_setup_ns": 0.337,
+      "dut_internal_hold_ns": 0.011,
+      "all_sta_met": true
+    },
+    {
+      "period_ns": 5.0,
+      "constraint_mhz": 200.0,
+      "worst_setup_ns": -0.377,
+      "worst_hold_ns": 0.01,
+      "worst_pulse_width_ns": 1.738,
+      "dut_internal_setup_ns": -0.377,
+      "dut_internal_hold_ns": 0.011,
+      "all_sta_met": false
+    }
+  ],
+  "baseline": "ffn-bist-baseline-125",
+  "common_wrapper_sha256": "de6b434f1b0a8912cbad4289180f7cc25f34fe4926798fb351e31f63a7416237",
+  "flow_tcl_sha256": "03c0ef30339f756a0918c88fd07dd8bf16f4c08822913e68238e53c388e1048b",
+  "source_bundle_sha256": "04a0d52fc000ed00993b15e9e9c314e84bf1ac5387e34b1ff511ea01a0c1b3bf",
+  "local_checkpoints": "build/kv260-max-campaign/ffn-fixes/physical/ffn-bist-fix2guard-125/out",
+  "board_token_s": null,
+  "board_watts": null,
+  "replay": "vivado -mode batch -source source/run.tcl -tclargs projection4_timing source/rtl"
+}

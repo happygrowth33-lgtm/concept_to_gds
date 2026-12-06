@@ -33,6 +33,9 @@ def validate_usage():
         last = datetime.fromisoformat(report['last_attributable_observation_utc'])
         assert isclose((last-start).total_seconds(),report['observed_wall_span_s'],abs_tol=.002)
         totals[report['study']] = subtotal
+    summary = json.loads((HERE / 'usage/totals.json').read_text())
+    assert sum(totals.values()) == summary['all_implementation_calls']['known_engineering_tokens']
+    assert sum(v for name,v in totals.items() if 'fallback' not in name) == summary['primary_implementation_only']['known_engineering_tokens']
     return totals
 
 def validate_results():

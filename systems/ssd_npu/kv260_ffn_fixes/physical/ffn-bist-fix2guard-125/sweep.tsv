@@ -1,0 +1,5 @@
+period_ns	MHz	WNS_ns	WHS_ns	R2R_setup_ns	R2R_hold_ns	R2R_start	R2R_end
+8.000	125.0	2.623	0.010	2.623	0.010	dut/engine[0].tile/sum_reg[-1111111110]/C	dut/engine[0].tile/prod_reg[42]/D
+6.667	149.99250037498126	1.290	0.010	1.290	0.010	dut/engine[0].tile/sum_reg[-1111111110]/C	dut/engine[0].tile/prod_reg[42]/D
+5.714	175.00875043752185	0.337	0.010	0.337	0.010	dut/engine[0].tile/sum_reg[-1111111110]/C	dut/engine[0].tile/prod_reg[42]/D
+5.000	200.0	-0.377	0.010	-0.377	0.010	dut/engine[0].tile/sum_reg[-1111111110]/C	dut/engine[0].tile/prod_reg[42]/D
