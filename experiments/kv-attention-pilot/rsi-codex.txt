@@ -1,0 +1,5 @@
+Profile the KV260 CPU baseline. Rank Gemma 3 270M by output tokens/s from prompt submission through final token, including prefill. Report subsequent tokens/s after first token. I object to pooling prompt lengths because workload mix can reverse rankings.
+
+L1 varies kernels and HW/SW partitioning. L2 swarms profiling hypotheses and candidate builds in isolated git worktrees with separate logical Codex/Claude/Antigravity homes. Interleave paired trials serially on one board. L3 evolves proposal and pruning rules on development workloads. Challenge it against seeded random search over identical choices.
+
+Match agent tokens, build hours and board minutes, charging optimizer training. Owner freezes model, tokenizer, exact-token oracle, workload weights, timing and promotion threshold. Promote only when independent scoring confirms exact tokens and the paired throughput gain’s lower confidence bound exceeds threshold on fresh, single-use hidden prompts. Withhold per-prompt feedback.

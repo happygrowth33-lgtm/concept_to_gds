@@ -1,0 +1,8 @@
+**Challenge:** Collapsing prefill and decode into one delivered-tokens/sec scalar hides TTFT vs. ITL tradeoffs and lets long-decode prompts mask prefill stalls. Optimize a Pareto frontier (TTFT, ITL, KV260 LUTs/BRAM) instead.
+
+- **Provider homes:** Isolate each provider’s memory, prompts, and failure logs to preserve architectural diversity.
+- **Swarm granularity:** Decompose by KV260 bottleneck (prefill GEMM, KV-cache bandwidth, DMA) rather than monolithic rewrites.
+- **Algorithm:** Replace greedy hill-climbing with multi-objective MAP-Elites over hardware-measured Pareto archives.
+
+**Equal-budget control:** Single-provider best-of-N under identical token and Vivado budgets.  
+**Blinded test:** Rank anonymized bitstreams on held-out prompt/output length mixes before unblinding provenance.

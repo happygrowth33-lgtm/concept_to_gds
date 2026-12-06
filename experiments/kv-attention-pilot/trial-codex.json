@@ -1,0 +1,11 @@
+{
+  "provider": "codex",
+  "parent": "47d32bdebb821cc00fa102441b320fb979d913fa",
+  "provider_exit": 0,
+  "hypothesis": "Stream one SRAM word per cycle. Issue the first read on the query handshake, collect the first six words while issuing the next reads, and present the seventh word directly from the registered SRAM output. That output holds during page backpressure. An accepted nonfinal page starts the next read on the same edge, allowing one page every seven cycles when the kernel is ready. The 36-query aggregate and 100 MHz timing are unmeasured.",
+  "candidate": "92f7fc0aa28ae8140d1318f3d655090667173139",
+  "cycles": 2574,
+  "functional_cases": 50,
+  "status": "rtl_pass",
+  "elapsed_s": 47.75
+}

@@ -1,0 +1,14 @@
+**Experiment:** before any KV260 run, replay the frozen 36 slices + 14 checks through both RTLs with per-state cycle counters and a SEND-stall cause tag (downstream not ready vs. SRAM port busy). Dump SAIF from that replay and rerun post-route power on both netlists.
+
+**Record:**
+- Per-query cycles by state, with stall cause
+- Bit-exact outputs, 50/50
+- Workload-activity power and energy per query
+- Commit, seed, and tool versions
+- Decision rule, written down before running
+
+**Why the gain may be misread:** in the four-page trace, FETCH saved 24 cycles but SEND grew 18, for a net of 6. The overlap may mostly move waiting into SEND, because the single port or the consumer is the real bottleneck. Then the 7.6% gain is workload-shaped slack, not throughput.
+
+Energy also cuts the other way. With default-activity power, power × cycles is about 4% worse for the candidate (my arithmetic). Real activity could reverse or widen that.
+
+**Decision:** if SEND stalls are port-bound, fix SEND next. If consumer-bound, the candidate is not worth 13% more power.

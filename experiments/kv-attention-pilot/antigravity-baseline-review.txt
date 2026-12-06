@@ -1,0 +1,57 @@
+warning: --mode plan has no effect while slash command expansion is disabled.
+Here is a prioritized checklist for an independent acceptance policy and coverage baseline to keep rapid RTL/board iterations defensible.
+
+---
+
+### P0 — Release-Blocking Acceptance Gates (Must Pass Every Iteration)
+1. **Freeze the Oracle & Manifest Inputs**
+   - Pin the Python golden reference, captured Gemma 3 270M vectors, and an independent synthetic stress suite by SHA-256 in the release manifest.
+   - Disallow simultaneous golden-model and RTL changes in the same acceptance run unless explicitly tagged as a specification change.
+2. **Bit-Exact 3-Way Parity**
+   - Require 100% bit-exact agreement (`golden == sim bridge == KV260 board`) on `denominator`, all 4 signed weighted sums, and `tag/epoch`—zero numeric tolerance for exact integer/power-of-two arithmetic.
+3. **Bitstream-to-Run Provenance**
+   - Record the routed Vivado checkpoint, generated `.bit`/`.bin` hash, and board run log together in the manifest.
+   - Expose a read-only build/version/git-hash register over the PS–PL bridge and assert it before running board vectors so a stale bitstream on the KV260 cannot pass silently.
+4. **Hard Vivado 100 MHz Post-Route Sign-Off**
+   - Gate every candidate on post-route `WNS >= 0`, `WHS >= 0`, zero unconstrained paths, zero critical/blocking DRC/methodology/CDC errors, and confirmed alignment between the XDC 100 MHz constraint and the actual PS `pl_clk` configuration loaded on the board.
+
+---
+
+### P1 — High-Risk Arithmetic, Masking & Boundary Coverage
+Real Gemma 3 270M activations tend to cluster near zero and under-exercise saturation, overflow, and masking bugs. Pair the captured model cases with a small, mandatory directed + seeded-random suite covering:
+1. **Signed 4-Bit Dot & Clamp Boundaries**
+   - Hit `dot ∈ {-224, -9, -8, -7, 0, +6, +7, +8, +256}` explicitly, including `-8 × -8 = +64` per lane (verifying asymmetric two's-complement `int4` handling and pre-shift clamping to `[-8, 7]`).
+2. **Accumulator Width, Sign-Extension & Lane Isolation**
+   - Stress 4 full pages (16 tokens) at max weight (`2^15 = 32768`) with `V = -128` and `V = +127` independently per lane (denominator up to `524,288`; weighted sums up to `-67,108,864` / `+66,584,576`) to catch truncation, sign-extension bugs, or cross-lane bleed.
+3. **Mask & Page-Count Corners**
+   - Cover `1, 2, 3, 4` pages, single-active-token masks, checkerboard masks, and the **all-masked** case (confirming masked tokens contribute weight `0`, not `2^0 = 1`, producing `denominator = 0`, zero sums, and clean completion without hang).
+   - Pre-fill unused pages in the 32×32-bit SRAM with non-zero poison values to prove out-of-range pages never leak into active accumulations.
+4. **Seeded Randomized Stress**
+   - Run a fixed-seed random sweep across full `int4` Q/K, `int8` V, masks, page counts, and tags so every iteration tests the same reproducible corner distribution.
+
+---
+
+### P2 — PS–PL Bridge, 32×32-Bit SRAM & State-Isolation Coverage
+1. **Back-to-Back Epoch & Residual-State Checks**
+   - Follow a 4-page max-magnitude run immediately with a 1-page zero/all-masked run using distinct `tag/epoch` values (plus soft-reset mid-sequence) to verify zero accumulator leakage and coherent tag updates.
+2. **Coherent Readback & Handshake Protocol**
+   - Verify no torn reads across `denominator`, the 4 weighted sums, and `tag/epoch` (all outputs must belong to the same completed epoch).
+   - Test SRAM address boundaries (`0` and `31`), read-after-write ordering, status polling while busy, and proper non-cacheable/barriered MMIO accesses on the KV260 PS side.
+3. **Sim-Bridge vs. Physical-Bridge Realism**
+   - Ensure the simulation bridge models realistic bus ordering, reset sequencing, and multi-cycle wait/backpressure rather than idealized zero-latency stimulus, so PS–PL handshake races surface before board runs.
+
+---
+
+### P3 — Defensible Timing & Frequency Attribution
+1. **Never Infer Kernel Frequency from Host Wall-Clock Time**
+   - Host elapsed time includes Linux scheduling, driver/MMIO latency, AXI bridge overhead, and polling jitter; it only bounds end-to-end host latency, not PL `fmax` or kernel execution rate.
+2. **Separate the Three Reported Metrics in the Manifest**
+   - **Verified PL Clock Rate:** Prove 100 MHz via Vivado post-route timing sign-off *plus* runtime verification of the active PS-to-PL clock configuration (e.g., Linux clock framework / hardware PLL rate readback, or a PL-clocked reference counter against a known timebase).
+   - **Kernel Active Cycles:** Measure start-to-done execution strictly with an on-PL hardware cycle counter in the kernel clock domain, and check it against the RTL simulation cycle count.
+   - **End-to-End Host Latency:** Report host elapsed time separately as system/bridge overhead for software integration tracking.
+
+---
+
+### Fast-Loop Policy Summary (Minimum Gate per Iteration)
+- **Fast local gate (seconds–minutes):** Frozen golden + directed corners + seeded random + Gemma 3 270M suite on sim bridge (bit-exact + cycle-count check).
+- **Hardware promotion gate (per bitstream candidate):** Vivado 100 MHz post-route timing/DRC sign-off → KV260 board run verifying build-ID register, bit-exact parity on the identical vector set, PL cycle-counter match, and archived manifest.

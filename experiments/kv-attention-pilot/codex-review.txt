@@ -1,0 +1,7 @@
+Choose **KV260**. The parent passed all 50 checks on hardware at 100 MHz. The candidate saved 216 cycles across 36 RTL queries, but its FPGA timing and board latency remain unmeasured.
+
+1. **Codex** pins the parent commit and records hashes for the 36 Gemma slices, 14 checks, expected outputs, constraints, and toolchain. The tech lead freezes the gates before testing. Rebuild the parent in an isolated worktree.
+2. **Claude** branches from that SHA in a second worktree, commits only the address-overlap change, and reproduces the RTL totals of 2,844 and 2,628 cycles from START to observed DONE. Keep the synthetic 102-to-96 result separate.
+3. **Gemini** checks out both exact SHAs in fresh worktrees with separate build directories. Build and hash both bitstreams with identical Vivado settings. Archive timing reports, utilization, and same-board cycle counts.
+
+Promote only if both builds close setup and hold at 100 MHz, pass all 50 checks, and the candidate reduces aggregate board cycles.

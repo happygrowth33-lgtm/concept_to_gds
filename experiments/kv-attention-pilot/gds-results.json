@@ -1,0 +1,73 @@
+{
+  "parent": "47d32bdebb821cc00fa102441b320fb979d913fa",
+  "candidate": "0c61faad5cbb927deedabb11cd59f781868f3216",
+  "target": "gds",
+  "inputs_sha256": {
+    "designs/kv_attention/rtl/kv_attention.v": "e39a9c134b649da19564b98783f80b537283039ff096b1113fb323ad7f813b50",
+    "designs/kv_npu_sram/rtl/kv_page_sram.v": "2fdfca32ec193332d7e7dd71f62c3e8e8bc617f3f2ed030b8f3cc543cc482178",
+    "designs/kv_npu_sram/rtl/kv_npu_sram.v": "ab1465a898e5d2dbb302cf942c5eaa4596b3f07e979d3e5eaadeba1eafc72c87",
+    "designs/kv_npu_sram/fpga/kv260/kv_npu_kv260.v": "50d4d1070f50804fc9e8e385830862d9eeed8bac1ec994da29b124580bb79934",
+    "designs/kv_npu_sram/fpga/kv260/kv_npu_kv260_tb.v": "359c9044561096b4a48ae2e36bfef77ea377a4115f1f583d80ea42a9cd930c72",
+    "designs/kv_npu_sram/fpga/kv260/profile_tb.v": "be12df390aba4364a1b67dbeb66caddf41069ed8e8169825cec39354766bdabf",
+    "designs/kv_npu_sram/fpga/kv260/acceptance.txt": "373edf71f70a7ef7249b861795391d4f4166105a12a1e27622184349ac0b285d",
+    "designs/kv_npu_sram/fpga/kv260/build.tcl": "316767874061bce8d2c93abd9c52755761f6ad8c00bae983f25ad231f5b7f6c7"
+  },
+  "gemma_cycles": {
+    "gemma_p0_step0_l0": 37,
+    "gemma_p0_step0_l5": 37,
+    "gemma_p0_step0_l17": 37,
+    "gemma_p0_step1_l0": 43,
+    "gemma_p0_step1_l5": 43,
+    "gemma_p0_step1_l17": 43,
+    "gemma_p0_step2_l0": 49,
+    "gemma_p0_step2_l5": 49,
+    "gemma_p0_step2_l17": 49,
+    "gemma_p0_step3_l0": 55,
+    "gemma_p0_step3_l5": 55,
+    "gemma_p0_step3_l17": 55,
+    "gemma_p1_step0_l0": 67,
+    "gemma_p1_step0_l5": 67,
+    "gemma_p1_step0_l17": 67,
+    "gemma_p1_step1_l0": 73,
+    "gemma_p1_step1_l5": 73,
+    "gemma_p1_step1_l17": 73,
+    "gemma_p1_step2_l0": 79,
+    "gemma_p1_step2_l5": 79,
+    "gemma_p1_step2_l17": 79,
+    "gemma_p1_step3_l0": 85,
+    "gemma_p1_step3_l5": 85,
+    "gemma_p1_step3_l17": 85,
+    "gemma_p2_step0_l0": 97,
+    "gemma_p2_step0_l5": 97,
+    "gemma_p2_step0_l17": 97,
+    "gemma_p2_step1_l0": 97,
+    "gemma_p2_step1_l5": 97,
+    "gemma_p2_step1_l17": 97,
+    "gemma_p2_step2_l0": 97,
+    "gemma_p2_step2_l5": 97,
+    "gemma_p2_step2_l17": 97,
+    "gemma_p2_step3_l0": 97,
+    "gemma_p2_step3_l5": 97,
+    "gemma_p2_step3_l17": 97
+  },
+  "total_cycles": 2628,
+  "gds": {
+    "artifact_manifest_sha256": "6fb6e5b686edcfdd97e84e325be5b659147a95c447207803eb45ecc9aa05f6a2",
+    "candidate": "design",
+    "gds_sha256": "e62f1ae8f556661a77fa7c27093c30ed71f8962934dfae9aa4bba570b6e7f4c1",
+    "parent": "47d32bdebb821cc00fa102441b320fb979d913fa",
+    "physical": {
+      "estimated_power_uw": 3229.7,
+      "hold_slack_ns": 0.0941293,
+      "instance_area_um2": 17599.6,
+      "router_violations": 0,
+      "setup_slack_ns": 7.75042
+    },
+    "rtl_sha256": {
+      "designs/kv_attention/rtl/kv_attention.v": "e39a9c134b649da19564b98783f80b537283039ff096b1113fb323ad7f813b50",
+      "designs/kv_npu_sram/rtl/kv_npu_sram.v": "ab1465a898e5d2dbb302cf942c5eaa4596b3f07e979d3e5eaadeba1eafc72c87",
+      "designs/kv_npu_sram/rtl/kv_page_sram.v": "2fdfca32ec193332d7e7dd71f62c3e8e8bc617f3f2ed030b8f3cc543cc482178"
+    },
+    "workload_cycles": 96
+  }
+}
