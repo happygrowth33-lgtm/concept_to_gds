@@ -1,5 +1,5 @@
 {
-  "sampler": "native",
+  "sampler": "direct",
   "ubatch": 128,
   "flash": "auto",
   "batch_threads": 4,
