@@ -14,6 +14,16 @@ Fix 1 reproduced 45,064 oracle and baseline row results with equal accepted byte
 
 The fixed gearbox completed the simulated replay in exactly the same cycles as the baseline. Twelve full jobs checked 33,792 values, with 38 additional directed command checks. Under identical Yosys pre-placement mapping, four engines used **11,499 → 9,606 LUTs** and **9,641 → 9,201 FFs**, with 140 DSPs in both. These LUT counts come from generic primitive mapping and have a separate measurement boundary from the subsequent Vivado reports. [Replay, proof depth and mapped resources](fix2/README.md).
 
+## Matched Vivado measurements
+
+The clock-only registered harness includes a self-driven source and capture logic. “Pass” below requires setup, hold and pulse-width closure across the wrapper, zero routing errors and zero unconstrained internal endpoints. The timing sweep applies new constraints on the same routed image. Resources below belong to the operator alone. A change in boundary, implementation clock or routing directive can change the resulting paths and slack.
+
+| Candidate | Highest tested passing clock (MHz) | Setup / hold at 125 MHz, ns (whole wrapper) | Operator LUT / FF / DSP | Routed nets | Job seconds |
+|---|---:|---:|---:|---:|---:|
+| [ffn-bist-baseline-125](physical/ffn-bist-baseline-125/summary.json) | 149.99 | +2.138 / +0.010 | 17,181 / 9,364 / 8 | 25,892 | 649.6 |
+
+The earlier serial-I/O harness had external input hold violations. This table uses a fresh baseline under the same on-chip clock boundary as the candidates. The absolute slack difference from the earlier run includes source-boundary and place/route effects.
+
 ## Measurement boundaries
 
 Simulation reports cycles per defined transaction alongside useful MAC, input/weight bytes, engines and stimulus. Model rates based on a chosen clock carry their assumptions. Physical timing is measured separately for the original operator and candidate under the same FPGA part, boundary harness, tool and constraints. A passing route needs nonnegative setup/hold/pulse slack, complete routing and a constraint coverage check. Board energy, full-Gemma delivered tokens/s and actual payment have no readings yet in this campaign.
@@ -32,4 +42,4 @@ Each span runs from task dispatch to the last attributable native response or pr
 
 ## Reproduction
 
-Validated source, commands, fixture digests and reports will appear with each released candidate. The baseline references include [layer-0 trace and score hashes](../kv260_offline_matrix/projections/parallel-results.json) and [previous operator timing](../kv260_offline_matrix/physical/khh2-ooc-proj4-registered-01/summary.json).
+The [prefill fixture builder and digests](fixtures/README.md) describe the Gemma source, 28-position activation capture, independent numeric oracle and generated outputs. Generate model-derived data locally. Each experiment includes RTL source, build commands, flags, test scope and results as it finishes. The baseline references include [layer-0 trace and score hashes](../kv260_offline_matrix/projections/parallel-results.json) and [previous operator timing](../kv260_offline_matrix/physical/khh2-ooc-proj4-registered-01/summary.json).

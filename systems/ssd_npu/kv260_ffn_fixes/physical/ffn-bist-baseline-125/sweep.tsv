@@ -1,0 +1,5 @@
+period_ns	MHz	WNS_ns	WHS_ns	R2R_setup_ns	R2R_hold_ns	R2R_start	R2R_end
+8.000	125.0	2.138	0.010	2.138	0.010	boundary/launch_reg[773]/C	dut/engine[0].tile/bytes_reg[172]/R
+6.667	149.99250037498126	0.805	0.010	0.805	0.010	boundary/launch_reg[773]/C	dut/engine[0].tile/bytes_reg[172]/R
+5.714	175.00875043752185	-0.148	0.010	-0.148	0.010	boundary/launch_reg[773]/C	dut/engine[0].tile/bytes_reg[172]/R
+5.000	200.0	-0.862	0.010	-0.862	0.010	boundary/launch_reg[773]/C	dut/engine[0].tile/bytes_reg[172]/R

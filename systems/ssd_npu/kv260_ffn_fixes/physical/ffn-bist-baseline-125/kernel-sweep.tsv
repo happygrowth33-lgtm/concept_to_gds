@@ -1,0 +1,5 @@
+period_ns	setup_ns	hold_ns	setup_start	setup_end	hold_start	hold_end
+8.000	2.376	0.012	dut/busy_reg/C	dut/engine[0].tile/bytes_reg[172]/R	dut/engine[3].tile/dot/product_reg[2][8]/C	dut/engine[3].tile/dot/pair_reg[1][9]/D
+6.667	1.043	0.012	dut/busy_reg/C	dut/engine[0].tile/bytes_reg[172]/R	dut/engine[3].tile/dot/product_reg[2][8]/C	dut/engine[3].tile/dot/pair_reg[1][9]/D
+5.714	0.090	0.012	dut/busy_reg/C	dut/engine[0].tile/bytes_reg[172]/R	dut/engine[3].tile/dot/product_reg[2][8]/C	dut/engine[3].tile/dot/pair_reg[1][9]/D
+5.000	-0.624	0.012	dut/busy_reg/C	dut/engine[0].tile/bytes_reg[172]/R	dut/engine[3].tile/dot/product_reg[2][8]/C	dut/engine[3].tile/dot/pair_reg[1][9]/D
