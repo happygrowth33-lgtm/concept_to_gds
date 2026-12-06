@@ -1,0 +1,1559 @@
+{
+  "storage_original-17": {
+    "status": "pass",
+    "design": "storage_filter",
+    "seed": 17,
+    "policy": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    "rtl_sha256": "c18ec92d0c248734516c0117256b6295f1eb73e88337bd43cd5c0bd70a6e3265",
+    "stimulus_sha256": "6d38ab6e32c7195a91034718ee3687a837b15076f49337c97070237aa6c0703e",
+    "trace_sha256": "8ff732cbf3be7b41c6e0e223ef43f8e33d7942d59db636dc9d7a6c982bc6ed17",
+    "stimulus_cycles": 512,
+    "drain_cycles": 128,
+    "checked_cycles": 640,
+    "slots": [
+      {
+        "slot": 0,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 146,
+        "inputs": 63,
+        "outputs": 32,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 1
+      },
+      {
+        "slot": 1,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 131,
+        "inputs": 27,
+        "outputs": 10,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 3
+      },
+      {
+        "slot": 2,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 233,
+        "inputs": 14,
+        "outputs": 14,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 12
+      },
+      {
+        "slot": 3,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 222,
+        "inputs": 44,
+        "outputs": 43,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 7
+      },
+      {
+        "slot": 4,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 205,
+        "inputs": 19,
+        "outputs": 12,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 11
+      },
+      {
+        "slot": 5,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 122,
+        "inputs": 32,
+        "outputs": 20,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 1
+      },
+      {
+        "slot": 6,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 224,
+        "inputs": 25,
+        "outputs": 14,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 12
+      },
+      {
+        "slot": 7,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 122,
+        "inputs": 37,
+        "outputs": 20,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 1
+      }
+    ],
+    "first_failure_slot": null,
+    "wall_seconds": 0.031934
+  },
+  "storage_original-29": {
+    "status": "pass",
+    "design": "storage_filter",
+    "seed": 29,
+    "policy": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    "rtl_sha256": "c18ec92d0c248734516c0117256b6295f1eb73e88337bd43cd5c0bd70a6e3265",
+    "stimulus_sha256": "7ce8ea2595878834ba318702558b42aecf3dd6714d3c3d2f227806750e4789d1",
+    "trace_sha256": "5261577acd5509c6a981148783ead573ef2c2957e84a1a520026e4c300a51ec4",
+    "stimulus_cycles": 512,
+    "drain_cycles": 128,
+    "checked_cycles": 640,
+    "slots": [
+      {
+        "slot": 0,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 150,
+        "inputs": 63,
+        "outputs": 34,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 1
+      },
+      {
+        "slot": 1,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 163,
+        "inputs": 33,
+        "outputs": 21,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 4
+      },
+      {
+        "slot": 2,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 228,
+        "inputs": 19,
+        "outputs": 19,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 12
+      },
+      {
+        "slot": 3,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 225,
+        "inputs": 41,
+        "outputs": 40,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 5
+      },
+      {
+        "slot": 4,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 231,
+        "inputs": 15,
+        "outputs": 10,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 12
+      },
+      {
+        "slot": 5,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 124,
+        "inputs": 33,
+        "outputs": 21,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 1
+      },
+      {
+        "slot": 6,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 210,
+        "inputs": 30,
+        "outputs": 13,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 12
+      },
+      {
+        "slot": 7,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 124,
+        "inputs": 40,
+        "outputs": 21,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 1
+      }
+    ],
+    "first_failure_slot": null,
+    "wall_seconds": 0.029514
+  },
+  "storage_original-43": {
+    "status": "pass",
+    "design": "storage_filter",
+    "seed": 43,
+    "policy": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    "rtl_sha256": "c18ec92d0c248734516c0117256b6295f1eb73e88337bd43cd5c0bd70a6e3265",
+    "stimulus_sha256": "3fffc9fb24e384915be4ada6a67c1a175229499007f36f1aa4c6034d3b45b201",
+    "trace_sha256": "cf530f3c7911f9400c630f7dac47d994ab22f3c19ed80bca13c2470173d21489",
+    "stimulus_cycles": 512,
+    "drain_cycles": 128,
+    "checked_cycles": 640,
+    "slots": [
+      {
+        "slot": 0,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 158,
+        "inputs": 63,
+        "outputs": 38,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 1
+      },
+      {
+        "slot": 1,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 136,
+        "inputs": 36,
+        "outputs": 15,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 5
+      },
+      {
+        "slot": 2,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 221,
+        "inputs": 17,
+        "outputs": 17,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 12
+      },
+      {
+        "slot": 3,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 231,
+        "inputs": 37,
+        "outputs": 36,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 5
+      },
+      {
+        "slot": 4,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 200,
+        "inputs": 21,
+        "outputs": 14,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 12
+      },
+      {
+        "slot": 5,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 124,
+        "inputs": 34,
+        "outputs": 21,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 1
+      },
+      {
+        "slot": 6,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 216,
+        "inputs": 29,
+        "outputs": 16,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 12
+      },
+      {
+        "slot": 7,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 118,
+        "inputs": 37,
+        "outputs": 18,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 1
+      }
+    ],
+    "first_failure_slot": null,
+    "wall_seconds": 0.029379
+  },
+  "storage_pipelined-17": {
+    "status": "pass",
+    "design": "storage_filter",
+    "seed": 17,
+    "policy": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    "rtl_sha256": "57f44279a7eb3eff34323d078ba1f191e20850cc2265dc0d455766290c932293",
+    "stimulus_sha256": "6d38ab6e32c7195a91034718ee3687a837b15076f49337c97070237aa6c0703e",
+    "trace_sha256": "a116fe5d94b194dcea02409b835ea5fd32e16a72aad6bf6b05f6c2a81c4fd324",
+    "stimulus_cycles": 512,
+    "drain_cycles": 128,
+    "checked_cycles": 640,
+    "slots": [
+      {
+        "slot": 0,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 146,
+        "inputs": 63,
+        "outputs": 32,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 2
+      },
+      {
+        "slot": 1,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 115,
+        "inputs": 31,
+        "outputs": 12,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 3
+      },
+      {
+        "slot": 2,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 231,
+        "inputs": 16,
+        "outputs": 16,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 13
+      },
+      {
+        "slot": 3,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 220,
+        "inputs": 44,
+        "outputs": 42,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 8
+      },
+      {
+        "slot": 4,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 216,
+        "inputs": 20,
+        "outputs": 13,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 11
+      },
+      {
+        "slot": 5,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 120,
+        "inputs": 32,
+        "outputs": 19,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 2
+      },
+      {
+        "slot": 6,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 221,
+        "inputs": 26,
+        "outputs": 14,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 13
+      },
+      {
+        "slot": 7,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 120,
+        "inputs": 37,
+        "outputs": 19,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 2
+      }
+    ],
+    "first_failure_slot": null,
+    "wall_seconds": 0.030412
+  },
+  "storage_pipelined-29": {
+    "status": "pass",
+    "design": "storage_filter",
+    "seed": 29,
+    "policy": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    "rtl_sha256": "57f44279a7eb3eff34323d078ba1f191e20850cc2265dc0d455766290c932293",
+    "stimulus_sha256": "7ce8ea2595878834ba318702558b42aecf3dd6714d3c3d2f227806750e4789d1",
+    "trace_sha256": "4788a72b5d12a680979f3c77fa40c04eba4cc54b65eddda1250b2afe4aebd33c",
+    "stimulus_cycles": 512,
+    "drain_cycles": 128,
+    "checked_cycles": 640,
+    "slots": [
+      {
+        "slot": 0,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 150,
+        "inputs": 63,
+        "outputs": 34,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 2
+      },
+      {
+        "slot": 1,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 168,
+        "inputs": 32,
+        "outputs": 19,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 6
+      },
+      {
+        "slot": 2,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 227,
+        "inputs": 20,
+        "outputs": 20,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 13
+      },
+      {
+        "slot": 3,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 223,
+        "inputs": 41,
+        "outputs": 39,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 8
+      },
+      {
+        "slot": 4,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 216,
+        "inputs": 20,
+        "outputs": 13,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 12
+      },
+      {
+        "slot": 5,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 124,
+        "inputs": 33,
+        "outputs": 21,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 2
+      },
+      {
+        "slot": 6,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 209,
+        "inputs": 31,
+        "outputs": 14,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 13
+      },
+      {
+        "slot": 7,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 124,
+        "inputs": 40,
+        "outputs": 21,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 2
+      }
+    ],
+    "first_failure_slot": null,
+    "wall_seconds": 0.031713
+  },
+  "storage_pipelined-43": {
+    "status": "pass",
+    "design": "storage_filter",
+    "seed": 43,
+    "policy": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    "rtl_sha256": "57f44279a7eb3eff34323d078ba1f191e20850cc2265dc0d455766290c932293",
+    "stimulus_sha256": "3fffc9fb24e384915be4ada6a67c1a175229499007f36f1aa4c6034d3b45b201",
+    "trace_sha256": "062e5744b2170ce46aa832c6a1c99f4948691088d8cb72b69f289da4ea29b867",
+    "stimulus_cycles": 512,
+    "drain_cycles": 128,
+    "checked_cycles": 640,
+    "slots": [
+      {
+        "slot": 0,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 158,
+        "inputs": 63,
+        "outputs": 38,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 2
+      },
+      {
+        "slot": 1,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 129,
+        "inputs": 36,
+        "outputs": 16,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 5
+      },
+      {
+        "slot": 2,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 219,
+        "inputs": 19,
+        "outputs": 19,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 13
+      },
+      {
+        "slot": 3,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 229,
+        "inputs": 37,
+        "outputs": 35,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 7
+      },
+      {
+        "slot": 4,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 207,
+        "inputs": 25,
+        "outputs": 16,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 13
+      },
+      {
+        "slot": 5,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 124,
+        "inputs": 34,
+        "outputs": 21,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 2
+      },
+      {
+        "slot": 6,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 215,
+        "inputs": 30,
+        "outputs": 17,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 13
+      },
+      {
+        "slot": 7,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 116,
+        "inputs": 37,
+        "outputs": 17,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 2
+      }
+    ],
+    "first_failure_slot": null,
+    "wall_seconds": 0.02968
+  },
+  "gemm_original-17": {
+    "status": "pass",
+    "design": "gemm_tile",
+    "seed": 17,
+    "policy": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    "rtl_sha256": "edd7ad511827d7b38a0adac0a53dad8f56d1ed7021a3f7cfff24c3aaacb9c9a1",
+    "stimulus_sha256": "629a0f628453e866d8567e49f4b642c9a2b96240e7b9782328673555e51fc412",
+    "trace_sha256": "2725c76993098ffec5eaf636996495539087f4b256776654af614e36f0b3d959",
+    "stimulus_cycles": 512,
+    "drain_cycles": 128,
+    "checked_cycles": 640,
+    "slots": [
+      {
+        "slot": 0,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 367,
+        "inputs": 33,
+        "outputs": 32,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 4
+      },
+      {
+        "slot": 1,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 302,
+        "inputs": 20,
+        "outputs": 16,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 10
+      },
+      {
+        "slot": 2,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 412,
+        "inputs": 5,
+        "outputs": 20,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 15
+      },
+      {
+        "slot": 3,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 367,
+        "inputs": 12,
+        "outputs": 45,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 10
+      },
+      {
+        "slot": 4,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 351,
+        "inputs": 11,
+        "outputs": 12,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 15
+      },
+      {
+        "slot": 5,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 286,
+        "inputs": 13,
+        "outputs": 24,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 4
+      },
+      {
+        "slot": 6,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 368,
+        "inputs": 17,
+        "outputs": 16,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 13
+      },
+      {
+        "slot": 7,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 286,
+        "inputs": 27,
+        "outputs": 24,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 4
+      }
+    ],
+    "first_failure_slot": null,
+    "wall_seconds": 0.030558
+  },
+  "gemm_original-29": {
+    "status": "pass",
+    "design": "gemm_tile",
+    "seed": 29,
+    "policy": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    "rtl_sha256": "edd7ad511827d7b38a0adac0a53dad8f56d1ed7021a3f7cfff24c3aaacb9c9a1",
+    "stimulus_sha256": "a42fe53fce053687caa596b63c7abae929e075513ac1bc7fd2364a7f6193dfc2",
+    "trace_sha256": "743177b515908e5f8a9728e08bbe9266c4354b3fed14f597b4edc28b89684dd4",
+    "stimulus_cycles": 512,
+    "drain_cycles": 128,
+    "checked_cycles": 640,
+    "slots": [
+      {
+        "slot": 0,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 367,
+        "inputs": 33,
+        "outputs": 32,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 4
+      },
+      {
+        "slot": 1,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 311,
+        "inputs": 22,
+        "outputs": 20,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 9
+      },
+      {
+        "slot": 2,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 405,
+        "inputs": 6,
+        "outputs": 24,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 15
+      },
+      {
+        "slot": 3,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 373,
+        "inputs": 10,
+        "outputs": 39,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 9
+      },
+      {
+        "slot": 4,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 374,
+        "inputs": 14,
+        "outputs": 16,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 15
+      },
+      {
+        "slot": 5,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 286,
+        "inputs": 17,
+        "outputs": 24,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 4
+      },
+      {
+        "slot": 6,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 377,
+        "inputs": 17,
+        "outputs": 16,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 15
+      },
+      {
+        "slot": 7,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 286,
+        "inputs": 28,
+        "outputs": 24,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 4
+      }
+    ],
+    "first_failure_slot": null,
+    "wall_seconds": 0.030462
+  },
+  "gemm_original-43": {
+    "status": "pass",
+    "design": "gemm_tile",
+    "seed": 43,
+    "policy": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    "rtl_sha256": "edd7ad511827d7b38a0adac0a53dad8f56d1ed7021a3f7cfff24c3aaacb9c9a1",
+    "stimulus_sha256": "0e492027b3624aab4eade612e5753f04c62afbd3cc93bd00366a9cd3334c350d",
+    "trace_sha256": "458cbcc5bfcb134533ac74978006bf2e20055b10e699bf7beedbbf4cd66a8ac2",
+    "stimulus_cycles": 512,
+    "drain_cycles": 128,
+    "checked_cycles": 640,
+    "slots": [
+      {
+        "slot": 0,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 367,
+        "inputs": 33,
+        "outputs": 32,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 4
+      },
+      {
+        "slot": 1,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 304,
+        "inputs": 25,
+        "outputs": 21,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 6
+      },
+      {
+        "slot": 2,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 408,
+        "inputs": 6,
+        "outputs": 24,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 15
+      },
+      {
+        "slot": 3,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 379,
+        "inputs": 10,
+        "outputs": 38,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 8
+      },
+      {
+        "slot": 4,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 335,
+        "inputs": 14,
+        "outputs": 16,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 13
+      },
+      {
+        "slot": 5,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 286,
+        "inputs": 17,
+        "outputs": 24,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 4
+      },
+      {
+        "slot": 6,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 359,
+        "inputs": 18,
+        "outputs": 16,
+        "resets": [
+          0
+        ],
+        "max_response_cycles": 13
+      },
+      {
+        "slot": 7,
+        "cycles": 80,
+        "first_failure": null,
+        "failures": {},
+        "assertions": 286,
+        "inputs": 26,
+        "outputs": 24,
+        "resets": [
+          0,
+          31
+        ],
+        "max_response_cycles": 4
+      }
+    ],
+    "first_failure_slot": null,
+    "wall_seconds": 0.03019
+  }
+}
