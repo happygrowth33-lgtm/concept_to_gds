@@ -1,0 +1,7 @@
+read_verilog -formal -sv rtl/kv_hp_reader.v rtl/kv_hp_dual_reader.v formal/properties.sv
+prep -top hp_transport_properties -flatten
+memory_map
+async2sync
+chformal -lower
+opt
+sat -verify -seq 12 -set-assumes -prove-asserts
