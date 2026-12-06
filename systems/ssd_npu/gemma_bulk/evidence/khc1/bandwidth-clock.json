@@ -1,0 +1,35 @@
+{
+  "trace_sha256": "f7638b07174afeb1a5965d3910c55254a1f5db51843b965420475a7bbf28dec6",
+  "logical_bytes_per_pass": 178257920,
+  "unique_bytes": 178257920,
+  "full_window_reads_per_pass": 1,
+  "tail_bytes": 0,
+  "caller_clock_hz": null,
+  "verified_fabric_hz": 199999998,
+  "clock_evidence_sha256": "2b729fd0616aa863d8071fa6086e60f06d43aebd11caba959d58142d37931999",
+  "driver_window_tolerance_pct": 1,
+  "setup_fill_ns": 483439072,
+  "setup_oracle_ns": 468789721,
+  "single": {
+    "rounds": 3,
+    "weighted_verified_wall_GB_s": 3.1970794525542265,
+    "weighted_ioctl_GB_s": 3.197111372164224,
+    "weighted_driver_GB_s": 3.1973835748492805,
+    "weighted_bytes_per_cycle": 15.990940813123023,
+    "weighted_hw_GB_s": 3.198188130642723
+  },
+  "dual": {
+    "rounds": 3,
+    "weighted_verified_wall_GB_s": 6.383687745858794,
+    "weighted_ioctl_GB_s": 6.383787573605621,
+    "weighted_driver_GB_s": 6.384786785116083,
+    "weighted_bytes_per_cycle": 31.929296423611977,
+    "weighted_hw_GB_s": 6.385859220863803
+  },
+  "paired_wall_speedup": [
+    1.9953115475440082,
+    1.9975737651689829,
+    1.9972901769505496
+  ],
+  "median_paired_wall_speedup": 1.9972901769505496
+}

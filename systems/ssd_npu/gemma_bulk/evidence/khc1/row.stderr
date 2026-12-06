@@ -1,0 +1,3 @@
+KHC_DMA phase=warmup calls=6 bytes=7680 blocks=120 cycles=791 ioctl_ns=297312
+KHC_DMA phase=prefill calls=0 bytes=0 blocks=0 cycles=0 ioctl_ns=0
+KHC_DMA phase=decode calls=0 bytes=0 blocks=0 cycles=0 ioctl_ns=0
