@@ -1,0 +1,54 @@
+=== kv_q8_block ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      526 wires
+     5901 wire bits
+       63 public wires
+     1562 public wire bits
+        9 ports
+      646 port bits
+     1691 cells
+      100   CARRY4
+       32   DSP48E2
+      863   FDRE
+        3   INV
+      317   LUT2
+       12   LUT4
+        4   LUT5
+      244   LUT6
+      116   MUXF7
+
+Warnings: 5 unique messages, 5 total
+
+=== kv_q8_head_tile ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2984 wires
+    17158 wire bits
+      138 public wires
+     4356 public wire bits
+       17 ports
+      717 port bits
+     7098 cells
+        1   $scopeinfo
+      229   CARRY4
+       35   DSP48E2
+     2862   FDRE
+      173   INV
+       77   LUT1
+      976   LUT2
+      888   LUT3
+      125   LUT4
+      320   LUT5
+     1164   LUT6
+      159   MUXF7
+       28   MUXF8
+       11   MUXF9
+       18   RAM32M16
+       32   SRL16E
+
+Warnings: 5 unique messages, 5 total
+
+Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)
