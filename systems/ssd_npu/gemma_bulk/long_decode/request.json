@@ -1,0 +1,7 @@
+{
+  "model": "kv260-reference",
+  "prompt": "A storage controller serves a language model that generates one token at a time. The application keeps its current attention cache in memory and moves older pages to an SSD. An engineer has to choose when to prefetch the next page. Explain the tradeoff between reading too early and reading too late, and describe one measurement that could help the engineer choose a policy. Use plain language and give a concrete example.",
+  "template": "{{.Prompt}}",
+  "stream": false,
+  "options": {"temperature": 0, "top_k": 1, "repeat_penalty": 1, "num_predict": 64, "num_ctx": 256}
+}
