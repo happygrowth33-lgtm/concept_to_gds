@@ -31,6 +31,7 @@ The clock-only registered harness includes a self-driven source and capture logi
 | Candidate | Highest tested passing clock (MHz) | Setup / hold at 125 MHz, ns (whole wrapper) | Operator LUT / FF / DSP | Routed nets | Job seconds |
 |---|---:|---:|---:|---:|---:|
 | [ffn-bist-baseline-125](physical/ffn-bist-baseline-125/summary.json) | 149.99 | +2.138 / +0.010 | 17,181 / 9,364 / 8 | 25,892 | 649.6 |
+| [ffn-bist-combo-125](physical/ffn-bist-combo-125/summary.json) | 149.99 | +2.284 / +0.010 | 16,571 / 10,248 / 8 | 25,992 | 580.2 |
 | [ffn-bist-fix1-125](physical/ffn-bist-fix1-125/summary.json) | 175.01 | +2.727 / +0.009 | 14,915 / 11,540 / 8 | 26,093 | 569.2 |
 | [ffn-bist-fix2-125](physical/ffn-bist-fix2-125/summary.json) | 175.01 | +2.447 / +0.010 | 17,014 / 9,002 / 8 | 26,815 | 579.7 |
 
@@ -49,7 +50,7 @@ Each span runs from task dispatch to the last attributable native response or pr
 | Workstream | Responses | Known engineering tokens | Observed wall span (s) | Last event (UTC) |
 |---|---:|---:|---:|---|
 | [fix1-claude](usage/fix1-claude.json) | 21 | 2,584,961 | 641.5 | 2026-12-06T18:09:30.080Z |
-| [fix1-fallback-claude](usage/fix1-fallback-claude.json) | 3 | 469,092 | 12.9 | 2026-12-06T18:32:14.915Z |
+| [fix1-fallback-claude](usage/fix1-fallback-claude.json) | 9 | 1,489,045 | 361.9 | 2026-12-06T18:38:03.908Z |
 | [fix2-codex](usage/fix2-codex.json) | 56 | 11,161,208 | 1043.6 | 2026-12-06T18:15:32.655Z |
 | [fix3-antigravity](usage/fix3-antigravity.json) | 46 | 18,326,899 | 1930.0 | 2026-12-06T18:30:58.939Z |
 

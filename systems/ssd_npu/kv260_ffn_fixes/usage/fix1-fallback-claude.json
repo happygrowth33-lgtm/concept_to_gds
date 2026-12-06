@@ -4,9 +4,9 @@
   "anchor_sha256": "adfc693a3733e1b19a86f30824b50fea5be3e408b6e32f2b087f60234c7f4d79",
   "session_sha256": "0752cf0b4f04ec0b0935d9ee14ec68214af70fec544351e221e6418b0736c31c",
   "first_task_event_utc": "2026-12-06T18:32:02.031Z",
-  "last_attributable_observation_utc": "2026-12-06T18:32:14.915Z",
-  "observed_wall_span_s": 12.884,
-  "receipt_count": 3,
+  "last_attributable_observation_utc": "2026-12-06T18:38:03.908Z",
+  "observed_wall_span_s": 361.877,
+  "receipt_count": 9,
   "models": [
     "claude-fable-5-2"
   ],
@@ -17,10 +17,10 @@
     "output_tokens"
   ],
   "known_additive_subtotals": {
-    "input_tokens": 8,
-    "cache_read_input_tokens": 466954,
-    "cache_creation_input_tokens": 1396,
-    "output_tokens": 734
+    "input_tokens": 20,
+    "cache_read_input_tokens": 1457296,
+    "cache_creation_input_tokens": 19062,
+    "output_tokens": 12667
   },
   "missing_additive_fields_by_count": {
     "input_tokens": 0,
@@ -28,13 +28,13 @@
     "cache_creation_input_tokens": 0,
     "output_tokens": 0
   },
-  "known_engineering_tokens": 469092,
+  "known_engineering_tokens": 1489045,
   "usage": {
-    "input_tokens": 8,
-    "cache_read_input_tokens": 466954,
-    "cache_creation_input_tokens": 1396,
-    "output_tokens": 734,
-    "thinking_tokens": 0
+    "input_tokens": 20,
+    "cache_read_input_tokens": 1457296,
+    "cache_creation_input_tokens": 19062,
+    "output_tokens": 12667,
+    "thinking_tokens": 2288
   },
   "records": [
     {
@@ -70,6 +70,78 @@
         "cache_read_input_tokens": 156108,
         "cache_creation_input_tokens": 574,
         "output_tokens": 269,
+        "thinking_tokens": 0
+      }
+    },
+    {
+      "response_sha256": "5bb892c8a320599e1b81cc3afaef648476d02340b32fb37108e325881cf0c577",
+      "timestamp_utc": "2026-12-06T18:32:49.391Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 156682,
+        "cache_creation_input_tokens": 4075,
+        "output_tokens": 3209,
+        "thinking_tokens": 1754
+      }
+    },
+    {
+      "response_sha256": "b0edc9e7e0b5a146496d2039e997bdc455a8002c4b5aeac3135c9b549b8bddd9",
+      "timestamp_utc": "2026-12-06T18:33:05.505Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 160757,
+        "cache_creation_input_tokens": 3723,
+        "output_tokens": 2003,
+        "thinking_tokens": 0
+      }
+    },
+    {
+      "response_sha256": "7ba22e7a30a5c3500885bbe5cdc50d459d457059d94a8d1d29592982ea7a934e",
+      "timestamp_utc": "2026-12-06T18:33:22.269Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 164480,
+        "cache_creation_input_tokens": 3065,
+        "output_tokens": 1673,
+        "thinking_tokens": 342
+      }
+    },
+    {
+      "response_sha256": "4af63beebbad3997ea0471460c300c29a583c88388ce3f2062f2bb7a961b7018",
+      "timestamp_utc": "2026-12-06T18:36:50.623Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 167545,
+        "cache_creation_input_tokens": 2297,
+        "output_tokens": 623,
+        "thinking_tokens": 44
+      }
+    },
+    {
+      "response_sha256": "058a39e6e6b85e87552fc2c8d5b7d95600679366ab8a8195a9f6702ff69a14e2",
+      "timestamp_utc": "2026-12-06T18:37:52.492Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 169842,
+        "cache_creation_input_tokens": 1194,
+        "output_tokens": 3274,
+        "thinking_tokens": 148
+      }
+    },
+    {
+      "response_sha256": "68f951e46fbd0ed8a4758fdc5a2b826ae855a0ae76c39f173e67c534ffd30fd0",
+      "timestamp_utc": "2026-12-06T18:38:03.908Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 171036,
+        "cache_creation_input_tokens": 3312,
+        "output_tokens": 1151,
         "thinking_tokens": 0
       }
     }
