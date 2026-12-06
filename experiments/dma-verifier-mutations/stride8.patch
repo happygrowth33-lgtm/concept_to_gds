@@ -1,0 +1,11 @@
+--- a/designs/kv_npu_dma/rtl/kv_npu_dma.v
++++ b/designs/kv_npu_dma/rtl/kv_npu_dma.v
+@@ -42,7 +42,7 @@
+                               cmd_base[1:0] != 0 || last_address[32];
+     assign cmd_ready = !reset && state == IDLE;
+     assign mem_req_valid = !reset && state == MEM_REQ;
+-    assign mem_req_addr = base + {24'b0, word_index, 2'b00};
++    assign mem_req_addr = base + {23'b0, word_index, 3'b000};
+     assign mem_rsp_ready = !reset && state == MEM_RSP;
+     assign cpl_valid = !reset && state == COMPLETE;
+     assign cpl_denominator = cpl_error ? 20'b0 : denominator;

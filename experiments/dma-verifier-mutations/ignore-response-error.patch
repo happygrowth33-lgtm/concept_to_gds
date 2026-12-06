@@ -1,0 +1,11 @@
+--- a/designs/kv_npu_dma/rtl/kv_npu_dma.v
++++ b/designs/kv_npu_dma/rtl/kv_npu_dma.v
+@@ -121,7 +121,7 @@
+                 MEM_REQ: if (mem_req_ready)
+                     state <= MEM_RSP;
+                 MEM_RSP: if (mem_rsp_valid) begin
+-                    if (!mem_rsp_error) begin
++                    if (1'b1) begin
+                         staged_word <= mem_rsp_data;
+                         state <= NPU_REQ;
+                     end else begin

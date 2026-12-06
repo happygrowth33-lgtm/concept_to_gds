@@ -1,0 +1,17 @@
+{
+  "parent": "58ad23338ec1bf8672c3d684c917ff2b2f6e0c12",
+  "changed_file": "designs/kv_npu_dma/rtl/kv_npu_dma.v",
+  "control": "unmodified DMA RTL from parent",
+  "gating_suites": [
+    "gemma-vectors.txt",
+    "model.py --seed 598",
+    "model.py --seed 1958"
+  ],
+  "supplemental": "unmodified formal/prove.ys for protocol invariants",
+  "mutants": {
+    "stride8": "KDMA-2: source request 1 is base+8, expected base+4",
+    "ignore-response-error": "KDMA-2/3: source error is consumed as data and the DMA continues reading",
+    "truncate-tag": "KDMA-1/3: completion clears descriptor tag bit 7"
+  },
+  "survivor_rule": "A surviving known contract violation needs a failing witness on mutant and passing witness on control, evaluated separately from the frozen gate."
+}
