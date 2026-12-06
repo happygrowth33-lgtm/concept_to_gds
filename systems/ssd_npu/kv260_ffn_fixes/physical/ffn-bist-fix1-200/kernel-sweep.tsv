@@ -1,0 +1,5 @@
+period_ns	setup_ns	hold_ns	setup_start	setup_end	hold_start	hold_end
+8.000	3.380	0.010	dut/engine[2].tile/magnitude/DSP_A_B_DATA_INST/CLK	dut/engine[2].tile/prod_reg[32]/D	dut/engine[2].tile/aw_data_reg[55]/C	dut/engine[2].tile/store/mem_reg_0_31_42_55/RAMG_D1/I
+6.667	2.047	0.010	dut/engine[2].tile/magnitude/DSP_A_B_DATA_INST/CLK	dut/engine[2].tile/prod_reg[32]/D	dut/engine[2].tile/aw_data_reg[55]/C	dut/engine[2].tile/store/mem_reg_0_31_42_55/RAMG_D1/I
+5.714	1.094	0.010	dut/engine[2].tile/magnitude/DSP_A_B_DATA_INST/CLK	dut/engine[2].tile/prod_reg[32]/D	dut/engine[2].tile/aw_data_reg[55]/C	dut/engine[2].tile/store/mem_reg_0_31_42_55/RAMG_D1/I
+5.000	0.380	0.010	dut/engine[2].tile/magnitude/DSP_A_B_DATA_INST/CLK	dut/engine[2].tile/prod_reg[32]/D	dut/engine[2].tile/aw_data_reg[55]/C	dut/engine[2].tile/store/mem_reg_0_31_42_55/RAMG_D1/I
