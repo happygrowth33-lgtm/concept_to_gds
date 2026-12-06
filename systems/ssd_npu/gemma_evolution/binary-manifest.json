@@ -1,0 +1,16 @@
+{
+  "a53": {
+    "client": "e7b7ca34490f15ba873e66a80e68e546977122044cc4434ad40ea07b49d96b99",
+    "libggml-base.so": "2c0d4c5628910283632feec2e5852f5734026ffd59eafd7c1708717cea3c1fe2",
+    "libggml-cpu.so": "35e3450b98bd525f1c1b0432c3f467eb185748129b0a3984565e021af5768178",
+    "libggml.so": "13dfb415259b996dbbbcbf60027fe71ea979379e4250bba49ed2d8f8b497971f",
+    "libllama.so": "abd5cc0f37079730f812074961dcc0344f82eb10622c0b45cb2b437f1c2c60ae"
+  },
+  "generic": {
+    "client": "e7b7ca34490f15ba873e66a80e68e546977122044cc4434ad40ea07b49d96b99",
+    "libggml-base.so": "cbce77929c9270a1814e9eb1cf59ba3f0823a0683d8c5d87696c1d1a49bad257",
+    "libggml-cpu.so": "8521116d94330b5b4fad3c110e2a57bcdb21302a60d6d658ccf09ab1679770c3",
+    "libggml.so": "c343f6ea55484a69b0e9fab5476382169f7ce65b8aaad3cacd1be496b3ffffb6",
+    "libllama.so": "d2cabaad6db13dc264ff95bae62db6f796a04e348dd2ea73f5dd4b7cd06e1ba5"
+  }
+}

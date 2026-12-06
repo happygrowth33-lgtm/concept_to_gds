@@ -1,0 +1,97 @@
+--- a/client.cpp
++++ b/client.cpp
+@@ -1,4 +1,6 @@
+ #include "llama.h"
++#include <arm_neon.h>
++#include <initializer_list>
+ #include <chrono>
+ #include <cstdio>
+ #include <cstdlib>
+@@ -25,22 +27,74 @@
+     if (llama_decode(ctx, llama_batch_get_one(tokens, count)) != 0)
+         throw std::runtime_error("model forward failed");
+ }
++static std::string option(const char* key, const char* def,
++                          std::initializer_list<const char*> choices) {
++    const char* value = std::getenv(key);
++    const std::string choice = value ? value : def;
++    for (const char* legal : choices) {
++        if (choice == legal) return choice;
++    }
++    throw std::runtime_error(std::string("unsupported ") + key + "=" + choice);
++}
++
++static int argmax_direct(const float* logits, int count) {
++    int best = 0;
++    for (int i = 1; i < count; ++i) {
++        if (logits[i] > logits[best]) best = i;
++    }
++    return best;
++}
++
++static int argmax_neon(const float* logits, int count) {
++    float32x4_t maximum = vdupq_n_f32(logits[0]);
++    uint32x4_t indices = vdupq_n_u32(0);
++    uint32x4_t offset = {0, 1, 2, 3};
++    int i = 0;
++    for (; i + 4 <= count; i += 4) {
++        float32x4_t values = vld1q_f32(logits+i);
++        uint32x4_t higher = vcgtq_f32(values, maximum);
++        maximum = vbslq_f32(higher, values, maximum);
++        indices = vbslq_u32(higher, offset, indices);
++        offset = vaddq_u32(offset, vdupq_n_u32(4));
++    }
++    uint32_t winners[4];
++    vst1q_u32(winners, indices);
++    int best = 0;
++    for (uint32_t winner : winners) {
++        if (logits[winner] > logits[best] ||
++            (logits[winner] == logits[best] && int(winner) < best)) best = int(winner);
++    }
++    for (; i < count; ++i) {
++        if (logits[i] > logits[best]) best = i;
++    }
++    return best;
++}
++
+ int main(int argc, char** argv) try {
+     if (argc != 5) throw std::runtime_error("usage: client MODEL THREADS PROMPT COUNT");
+     const int threads = std::stoi(argv[2]), limit = std::stoi(argv[4]);
+     if (threads < 1 || limit < 1 || limit > 64) throw std::runtime_error("invalid arguments");
++    const auto sampler_mode = option("GEMMA_SAMPLER", "native", {"native", "direct", "neon"});
++    const auto flash = option("GEMMA_FLASH", "auto", {"auto", "off", "on"});
++    const auto ubatch = option("GEMMA_UBATCH", "128", {"8", "16", "32", "128"});
++    const auto prefill_threads = option("GEMMA_BATCH_THREADS", "4", {"2", "3", "4"});
+     auto mp = llama_model_default_params();
+     mp.n_gpu_layers = 0;
+     llama_backend_init();
+     auto* model = llama_model_load_from_file(argv[1], mp);
+     if (!model) throw std::runtime_error("model load failed");
+     auto cp = llama_context_default_params();
+-    cp.n_ctx = 256; cp.n_batch = 128; cp.n_ubatch = 128;
+-    cp.n_threads = threads; cp.n_threads_batch = threads;
++    cp.n_ctx = 256; cp.n_batch = 128; cp.n_ubatch = std::stoi(ubatch);
++    cp.n_threads = threads; cp.n_threads_batch = std::stoi(prefill_threads);
++    if (flash == "off") cp.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_DISABLED;
++    if (flash == "on") cp.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_ENABLED;
+     auto* ctx = llama_init_from_model(model, cp);
+     if (!ctx) throw std::runtime_error("context init failed");
+     const auto* vocab = llama_model_get_vocab(model);
+     auto* sampler = llama_sampler_init_greedy();
++    const int logit_count = llama_vocab_n_tokens(vocab);
++    const bool native_sampler = sampler_mode == "native";
++    const auto argmax = sampler_mode == "neon" ? argmax_neon : argmax_direct;
+     llama_token warm = llama_vocab_bos(vocab);
+     forward(ctx, &warm, 1);
+     llama_synchronize(ctx);
+@@ -58,7 +112,9 @@
+     auto prefill_end = Clock::now(), first = prefill_end;
+     bool eog = false;
+     for (int i = 0; i < limit; ++i) {
+-        auto token = llama_sampler_sample(sampler, ctx, -1);
++        auto token = native_sampler
++            ? llama_sampler_sample(sampler, ctx, -1)
++            : argmax(llama_get_logits_ith(ctx, -1), logit_count);
+         if (llama_vocab_is_eog(vocab, token)) { eog = true; break; }
+         char piece[256];
+         int len = llama_token_to_piece(vocab, token, piece, sizeof(piece), 0, false);

@@ -1,0 +1,12 @@
+{
+  "separate_pl_probe": {
+    "unit": "one row of layer-0 query projection",
+    "median_candidate_tps": 6.253115185,
+    "median_matched_cpu_tps": 8.767734946,
+    "mean_row_cost_ms_median": 49.2007,
+    "all_tokens_matched": true,
+    "physical_q8_blocks_per_run": 320,
+    "register_transfers_per_run": 6723,
+    "decision": "retain as hardware feasibility evidence; no promotion into CPU software lineage"
+  }
+}
