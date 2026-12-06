@@ -120,3 +120,5 @@ make -C "$project" DESIGN=kv_attention PLATFORM=nangate45 \
 Compare the same golden vectors, benchmark counts, and timing constraints
 across candidates. Change the shared contract in its own revision and rerun
 any affected comparisons.
+
+The [KV attention agent workflow](scripts/agent-harness/README.md) uses pinned Git revisions to qualify RTL for a KV260 bitstream or Nangate45 research GDSII.

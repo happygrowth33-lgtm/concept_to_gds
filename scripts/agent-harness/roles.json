@@ -1,0 +1,37 @@
+{
+  "system-architect": {
+    "provider": "claude",
+    "mode": "review",
+    "instruction": "Translate the public SSD/NPU contract into a workload, system KPI, and boundary. Identify which measured subsystem result would support or falsify the hypothesis."
+  },
+  "subsystem-architect": {
+    "provider": "agy",
+    "mode": "review",
+    "instruction": "Check the SRAM, DMA, bus and attention boundaries. Identify handshake, ordering, backpressure and reset invariants and propose a cycle-level comparison."
+  },
+  "ip-architect": {
+    "provider": "codex",
+    "mode": "review",
+    "instruction": "Propose an RTL microarchitecture for the candidate. Identify arithmetic width and saturation requirements, expected critical paths, and a directed replay that discriminates the proposal."
+  },
+  "rtl-implementer": {
+    "provider": "codex",
+    "mode": "edit",
+    "instruction": "Implement only the assigned hypothesis in the listed RTL files. Keep the interface contract, golden model, testbench, properties and timing constraint fixed."
+  },
+  "independent-dv": {
+    "provider": "local",
+    "mode": "gate",
+    "instruction": "Execute the frozen model, testbench, formal properties and mapped-netlist replay from a separate evaluation checkout. Archive the workload cycles and logs."
+  },
+  "asic-implementation": {
+    "provider": "local",
+    "mode": "gate",
+    "instruction": "Use Yosys, OpenROAD and KLayout with the pinned 100 MHz Nangate45 recipe. Archive the timing, area, default-activity power estimate, routing violations and GDSII."
+  },
+  "controller": {
+    "provider": "local",
+    "mode": "gate",
+    "instruction": "Prepare separate candidate worktrees, freeze contracts and tools, and bind checked metrics to artifact hashes. Leave release approval to the owner."
+  }
+}

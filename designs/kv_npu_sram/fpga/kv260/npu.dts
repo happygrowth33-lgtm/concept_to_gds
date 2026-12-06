@@ -1,0 +1,49 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target = <&fpga_full>;
+        __overlay__ {
+            firmware-name = "kv260-npu.bit.bin";
+        };
+    };
+
+    fragment@1 {
+        target = <&amba>;
+        __overlay__ {
+            #address-cells = <2>;
+            #size-cells = <2>;
+
+            gpio@a0000000 {
+                compatible = "xlnx,xps-gpio-1.00.a";
+                reg = <0 0xa0000000 0 0x10000>;
+                clocks = <&zynqmp_clk 71>;
+                clock-names = "s_axi_aclk";
+                gpio-controller;
+                #gpio-cells = <2>;
+                xlnx,is-dual = <1>;
+                xlnx,gpio-width = <11>;
+                xlnx,gpio2-width = <32>;
+                xlnx,dout-default = <0x400>;
+                xlnx,tri-default = <0>;
+                xlnx,tri-default-2 = <0xffffffff>;
+            };
+
+            gpio@a0010000 {
+                compatible = "xlnx,xps-gpio-1.00.a";
+                reg = <0 0xa0010000 0 0x10000>;
+                clocks = <&zynqmp_clk 71>;
+                clock-names = "s_axi_aclk";
+                gpio-controller;
+                #gpio-cells = <2>;
+                xlnx,is-dual = <1>;
+                xlnx,gpio-width = <32>;
+                xlnx,gpio2-width = <2>;
+                xlnx,dout-default = <0>;
+                xlnx,tri-default = <0>;
+                xlnx,tri-default-2 = <0xffffffff>;
+            };
+        };
+    };
+};
