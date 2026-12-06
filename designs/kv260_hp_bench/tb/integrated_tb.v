@@ -26,14 +26,20 @@ module bench_ddr #(parameter PORT = 0) (
     integer clock_no, issued, retired, word_index, ar_stalls;
     reg [31:0] heads [0:31];
     reg [7:0] lens [0:31];
+    reg was_stalled;
+    reg [44:0] stalled_ar;
     wire [31:0] next_addr = heads[retired%32] + word_index*16;
     assign arready = resetn && issued-retired < 32 && (clock_no+PORT)%5 < 2;
     always @(posedge clk) begin
         if (!resetn) begin
             clock_no<=0; issued<=0; retired<=0; word_index<=0; ar_stalls<=0;
-            rvalid<=0; rlast<=0; rdata<=0; rresp<=0;
+            rvalid<=0; rlast<=0; rdata<=0; rresp<=0; was_stalled<=0;
         end else begin
             clock_no <= clock_no + 1;
+            if (was_stalled && (!arvalid || {araddr,arlen,arsize,arburst} !== stalled_ar))
+                $fatal(1,"AR payload changed during backpressure on port %0d",PORT);
+            was_stalled <= arvalid && !arready;
+            stalled_ar <= {araddr,arlen,arsize,arburst};
             if (arvalid && !arready) ar_stalls <= ar_stalls+1;
             if (arvalid && arready) begin
                 if (arsize !== 4 || arburst !== 1 || araddr[3:0] !== 0 ||
@@ -136,16 +142,33 @@ module integrated_tb #(parameter ENABLE_ROW = 1'b1);
             if (got !== want) $fatal(1,"CSR %h got %h, expected %h",addr,got,want);
         end
     endtask
+    reg [31:0] next0, next1, end0, end1;
+    always @(posedge clk) begin
+        if (resetn && m0_axi_arvalid && m0_axi_arready) begin
+            if (m0_axi_araddr !== next0 || next0 + (m0_axi_arlen+1)*16 > end0)
+                $fatal(1,"unexpected or duplicate HP0 burst");
+            next0 <= next0 + (m0_axi_arlen+1)*16;
+        end
+        if (resetn && m1_axi_arvalid && m1_axi_arready) begin
+            if (m1_axi_araddr !== next1 || next1 + (m1_axi_arlen+1)*16 > end1)
+                $fatal(1,"unexpected or duplicate HP1 burst");
+            next1 <= next1 + (m1_axi_arlen+1)*16;
+        end
+    end
     task terminal(input fault);
         reg [31:0] status;
         begin
             rd(0,0,status);
             while (status[0]) rd(0,0,status);
+            if (!fault && (next0 !== end0 || next1 !== end1))
+                $fatal(1,"descriptor completed with unissued read bytes");
             if (status !== (fault ? 6 : 2)) $fatal(1,"terminal status %h expected fault=%b",status,fault);
         end
     endtask
     task dispatch(input integer mode,base0,len0,base1,len1);
         begin
+            next0=base0; end0=base0+len0;
+            next1=base1; end1=mode==1 ? base1+len1 : base1;
             wr(8,mode,0); wr(12,base0,0); wr(16,len0,0); wr(20,base1,0); wr(24,len1,0);
             wr(0,1,0);
         end
