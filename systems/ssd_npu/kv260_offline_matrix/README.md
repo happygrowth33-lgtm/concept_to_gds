@@ -35,6 +35,8 @@ The initial streamed-attention software and descriptor study reported **three fa
 
 ## Agent usage
 
+As of the **13:47:20 UTC Codex cutoff**, the archive contains **109,326,764 known engineering tokens**, including **108,271,764 reported cache reads**. Codex contributed 102,967,875 tokens across 587 native response receipts for the coordinator and five direct roles. The QK implementation CLI reported **USD 4.648379** for its session. Actual per-run charges and total campaign dollars remain unknown. [Codex receipts and role totals](usage/codex-through-134720Z.json) · [QK cost provenance](usage/claude-qk-implementation.json).
+
 [Sanitized provider receipts](usage) contain engineering input, cache, output and thinking as reported for uniquely scoped tasks. The verifier deduplicates response IDs and avoids adding cache-read or thinking subsets twice. Actual charges, subscription allocation and gaps in coverage remain unknown. The initial standalone Antigravity product-rate call was denied file access; its usage is still included. The deterministic replay uses the Codex worker’s archived calculation.
 
 ## Reproduction
