@@ -1,0 +1,7 @@
+{
+  "cells": 162,
+  "compared_edges": 103680,
+  "stable_results_sha256": "564460619bcf41a27645b04e926db65312e06dadb8e1a3313f233e287e4500f3",
+  "outcomes_csv_sha256": "b9999b2ffbf738a8a875cd049e884d518fc6479e7483efe5a10555a3a57fd5ad",
+  "independent_fault_and_control_score_match": true
+}

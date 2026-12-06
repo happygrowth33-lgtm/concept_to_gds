@@ -1,0 +1,11 @@
+{
+  "cells": 162,
+  "errors": 0,
+  "serial_matrix_seconds": 14.404059833963402,
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "os": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+  "input_manifest_sha256": "346171e46730384e98d4b471a4846028a7a17d6a8925e764e8116fba77dcf285"
+}
