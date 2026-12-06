@@ -32,3 +32,5 @@ The [event ledger](events.jsonl) pins report digests and the earlier physical co
 | Q8D1 route, Vivado 2022.2 at 100 MHz | | 2,246 LUT, 2,614 FF, 0 DSP/BRAM/URAM | +3.974 ns setup and +0.013 ns hold |
 
 The exact Q8D1 row consumed 420 CSR transactions via GPIO. Those historical runs motivate the bulk-transport experiment. They are excluded from current campaign improvements, experiment totals and engineering usage.
+
+To verify this archive locally, run `python3 systems/ssd_npu/kv260_max_campaign/verify.py` from the ledger checkout. This checks the frozen workload digest, every listed artifact and unique event and accounting session identities. A passing check establishes archive integrity; hardware correctness and performance depend on the stage-specific results.
