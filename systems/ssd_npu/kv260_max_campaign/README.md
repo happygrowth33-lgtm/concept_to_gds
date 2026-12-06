@@ -2,15 +2,25 @@
 
 Started 2026-12-06. Integration parent `cf70dc54ed156a69b05277fd0d496288e9a1ca12`. Frozen [experiment contract](contract.json) SHA-256 `f7b0db97130fc019d865eb868a32c31247fd443d51b43c5500c2547ca8ade95c`. The product metric is delivered model tokens per second on one physical KV260, including prefill and output consumption. Resource counts and transport throughput diagnose bottlenecks. They have their own units and measurement boundaries.
 
-## Live experiment register
+## Physical KV260 performance
 
-| Experiment | Owner or worktree | Evidence requested | Status |
-|---|---|---|---|
-| Exact integer Q8 dot32 | Claude compute role | Signed reference comparisons, stalls, fitted DSP/LUT/FF and routed slack | Exact numeric and tile RTL replay passed |
-| DDR bulk reader | Antigravity reader role | AXI boundary/response/backpressure tests, bytes, checksum and PL cycles per port | KHC1 behavioral-DDR replay passed |
-| Dual-port shell and route | Codex integration and controller roles | Validated image identity, all utilization resources, route status, timing at target and wall-clock frequency readback | KHC1 image 02 routed and packaged; KHH1 build in progress |
-| Runtime and board | Host and board owners | Held-out correctness, per-arm outputs, timed inference and in-path counters, board restore | CPU compound candidate qualified; physical KHC1 DMA and exact row fixtures passed |
-| Campaign measurement | Evidence role on branch `evidence/kv260-max-campaign` | Immutable manifests, result provenance, exact sanitized commands and artifact digests | Recording |
+Gemma 3 270M Q8_0, warm batch 1, two prompts × 16 generated tokens, three paired rounds. End-to-end includes prefill and delivery. Decode throughput is the reciprocal of mean inter-token latency. Each percentage compares three within-round ratios against that session's external tuned CPU. Independent Ollama token IDs and output bytes were replayed for every reported query.
+
+| Physical experiment | PL MHz / DDR ports | Routed LUT / FF / DSP / BRAM / URAM | End-to-end output token/s | Decode token/s | Paired change vs CPU | GB/s and measurement boundary | Qualification / decision |
+|---|---:|---|---:|---:|---:|---|---|
+| [CPU tuning](evidence/cpu-combo/verdict.json) | CPU only | — | 9.2448 | Unknown | +4.08% vs CPU parent | Unknown | 14/14 exact, kept |
+| [KHC1 signed projection row](evidence/khc1-img-02-model/model-result.json) | 200 / 2 | 5,983 / 4,744 / 0 / 4 / 0 | 9.1603 | 12.11 | −0.56% | 6.384 in separate DDR scan | 22/22 exact, rejected for speed |
+| [KHH1 whole output head](evidence/khh1-img-01-model/model-result.json) | 200 / 2 | 13,954 / 9,117 / 4 / 4 / 0 | 11.1998 | 15.85 | +20.90% | 6.385 in timed head | 22/22 exact, 96/96 heads certified, kept |
+| [KHH1 clock ECO](evidence/khh1-img-02-213m-model/model-result.json) | 213⅓ / 2 | 13,954 / 9,117 / 4 / 4 / 0 | **11.3830** | **16.21** | **+22.91%** | **6.751** in timed head | 22/22 exact, 96/96 heads certified, fastest measured |
+| KHH2 four-way vocabulary split | Target 200 / 4 | Pending route | Pending board trial | Pending | Pending | Pending | In development |
+
+Each KHH1 head read 178,259,296 bytes per generated token according to device counters. Raising the fabric frequency gave +1.64% end-to-end across the two KHH1 sessions. The CPU, runtime, driver, input prompts, model and independent oracle were held fixed. The physical fabric frequencies are derived from the observed PL reference and Vivado MMCM configuration. Measured power and joules/token remain unknown.
+
+[213⅓ MHz firmware](delivery/khh1-img-02-213m-firmware.tar.gz) · [kernel module and runtime for both KHH1 frequencies](delivery/khh1-img-01-aarch64.tar.gz) · [raw per-query records](evidence/khh1-img-02-213m-model/model/runs.jsonl) · [hardware counters](evidence/khh1-img-02-213m-model/device-result.json) · [restore confirmation](evidence/khh1-img-02-213m-model/restore.txt).
+
+## Experiment lineage
+
+The earlier single GPIO row motivated a bulk DDR reader. KHC1 doubled scan bandwidth with a second port but offloaded too little model work to improve application throughput. Claude's signed-score tile, Antigravity's DDR reader, Codex integration and the board runtime then evaluated all vocabulary rows on each token in KHH1. A clock ECO reused the routed placement. KHH2 now explores four concurrent physical weight streams. Numerical verification, routed timing and the final board test have separate evidence below.
 
 The [event ledger](events.jsonl) links each qualified result or rejection to its evidence. Missing stage metrics and billing data are recorded as unknown. Report observation time, role, candidate and parent, Git/RTL/tool identity, command, input and output digests and stage for each recorded outcome. Retain rejected and incomplete runs. Where a provider omits a usage or billing field it stays unknown. Count each provider/session identity once across evidence imports.
 
@@ -95,3 +105,7 @@ The runtime measured 96 PL calls, 1,920 dot32 blocks, 122,880 bytes and 12,746 h
 **KHH1 physical full-model result.** CPU + PL delivered **11.1998 token/s**, versus 9.2632 on the unchanged CPU binary and 9.2357 on the patched CPU-only arm. The median paired differences were +20.898% and +21.267%. All 22 answers matched the frozen token-ID and byte oracle, including the held-out prompt. The candidate passed both speed gates. The board restored the starter firmware. [Per-query times and actual hardware counters](evidence/khh1-img-01-model/model/runs.jsonl) · [paired decisions](evidence/khh1-img-01-model/model-result.json) · [restoration](evidence/khh1-img-01-model/restore.txt).
 
 Across the six KHH1 rated PL queries, all 96 timed output-head calls were certified and consumed with zero native fallbacks. Counters account for 25,165,824 vocabulary rows, 16,106,127,360 Q8 multiply-accumulates and 17,112,892,416 bytes. The mean inter-token interval was 63.11 ms versus the external CPU's 81.76 ms. The reciprocal (15.85 versus 12.23 token/s) measures decode after first delivery. The primary application rate also includes prefill. [Board runtime and driver](delivery/khh1-img-01-aarch64.tar.gz) · [all board program hashes](delivery/khh1-img-01-aarch64.sha256) · [target kernel ABI](delivery/khh1-img-01-kernel.txt).
+
+**khh1-img-02-213m physical implementation.** Verified formatted package at 213.333 MHz constrained. Post-route setup slack +0.032 ns and hold slack +0.011 ns. Vivado reports 13,954 LUT, 9,117 FF, 4 DSP, 4 BRAM tiles and 0 URAM. All 20,295 nets requiring routing were routed. [Timing report](evidence/khh1-img-02-213m/timing.rpt) · [device utilization](evidence/khh1-img-02-213m/utilization.rpt) · [route status](evidence/khh1-img-02-213m/route.rpt).
+
+**KHH1 physical full-model result.** CPU + PL delivered **11.3830 token/s**, versus 9.2507 on the unchanged CPU binary and 9.2491 on the patched CPU-only arm. The median paired differences were +22.915% and +22.939%. All 22 answers matched the frozen token-ID and byte oracle, including the held-out prompt. The candidate passed both speed gates. The board restored the starter firmware. [Per-query times and actual hardware counters](evidence/khh1-img-02-213m-model/model/runs.jsonl) · [paired decisions](evidence/khh1-img-02-213m-model/model-result.json) · [restoration](evidence/khh1-img-02-213m-model/restore.txt).

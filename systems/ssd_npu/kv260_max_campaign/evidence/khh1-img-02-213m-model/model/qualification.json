@@ -1,0 +1,101 @@
+{
+  "threads": 4,
+  "prompt_ids": [
+    2,
+    818,
+    5279,
+    529,
+    7001,
+    563
+  ],
+  "output_ids": [
+    9079,
+    236761,
+    1030,
+    563,
+    506,
+    1346,
+    13896,
+    3207,
+    528,
+    506,
+    1902,
+    236761,
+    1030,
+    563,
+    506,
+    1346
+  ],
+  "delivered_hex": "2050617269732e20497420697320746865206d6f73742076697369746564206369747920696e2074686520776f726c642e20497420697320746865206d6f7374",
+  "eog": false,
+  "prefill_s": 0.25598355,
+  "ttft_s": 0.256618305,
+  "elapsed_s": 1.880628755,
+  "arm": "pl",
+  "round": 0,
+  "prompt": "short",
+  "verified_native": true,
+  "oracle_pass": true,
+  "hook": {
+    "warmup": {
+      "calls": 1,
+      "certified": 1,
+      "fallback": 0,
+      "checked": 1,
+      "errors": 0
+    },
+    "prefill": {
+      "calls": 1,
+      "certified": 1,
+      "fallback": 0,
+      "checked": 1,
+      "errors": 0
+    },
+    "decode": {
+      "calls": 15,
+      "certified": 15,
+      "fallback": 0,
+      "checked": 15,
+      "errors": 0
+    }
+  },
+  "dma": {
+    "warmup": {
+      "calls": 1,
+      "bytes": 178259296,
+      "rows": 262144,
+      "macs": 167772160,
+      "ops": 335544320,
+      "cycles": 5645772,
+      "ioctl_ns": 26507982,
+      "driver_ns": 26477932,
+      "flagged_calls": 0
+    },
+    "prefill": {
+      "calls": 1,
+      "bytes": 178259296,
+      "rows": 262144,
+      "macs": 167772160,
+      "ops": 335544320,
+      "cycles": 5618808,
+      "ioctl_ns": 26380561,
+      "driver_ns": 26360721,
+      "flagged_calls": 0
+    },
+    "decode": {
+      "calls": 15,
+      "bytes": 2673889440,
+      "rows": 3932160,
+      "macs": 2516582400,
+      "ops": 5033164800,
+      "cycles": 84510197,
+      "ioctl_ns": 396757533,
+      "driver_ns": 396420201,
+      "flagged_calls": 0
+    }
+  },
+  "staging": [
+    "KHH_STAGE unique_weight_bytes=178257920 layout_bytes=178259296 allocated_bytes=184549376 staging_ns=263112025 weight_xor0=7c26c18a weight_xor1=011d2cfd"
+  ],
+  "finished_at": "2026-12-06T12:46:40.677944+00:00"
+}

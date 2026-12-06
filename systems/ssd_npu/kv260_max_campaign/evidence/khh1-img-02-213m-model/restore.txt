@@ -1,0 +1,2 @@
+Restored k26-starter-kits.bit.bin, benchmark exit=0
+Original board runner log SHA-256 8f81a4e5036944ba75ab3169ad99c61c72cd90bcb203865d4ccefe79572cd166

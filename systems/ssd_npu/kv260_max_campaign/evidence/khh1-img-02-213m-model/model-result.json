@@ -1,0 +1,75 @@
+{
+  "kind": "KHH1",
+  "qualified_queries": 22,
+  "workload": "2 prompts \u00d7 3 rounds; 16 tokens/request",
+  "hash_sha256": "13af5e76f28b21d4e3150316af8aaf512695aa9ca7b479cd322a0909cf5f6564",
+  "arms": {
+    "external_cpu": {
+      "round_tps": [
+        9.172579497728924,
+        9.260860763813598,
+        9.2507174369336
+      ],
+      "median_tps": 9.2507174369336,
+      "mean_prefill_ms": 499.2161815,
+      "mean_ttft_ms": 500.6995628333333,
+      "mean_itl_ms": 82.21172122222222
+    },
+    "control": {
+      "round_tps": [
+        9.249102077877232,
+        9.259020702841307,
+        9.242023780764027
+      ],
+      "median_tps": 9.249102077877232,
+      "mean_prefill_ms": 499.5781828333333,
+      "mean_ttft_ms": 501.00416550000006,
+      "mean_itl_ms": 81.91449406666666
+    },
+    "pl": {
+      "round_tps": [
+        11.402210048328017,
+        11.38295932919535,
+        11.329590489583163
+      ],
+      "median_tps": 11.38295932919535,
+      "mean_prefill_ms": 480.60533350000003,
+      "mean_ttft_ms": 481.5291355,
+      "mean_itl_ms": 61.69978436666666
+    }
+  },
+  "paired": {
+    "external_cpu": {
+      "ratios": [
+        1.2430756311407425,
+        1.2291470112231637,
+        1.2247256028326665
+      ],
+      "median_ratio": 1.2291470112231637,
+      "passed_rate_gate": true
+    },
+    "control": {
+      "ratios": [
+        1.2327910268825735,
+        1.2293912817045838,
+        1.225877660384743
+      ],
+      "median_ratio": 1.2293912817045838,
+      "passed_rate_gate": true
+    }
+  },
+  "timed_hardware_counters": {
+    "calls": 96,
+    "bytes": 17112892416,
+    "rows": 25165824,
+    "macs": 16106127360,
+    "ops": 32212254720,
+    "cycles": 540761808,
+    "ioctl_ns": 2538595739,
+    "driver_ns": 2536529299,
+    "flagged_calls": 0
+  },
+  "firmware": "fa270649d544626eed8df360c90759aba8f40e0bb8af0dc23b93cd2b6c788aa6",
+  "certified": 96,
+  "fallback": 0
+}
