@@ -1,0 +1,77 @@
+{
+  "scope": "ARM64 Ubuntu Linux userspace mock and build; no physical-board transaction",
+  "baseline": "51deb7ae68bd06c4dcd016c6a920a90dd5d2d2df",
+  "binary_sha256": {
+    "libkhh2_user.so": "76536fe6700bbae8c75e7a017529a48264a71de90ee99af37cd7699630dfabca",
+    "check_small": "f7e4afd679e582f58f9c168761afba5dd824096712f70eadafc16a5584e54c1e"
+  },
+  "make_check": "passed",
+  "full_geometry_mock": {
+    "unique_weight_bytes": 178257920,
+    "stream_bytes_per_command": 178260672,
+    "stream_bytes_per_port": 44565168,
+    "per_port_rows": 65536,
+    "per_port_beats": 2785323,
+    "reported_stage_weight_xors": [
+      "00000001",
+      "00000200",
+      "00030000",
+      "04000000"
+    ]
+  },
+  "signed_fixture_cases": [
+    {
+      "case": 0,
+      "passed": true,
+      "top_ids": [
+        17,
+        21,
+        26,
+        28
+      ],
+      "stream_xor": [
+        370279653,
+        69002988,
+        115742947,
+        34792685
+      ],
+      "score_sum_mod64": [
+        "00000026e0000000",
+        "0000002e2a000000",
+        "0000003f2c000000",
+        "0000005778000000"
+      ]
+    },
+    {
+      "case": 1,
+      "passed": true,
+      "top_ids": [
+        20,
+        24,
+        28,
+        1
+      ],
+      "stream_xor": [
+        3593530566,
+        3255750636,
+        3592210154,
+        3458267374
+      ],
+      "score_sum_mod64": [
+        "ffffffa1a53c0000",
+        "ffffffa88ca80000",
+        "ffffffb8a8a40000",
+        "ffffffb40e5c0000"
+      ]
+    }
+  ],
+  "small_cli_injections_rejected": [
+    "score3",
+    "checksum2",
+    "bytes3",
+    "beats2",
+    "xor3",
+    "flags2",
+    "tie3"
+  ]
+}
