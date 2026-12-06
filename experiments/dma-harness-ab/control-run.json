@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "run_id": "dma-ab-control",
+  "purpose": "experiment",
+  "provider": "codex",
+  "started_at": "2026-12-06T11:26:22.071+00:00",
+  "finished_at": "2026-12-06T11:26:37.501+00:00",
+  "status": "completed",
+  "elapsed_s": 15.428,
+  "origin": "native_cli",
+  "model": "gpt-6.2-astra",
+  "model_source": "requested",
+  "usage": {
+    "input_tokens": 23783,
+    "cached_input_tokens": 7296,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 404,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 24187
+  },
+  "cost": {
+    "provider_reported_usd": null,
+    "rate_estimate_usd": null,
+    "subscription_allocation_usd": null,
+    "billed_usd": null
+  },
+  "usage_source": "provider_report",
+  "provider_error": false,
+  "cohort": "dma-harness-ab-v1",
+  "round_id": "1",
+  "role": "control",
+  "contract": "f5f20eb6e1ec19236e57bda9c781ae4f978db91c",
+  "target": "rtl",
+  "parent": "58ad23338ec1bf8672c3d684c917ff2b2f6e0c12",
+  "requested_model": "gpt-6.2-astra",
+  "prompt_sha256": "43efd059f8fe98feb6576ebbadc4dd8ec26fe6c1823933fde6dc8cd5a626dea7",
+  "effort": "low",
+  "harness_variant": "control",
+  "exit_code": 0,
+  "provider_output_sha256": "eca7ebe4673a7272cb4c4aa30c38c8f3ad712876fb91e7c5749ea276d2fa1d73",
+  "tool_items": [],
+  "output_utf8_bytes": 1518,
+  "qualification": {
+    "parent": "58ad23338ec1bf8672c3d684c917ff2b2f6e0c12",
+    "suites": {
+      "gemma": {
+        "summary": "36 descriptors, 36 results, 0 errors, 0 resets",
+        "four_page_cases": 15,
+        "median_source_last_cycle": 85,
+        "median_cycles": 209
+      },
+      "seed1958": {
+        "summary": "22 descriptors, 16 results, 5 errors, 1 resets"
+      },
+      "seed598": {
+        "summary": "22 descriptors, 16 results, 5 errors, 1 resets"
+      }
+    },
+    "status": "passed",
+    "median_four_page_cycles": 209,
+    "rtl_sha256": "0ab8c775433cc76793189b5e3c960ab686d22a26b2762ad77f9e66901cb4dcd9",
+    "verifier_wall_s": 0.224
+  },
+  "validator": {
+    "method": "independent RTL replay",
+    "passed": true
+  },
+  "candidate": "7c75e6c5a309d0cd538b2126de7b9b3ed07cfdff"
+}

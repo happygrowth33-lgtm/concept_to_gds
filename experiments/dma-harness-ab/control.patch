@@ -1,0 +1,62 @@
+diff --git a/designs/kv_npu_dma/rtl/kv_npu_dma.v b/designs/kv_npu_dma/rtl/kv_npu_dma.v
+index 96daed1..0306769 100644
+--- a/designs/kv_npu_dma/rtl/kv_npu_dma.v
++++ b/designs/kv_npu_dma/rtl/kv_npu_dma.v
+@@ -41,8 +41,12 @@ module kv_npu_dma (
+     wire invalid_descriptor = cmd_pages == 0 || cmd_pages > 4 ||
+                               cmd_base[1:0] != 0 || last_address[32];
+     assign cmd_ready = !reset && state == IDLE;
+-    assign mem_req_valid = !reset && state == MEM_REQ;
+-    assign mem_req_addr = base + {24'b0, word_index, 2'b00};
++    wire npu_ready, npu_valid, npu_error;
++    wire [5:0] next_index = word_index + 6'd1;
++    wire issue_next = state == NPU_RSP && operation == LOAD && npu_valid && !npu_error && next_index != words;
++    wire [5:0] request_index = issue_next ? next_index : word_index;
++    assign mem_req_valid = !reset && (state == MEM_REQ || issue_next);
++    assign mem_req_addr = base + {24'b0, request_index, 2'b00};
+     assign mem_rsp_ready = !reset && state == MEM_RSP;
+     assign cpl_valid = !reset && state == COMPLETE;
+     assign cpl_denominator = cpl_error ? 20'b0 : denominator;
+@@ -51,11 +55,11 @@ module kv_npu_dma (
+     reg npu_write;
+     reg [7:0] npu_address;
+     reg [31:0] npu_wdata;
+-    wire npu_ready, npu_valid, npu_error;
++    wire forward_load = state == MEM_RSP && mem_rsp_valid && !mem_rsp_error;
+     wire [31:0] npu_rdata;
+     kv_npu_sram npu (
+         .clk(clk), .reset(reset || state == CLEAR_NPU),
+-        .bus_req_valid(!reset && state == NPU_REQ), .bus_req_ready(npu_ready),
++        .bus_req_valid(!reset && (state == NPU_REQ || forward_load)), .bus_req_ready(npu_ready),
+         .bus_write(npu_write), .bus_addr(npu_address), .bus_wdata(npu_wdata),
+         .bus_rsp_valid(npu_valid), .bus_rsp_ready(!reset && state == NPU_RSP),
+         .bus_rdata(npu_rdata), .bus_error(npu_error)
+@@ -68,7 +72,7 @@ module kv_npu_dma (
+         case (operation)
+             LOAD: begin
+                 npu_address = 8'h80 + {word_index, 2'b00};
+-                npu_wdata = staged_word;
++                npu_wdata = forward_load ? mem_rsp_data : staged_word;
+                 npu_write = 1;
+             end
+             QUERY: begin npu_address = 8'h04; npu_wdata = {16'b0, query}; npu_write = 1; end
+@@ -123,7 +127,7 @@ module kv_npu_dma (
+                 MEM_RSP: if (mem_rsp_valid) begin
+                     if (!mem_rsp_error) begin
+                         staged_word <= mem_rsp_data;
+-                        state <= NPU_REQ;
++                        state <= npu_ready ? NPU_RSP : NPU_REQ;
+                     end else begin
+                         cpl_error <= 1;
+                         state <= COMPLETE;
+@@ -139,8 +143,8 @@ module kv_npu_dma (
+                                 if (word_index + 6'd1 == words)
+                                     operation <= QUERY;
+                                 else begin
+-                                    word_index <= word_index + 6'd1;
+-                                    state <= MEM_REQ;
++                                    word_index <= next_index;
++                                    state <= mem_req_ready ? MEM_RSP : MEM_REQ;
+                                 end
+                             end
+                             POLL: if (npu_rdata[1]) operation <= DENOM;
