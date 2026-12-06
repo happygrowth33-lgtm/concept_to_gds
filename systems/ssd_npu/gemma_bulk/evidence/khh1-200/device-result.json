@@ -1,0 +1,12 @@
+{
+  "timed_head_calls": 96,
+  "certified": 96,
+  "fallback": 0,
+  "fabric_clock_derived_hz": 199999998.0,
+  "mean_driver_ms_per_head": 27.950845385416667,
+  "mean_ioctl_ms_per_head": 27.97166771875,
+  "device_counter_GB_s": 6.38457437901143,
+  "device_counter_GMAC_s": 6.008964796132743,
+  "median_weight_staging_ms": 263.5832625,
+  "trace_sha256": "27b7e29ef6f51244c3ecbe4e8f3aafc3cd64a77d38e5baaf7430eb8d0848e4a0"
+}

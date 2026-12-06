@@ -1,0 +1,75 @@
+{
+  "kind": "KHH1",
+  "qualified_queries": 22,
+  "workload": "2 prompts \u00d7 3 rounds; 16 tokens/request",
+  "hash_sha256": "27b7e29ef6f51244c3ecbe4e8f3aafc3cd64a77d38e5baaf7430eb8d0848e4a0",
+  "arms": {
+    "external_cpu": {
+      "round_tps": [
+        9.257395929749354,
+        9.268708138640015,
+        9.263189759865849
+      ],
+      "median_tps": 9.263189759865849,
+      "mean_prefill_ms": 499.4500793333333,
+      "mean_ttft_ms": 500.9173486666667,
+      "mean_itl_ms": 81.75779914444445
+    },
+    "control": {
+      "round_tps": [
+        9.235720672903687,
+        9.268160219583569,
+        9.213346673499215
+      ],
+      "median_tps": 9.235720672903687,
+      "mean_prefill_ms": 500.67138366666666,
+      "mean_ttft_ms": 502.1998038333333,
+      "mean_itl_ms": 81.97236002222222
+    },
+    "pl": {
+      "round_tps": [
+        11.199840964498273,
+        11.20565688397051,
+        11.178377350020533
+      ],
+      "median_tps": 11.199840964498273,
+      "mean_prefill_ms": 481.7404843333333,
+      "mean_ttft_ms": 482.65871483333336,
+      "mean_itl_ms": 63.106679455555565
+    }
+  },
+  "paired": {
+    "external_cpu": {
+      "ratios": [
+        1.20982628910866,
+        1.2089772076494256,
+        1.2067524945297483
+      ],
+      "median_ratio": 1.2089772076494256,
+      "passed_rate_gate": true
+    },
+    "control": {
+      "ratios": [
+        1.2126656230906854,
+        1.2090486804806224,
+        1.2132808789420058
+      ],
+      "median_ratio": 1.2126656230906854,
+      "passed_rate_gate": true
+    }
+  },
+  "timed_hardware_counters": {
+    "calls": 96,
+    "bytes": 17112892416,
+    "rows": 25165824,
+    "macs": 16106127360,
+    "ops": 32212254720,
+    "cycles": 536069947,
+    "ioctl_ns": 2685280101,
+    "driver_ns": 2683281157,
+    "flagged_calls": 0
+  },
+  "firmware": "6c9417f6bb14daf802094224c0639258d45ea6943815efd4a637799be72c2e94",
+  "certified": 96,
+  "fallback": 0
+}
