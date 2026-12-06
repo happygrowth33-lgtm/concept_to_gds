@@ -1,0 +1,297 @@
+{
+  "meter_identity": "claude-bb7edb47bf9046fc8addd69b",
+  "turn_sha256": "eb8f16bbc25e1b8eaf53d1c07b7fa9776f7ba53c6c55f2dbfa8e0b6632116cf4",
+  "session_sha256": "0752cf0b4f04ec0b0935d9ee14ec68214af70fec544351e221e6418b0736c31c",
+  "provider": "claude",
+  "model": "claude-fable-5-2",
+  "cli_version": "2.1.337",
+  "measurement_scope": "One assigned compute implementation turn. Native assistant descendants grouped by message ID, using latest usage per ID. Input_tokens is uncached. Cache reads and creations are additional provider-reported input tokens. Thinking is included in output. Nested iterations do not add usage.",
+  "role": "compute RTL and host checks",
+  "start_utc": "2026-12-06T12:06:17.534Z",
+  "last_response_utc": "2026-12-06T12:20:20.821Z",
+  "usage_snapshots": 53,
+  "unique_messages": 27,
+  "usage": {
+    "input_tokens": 56,
+    "cache_read_input_tokens": 7974586,
+    "cache_creation_input_tokens": 91418,
+    "output_tokens": 69151,
+    "thinking_tokens": 25930,
+    "total_inclusive": 8135211
+  },
+  "provider_reported_usd": null,
+  "actual_billed_usd": null,
+  "rate_estimate_usd": null,
+  "messages": [
+    {
+      "message_sha256": "d86565186b376dae435b48a9997af5b790d20ce4473b39c4646d103ab6012e5a",
+      "timestamp": "2026-12-06T12:06:21.465Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 4,
+      "cache_read_input_tokens": 248848,
+      "cache_creation_input_tokens": 504,
+      "output_tokens": 359,
+      "thinking_tokens": 57
+    },
+    {
+      "message_sha256": "db3797c555e15b08bbb92c9bea91ece37037ea0200f97ae2e8b7f90907fae7b2",
+      "timestamp": "2026-12-06T12:08:18.018Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 249352,
+      "cache_creation_input_tokens": 507,
+      "output_tokens": 10157,
+      "thinking_tokens": 8509
+    },
+    {
+      "message_sha256": "13ead32e9bbefec520ce036be1752089c756ea64d62f496f47db215fdd3e08cc",
+      "timestamp": "2026-12-06T12:08:22.497Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 249859,
+      "cache_creation_input_tokens": 10419,
+      "output_tokens": 370,
+      "thinking_tokens": 0
+    },
+    {
+      "message_sha256": "91fb51547f3ee1d07227327cf6bd79250f9d3b171674bf0f4c8e7480ecb973b2",
+      "timestamp": "2026-12-06T12:08:31.727Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 260278,
+      "cache_creation_input_tokens": 2386,
+      "output_tokens": 893,
+      "thinking_tokens": 608
+    },
+    {
+      "message_sha256": "598de4275b584c87bfb609c97fd1eabe45de3fbcba53bf09e4fb75aaae8d84f2",
+      "timestamp": "2026-12-06T12:08:34.396Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 262664,
+      "cache_creation_input_tokens": 1438,
+      "output_tokens": 199,
+      "thinking_tokens": 0
+    },
+    {
+      "message_sha256": "0577ed35c3b904867e0e966eca1377a837496afc452c52666d0952d16fb55551",
+      "timestamp": "2026-12-06T12:08:39.860Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 264102,
+      "cache_creation_input_tokens": 3406,
+      "output_tokens": 505,
+      "thinking_tokens": 254
+    },
+    {
+      "message_sha256": "0444e1b5c9cd287c71362b37a791f12400e10e0534a04057434d4bb9a155c117",
+      "timestamp": "2026-12-06T12:08:43.024Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 267508,
+      "cache_creation_input_tokens": 1141,
+      "output_tokens": 222,
+      "thinking_tokens": 0
+    },
+    {
+      "message_sha256": "91421f6764d2884e79d3916a786525ed18e7ed7f424e510f2b8f43cfac0a4d03",
+      "timestamp": "2026-12-06T12:10:40.081Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 268649,
+      "cache_creation_input_tokens": 3274,
+      "output_tokens": 12014,
+      "thinking_tokens": 6789
+    },
+    {
+      "message_sha256": "f39b5c7f3777e5469b667a736c7a0e6fb37fe3c302420cd591175eb53d087676",
+      "timestamp": "2026-12-06T12:10:43.867Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 271923,
+      "cache_creation_input_tokens": 13326,
+      "output_tokens": 299,
+      "thinking_tokens": 0
+    },
+    {
+      "message_sha256": "610290f0f981561cdecc8643d08f18baa84e349f41577369256081a450d64e28",
+      "timestamp": "2026-12-06T12:10:46.195Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 285249,
+      "cache_creation_input_tokens": 642,
+      "output_tokens": 166,
+      "thinking_tokens": 0
+    },
+    {
+      "message_sha256": "2a255961478c54ff4dc651eae5852dc31ba234916f1bddc04ce0daef9d76698e",
+      "timestamp": "2026-12-06T12:11:42.740Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 285891,
+      "cache_creation_input_tokens": 3204,
+      "output_tokens": 5715,
+      "thinking_tokens": 3929
+    },
+    {
+      "message_sha256": "526500c22e54a6b7e8c1ac9ff6cf8abe9ebd6ad6358af40311ef18213d8ab1bb",
+      "timestamp": "2026-12-06T12:12:32.924Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 289095,
+      "cache_creation_input_tokens": 6081,
+      "output_tokens": 5888,
+      "thinking_tokens": 622
+    },
+    {
+      "message_sha256": "feb05a2fb8619a24d049c71ebb21fb27aa6448f49a2e5409788c141180dc50cb",
+      "timestamp": "2026-12-06T12:12:42.013Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 295176,
+      "cache_creation_input_tokens": 6043,
+      "output_tokens": 974,
+      "thinking_tokens": 0
+    },
+    {
+      "message_sha256": "f92e86887a24f3ea947c88b1050c83217173602ee3d6c5d614f02253a6f64865",
+      "timestamp": "2026-12-06T12:13:16.829Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 301219,
+      "cache_creation_input_tokens": 1048,
+      "output_tokens": 3643,
+      "thinking_tokens": 1398
+    },
+    {
+      "message_sha256": "4cccffe1c127e7a4febf10c12fd68c7795d7415bdbe10f29006cd31b45310dbd",
+      "timestamp": "2026-12-06T12:14:02.266Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 302267,
+      "cache_creation_input_tokens": 3846,
+      "output_tokens": 4792,
+      "thinking_tokens": 745
+    },
+    {
+      "message_sha256": "e39d243b7715dede87b159e5951dea8b8d91ba83011ecf96c83fde43a6ec0236",
+      "timestamp": "2026-12-06T12:14:23.081Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 306113,
+      "cache_creation_input_tokens": 5204,
+      "output_tokens": 390,
+      "thinking_tokens": 0
+    },
+    {
+      "message_sha256": "d6cc1eb25e7af634b23affb19b6c8dd829d4ec4f1e927c35b6ca09a6aac40108",
+      "timestamp": "2026-12-06T12:14:37.411Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 311317,
+      "cache_creation_input_tokens": 715,
+      "output_tokens": 1467,
+      "thinking_tokens": 217
+    },
+    {
+      "message_sha256": "c83b0b4c80de57a221d8521225b29f6c373bb9d12952f47ab5014549fa77fc3b",
+      "timestamp": "2026-12-06T12:15:36.638Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 312032,
+      "cache_creation_input_tokens": 1951,
+      "output_tokens": 5641,
+      "thinking_tokens": 721
+    },
+    {
+      "message_sha256": "4ccd649873aea0134aec8b654e0732ffe046d231482e12e63bf16e4c5ca2623d",
+      "timestamp": "2026-12-06T12:15:45.042Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 313983,
+      "cache_creation_input_tokens": 5722,
+      "output_tokens": 616,
+      "thinking_tokens": 0
+    },
+    {
+      "message_sha256": "e52bef1b99fb4c6a5f2e7df2479e81f44056dd2f7a4c3a49a2ea60b3d16d63fb",
+      "timestamp": "2026-12-06T12:16:17.827Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 319705,
+      "cache_creation_input_tokens": 1366,
+      "output_tokens": 2299,
+      "thinking_tokens": 910
+    },
+    {
+      "message_sha256": "2e33f85a4dbbf35bd5b8aebcd7d2531f3474fc16ce2f6420f593e039e769ae18",
+      "timestamp": "2026-12-06T12:17:22.145Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 321071,
+      "cache_creation_input_tokens": 2915,
+      "output_tokens": 1195,
+      "thinking_tokens": 181
+    },
+    {
+      "message_sha256": "52e6a3c8f6cdd7c15c4233130ea85a6101693c7cf82ffc7d0fd3857e43c58ad8",
+      "timestamp": "2026-12-06T12:19:07.578Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 323986,
+      "cache_creation_input_tokens": 2895,
+      "output_tokens": 4606,
+      "thinking_tokens": 343
+    },
+    {
+      "message_sha256": "30a152e2b654e362b2b9bf2c54b6cd1e29bb0dabc5d11331a4c10b4fe4bf5c73",
+      "timestamp": "2026-12-06T12:19:17.928Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 326881,
+      "cache_creation_input_tokens": 5103,
+      "output_tokens": 682,
+      "thinking_tokens": 165
+    },
+    {
+      "message_sha256": "dfd2d749bb76d413e3966a277fba613bc36a9342e156d79fd4a8305bac964259",
+      "timestamp": "2026-12-06T12:19:24.582Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 331984,
+      "cache_creation_input_tokens": 1170,
+      "output_tokens": 588,
+      "thinking_tokens": 127
+    },
+    {
+      "message_sha256": "71f15d2080263fd11f71a196618a99c96f62ac7144cae7e247ae4be7541c571e",
+      "timestamp": "2026-12-06T12:19:52.856Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 333154,
+      "cache_creation_input_tokens": 1235,
+      "output_tokens": 2797,
+      "thinking_tokens": 107
+    },
+    {
+      "message_sha256": "dcd32c5d279674ad3b0364df418f84c5a412b19ca9599a1c5f536f1f9c79a401",
+      "timestamp": "2026-12-06T12:19:56.643Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 334389,
+      "cache_creation_input_tokens": 3502,
+      "output_tokens": 202,
+      "thinking_tokens": 52
+    },
+    {
+      "message_sha256": "5248411a8904120409ce6aaf8bb5be324d53efd07c332c4b5eb0c2fb2a2c6235",
+      "timestamp": "2026-12-06T12:20:20.821Z",
+      "model": "claude-fable-5-2",
+      "input_tokens": 2,
+      "cache_read_input_tokens": 337891,
+      "cache_creation_input_tokens": 2375,
+      "output_tokens": 2472,
+      "thinking_tokens": 196
+    }
+  ]
+}

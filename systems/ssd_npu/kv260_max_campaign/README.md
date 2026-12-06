@@ -61,3 +61,7 @@ The standalone Antigravity reader passed six transfer vectors, three injected AX
 - [Antigravity transport RTL and original reports](https://github.com/happygrowth33-lgtm/concept_to_gds/tree/ec30263cd2498399376e9b60b07c0cdcf611ca24/designs/kv260_hp_reader)
 - [Claude compute tile and original reports](https://github.com/happygrowth33-lgtm/concept_to_gds/tree/7addefc60a9b3da46c1835ff7ab2f7a5e00ebe16/designs/kv_q8_head)
 - [Compound CPU trial and qualification](https://github.com/happygrowth33-lgtm/concept_to_gds/tree/8090bdc6b8544320f7d0c65d97ce758b626f48be/systems/ssd_npu/gemma_bulk/evidence/cpu-combo)
+
+### Engineering token accounting
+
+Claude Fable 5.2 reported **8,135,211 engineering tokens** on its compute implementation assignment, including **7,974,586 cache reads**. The remainder comprised 56 fresh input, 91,418 cache-write and 69,151 output tokens. The 25,930 thinking tokens are included in output. The exact native prompt turn had 53 usage snapshots for 27 unique assistant messages. Counts include repeated reads of prior context. This is a measured subtotal for one role. Provider-reported USD, billed USD and subscription allocation for this run are unknown. [Sanitized per-message usage](evidence/usage/claude-compute.json).
