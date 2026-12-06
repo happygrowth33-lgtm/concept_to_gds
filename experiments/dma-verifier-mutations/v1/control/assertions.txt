@@ -1,0 +1,6 @@
+PASS: 36 descriptors, 36 results, 0 errors, 0 resets
+PASS: 22 descriptors, 16 results, 5 errors, 1 resets
+PASS: 22 descriptors, 16 results, 5 errors, 1 resets
+RESULT tag=129 pages=4 source_bytes=112 source_last_cycle=164 cycles=269 denominator=98312 sums=fac8035033fe72039809105affe1
+PASS: 1 descriptors, 1 results, 0 errors, 0 resets
+Induction step proven: SUCCESS!

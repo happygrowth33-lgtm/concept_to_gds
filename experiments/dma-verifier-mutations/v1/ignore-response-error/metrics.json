@@ -1,0 +1,16 @@
+{
+  "parent": "58ad23338ec1bf8672c3d684c917ff2b2f6e0c12",
+  "suites": {
+    "gemma": {
+      "summary": "36 descriptors, 36 results, 0 errors, 0 resets",
+      "four_page_cases": 15,
+      "median_source_last_cycle": 165,
+      "median_cycles": 290
+    }
+  },
+  "status": "failed",
+  "median_four_page_cycles": null,
+  "rtl_sha256": "42cda4dccd17e9f25bde8b5b9437e2d61063ba73a62cf2ac595a4ef0a4a34c5c",
+  "error": "ValueError seed1958 failed frozen descriptor/error/reset/result totals or RTL assertions",
+  "verifier_wall_s": 0.175
+}

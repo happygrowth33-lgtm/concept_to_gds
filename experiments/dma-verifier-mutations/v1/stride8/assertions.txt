@@ -1,0 +1,5 @@
+FATAL: designs/kv_npu_dma/tb/kv_npu_dma_tb.v:52: KDMA-2: read 1 has unexpected address 00010008
+FATAL: designs/kv_npu_dma/tb/kv_npu_dma_tb.v:52: KDMA-2: read 1 has unexpected address 00001008
+FATAL: designs/kv_npu_dma/tb/kv_npu_dma_tb.v:52: KDMA-2: read 1 has unexpected address 00001008
+FATAL: designs/kv_npu_dma/tb/kv_npu_dma_tb.v:52: KDMA-2: read 1 has unexpected address 00001008
+Induction step proven: SUCCESS!

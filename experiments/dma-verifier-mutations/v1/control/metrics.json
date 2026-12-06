@@ -1,0 +1,21 @@
+{
+  "parent": "58ad23338ec1bf8672c3d684c917ff2b2f6e0c12",
+  "suites": {
+    "gemma": {
+      "summary": "36 descriptors, 36 results, 0 errors, 0 resets",
+      "four_page_cases": 15,
+      "median_source_last_cycle": 165,
+      "median_cycles": 290
+    },
+    "seed1958": {
+      "summary": "22 descriptors, 16 results, 5 errors, 1 resets"
+    },
+    "seed598": {
+      "summary": "22 descriptors, 16 results, 5 errors, 1 resets"
+    }
+  },
+  "status": "passed",
+  "median_four_page_cycles": 290,
+  "rtl_sha256": "87bc52a8994d851a133668e4c7825ca24f0524261ccfa666d5c235ea289320f4",
+  "verifier_wall_s": 0.226
+}

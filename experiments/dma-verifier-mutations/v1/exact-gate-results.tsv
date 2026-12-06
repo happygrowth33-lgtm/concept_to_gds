@@ -1,0 +1,5 @@
+variant	exit_code
+control	0
+stride8	1
+ignore-response-error	1
+truncate-tag	0
