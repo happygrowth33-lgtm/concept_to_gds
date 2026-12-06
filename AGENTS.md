@@ -43,3 +43,19 @@ For a storage release, use the [concept-to-GDS program](docs/concept-to-gds.md).
 Freeze the product boundary, executable contract and owner-controlled
 acceptance inputs before exploration. Run independent trace closure and
 recheck the release manifest before reporting a candidate as closed.
+
+## Shared agent coordination
+
+Codex, Claude and Antigravity can work in this project at the same time.
+
+- When working via Herdr, rediscover active peers with `herdr agent list`.
+  Herdr lists only the panes it manages. Pane IDs and statuses are temporary,
+  so look them up each time and keep them out of documents and scripts.
+- Before starting a job that could overlap, ask peers which worktree and files
+  they own, whether they are using the KV260 board, and where their evidence
+  is. An idle agent can still have a background job running.
+- Give each parallel writer a dedicated Git worktree. Preserve other agents'
+  work in the shared checkout.
+- Designate one KV260 programmer and benchmark runner at a time.
+- Hand back the result with its evidence path or commit, and state that the
+  worktree, files and board are released.
