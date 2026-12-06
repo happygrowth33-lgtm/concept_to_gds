@@ -62,3 +62,62 @@ nested iteration breakdowns. AGY keeps its native total and thinking count.
 For authenticated smoke checks, use short prompts and inspect the emitted
 record. To exercise the parsers and failure paths offline, run
 `python3 scripts/agent-harness/test_meter.py`.
+
+## Other providers and experiment dimensions
+
+Native calls accept `--round-id`, `--cohort`, `--role`, `--candidate` and
+`--contract`. Use a full candidate commit SHA and the owner's immutable
+contract checksum for attribution to a specific hardware run. The operator
+can instead supply descriptive identifiers for exploratory grouping.
+
+A new API or local inference runner can supply a terminal usage record in
+the format below. This command performs a local file import. It requires no
+API credentials, new provider backend or network service.
+
+```sh
+python3 scripts/agent-harness/meter.py import --root build/my-campaign --file external.json
+```
+
+Illustrative input for an externally produced **engineering-agent** call:
+
+```json
+{
+  "schema": "kv-meter-external/v1",
+  "source": "my-inference-runtime",
+  "source_run_id": "trial-001",
+  "provider": "local-runtime",
+  "model": "example-model-revision",
+  "purpose": "experiment",
+  "status": "completed",
+  "started_at": "2026-12-06T10:00:00Z",
+  "finished_at": "2026-12-06T10:00:04Z",
+  "elapsed_s": 4,
+  "round_id": "r1",
+  "cohort": "single-agent",
+  "role": "rtl-author",
+  "candidate": "candidate-a",
+  "contract": "owner-contract-1",
+  "usage": {"input_tokens": 900, "output_tokens": 100},
+  "cost": {
+    "provider_reported_usd": {"currency": "USD", "amount": 0.003, "evidence": "provider-run-usage/001"}
+  }
+}
+```
+
+Omit unknown metrics or encode individual fields as null. Count input
+including cached and written cache tokens, and output including reasoning.
+Any known total must agree with these counts. All cost categories accept only
+USD amounts with a short provenance identifier. These include
+`provider_reported_usd`, `rate_estimate_usd`, `subscription_allocation_usd`
+and `billed_usd`. For billed amounts use a reconciled billing record
+identifier. The importer validates field shape and requires timezone-aware
+timestamps. Store only public identifiers in the optional dimension fields.
+
+The monitor identifies imported records with `origin=external_import`,
+`source_run_id` and a SHA-256 digest of the complete input file. An identical
+retry is idempotent, including across simultaneous ingesters. Conflicting
+payloads for the same source and source run ID fail. The importer copies only
+named metadata fields and counters. Imported usage, costs and candidate and
+contract labels are statements by the external producer. Engineering
+promotion still requires independent qualification of matching Git revisions
+and the fixed workload.

@@ -2,6 +2,7 @@
 """Record native usage for a single read-only provider call."""
 import argparse
 from datetime import datetime, timezone
+import hashlib
 import json
 import math
 import os
@@ -23,7 +24,7 @@ def utc_now():
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
-def atomic_write(path, record):
+def atomic_write(path, record, *, exclusive=False):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile("w", dir=path.parent, delete=False, encoding="utf-8") as f:
@@ -37,13 +38,16 @@ def atomic_write(path, record):
             tmp.unlink(missing_ok=True)
             raise
     try:
-        tmp.replace(path)
+        if exclusive:
+            os.link(tmp, path)
+        else:
+            tmp.replace(path)
     finally:
         tmp.unlink(missing_ok=True)
 
 
 def number(value):
-    return type(value) in (int, float) and value >= 0 and math.isfinite(value)
+    return (type(value) is int and value >= 0) or (type(value) is float and value >= 0 and math.isfinite(value))
 
 
 def tokens(data, key):
@@ -60,6 +64,7 @@ def empty_metrics(model):
 def new_record(run_id, purpose, provider, requested_model=None):
     return {"schema_version": 1, "run_id": run_id, "purpose": purpose, "provider": provider,
             "started_at": utc_now(), "finished_at": None, "status": "running", "elapsed_s": None,
+            "origin": "native_cli",
             **empty_metrics(requested_model)}
 
 
@@ -180,13 +185,111 @@ def cli(provider, model, prompt, timeout):
             "--print-timeout", f"{timeout}s", *select, "--print", prompt], None
 
 
+DIMENSIONS = ("round_id", "cohort", "role", "candidate", "contract")
+
+
+def label(value, field):
+    if not isinstance(value, str) or not value.strip() or len(value) > 256 or not value.isprintable():
+        raise ValueError(f"{field} must be printable, nonempty text of at most 256 characters")
+    return value
+
+
+def dimensions(mapping):
+    return {key: label(mapping[key], key) for key in DIMENSIONS if mapping.get(key) is not None}
+
+
+def timestamp(value):
+    parsed = datetime.fromisoformat(value)
+    if parsed.utcoffset() is None:
+        raise ValueError("timestamps require an explicit time zone")
+    return parsed.astimezone(timezone.utc)
+
+
+def import_run(root, source_path):
+    """Append an immutable external observation. Identical retries share a run ID."""
+    payload = source_path.read_bytes()
+    data = json.loads(payload)
+    if not isinstance(data, dict) or data.get("schema") != "kv-meter-external/v1":
+        raise ValueError("expected kv-meter-external/v1")
+    source = label(data["source"], "source")
+    source_id = label(data["source_run_id"], "source_run_id")
+    run_id = uuid.uuid5(uuid.NAMESPACE_URL, json.dumps([source, source_id])).hex
+    if data["purpose"] not in ("instrumentation", "experiment"):
+        raise ValueError("invalid purpose")
+    if data["status"] not in ("completed", "failed", "timeout", "interrupted"):
+        raise ValueError("external imports require a final status")
+    if not number(data["elapsed_s"]):
+        raise ValueError("elapsed_s must be finite and nonnegative")
+    started, finished = timestamp(data["started_at"]), timestamp(data["finished_at"])
+    if finished < started:
+        raise ValueError("finished_at precedes started_at")
+    model = data.get("model")
+    if model is not None:
+        model = label(model, "model")
+    result = new_record(run_id, data["purpose"], label(data["provider"], "provider"), model)
+    result.update(origin="external_import", model_source="external_report" if model else None,
+                  source=source, source_run_id=source_id, source_sha256=hashlib.sha256(payload).hexdigest(),
+                  status=data["status"], started_at=started.isoformat(), finished_at=finished.isoformat(),
+                  elapsed_s=data["elapsed_s"], **dimensions(data))
+    u = result["usage"]
+    for key, value in data.get("usage", {}).items():
+        if key not in u or (value is not None and (type(value) is not int or value < 0)):
+            raise ValueError(f"invalid token counter: {key}")
+        u[key] = value
+    if u["input_tokens"] is not None and (
+            (u["cached_input_tokens"] or 0) + (u["cache_write_input_tokens"] or 0) > u["input_tokens"]):
+        raise ValueError("cache breakdown exceeds inclusive input")
+    if u["output_tokens"] is not None and (u["reasoning_output_tokens"] or 0) > u["output_tokens"]:
+        raise ValueError("reasoning exceeds inclusive output")
+    if u["input_tokens"] is not None and u["output_tokens"] is not None:
+        total = u["input_tokens"] + u["output_tokens"]
+        if u["total_tokens"] is not None and u["total_tokens"] != total:
+            raise ValueError("total_tokens disagrees with inclusive input and output")
+        u["total_tokens"] = total
+    if any(value is not None for value in u.values()):
+        result["usage_source"] = "external_report"
+    result["cost_evidence"] = {}
+    for key, item in data.get("cost", {}).items():
+        if key not in COST_FIELDS:
+            raise ValueError(f"invalid cost category: {key}")
+        if item is None:
+            continue
+        if not isinstance(item, dict) or item.get("currency") != "USD" or not number(item.get("amount")):
+            raise ValueError(f"{key} requires a finite nonnegative USD amount")
+        result["cost_evidence"][key] = label(item["evidence"], "cost evidence")
+        result["cost"][key] = item["amount"]
+    path = root.resolve() / "meter" / run_id / "metrics.json"
+    try:
+        atomic_write(path, result, exclusive=True)
+    except FileExistsError:
+        if json.loads(path.read_text()) != result:
+            raise ValueError("conflicting source run ID already imported")
+    return path
+
+
+def import_cli(argv):
+    parser = argparse.ArgumentParser(description=import_run.__doc__)
+    parser.add_argument("--root", required=True, type=Path)
+    parser.add_argument("--file", required=True, type=Path)
+    args = parser.parse_args(argv)
+    try:
+        print(import_run(args.root, args.file))
+    except (ValueError, KeyError, TypeError, OSError, AttributeError) as exc:
+        parser.error(str(exc))
+    return 0
+
+
 def main():
+    if sys.argv[1:2] == ["import"]:
+        return import_cli(sys.argv[2:])
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--provider", required=True, choices=["claude", "codex", "agy"])
     parser.add_argument("--model")
     parser.add_argument("--purpose", choices=["instrumentation", "experiment"], required=True)
     parser.add_argument("--timeout", type=int, default=90)
+    for key in DIMENSIONS:
+        parser.add_argument("--" + key.replace("_", "-"))
     parser.add_argument("--rates", type=Path, help="optional exact-model USD rate card")
     parser.add_argument("--allocation-usd", type=float, help="user-assigned subscription cost for this call")
     args = parser.parse_args()
@@ -201,6 +304,7 @@ def main():
     run_id = uuid.uuid4().hex
     path = args.root.resolve() / "meter" / run_id / "metrics.json"
     record = new_record(run_id, args.purpose, args.provider, args.model)
+    record.update(dimensions(vars(args)))
     atomic_write(path, record)
     print(path, flush=True)
     command, input_text = cli(args.provider, args.model, prompt, args.timeout)

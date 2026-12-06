@@ -68,6 +68,42 @@ class MeterTests(unittest.TestCase):
             self.assertNotIn("private fixture prompt", payload)
             self.assertEqual(json.loads(payload)["status"], "failed")
 
+    def test_external_import_idempotency_provenance_and_conflicts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "external.json"
+            data = {"schema": "kv-meter-external/v1", "source": "local-runtime", "source_run_id": "turn-3",
+                    "purpose": "experiment", "provider": "new-provider", "model": "small-model",
+                    "started_at": "2026-12-06T01:00:00Z", "finished_at": "2026-12-06T01:00:01Z",
+                    "elapsed_s": 1, "status": "completed", "round_id": "r2", "cohort": "single",
+                    "role": "author", "candidate": "candidate-a", "contract": "contract-1",
+                    "usage": {"input_tokens": 8, "output_tokens": 5},
+                    "cost": {"billed_usd": {"currency": "USD", "amount": 0, "evidence": "receipt-9"}},
+                    "prompt": "private", "response": "private"}
+            source.write_text(json.dumps(data))
+            record_path = meter.import_run(root, source)
+            self.assertEqual(meter.import_run(root, source), record_path)
+            record = json.loads(record_path.read_text())
+            self.assertEqual(record["origin"], "external_import")
+            self.assertEqual(record["usage"]["total_tokens"], 13)
+            self.assertIsNone(record["usage"]["cached_input_tokens"])
+            self.assertIsNone(record["cost"]["rate_estimate_usd"])
+            self.assertEqual(record["cost"]["billed_usd"], 0)
+            self.assertEqual(record["cost_evidence"]["billed_usd"], "receipt-9")
+            self.assertNotIn("private", record_path.read_text())
+            self.assertEqual(meter.dimensions(record), meter.dimensions(data))
+            source.write_text(json.dumps({**data, "elapsed_s": 2}))
+            with self.assertRaisesRegex(ValueError, "conflicting"):
+                meter.import_run(root, source)
+            for changes in ({"cost": {"billed_usd": {"currency": "EUR", "amount": 0, "evidence": "receipt"}}},
+                            {"usage": {"input_tokens": 2, "cached_input_tokens": 3}},
+                            {"started_at": "2026-12-06T01:00:00"},
+                            {"elapsed_s": float("nan")}):
+                with self.subTest(changes=changes):
+                    source.write_text(json.dumps({**data, **changes}))
+                    with self.assertRaises(ValueError):
+                        meter.import_run(root, source)
+
     def test_atomic_replace(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "meter/test/metrics.json"
