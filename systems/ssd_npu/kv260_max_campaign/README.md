@@ -4,6 +4,8 @@ Started 2026-12-06. Integration parent `cf70dc54ed156a69b05277fd0d496288e9a1ca12
 
 ## Physical KV260 performance
 
+**Campaign stopped at the user’s request (2026-12-06 12:59:38 UTC, ledger observation).** The last successful board measurement was KHH1 at 213⅓ MHz with **11.3830 end-to-end output token/s**. The board was restored following that run. The four-port KHH2 candidate completed offline qualification. Its physical campaign ended before the image was loaded, so its delivered rate and promotion decision remain unknown.
+
 Gemma 3 270M Q8_0, warm batch 1, two prompts × 16 generated tokens, three paired rounds. End-to-end includes prefill and delivery. Decode throughput is the reciprocal of mean inter-token latency. Each percentage compares three within-round ratios against that session's external tuned CPU. Independent Ollama token IDs and output bytes were replayed for every reported query.
 
 | Physical experiment | PL MHz / DDR ports | Routed LUT / FF / DSP / BRAM / URAM | End-to-end output token/s | Decode token/s | Paired change vs CPU | GB/s and measurement boundary | Qualification / decision |
@@ -12,7 +14,7 @@ Gemma 3 270M Q8_0, warm batch 1, two prompts × 16 generated tokens, three paire
 | [KHC1 signed projection row](evidence/khc1-img-02-model/model-result.json) | 200 / 2 | 5,983 / 4,744 / 0 / 4 / 0 | 9.1603 | 12.11 | −0.56% | 6.384 in separate DDR scan | 22/22 exact, rejected for speed |
 | [KHH1 whole output head](evidence/khh1-img-01-model/model-result.json) | 200 / 2 | 13,954 / 9,117 / 4 / 4 / 0 | 11.1998 | 15.85 | +20.90% | 6.385 in timed head | 22/22 exact, 96/96 heads certified, kept |
 | [KHH1 clock ECO](evidence/khh1-img-02-213m-model/model-result.json) | 213⅓ / 2 | 13,954 / 9,117 / 4 / 4 / 0 | **11.3830** | **16.21** | **+22.91%** | **6.751** in timed head | 22/22 exact, 96/96 heads certified, fastest measured |
-| KHH2 four-way vocabulary split | Target 200 / 4 | Pending route | Pending board trial | Pending | Pending | Pending | 1,024 sampled rows and bounded control passed, Vivado running |
+| KHH2 four-way vocabulary split | Target 200 / 4 | Unconfirmed | Unmeasured | Unmeasured | Unmeasured | Unmeasured | Stopped before deployment, 1,024 sampled rows passed offline |
 
 Each KHH1 head read 178,259,296 bytes per generated token according to device counters. Raising the fabric frequency gave +1.64% end-to-end across the two KHH1 sessions. The CPU, runtime, driver, input prompts, model and independent oracle were held fixed. The physical fabric frequencies are derived from the observed PL reference and Vivado MMCM configuration. Measured power and joules/token remain unknown.
 
@@ -20,7 +22,7 @@ Each KHH1 head read 178,259,296 bytes per generated token according to device co
 
 ## Experiment lineage
 
-The earlier single GPIO row motivated a bulk DDR reader. KHC1 doubled scan bandwidth with a second port but offloaded too little model work to improve application throughput. Claude's signed-score tile, Antigravity's DDR reader, Codex integration and the board runtime then evaluated all vocabulary rows on each token in KHH1. A clock ECO reused the routed placement. KHH2 now explores four concurrent physical weight streams. Numerical verification, routed timing and the final board test have separate evidence below.
+The earlier single GPIO row motivated a bulk DDR reader. KHC1 doubled scan bandwidth with a second port but offloaded too little model work to improve application throughput. Claude's signed-score tile, Antigravity's DDR reader, Codex integration and the board runtime then evaluated all vocabulary rows on each token in KHH1. A clock ECO reused the routed placement. KHH2 reached offline verification of four concurrent physical weight streams before the stop. Numerical verification, routed timing and the final board test have separate evidence below.
 
 The [event ledger](events.jsonl) links each qualified result or rejection to its evidence. Missing stage metrics and billing data are recorded as unknown. Report observation time, role, candidate and parent, Git/RTL/tool identity, command, input and output digests and stage for each recorded outcome. Retain rejected and incomplete runs. Where a provider omits a usage or billing field it stays unknown. Count each native response once across all receipt sets; one provider conversation can have multiple separately attributed tasks.
 
@@ -76,7 +78,7 @@ The standalone Antigravity reader passed six transfer vectors, three injected AX
 
 **The initial accounting snapshot covered 263,546,605 engineering tokens.** Its Codex cutoff was 12:52:32 UTC on 2026-12-06. These include 261,662,717 repeated cache reads. This subtotal covers 1,255 Codex responses from six direct roles, 27 Claude messages and 28 Antigravity messages. The Codex component was 245,740,506 input plus 288,133 output, including 244,525,440 cached input and 53,614 reasoning output. Per-role native receipts and checkpoint cutoffs allow independent reconciliation. Additional nested roles and calls after the snapshot remain outside this subtotal. Actual USD charged, per-run allocation of subscriptions, hardware power and electricity costs are unknown. [Codex source receipt breakdown](evidence/usage/codex-through-125232Z.json).
 
-The later four-port peer reviews add 1,054,397 Claude tokens and 6,179,403 Antigravity tokens, bringing the scoped subtotal to **270,780,405 engineering tokens** before the next Codex checkpoint. [Claude receipts](evidence/usage/claude-fourway-review.json) · [Antigravity receipts](evidence/usage/agy-fourway-review.json).
+The later four-port peer reviews add 1,054,397 Claude tokens and 6,179,403 Antigravity tokens, bringing the scoped subtotal to **270,780,405 engineering tokens** at the final archived snapshot. Later Codex receipts, nested roles outside the scope, and actual charges remain unaccounted. [Claude receipts](evidence/usage/claude-fourway-review.json) · [Antigravity receipts](evidence/usage/agy-fourway-review.json).
 
 | Codex campaign role | Measured tokens including cache reads |
 |---|---:|
