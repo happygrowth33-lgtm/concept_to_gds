@@ -47,6 +47,8 @@ for name in control stride8 ignore-response-error truncate-tag; do
     vvp "$out/$name/witness.vvp" "+vectors=$exp/v1/tag-bit7-witness.txt"
     (cd designs/kv_npu_dma && yosys -Q -s formal/prove.ys) > "$out/$name/formal.log"
 done
+cp "$out/parent.v" "$rtl"
+trap - EXIT
 ```
 
 ## Shadow V2
@@ -88,4 +90,6 @@ for name in control stride8 ignore-response-error truncate-tag clear-tag-bit6; d
     python3 "$exp/v2/shadow.py" "$gate" "$out/shadow-$name" --candidate "$PWD/$rtl"
     printf '%s shadow gate exit %s\n' "$name" "$?"
 done
+cp "$out/parent.v" "$rtl"
+trap - EXIT
 ```
