@@ -1,0 +1,4 @@
+Linux 5.15.0-1070-xilinx-zynqmp aarch64 GNU/Linux
+11.4.0
+5.15.0-1070-xilinx-zynqmp SMP mod_unload modversions aarch64
+/usr/src/linux-headers-5.15.0-1070-xilinx-zynqmp
