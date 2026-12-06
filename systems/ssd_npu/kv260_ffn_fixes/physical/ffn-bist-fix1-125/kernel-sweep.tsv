@@ -1,0 +1,5 @@
+period_ns	setup_ns	hold_ns	setup_start	setup_end	hold_start	hold_end
+8.000	2.727	0.010	dut/engine[3].tile/sum_reg[-1111111110]/C	dut/engine[3].tile/prod_reg[43]/D	dut/engine[0].tile/dot/pair_reg[8][2]/C	dut/engine[0].tile/dot/partial_reg[0][3]/D
+6.667	1.394	0.010	dut/engine[3].tile/sum_reg[-1111111110]/C	dut/engine[3].tile/prod_reg[43]/D	dut/engine[0].tile/dot/pair_reg[8][2]/C	dut/engine[0].tile/dot/partial_reg[0][3]/D
+5.714	0.441	0.010	dut/engine[3].tile/sum_reg[-1111111110]/C	dut/engine[3].tile/prod_reg[43]/D	dut/engine[0].tile/dot/pair_reg[8][2]/C	dut/engine[0].tile/dot/partial_reg[0][3]/D
+5.000	-0.273	0.010	dut/engine[3].tile/sum_reg[-1111111110]/C	dut/engine[3].tile/prod_reg[43]/D	dut/engine[0].tile/dot/pair_reg[8][2]/C	dut/engine[0].tile/dot/partial_reg[0][3]/D

@@ -4,7 +4,7 @@ The common workload is the Gemma 3 270M Q8_0 feed-forward network. This campaign
 
 | Experiment | Implementation owner | Controlled comparison | Evidence stage |
 |---|---|---|---|
-| [Fix 1. Projection timing](fix1/README.md) | Claude | Frozen score/byte contract plus continuous-valid command boundaries. Matched 125 MHz physical harness | RTL, protocol and logic mapping published. Matched Vivado route pending. |
+| [Fix 1. Projection timing](fix1/README.md) | Claude | Frozen score/byte contract plus continuous-valid command boundaries. Matched 125 MHz physical harness | Passes command boundary and matched ~175 MHz STA. Separate 200 MHz implementation pending. |
 | [Fix 2. Compact packed gearbox](fix2/README.md) | Codex | Same Q8_0 bytes, score oracle, engine counts, stall patterns and completion clocks | Rev 1 fails continuous command boundary. [Guarded rev 2](fix2/guarded/README.md) verified in simulation and logic mapping. Rev 1 routed at 175 MHz; guarded revision timing pending. |
 | Fix 3. Prefill weight reuse | Antigravity | Several prompt positions per weight tile; compare exact outputs and actual transfers | [Source, peer verification and Yosys mapping](fix3/README.md) published. B8/L4 Vivado timing pending. |
 
@@ -31,6 +31,7 @@ The clock-only registered harness includes a self-driven source and capture logi
 | Candidate | Highest tested passing clock (MHz) | Setup / hold at 125 MHz, ns (whole wrapper) | Operator LUT / FF / DSP | Routed nets | Job seconds |
 |---|---:|---:|---:|---:|---:|
 | [ffn-bist-baseline-125](physical/ffn-bist-baseline-125/summary.json) | 149.99 | +2.138 / +0.010 | 17,181 / 9,364 / 8 | 25,892 | 649.6 |
+| [ffn-bist-fix1-125](physical/ffn-bist-fix1-125/summary.json) | 175.01 | +2.727 / +0.009 | 14,915 / 11,540 / 8 | 26,093 | 569.2 |
 | [ffn-bist-fix2-125](physical/ffn-bist-fix2-125/summary.json) | 175.01 | +2.447 / +0.010 | 17,014 / 9,002 / 8 | 26,815 | 579.7 |
 
 The earlier serial-I/O harness had external input hold violations. This table uses a fresh baseline under the same on-chip clock boundary as the candidates. The absolute slack difference from the earlier run includes source-boundary and place/route effects.

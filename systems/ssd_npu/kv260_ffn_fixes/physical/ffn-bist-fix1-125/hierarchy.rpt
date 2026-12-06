@@ -1,0 +1,53 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (lin64) Build 3671981 Fri Oct 14 04:59:54 MDT 2022
+| Date         : Sun Dec  6 18:27:38 2026
+| Host         : 68eed3175837 running 64-bit unknown
+| Command      : report_utilization -hierarchical -file hierarchy.rpt
+| Design       : projection4_timing
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Routed
+------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------+----------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+|        Instance        |        Module        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++------------------------+----------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+| projection4_timing     |                (top) |      15572 |      14888 |     640 |   44 | 13663 |      0 |      0 |    0 |          8 |
+|   (projection4_timing) |                (top) |          0 |          0 |       0 |    0 |    32 |      0 |      0 |    0 |          0 |
+|   boundary             |        scan_boundary |        657 |        657 |       0 |    0 |  2091 |      0 |      0 |    0 |          0 |
+|   dut                  | projections_parallel |      14915 |      14231 |     640 |   44 | 11540 |      0 |      0 |    0 |          8 |
+|     (dut)              | projections_parallel |       1180 |       1180 |       0 |    0 |     8 |      0 |      0 |    0 |          0 |
+|     engine[0].tile     |          projections |       3414 |       3243 |     160 |   11 |  2883 |      0 |      0 |    0 |          2 |
+|       (engine[0].tile) |          projections |        651 |        641 |       0 |   10 |  1211 |      0 |      0 |    0 |          2 |
+|       dot              |        kv_q8_block_9 |       2106 |       2105 |       0 |    1 |   861 |      0 |      0 |    0 |          0 |
+|       gearbox          |     ffn_gearbox34_10 |        497 |        497 |       0 |    0 |   811 |      0 |      0 |    0 |          0 |
+|       store            |     ffn_act_store_11 |        160 |          0 |     160 |    0 |     0 |      0 |      0 |    0 |          0 |
+|     engine[1].tile     |        projections_0 |       3441 |       3270 |     160 |   11 |  2883 |      0 |      0 |    0 |          2 |
+|       (engine[1].tile) |        projections_0 |        678 |        668 |       0 |   10 |  1211 |      0 |      0 |    0 |          2 |
+|       dot              |        kv_q8_block_6 |       2106 |       2105 |       0 |    1 |   861 |      0 |      0 |    0 |          0 |
+|       gearbox          |      ffn_gearbox34_7 |        497 |        497 |       0 |    0 |   811 |      0 |      0 |    0 |          0 |
+|       store            |      ffn_act_store_8 |        160 |          0 |     160 |    0 |     0 |      0 |      0 |    0 |          0 |
+|     engine[2].tile     |        projections_1 |       3442 |       3271 |     160 |   11 |  2883 |      0 |      0 |    0 |          2 |
+|       (engine[2].tile) |        projections_1 |        679 |        669 |       0 |   10 |  1211 |      0 |      0 |    0 |          2 |
+|       dot              |        kv_q8_block_3 |       2106 |       2105 |       0 |    1 |   861 |      0 |      0 |    0 |          0 |
+|       gearbox          |      ffn_gearbox34_4 |        497 |        497 |       0 |    0 |   811 |      0 |      0 |    0 |          0 |
+|       store            |      ffn_act_store_5 |        160 |          0 |     160 |    0 |     0 |      0 |      0 |    0 |          0 |
+|     engine[3].tile     |        projections_2 |       3441 |       3270 |     160 |   11 |  2883 |      0 |      0 |    0 |          2 |
+|       (engine[3].tile) |        projections_2 |        678 |        668 |       0 |   10 |  1211 |      0 |      0 |    0 |          2 |
+|       dot              |          kv_q8_block |       2106 |       2105 |       0 |    1 |   861 |      0 |      0 |    0 |          0 |
+|       gearbox          |        ffn_gearbox34 |        497 |        497 |       0 |    0 |   811 |      0 |      0 |    0 |          0 |
+|       store            |        ffn_act_store |        160 |          0 |     160 |    0 |     0 |      0 |      0 |    0 |          0 |
++------------------------+----------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
