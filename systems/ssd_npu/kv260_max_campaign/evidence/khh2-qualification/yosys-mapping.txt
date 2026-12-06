@@ -1,0 +1,39 @@
+
+        | 
+    16469 wires
+    88189 wire bits
+     1006 public wires
+    27642 public wire bits
+      324 ports
+     8593 port bits
+        - memories
+        - memory bits
+        - processes
+    36883 cells
+     1264   CARRY4
+      143   DSP48E2
+    13306   FDRE
+     1795   INV
+      180   LUT1
+     4227   LUT2
+     3709   LUT3
+     1009   LUT4
+     1204   LUT5
+     7948   LUT6
+     1492   MUXF7
+      311   MUXF8
+       83   MUXF9
+       76   RAM32M16
+        8   RAMB36E2
+      128   SRL16E
+        9 submodules
+        1   kv_head_control
+        4   kv_hp_reader
+        4   kv_q8_head_tile
+
+Warnings: 11 unique messages, 13 total
+End of script. Logfile hash: 50b979071d, time: 18.62s, user: 11.71s, system: 0.85s, MEM: 194.81 MB peak
+Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)
+Time spent: 26% 1x abc (4 sec), 22% 9x techmap (3 sec), ...
+
+Full raw log SHA256 efa3437e342fed176a0a50f51b0267020c4cac420930c20f5d05bf23344b2045

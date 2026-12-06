@@ -1,0 +1,18 @@
+{
+ "cases": 6090,
+ "orderings": 146160,
+ "keyed_equals_oracle": 6090,
+ "tree_equals_oracle": 6090,
+ "certificate_equals_oracle": 6090,
+ "certified": 629,
+ "refused": 5461,
+ "top_tie_cases": 4881,
+ "arrival_entries_differ": 5512,
+ "arrival_certificate_differs": 0,
+ "wrap64_certificate_differs": 10,
+ "c_certificate_equals_oracle": 6084,
+ "c_cases": 6084,
+ "fault_refusals": 73080,
+ "fault_cases": 73080
+}
+PASS: keyed four-way merge equals the global oracle in every completion order; certificate verdicts equal the oracle; every injected fault refuses

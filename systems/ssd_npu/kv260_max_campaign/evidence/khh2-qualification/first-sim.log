@@ -1,0 +1,2 @@
+FATAL: tb/kv260_hp_head4_tb.v:158: write 008 data=00000003 resp=2 expected=0
+       Time: 690000  Scope: kv260_hp_head4_tb.wr
