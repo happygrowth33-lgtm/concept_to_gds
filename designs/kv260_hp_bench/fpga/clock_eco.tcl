@@ -1,6 +1,6 @@
-# Reduce the *physical* MMCM output frequency on an already routed design.
+# Change the physical MMCM output frequency on an already routed design.
 # Run in a fresh output directory. The normal 200 MHz build retains its own evidence.
-if {[llength $argv] != 2} {error "usage: clock_eco.tcl routed.dcp larger-MMCM-output-divisor"}
+if {[llength $argv] != 2} {error "usage: clock_eco.tcl routed.dcp MMCM-output-divisor"}
 lassign $argv dcp divider
 if {![string is double -strict $divider] || $divider < 1.0 || $divider > 128.0} {error "invalid clock divisor"}
 open_checkpoint $dcp
@@ -11,7 +11,9 @@ set clk [get_clocks -of_objects $output_pin]
 if {[llength $clk] != 1} {error "missing fabric clock"}
 set old_div [get_property CLKOUT0_DIVIDE_F $mmcm]
 set old_period [get_property PERIOD $clk]
-if {$divider <= $old_div} {error "this script only reduces fabric frequency"}
+if {abs(8.0*$divider-round(8.0*$divider)) > 0.000001 || abs($divider-$old_div) < 0.000001} {
+    error "expected a different CLKOUT0_DIVIDE_F using an eighth increment"
+}
 set_property CLKOUT0_DIVIDE_F $divider $mmcm
 update_timing
 set new_period [get_property PERIOD [get_clocks -of_objects $output_pin]]
