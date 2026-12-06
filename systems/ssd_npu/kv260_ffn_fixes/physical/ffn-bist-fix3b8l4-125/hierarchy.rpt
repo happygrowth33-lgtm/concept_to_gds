@@ -1,0 +1,50 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (lin64) Build 3671981 Fri Oct 14 04:59:54 MDT 2022
+| Date         : Sun Dec  6 18:53:35 2026
+| Host         : 68eed3175837 running 64-bit unknown
+| Command      : report_utilization -hierarchical -file hierarchy.rpt
+| Design       : prefill_ws_timing
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Routed
+------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------------+-----------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|               Instance              |         Module        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-------------------------------------+-----------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| prefill_ws_timing                   |                 (top) |      14235 |      14178 |       0 |   57 | 7600 |     20 |      0 |    0 |          8 |
+|   (prefill_ws_timing)               |                 (top) |          0 |          0 |       0 |    0 |   32 |      0 |      0 |    0 |          0 |
+|   boundary                          |         scan_boundary |        706 |        706 |       0 |    0 | 1610 |      0 |      0 |    0 |          0 |
+|   dut                               |       prefill_ws_proj |      13530 |      13473 |       0 |   57 | 5958 |     20 |      0 |    0 |          8 |
+|     (dut)                           |       prefill_ws_proj |       2701 |       2701 |       0 |    0 | 1099 |      0 |      0 |    0 |          0 |
+|     gen_act_ram[0].u_act_ram        |    prefill_ws_sdp_ram |       1126 |       1126 |       0 |    0 |    0 |      4 |      0 |    0 |          0 |
+|     gen_act_ram[1].u_act_ram        |  prefill_ws_sdp_ram_0 |       1126 |       1126 |       0 |    0 |    0 |      4 |      0 |    0 |          0 |
+|     gen_act_ram[2].u_act_ram        |  prefill_ws_sdp_ram_1 |       1127 |       1127 |       0 |    0 |    0 |      4 |      0 |    0 |          0 |
+|     gen_act_ram[3].u_act_ram        |  prefill_ws_sdp_ram_2 |       1129 |       1129 |       0 |    0 |    0 |      4 |      0 |    0 |          0 |
+|     gen_q40_lanes[0].u_q40_lane     |   prefill_ws_q40_lane |       1159 |       1150 |       0 |    9 | 1184 |      0 |      0 |    0 |          2 |
+|       (gen_q40_lanes[0].u_q40_lane) |   prefill_ws_q40_lane |        587 |        579 |       0 |    8 |  323 |      0 |      0 |    0 |          2 |
+|       dot                           |         kv_q8_block_9 |        572 |        571 |       0 |    1 |  861 |      0 |      0 |    0 |          0 |
+|     gen_q40_lanes[1].u_q40_lane     | prefill_ws_q40_lane_3 |       1148 |       1139 |       0 |    9 | 1188 |      0 |      0 |    0 |          2 |
+|       (gen_q40_lanes[1].u_q40_lane) | prefill_ws_q40_lane_3 |        574 |        566 |       0 |    8 |  327 |      0 |      0 |    0 |          2 |
+|       dot                           |         kv_q8_block_8 |        574 |        573 |       0 |    1 |  861 |      0 |      0 |    0 |          0 |
+|     gen_q40_lanes[2].u_q40_lane     | prefill_ws_q40_lane_4 |       1162 |       1153 |       0 |    9 | 1188 |      0 |      0 |    0 |          2 |
+|       (gen_q40_lanes[2].u_q40_lane) | prefill_ws_q40_lane_4 |        588 |        580 |       0 |    8 |  327 |      0 |      0 |    0 |          2 |
+|       dot                           |         kv_q8_block_7 |        574 |        573 |       0 |    1 |  861 |      0 |      0 |    0 |          0 |
+|     gen_q40_lanes[3].u_q40_lane     | prefill_ws_q40_lane_5 |       1183 |       1153 |       0 |   30 | 1299 |      0 |      0 |    0 |          2 |
+|       (gen_q40_lanes[3].u_q40_lane) | prefill_ws_q40_lane_5 |        610 |        581 |       0 |   29 |  438 |      0 |      0 |    0 |          2 |
+|       dot                           |           kv_q8_block |        573 |        572 |       0 |    1 |  861 |      0 |      0 |    0 |          0 |
+|     u_weight_tile_ram               |  prefill_ws_sdp_ram_6 |       2580 |       2580 |       0 |    0 |    0 |      4 |      0 |    0 |          0 |
++-------------------------------------+-----------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

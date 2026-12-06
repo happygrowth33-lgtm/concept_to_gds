@@ -1,0 +1,5 @@
+period_ns	MHz	WNS_ns	WHS_ns	R2R_setup_ns	R2R_hold_ns	R2R_start	R2R_end
+8.000	125.0	2.010	0.010	2.010	0.010	dut/rows_to_fetch_reg[19]/C	dut/bytes_reg[332]/D
+6.667	149.99250037498126	0.677	0.010	0.677	0.010	dut/rows_to_fetch_reg[19]/C	dut/bytes_reg[332]/D
+5.714	175.00875043752185	-0.276	0.010	-0.276	0.010	dut/rows_to_fetch_reg[19]/C	dut/bytes_reg[332]/D
+5.000	200.0	-0.990	0.010	-0.990	0.010	dut/rows_to_fetch_reg[19]/C	dut/bytes_reg[332]/D

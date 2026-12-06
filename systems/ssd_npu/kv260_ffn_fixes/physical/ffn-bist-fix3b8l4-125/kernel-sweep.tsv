@@ -1,0 +1,5 @@
+period_ns	setup_ns	hold_ns	setup_start	setup_end	hold_start	hold_end
+8.000	2.010	0.014	dut/rows_to_fetch_reg[19]/C	dut/bytes_reg[332]/D	dut/launch_row_idx_reg[4]/C	dut/gen_q40_lanes[3].u_q40_lane/row_pipe_reg[3][4]_srl3/D
+6.667	0.677	0.014	dut/rows_to_fetch_reg[19]/C	dut/bytes_reg[332]/D	dut/launch_row_idx_reg[4]/C	dut/gen_q40_lanes[3].u_q40_lane/row_pipe_reg[3][4]_srl3/D
+5.714	-0.276	0.014	dut/rows_to_fetch_reg[19]/C	dut/bytes_reg[332]/D	dut/launch_row_idx_reg[4]/C	dut/gen_q40_lanes[3].u_q40_lane/row_pipe_reg[3][4]_srl3/D
+5.000	-0.990	0.014	dut/rows_to_fetch_reg[19]/C	dut/bytes_reg[332]/D	dut/launch_row_idx_reg[4]/C	dut/gen_q40_lanes[3].u_q40_lane/row_pipe_reg[3][4]_srl3/D

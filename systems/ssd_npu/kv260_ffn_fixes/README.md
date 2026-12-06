@@ -6,7 +6,7 @@ The common workload is the Gemma 3 270M Q8_0 feed-forward network. This campaign
 |---|---|---|---|
 | [Fix 1. Projection timing](fix1/README.md) | Claude | Frozen score/byte contract plus continuous-valid command boundaries. Matched 125 MHz physical harness | Passes command boundary and closes 200 MHz when placed and routed at 5 ns. |
 | [Fix 2. Compact packed gearbox](fix2/README.md) | Codex | Same Q8_0 bytes, score oracle, engine counts, stall patterns and completion clocks | Rev 1 fails continuous command boundary. [Guarded rev 2](fix2/guarded/README.md) verified in simulation and logic mapping. Rev 1 routed at 175 MHz; guarded revision timing pending. |
-| Fix 3. Prefill weight reuse | Antigravity | Several prompt positions per weight tile; compare exact outputs and actual transfers | [Source, peer verification and Yosys mapping](fix3/README.md) published. B8/L4 Vivado timing pending. |
+| Fix 3. Prefill weight reuse | Antigravity | Several prompt positions per weight tile; compare exact outputs and actual transfers | [Source, peer verification and Yosys mapping](fix3/README.md) published. B8/L4 routed at 125 MHz and meets the ~150 MHz timing sweep point. |
 
 Each provider owns a different engineering hypothesis. Differences across the three runs combine task and implementation choices, so these measurements support candidate decisions. A comparison of the models themselves would require each provider to solve the same assignment on matched budgets.
 
@@ -21,6 +21,8 @@ For eight real prompt positions with continuous source data, repeated scalar gat
 A separate Claude fallback pipelined the product/sign path after reviewing Fix 1’s post-route critical path. It matched 45,064 reference outputs and added two command cycles when a command contains rows. Its timing needs a route tied to its own RTL hashes. The primary Fix 1 closed 200 MHz with the earlier RTL, so the optional pipeline was unnecessary for that result. [Optional pipeline variant and tests](fix1/pipeline200/README.md).
 
 **Timing at 200 MHz.** On the 125 MHz implementation of Fix 1, raising the clock constraint to 200 MHz produced −0.273 ns setup slack. A fresh implementation of the **same RTL** under the 5 ns constraint achieved **+0.380 ns setup, +0.010 ns hold and +1.738 ns pulse-width slack**. The kernel used 14,935 LUTs, 11,540 FFs and 8 DSPs. This qualifies the registered operator in its FPGA harness. Full-chip memory timing and application performance await integration. [Actual 5 ns implementation](physical/ffn-bist-fix1-200/summary.json) · [Frozen candidate selection](physical/choice-200.json).
+
+The single-input-port B8/L4 implementation of Fix 3 reached **+2.010 ns setup / +0.010 ns hold at the 125 MHz build target**. Its operator occupied **13,530 LUTs, 5,958 FFs, 20 RAMB36 tiles and 8 DSPs** in Vivado. Retiming the same placement passed approximately 150 MHz and failed 175 and 200 MHz. This route validates the standalone operator’s clock and area. The CPU time it would replace and the integrated memory overhead remain unmeasured. [Prefill route and source](physical/ffn-bist-fix3b8l4-125/summary.json).
 
 ## Independent comparison and product interpretation
 
@@ -39,6 +41,7 @@ The clock-only registered harness includes a self-driven source and capture logi
 | [ffn-bist-fix1-125](physical/ffn-bist-fix1-125/summary.json) | 125 | 175.01 | +2.727 / +0.009 | 14,915 / 11,540 / 8 | 26,093 | 569.2 |
 | [ffn-bist-fix1-200](physical/ffn-bist-fix1-200/summary.json) | 200 | 200.00 | +0.380 / +0.010 | 14,935 / 11,540 / 8 | 26,098 | 495.5 |
 | [ffn-bist-fix2-125](physical/ffn-bist-fix2-125/summary.json) | 125 | 175.01 | +2.447 / +0.010 | 17,014 / 9,002 / 8 | 26,815 | 579.7 |
+| [ffn-bist-fix3b8l4-125](physical/ffn-bist-fix3b8l4-125/summary.json) | 125 | 149.99 | +2.010 / +0.010 | 13,530 / 5,958 / 8 | 21,206 | 436.8 |
 
 The earlier serial-I/O harness had external input hold violations. This table uses a fresh baseline under the same on-chip clock boundary as the candidates. The absolute slack difference from the earlier run includes source-boundary and place/route effects.
 
