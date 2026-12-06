@@ -84,6 +84,17 @@ static int32x4_t dot_block(const int8_t *x, const int8_t *y)
     int32_t lane[4];
     for (int i = 0; i < 4; ++i)
         lane[i] = (int32_t)dot_csr(0, 0x30 + 4*i, 0);
+    if (check_each_row) {
+        int32_t oracle[4] = {0};
+        for (int i = 0; i < 32; ++i)
+            oracle[(i % 8) / 2] += (int)x[i] * y[i];
+        if (memcmp(lane, oracle, sizeof(oracle)) != 0) {
+            fprintf(stderr, "block %u PS [%d,%d,%d,%d] PL [%d,%d,%d,%d]\n",
+                    dot_blocks, oracle[0], oracle[1], oracle[2], oracle[3],
+                    lane[0], lane[1], lane[2], lane[3]);
+            dot_abort("integer partial sums differ from scalar oracle");
+        }
+    }
     ++dot_blocks;
     return vld1q_s32(lane);
 }
@@ -91,8 +102,8 @@ static int32x4_t dot_block(const int8_t *x, const int8_t *y)
 static float gemma_dot_row(int n, const void *vx, const void *vy)
 {
     const block_q8_0 *x = vx, *y = vy;
-    if (n <= 0 || n % (2 * QK8_0))
-        dot_abort("projection must contain pairs of complete Q8_0 blocks");
+    if (n != 640)
+        dot_abort("unexpected Gemma 270M projection width");
     uint64_t start = dot_clock_ns();
     float32x4_t even = vdupq_n_f32(0), odd = vdupq_n_f32(0);
     for (int i = 0; i < n / QK8_0; i += 2) {
