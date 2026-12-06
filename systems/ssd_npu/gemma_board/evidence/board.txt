@@ -1,0 +1,31 @@
+Device: ZynqMP KV260 revB
+Linux 5.15.0-1070-xilinx-zynqmp aarch64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               ARM
+Model name:                              Cortex-A53
+Model:                                   4
+Thread(s) per core:                      1
+Core(s) per cluster:                     4
+Socket(s):                               -
+Cluster(s):                              1
+Stepping:                                r0p4
+CPU max MHz:                             1333.3330
+CPU min MHz:                             333.3330
+BogoMIPS:                                199.99
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 cpuid
+userspace
+1333333
+/dev/mmcblk1p2 ext4   /
+SD
+291543744 model.gguf
+e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881  model.gguf
+85c9e6991727fc49d1b2173d9a5eac522db37035afe8450d68e32780b0660305  cpu/client
+cbce77929c9270a1814e9eb1cf59ba3f0823a0683d8c5d87696c1d1a49bad257  cpu/libggml-base.so
+8521116d94330b5b4fad3c110e2a57bcdb21302a60d6d658ccf09ab1679770c3  cpu/libggml-cpu.so
+c343f6ea55484a69b0e9fab5476382169f7ce65b8aaad3cacd1be496b3ffffb6  cpu/libggml.so
+d2cabaad6db13dc264ff95bae62db6f796a04e348dd2ea73f5dd4b7cd06e1ba5  cpu/libllama.so
