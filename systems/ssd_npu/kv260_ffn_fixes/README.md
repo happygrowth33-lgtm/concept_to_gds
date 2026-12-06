@@ -5,7 +5,7 @@ The common workload is the Gemma 3 270M Q8_0 feed-forward network. This campaign
 | Experiment | Implementation owner | Controlled comparison | Evidence stage |
 |---|---|---|---|
 | [Fix 1. Projection timing](fix1/README.md) | Claude | Frozen score/byte contract plus continuous-valid command boundaries. Matched 125 MHz physical harness | RTL, protocol and logic mapping published. Matched Vivado route pending. |
-| [Fix 2. Compact packed gearbox](fix2/README.md) | Codex | Same Q8_0 bytes, score oracle, engine counts, stall patterns and completion clocks | Rev 1 fails continuous command boundary. [Guarded rev 2](fix2/guarded/README.md) verified in simulation and logic mapping. Matched Vivado route targets rev 1. |
+| [Fix 2. Compact packed gearbox](fix2/README.md) | Codex | Same Q8_0 bytes, score oracle, engine counts, stall patterns and completion clocks | Rev 1 fails continuous command boundary. [Guarded rev 2](fix2/guarded/README.md) verified in simulation and logic mapping. Rev 1 routed at 175 MHz; guarded revision timing pending. |
 | Fix 3. Prefill weight reuse | Antigravity | Several prompt positions per weight tile; compare exact outputs and actual transfers | [Independent RTL replay](integration/README.md) published. Provider bundle and timing pending. |
 
 Each provider owns a different engineering hypothesis. Differences across the three runs combine task and implementation choices, so these measurements support candidate decisions. A comparison of the models themselves would require each provider to solve the same assignment on matched budgets.
@@ -29,6 +29,7 @@ The clock-only registered harness includes a self-driven source and capture logi
 | Candidate | Highest tested passing clock (MHz) | Setup / hold at 125 MHz, ns (whole wrapper) | Operator LUT / FF / DSP | Routed nets | Job seconds |
 |---|---:|---:|---:|---:|---:|
 | [ffn-bist-baseline-125](physical/ffn-bist-baseline-125/summary.json) | 149.99 | +2.138 / +0.010 | 17,181 / 9,364 / 8 | 25,892 | 649.6 |
+| [ffn-bist-fix2-125](physical/ffn-bist-fix2-125/summary.json) | 175.01 | +2.447 / +0.010 | 17,014 / 9,002 / 8 | 26,815 | 579.7 |
 
 The earlier serial-I/O harness had external input hold violations. This table uses a fresh baseline under the same on-chip clock boundary as the candidates. The absolute slack difference from the earlier run includes source-boundary and place/route effects.
 
@@ -46,7 +47,7 @@ Each span runs from task dispatch to the last attributable native response or pr
 |---|---:|---:|---:|---|
 | [fix1-claude](usage/fix1-claude.json) | 21 | 2,584,961 | 641.5 | 2026-12-06T18:09:30.080Z |
 | [fix2-codex](usage/fix2-codex.json) | 56 | 11,161,208 | 1043.6 | 2026-12-06T18:15:32.655Z |
-| [fix3-antigravity](usage/fix3-antigravity.json) | 22 | 7,734,624 | 955.2 | 2026-12-06T18:14:44.125Z |
+| [fix3-antigravity](usage/fix3-antigravity.json) | 29 | 10,635,539 | 1297.7 | 2026-12-06T18:20:26.620Z |
 
 ## Reproduction
 

@@ -4,9 +4,9 @@
   "anchor_sha256": "4a30a219a9d7663fdd35c0a5df49c8d55018f13a0c53e10dd8efe8f7e4cc5d89",
   "session_sha256": "9268beeec273e71eac785c504c3ab377d8891d6fc045b00317613130173f93f0",
   "first_task_event_utc": "2026-12-06T17:58:48.917Z",
-  "last_attributable_observation_utc": "2026-12-06T18:14:44.125Z",
-  "observed_wall_span_s": 955.208,
-  "receipt_count": 22,
+  "last_attributable_observation_utc": "2026-12-06T18:20:26.620Z",
+  "observed_wall_span_s": 1297.703,
+  "receipt_count": 29,
   "models": [
     "gemini-4-carbon"
   ],
@@ -16,23 +16,23 @@
     "output_tokens"
   ],
   "known_additive_subtotals": {
-    "input_tokens": 404521,
-    "cache_read_tokens": 7261731,
-    "output_tokens": 68372
+    "input_tokens": 447240,
+    "cache_read_tokens": 10094384,
+    "output_tokens": 93915
   },
   "missing_additive_fields_by_count": {
     "input_tokens": 0,
     "cache_read_tokens": 1,
     "output_tokens": 0
   },
-  "known_engineering_tokens": 7734624,
+  "known_engineering_tokens": 10635539,
   "usage": {
-    "input_tokens": 404521,
-    "output_tokens": 68372,
+    "input_tokens": 447240,
+    "output_tokens": 93915,
     "cache_write_tokens": null,
     "cache_read_tokens": null,
-    "thinking_output_tokens": 33394,
-    "response_output_tokens": 34978
+    "thinking_output_tokens": 37645,
+    "response_output_tokens": 56270
   },
   "records": [
     {
@@ -341,6 +341,104 @@
         "cache_read_tokens": 383423,
         "thinking_output_tokens": 3544,
         "response_output_tokens": 3642
+      }
+    },
+    {
+      "response_sha256": "c4232119ca8901628f9941eec050d8752d255b236143d9014c537bc459805cfc",
+      "timestamp_utc": "2026-12-06T18:15:41.492Z",
+      "step_index": 520,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 7364,
+        "output_tokens": 4491,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 387425,
+        "thinking_output_tokens": 1063,
+        "response_output_tokens": 3428
+      }
+    },
+    {
+      "response_sha256": "f620aa209b40c0e7271fef9df85bef730470614a63b1c866e3f12291b8ba5647",
+      "timestamp_utc": "2026-12-06T18:15:54.679Z",
+      "step_index": 522,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 4591,
+        "output_tokens": 320,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 394770,
+        "thinking_output_tokens": 115,
+        "response_output_tokens": 205
+      }
+    },
+    {
+      "response_sha256": "9898d1b4bd1a069ea8f94208ad0568cfb76b10c299975ddff0a4781a2d62823c",
+      "timestamp_utc": "2026-12-06T18:19:22.815Z",
+      "step_index": 524,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 2446,
+        "output_tokens": 18982,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 397312,
+        "thinking_output_tokens": 2279,
+        "response_output_tokens": 16703
+      }
+    },
+    {
+      "response_sha256": "c5c0c7f9d68d82c52306aac9537748a6523e1e92959619987580eb0e5913e15d",
+      "timestamp_utc": "2026-12-06T18:19:46.903Z",
+      "step_index": 526,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 19078,
+        "output_tokens": 651,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 399682,
+        "thinking_output_tokens": 539,
+        "response_output_tokens": 112
+      }
+    },
+    {
+      "response_sha256": "4ffcf77348f5903072bdc3189c50aa4fec1110e6a1f6375b60861a552ee46b82",
+      "timestamp_utc": "2026-12-06T18:20:03.976Z",
+      "step_index": 528,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 3322,
+        "output_tokens": 706,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 416711,
+        "thinking_output_tokens": 186,
+        "response_output_tokens": 520
+      }
+    },
+    {
+      "response_sha256": "72398cb538b8fb1399ac2397e5b7be34b1e27d8758b9ae99a7a2331b7bf17c9c",
+      "timestamp_utc": "2026-12-06T18:20:11.241Z",
+      "step_index": 530,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 2834,
+        "output_tokens": 126,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 417984,
+        "thinking_output_tokens": 14,
+        "response_output_tokens": 112
+      }
+    },
+    {
+      "response_sha256": "c871a715b7b07abd8ee1fe6e83ffaba958de797a55bc2ad8c128a45dc112fe7f",
+      "timestamp_utc": "2026-12-06T18:20:26.620Z",
+      "step_index": 532,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 3084,
+        "output_tokens": 267,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 418769,
+        "thinking_output_tokens": 55,
+        "response_output_tokens": 212
       }
     }
   ],
