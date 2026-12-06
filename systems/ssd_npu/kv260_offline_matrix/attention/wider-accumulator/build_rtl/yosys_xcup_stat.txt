@@ -1,0 +1,31 @@
+
+3. Printing statistics.
+
+=== kv_attn_tile_sched ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1216 wires
+     5255 wire bits
+       83 public wires
+     1222 public wire bits
+       38 ports
+      491 port bits
+     2651 cells
+        1   BUFG
+      165   CARRY4
+        6   DSP48E2
+      628   FDRE
+       14   FDSE
+      105   IBUF
+      319   INV
+      321   LUT2
+      111   LUT3
+       49   LUT4
+      204   LUT5
+      325   LUT6
+       11   MUXF7
+        5   MUXF8
+        1   MUXF9
+      386   OBUF
+

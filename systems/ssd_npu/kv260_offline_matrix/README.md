@@ -35,6 +35,10 @@ The initial streamed-attention software and descriptor study reported **three fa
 
 The next revision rejects invalid and wrapping descriptors and handles aligned bursts down to 16 bytes. All 96 scheduling testbench cases agree with the software scheduler. Its synthetic numerical gate still rejected tail/NaN padding and large-logit stress cases. A passing canonical accuracy test alone cannot authorize replacement. [Second frozen verdict and original gate IDs](attention/second-attempt/summary.json) · [source and execution hashes](attention/second-attempt/artifacts.sha256).
 
+The FP64-accumulating software variant kept the same synthetic vectors and passed its dense64-reference gates on 240 runs, with one final FP32 rounding. The original streaming-float32 algorithm still fails. A separate sequential FP32 oracle differs from dense64 by up to 4.2212e−5, larger than the sum of the simultaneous 1e−5 and 5e−6 tolerances. Passing the mathematical-reference checks therefore does **not** establish both original oracle guarantees or the native Gemma contract. This wider arithmetic has no routed datapath or board rate. [Frozen synthetic evidence, corrected interpretation and executable replay](attention/wider-accumulator/README.md).
+
+The direct-I/O projection kernel run reached physical optimization. Its first default router was stopped after 1,744.48 s without a completed route. The archived intermediate placement slack cannot qualify a clock. [Source, constraints and tool output](physical/projection-ooc-default/stdout.log).
+
 ## Agent usage
 
 As of the **13:47:20 UTC Codex cutoff**, the archive contains **109,326,764 known engineering tokens**, including **108,271,764 reported cache reads**. Codex contributed 102,967,875 tokens across 587 native response receipts for the coordinator and five direct roles. The QK implementation CLI reported **USD 4.648379** for its session. Actual per-run charges and total campaign dollars remain unknown. [Codex receipts and role totals](usage/codex-through-134720Z.json) · [QK cost provenance](usage/claude-qk-implementation.json).
