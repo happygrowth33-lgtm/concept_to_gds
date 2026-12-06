@@ -1,0 +1,2 @@
+ERROR: [BD 41-238] Port/Pin property FREQ_HZ does not match between /fabric_clock/clk_in1(100000000) and /ps/pl_clk0(99999001)
+ERROR: [Common 17-39] 'validate_bd_design' failed due to earlier errors.
