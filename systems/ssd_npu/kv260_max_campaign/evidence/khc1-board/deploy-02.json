@@ -1,0 +1,17 @@
+{
+  "instance": 2,
+  "source_log_sha256": "b7b38ff643e01aa3321b5386dc224ad7d216a34c34b56bd5566124845838b552",
+  "image_sha256": "bcfea897c8f619cffbb0b1035ccb39c0ca4454c7b1f84843d4f6bcd85e60af79",
+  "report_source": "One board owner reported scope and outcome; only sanitized diagnostics retained.",
+  "facts": {
+    "outcome": "image_probed_driver_returned_eio",
+    "cause": "DMA driver returned Linux EIO twice",
+    "throughput": null,
+    "board_changed": true,
+    "board_restore": "starter k26-starter-kits.bit.bin restored, benchmark exit=1",
+    "observed_pl0_reference_hz": 99999999,
+    "actual_fabric_counter_clock_probe_hz": null,
+    "dma_started": false,
+    "inference_started": false
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "instance": 1,
+  "source_log_sha256": "868b964a53f602f6f22e055f2c3325066effe0f5cd3be9d276444e7b9f297900",
+  "image_sha256": "bcfea897c8f619cffbb0b1035ccb39c0ca4454c7b1f84843d4f6bcd85e60af79",
+  "report_source": "One board owner reported scope and outcome; only sanitized diagnostics retained.",
+  "facts": {
+    "outcome": "loader_refused_before_programming",
+    "cause": "staging under noexec /run",
+    "throughput": null,
+    "board_changed": false,
+    "board_restore": "not required"
+  }
+}
