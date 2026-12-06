@@ -1,0 +1,6 @@
+# KV260 bulk transport and host control experiment
+
+- B1. Reuse the existing full-model Gemma 3 270M Q8_0 input, output oracle and application timer. Pair generic/native control and the compound A53-tuned NEON host candidate using gemma_evolution/evaluate.py, three rounds with two prompts plus one held-out correctness prompt. Require positive gain in all rounds and at least 3% median paired gain.
+- B2. Establish actual PL-accessible DDR with platform-scoped Linux dma_alloc_coherent and a bounded range; keep kernel ownership until hardware is idle. Require the 31-bit low address window and fail closed on mismatches. Register transfer bandwidth is a separate hardware metric.
+- B3. The KHB1 image under test compares one HP master and two HP masters over identical bytes, validated with per-port counts, distinct data and exact software XOR. Report unique allocated bytes and footprint/repetitions, wall seconds, cycles, bytes/second and actual clock evidence.
+- B4. Full-model CPU+PL credit requires in-path compute on actual activations and weights, verified against a CPU reference, plus matching logits or token IDs, measured token/s, restored firmware and the existing paired acceptance. A bulk reader alone qualifies only B2/B3.
