@@ -1,0 +1,47 @@
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+    18470 kv260_hp_bench
+     1205 kv_head_control
+      760 kv_hp_reader
+     5418 kv_q8_head_tile
+     1691   kv_q8_block
+
+        +----------Count including submodules.
+        | 
+     8260 wires
+    44873 wire bits
+      543 public wires
+    14100 public wire bits
+      188 ports
+     4464 port bits
+        - memories
+        - memory bits
+        - processes
+    18470 cells
+      632   CARRY4
+       72   DSP48E2
+     6748   FDRE
+      936   INV
+       81   LUT1
+     2168   LUT2
+     1888   LUT3
+      455   LUT4
+      566   LUT5
+     4067   LUT6
+      595   MUXF7
+      120   MUXF8
+       36   MUXF9
+       38   RAM32M16
+        4   RAMB36E2
+       64   SRL16E
+        5 submodules
+        1   kv_head_control
+        2   kv_hp_reader
+        2   kv_q8_head_tile
+
+Warnings: 11 unique messages, 13 total
+End of script. Logfile hash: 3b0c3d6450, time: 18.59s, user: 10.61s, system: 1.07s, MEM: 148.91 MB peak
+Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)
+Time spent: 25% 9x techmap (3 sec), 24% 1x abc (3 sec), ...

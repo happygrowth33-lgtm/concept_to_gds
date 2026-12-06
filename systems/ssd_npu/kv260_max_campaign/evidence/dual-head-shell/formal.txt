@@ -1,0 +1,2 @@
+Solving problem with 189445 variables and 542469 clauses..
+SAT proof finished - no model found: SUCCESS!
