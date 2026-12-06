@@ -49,6 +49,17 @@ def replay():
         path = (HERE / name).resolve()
         if not path.is_relative_to(HERE) or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f'artifact digest mismatch: {name}')
+    for experiment in ('second-attempt', 'wider-accumulator'):
+        trace = HERE / 'attention' / experiment / 'build_rtl/rtl_trace.jsonl'
+        subprocess.run([sys.executable, HERE / 'review/check-schedule.py', trace], check=True)
+    qk = HERE / 'qk-datapath'
+    score_reports = json.loads((qk / 'results/metrics.json').read_text())['simulation']
+    if len(score_reports) != 18:
+        raise ValueError('expected 18 QK simulation reports')
+    for name, verdict in score_reports.items():
+        transcript = (qk / 'recorded' / name).read_text()
+        if not verdict.startswith('RESULT PASS ') or verdict not in transcript:
+            raise ValueError(f'QK simulation result differs: {name}')
     with tempfile.TemporaryDirectory() as tmp:
         workspace = Path(tmp)
         root = workspace / 'build/campaign'
