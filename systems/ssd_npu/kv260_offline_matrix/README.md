@@ -53,13 +53,15 @@ The four-lane projection kernel routed **25,859 of 25,859 nets** with zero routi
 
 A second STA run used each same routed checkpoint at **50, 75, 100 and 125 MHz**. At 125 MHz the QK and projection datapaths met setup with +0.445 ns and +0.392 ns respectively. Both still failed hold on internal register paths, by 0.185 ns and 0.083 ns, with the same deficits at every lower clock tested. These unchanged routes provide no qualifying kernel frequency across the eight tested points. [QK downclock results](physical/khh2-ooc-qk8-downclock-01/slow-clocks.tsv) · [projection downclock results](physical/khh2-ooc-proj4-downclock-01/slow-clocks.tsv).
 
+One bounded QK repair ran Vivado hold optimization on the same routed 125 MHz checkpoint. Vivado modified 50 nets and added 120 buffers. Total hold slack improved from −357.724 ns to −230.033 ns. The worst operator hold slack remained **−0.185 ns**, its setup stayed +0.445 ns, and global hold remained −2.561 ns. All 21,921 nets routed. The attempted repair does not qualify this version for 125 MHz. [Before/after, tool output and checkpoint SHA-256](physical/khh2-ooc-qk8-hold-01/summary.json).
+
 ## Agent usage
 
-**120,646,345 known engineering tokens** are attributable to the archived offline tasks, including 119,037,570 reported cache reads. The Codex cutoff is 2026-12-06T13:47:20.000Z. Provider receipt ranges vary by task.
+**212,537,008 known engineering tokens** are attributable to the archived offline tasks, including 210,565,890 reported cache reads. The Codex cutoff is 2026-12-06T15:00:21.000Z. Provider receipt ranges vary by task.
 
 | Provider | Known engineering tokens | Cache reads included | CLI-reported USD from available sessions |
 |---|---:|---:|---:|
-| Codex | 102,967,875 | 102,417,024 | Unknown |
+| Codex | 194,858,538 | 193,945,344 | Unknown |
 | Claude | 7,889,523 | 7,421,002 | 4.648379 (QK session only) |
 | Antigravity | 9,788,947 | 9,199,544 | Unknown |
 

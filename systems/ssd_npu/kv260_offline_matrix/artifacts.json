@@ -217,6 +217,20 @@
   "physical/khh2-ooc-qk8-downclock-01/run.tcl": "13f9dd2bfc4df626443c63c17d21c5654091c191254eb31b03bc622671e155a4",
   "physical/khh2-ooc-qk8-downclock-01/slow-clocks.tsv": "ef98372c7c791604cf8b1332f023a068ea5908c87e4dd6af1ca0b12ea2c060e4",
   "physical/khh2-ooc-qk8-downclock-01/summary.json": "1f062c599de3d2bd93d4d341b3cbd15a1b386688a1f123e2385138d250bcb700",
+  "physical/khh2-ooc-qk8-hold-01/artifacts.sha256": "7870ae7ac6f8c74e29eac9e9ba4ad9aa1fc90e141a509566371e0ed2ec3ba431",
+  "physical/khh2-ooc-qk8-hold-01/checkpoints.sha256": "0861e651550382cdb69a3578db14c54e7619efb8aca813d8d1b61c2ef87b6845",
+  "physical/khh2-ooc-qk8-hold-01/drc.rpt": "f71ccbf2009c3ae879116de0e8e99a07574e51b99f6aab2cc816181a9e989c04",
+  "physical/khh2-ooc-qk8-hold-01/inputs.sha256": "223a01d8b76860e183e94f6a1a6e223c4eacf511b9716c65f242c1c846c483c4",
+  "physical/khh2-ooc-qk8-hold-01/job.json": "95dd4e37c5b36476f03b00171d9360b614bac3bc7a7c6a82567ac3f1a9dc6d6c",
+  "physical/khh2-ooc-qk8-hold-01/route-after.rpt": "f7a62eacdeddea0291e1e57f08a305cb419e482846a560b12fb6b2ef502f604a",
+  "physical/khh2-ooc-qk8-hold-01/route-before.rpt": "7815a06a875fb64c3334f5ed4c90da3f0958310821f56bb3353e4ed616a60844",
+  "physical/khh2-ooc-qk8-hold-01/run.tcl": "4c843252fb42a017601d2b73ecb9cf980e73b9d0546495316eb9ab88ff23326b",
+  "physical/khh2-ooc-qk8-hold-01/stdout.log": "71a573eee87eda481d9a721dac64f0a277088b76c8d0294d99afd150614f0ebf",
+  "physical/khh2-ooc-qk8-hold-01/summary.json": "29f4617b6eb0f7e0d261d53267edac5bbffe09fa402e01564886c5d1c1236934",
+  "physical/khh2-ooc-qk8-hold-01/timing-after.rpt": "4f4aa2b22241bd8026db72f682c384955d5a9c92d4dc31692adbf2e551ab33f8",
+  "physical/khh2-ooc-qk8-hold-01/timing-after.tsv": "bd8e04371ace4f414052961cc0be72d1da84f75f90ab90b263175aa32ecd7287",
+  "physical/khh2-ooc-qk8-hold-01/timing-before.rpt": "4fa2d1c37ec794dbd4ef04118fc110c6fce1129f02dcfd9e16513582dacbbe70",
+  "physical/khh2-ooc-qk8-hold-01/timing-before.tsv": "89244fd65528022dbc961d55b6ad1408a1bd628542892567c1f1a008c6e24348",
   "physical/khh2-ooc-qk8-registered-01/artifacts.sha256": "2da42169ccaa3e4ca8b4567229f84aca51525e62a1691bf7ee1f8e184c2fe95f",
   "physical/khh2-ooc-qk8-registered-01/boundary.xdc": "4e5f959f91593e3d7f1fdda9cecb06b425407cc0534d06ee56982471f8fee39a",
   "physical/khh2-ooc-qk8-registered-01/checkpoints.sha256": "ba7911a1db37c4936d9ed8aa6b65aa3c0434baf2b6529ab1631331fc7440fbdd",
@@ -359,5 +373,6 @@
   "usage/claude-qk-implementation.json": "85023c6c35ae647f449c11b22f80e118baefb2704d32dfeac2c7aeefc81ea8ae",
   "usage/claude-qk-verification.json": "dc3f67c634ab9a7831e18e99fd8202ef274a1828c4eab96b377e5cbe09e70877",
   "usage/claude-shadow.json": "4ce064e5255a853accc3690fb3638b28478e7cdaa65351958d37a8de9fbefdd1",
-  "usage/codex-through-134720Z.json": "ad0f757767edf782b1db3015c5082690849196ee47d794877b1b62aa93598883"
+  "usage/codex-through-134720Z.json": "ad0f757767edf782b1db3015c5082690849196ee47d794877b1b62aa93598883",
+  "usage/codex-through-close.json": "1cb4a3a4e3b2caac564127bd42ba5280e59c38466e0c4ceb960a540411c61e8e"
 }

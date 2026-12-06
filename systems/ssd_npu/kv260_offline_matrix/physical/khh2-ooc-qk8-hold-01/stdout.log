@@ -1,0 +1,147 @@
+
+****** Vivado v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source ../run.tcl
+# if {[llength $argv] != 1} {error "expected routed checkpoint"}
+# set_param general.maxThreads 2
+# open_checkpoint [lindex $argv 0]
+Command: open_checkpoint /opt/vivado-installer/khh2-ooc-qk8-registered-01/out/routed-200.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 1729.812 ; gain = 0.277 ; free physical = 2085 ; free virtual = 13430
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+Netlist sorting complete. Time (s): cpu = 00:00:00.16 ; elapsed = 00:00:00.17 . Memory (MB): peak = 2748.551 ; gain = 0.051 ; free physical = 1062 ; free virtual = 12408
+INFO: [Netlist 29-17] Analyzing 857 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 2 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2022.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF Files: Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 3241.207 ; gain = 38.391 ; free physical = 547 ; free virtual = 11893
+Restored from archive | CPU: 1.950000 secs | Memory: 28.205009 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 3241.285 ; gain = 38.480 ; free physical = 547 ; free virtual = 11893
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3660.652 ; gain = 0.000 ; free physical = 185 ; free virtual = 11531
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 79 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 32 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 1 instance 
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 46 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2022.2 (64-bit) build 3671981
+OpenCheckpoint Checksum | Checksum: 1a14986d2
+----- Checksum: PlaceDB: a0079ca5 ShapeSum: 9cb1e198 RouteDB: 64900895 
+open_checkpoint: Time (s): cpu = 00:00:43 ; elapsed = 00:00:57 . Memory (MB): peak = 3660.652 ; gain = 1931.723 ; free physical = 186 ; free virtual = 11532
+# create_clock -name core_clk -period 8.000 [get_ports clk]
+WARNING: [Constraints 18-619] A clock with name 'core_clk' already exists, overwriting the previous clock with the same name.
+# set input [get_ports -filter {DIRECTION == IN && NAME != clk}]
+# set output [get_ports -filter {DIRECTION == OUT}]
+# foreach pair {{-min 0.000} {-max 0.500}} {
+#     set_input_delay -clock [get_clocks core_clk] {*}$pair $input
+#     set_output_delay -clock [get_clocks core_clk] {*}$pair $output
+# }
+# proc report_evidence {tag} {
+#     update_timing
+#     set q [filter [all_registers -output_pins] {NAME =~ dut/*}]
+#     set d [filter [all_registers -data_pins] {NAME =~ dut/*}]
+#     set f [open timing-$tag.tsv w]
+#     puts $f [join {scope type slack_ns source destination} "\t"]
+#     foreach scope {global internal} {
+#         set endpoints {}
+#         if {$scope eq "internal"} {set endpoints [list -from $q -to $d]}
+#         foreach type {max min} {
+#             set path [get_timing_paths -max_paths 1 -delay_type $type {*}$endpoints]
+#             if {[llength $path] != 1} {error "missing $scope $type path"}
+#             puts $f [join [list $scope $type [get_property SLACK $path] [get_property STARTPOINT_PIN $path] [get_property ENDPOINT_PIN $path]] "\t"]
+#         }
+#     }
+#     close $f
+#     report_timing_summary -report_unconstrained -file timing-$tag.rpt
+#     report_route_status -file route-$tag.rpt
+# }
+# report_evidence before
+update_timing: Time (s): cpu = 00:00:13 ; elapsed = 00:00:10 . Memory (MB): peak = 3662.242 ; gain = 1.590 ; free physical = 92 ; free virtual = 11439
+# phys_opt_design -hold_fix
+Command: phys_opt_design -hold_fix
+Attempting to get a license for feature 'Implementation' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xck26'
+INFO: [Vivado_Tcl 4-241] Physical synthesis in post route mode ( 100.0% nets are fully routed)
+INFO: [Vivado_Tcl 4-383] Design worst setup slack (WNS) is greater than or equal to 0.000 ns. Skipping all physical synthesis optimizations.
+INFO: [Vivado_Tcl 4-1435] PhysOpt_Tcl_Interface Runtime Before Starting Physical Synthesis Task | CPU: 2.05s |  WALL: 1.57s
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3713.500 ; gain = 0.000 ; free physical = 75 ; free virtual = 11402
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 2 CPUs
+INFO: [Physopt 32-668] Current Timing Summary | WNS=0.445 | TNS=0.000 | WHS=-2.561 | THS=-357.724 |
+Phase 1 Physical Synthesis Initialization | Checksum: 1dd2b1618
+
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:28 . Memory (MB): peak = 4514.582 ; gain = 801.055 ; free physical = 209 ; free virtual = 10971
+
+Phase 2 Hold Fix Optimization
+INFO: [Physopt 32-668] Current Timing Summary | WNS=0.445 | TNS=0.000 | WHS=-2.561 | THS=-357.724 |
+INFO: [Physopt 32-45] Identified 324 candidate nets for hold slack optimization.
+Nodegraph reading from file.  Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 4518.988 ; gain = 2.402 ; free physical = 66 ; free virtual = 10834
+INFO: [Physopt 32-234] Optimized 50 nets. Inserted 0 new ZHOLD_DELAYs. Calibrated 0 existing ZHOLD_DELAYs. Inserted 120 buffers.
+
+INFO: [Physopt 32-668] Current Timing Summary | WNS=0.445 | TNS=0.000 | WHS=-2.561 | THS=-230.033 |
+Phase 2 Hold Fix Optimization | Checksum: 1dd2b1618
+
+Time (s): cpu = 00:03:10 ; elapsed = 00:02:59 . Memory (MB): peak = 4537.891 ; gain = 824.363 ; free physical = 82 ; free virtual = 10785
+INFO: [Physopt 32-715] Performed route finalization on the design.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4537.891 ; gain = 0.000 ; free physical = 82 ; free virtual = 10785
+INFO: [Physopt 32-669] Post Physical Optimization Timing Summary | WNS=0.445 | TNS=0.000 | WHS=-2.561 | THS=-230.033 |
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+Summary of Hold Fix Optimizations
+=================================
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization               |  WHS Gain (ns)  |  THS Gain (ns)  |  Added LUTs  |  Added FFs  |  Optimized Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT1 and ZHOLD Insertion   |          0.000  |        127.691  |         120  |          0  |              50  |           0  |           1  |  00:02:31  |
+|  Total                      |          0.000  |        127.691  |         120  |          0  |              50  |           0  |           1  |  00:02:31  |
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 4537.891 ; gain = 0.000 ; free physical = 82 ; free virtual = 10785
+Ending Physical Synthesis Task | Checksum: 1ffbedf0a
+
+Time (s): cpu = 00:03:11 ; elapsed = 00:03:00 . Memory (MB): peak = 4537.891 ; gain = 824.363 ; free physical = 82 ; free virtual = 10786
+INFO: [Common 17-83] Releasing license: Implementation
+13 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+phys_opt_design: Time (s): cpu = 00:03:14 ; elapsed = 00:03:02 . Memory (MB): peak = 4537.891 ; gain = 838.500 ; free physical = 223 ; free virtual = 10927
+INFO: [Common 17-600] The following parameters have non-default value.
+general.maxThreads
+# write_checkpoint hold-trial.dcp
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 4604.664 ; gain = 42.816 ; free physical = 151 ; free virtual = 10914
+INFO: [Common 17-1381] The checkpoint '/opt/vivado-installer/khh2-ooc-qk8-hold-01/out/hold-trial.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 4604.668 ; gain = 66.777 ; free physical = 192 ; free virtual = 10910
+# report_evidence after
+# report_drc -file drc.rpt
+Command: report_drc -file drc.rpt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/Vivado/2022.2/data/ip'.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /opt/vivado-installer/khh2-ooc-qk8-hold-01/out/drc.rpt.
+report_drc completed successfully
+INFO: [Common 17-206] Exiting Vivado at Sun Dec  6 14:59:54 2026...

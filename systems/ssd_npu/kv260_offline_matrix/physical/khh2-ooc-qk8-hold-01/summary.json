@@ -1,0 +1,72 @@
+{
+  "kind": "hold",
+  "operator": "qk8",
+  "elapsed_s": 290.89714097976685,
+  "input_design": "khh2-ooc-qk8-registered-01",
+  "input_routed_checkpoint_sha256": "c02a6e2659d0c8c9834a194511abfaa38e2c3ee53adecd6edc41fbca41ceed7f",
+  "tool_exit": 0,
+  "board_token_s": null,
+  "replay": "vivado -mode batch -source run.tcl -tclargs /path/to/input/routed-200.dcp",
+  "constraint_mhz": 125,
+  "pre_hold_fix": [
+    {
+      "scope": "global",
+      "type": "max",
+      "slack_ns": "0.445",
+      "source": "dut/k_cnt_reg[0]_rep/C",
+      "destination": "dut/q_rd_reg[224]/CE"
+    },
+    {
+      "scope": "global",
+      "type": "min",
+      "slack_ns": "-2.561",
+      "source": "capture",
+      "destination": "boundary/scan_out_reg[116]/D"
+    },
+    {
+      "scope": "internal",
+      "type": "max",
+      "slack_ns": "0.445",
+      "source": "dut/k_cnt_reg[0]_rep/C",
+      "destination": "dut/q_rd_reg[224]/CE"
+    },
+    {
+      "scope": "internal",
+      "type": "min",
+      "slack_ns": "-0.185",
+      "source": "dut/res_sr_reg[112]/C",
+      "destination": "dut/fifo_reg_0_1_112_125/RAMA/I"
+    }
+  ],
+  "post_hold_fix": [
+    {
+      "scope": "global",
+      "type": "max",
+      "slack_ns": "0.445",
+      "source": "dut/k_cnt_reg[0]_rep/C",
+      "destination": "dut/q_rd_reg[224]/CE"
+    },
+    {
+      "scope": "global",
+      "type": "min",
+      "slack_ns": "-2.561",
+      "source": "capture",
+      "destination": "boundary/scan_out_reg[69]/D"
+    },
+    {
+      "scope": "internal",
+      "type": "max",
+      "slack_ns": "0.445",
+      "source": "dut/k_cnt_reg[0]_rep/C",
+      "destination": "dut/q_rd_reg[224]/CE"
+    },
+    {
+      "scope": "internal",
+      "type": "min",
+      "slack_ns": "-0.185",
+      "source": "dut/res_sr_reg[112]/C",
+      "destination": "dut/fifo_reg_0_1_112_125/RAMA/I"
+    }
+  ],
+  "updated_checkpoint_digest": "2c422bb50e6c2c60e46aea495910f6e681ab9c0d001268b33c077683f1118bee"
+}

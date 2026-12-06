@@ -1,0 +1,5 @@
+scope	type	slack_ns	source	destination
+global	max	0.445	dut/k_cnt_reg[0]_rep/C	dut/q_rd_reg[224]/CE
+global	min	-2.561	capture	boundary/scan_out_reg[69]/D
+internal	max	0.445	dut/k_cnt_reg[0]_rep/C	dut/q_rd_reg[224]/CE
+internal	min	-0.185	dut/res_sr_reg[112]/C	dut/fifo_reg_0_1_112_125/RAMA/I
