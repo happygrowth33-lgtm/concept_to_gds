@@ -1,0 +1,14 @@
+# Dual HP Gemma output head candidate filter
+
+This experimental FPGA shell accepts one pair of bounded reads from low DDR and reports the best four integer logit estimates per partition. CPU-side certification and reranking determine whether those candidates suffice for greedy decoding. A failed certificate requires full CPU computation.
+
+| ID | Requirement |
+| --- | --- |
+| HH-1 | K26, single rising-edge clock, active-low synchronous reset, two 128-bit read-only AXI4 masters and one 32-bit AXI4-Lite slave. Reuse the KV260 HP0/HP1 and HPM0 block design and its clock constraints. |
+| HH-2 | At 0xA0020000 use the KHB1 registers at 0x00–0x30. ID is 0x4b484831, feature bitmap 5. Bandwidth modes 0 and 1 are supported. Mode 3 runs both head tiles. Offset 0x38 is writable rows per port R. In mode 3, R must be even, 2..131072 inclusive; each port length must be 688 + 680 × R bytes. Both spans must be disjoint, 16-byte aligned, nonempty and within 0..0x7fffffff. Writes while active return SLVERR. |
+| HH-3 | Each stream contains an identical 680-byte GGML Q8_0 activation plus 8 bytes padding followed by R raw 680-byte vocabulary rows (20 blocks of fp16 scale then 32 signed int8). Port 0 yields global IDs [0,R); port 1 yields [R,2R). The full head uses R=131072 and 89,129,648 bytes per port, 178,259,296 bytes total. |
+| HH-4 | The tile's signed 64-bit value represents units of 2^-40. After successful mode-3 completion, read each port at base 0x100 + port × 0x80. Word +0 contains flags bits 1:0 (overflow, nonfinite scale) and top-valid mask bits 11:8. +4 rows completed, +8 accepted beats, +0x0c/+0x10 wrapping 64-bit sum of row scores low/high. Rank k=0..3 occupies +0x20+12×k: global ID, signed score low word, high word. Index zero is best. Quantities are little endian. An arithmetic flag invalidates the shortlist and forces CPU fallback; it is independent of AXI transport status. |
+| HH-5 | Terminal success waits for both readers *and* tiles. Failure drains outstanding reads before terminal status. A fault invalidates the result window and a subsequent valid command starts from clean state. Store bytes delivered and elapsed PL clock cycles inclusive of drain. Data availability and timing must be tracked under backpressure. |
+| HH-6 | Firmware application name kv260-head. For the Linux platform wrapper use the same compatible nexus,kv260-hp-bench-1.0 and the sole PL0 reference clock as the bandwidth prototype. Runtime submits only owned DMA mappings. Measured whole-model output, exactness and tokens/s require board validation and independent CPU comparisons. |
+
+A single reader and tile would save logic at the cost of accepting half as many 128-bit beats per cycle. Two independent lanes allow the same frozen descriptor to be evaluated with real DDR traffic and separate per-port counters. Peak bandwidth and logical clock targets do not give measured model throughput.
