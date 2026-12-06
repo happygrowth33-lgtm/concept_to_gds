@@ -1,0 +1,3 @@
+Icarus Verilog version 12.0 (stable) ()
+PASS KHB1 CSR writes=580 reads=24 accepted starts=46
+designs/kv260_hp_bench/tb/control_tb.v:203: $finish called at 18965000 (1ps)

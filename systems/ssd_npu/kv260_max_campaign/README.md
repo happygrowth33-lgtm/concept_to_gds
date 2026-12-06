@@ -34,3 +34,12 @@ The [event ledger](events.jsonl) pins report digests and the earlier physical co
 The exact Q8D1 row consumed 420 CSR transactions via GPIO. Those historical runs motivate the bulk-transport experiment. They are excluded from current campaign improvements, experiment totals and engineering usage.
 
 To verify this archive locally, run `python3 systems/ssd_npu/kv260_max_campaign/verify.py` from the ledger checkout. This checks the frozen workload digest, every listed artifact and unique event and accounting session identities. A passing check establishes archive integrity; hardware correctness and performance depend on the stage-specific results.
+
+### Current results
+
+| Stage and candidate | Evidence | Interpretation |
+|---|---|---|
+| Physical KV260, CPU NEON sampler and A53 tuning | [14 per-query observations](evidence/cpu-combo/board.json), [paired gate](evidence/cpu-combo/verdict.json) | **9.2448 output token/s**, matched CPU 8.8970. Three paired gains of +4.597%, +3.794%, +4.076%. All 14 outputs including held-out checks matched. No PL in the inference path. |
+| KHB1 split AXI4-Lite transactions and DDR descriptor checks | [Independent Icarus Verilog replay](evidence/control-sim/result.txt) | Passed directed RTL simulation at source revision `72fa1a6`. |
+
+The paired CPU experiment used two search prompts, an additional correctness-only prompt, and 16 output tokens per query. The shape, clock target and CPU/PL deployment state are recorded in the contract and per-event fields. Clock readback during this CPU trial and marginal provider charges are unknown. The earlier GPIO experiment remains a separate cohort. Exact argv, source commits and local evidence digests are in the event ledger.
