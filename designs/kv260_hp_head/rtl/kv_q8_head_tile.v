@@ -258,15 +258,20 @@ module kv_q8_head_tile #(
                 checksum <= checksum + row_value;
                 // Insert before the first entry that this row beats. Equal
                 // values keep the earlier row ahead.
-                for (t = 0; t < TOP; t = t + 1) begin
-                    if (better[t] && (t == 0 || !better[t-1])) begin
-                        top_valid[t] <= 1'b1;
-                        top_index[32*t +: 32] <= base + row_number;
-                        top_value[64*t +: 64] <= row_value;
-                    end else if (t > 0 && better[t-1]) begin
+                if (better[0]) begin
+                    top_valid[0] <= 1'b1;
+                    top_index[31:0] <= base + row_number;
+                    top_value[63:0] <= row_value;
+                end
+                for (t = 1; t < TOP; t = t + 1) begin
+                    if (better[t-1]) begin
                         top_valid[t] <= top_valid[t-1];
                         top_index[32*t +: 32] <= top_index[32*(t-1) +: 32];
                         top_value[64*t +: 64] <= top_value[64*(t-1) +: 64];
+                    end else if (better[t]) begin
+                        top_valid[t] <= 1'b1;
+                        top_index[32*t +: 32] <= base + row_number;
+                        top_value[64*t +: 64] <= row_value;
                     end
                 end
             end

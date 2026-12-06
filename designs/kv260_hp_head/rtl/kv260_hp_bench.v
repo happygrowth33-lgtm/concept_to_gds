@@ -182,18 +182,18 @@ module kv260_hp_bench (
             2: result_data = beats_in[port];
             3: result_data = row_checksum[port][31:0];
             4: result_data = row_checksum[port][63:32];
-            8: result_data = top_index[port][0+:32];
-            9: result_data = top_value[port][0+:32];
-            10: result_data = top_value[port][32+:32];
-            11: result_data = top_index[port][32+:32];
-            12: result_data = top_value[port][64+:32];
-            13: result_data = top_value[port][96+:32];
-            14: result_data = top_index[port][64+:32];
-            15: result_data = top_value[port][128+:32];
-            16: result_data = top_value[port][160+:32];
-            17: result_data = top_index[port][96+:32];
-            18: result_data = top_value[port][192+:32];
-            19: result_data = top_value[port][224+:32];
+            8: result_data = top_valid[port][0] ? top_index[port][0+:32] : 0;
+            9: result_data = top_valid[port][0] ? top_value[port][0+:32] : 0;
+            10: result_data = top_valid[port][0] ? top_value[port][32+:32] : 0;
+            11: result_data = top_valid[port][1] ? top_index[port][32+:32] : 0;
+            12: result_data = top_valid[port][1] ? top_value[port][64+:32] : 0;
+            13: result_data = top_valid[port][1] ? top_value[port][96+:32] : 0;
+            14: result_data = top_valid[port][2] ? top_index[port][64+:32] : 0;
+            15: result_data = top_valid[port][2] ? top_value[port][128+:32] : 0;
+            16: result_data = top_valid[port][2] ? top_value[port][160+:32] : 0;
+            17: result_data = top_valid[port][3] ? top_index[port][96+:32] : 0;
+            18: result_data = top_valid[port][3] ? top_value[port][192+:32] : 0;
+            19: result_data = top_valid[port][3] ? top_value[port][224+:32] : 0;
             default: result_data = 0;
         endcase
     end

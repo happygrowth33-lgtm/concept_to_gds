@@ -1,0 +1,2 @@
+PASS KHH1: 16 rows exact scores/IDs/valid/counters on two ports with stalled AR/R, ties, descriptor rejections and read-fault recovery
+tb/kv260_hp_head_tb.v:256: $finish called at 12270000 (1ps)

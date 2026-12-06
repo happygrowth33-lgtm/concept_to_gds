@@ -216,8 +216,46 @@ module kv260_hp_head_tb;
             end
         end
     endtask
+    reg [8*1024-1:0] fixture;
+    integer fd,call_num,read_ok,byte_num;
+    reg [127:0] beat;
+    reg [63:0] score_in;
+    reg [31:0] id_in;
+    task captured_scores;
+        begin
+            fd=$fopen(fixture,"r"); if(!fd) $fatal(1,"missing fixture");
+            wr('h38,R,0);
+            for(call_num=0;call_num<32;call_num=call_num+1) begin
+                for(p=0;p<2;p=p+1) for(i=0;i<L;i=i+16) begin
+                    if($fscanf(fd,"%h",beat)!=1) $fatal(1,"truncated operands");
+                    for(byte_num=0;byte_num<16;byte_num=byte_num+1)
+                        if(p) ddr1.mem[B1+i+byte_num]=beat[8*byte_num+:8];
+                        else ddr0.mem[B0+i+byte_num]=beat[8*byte_num+:8];
+                end
+                dispatch(3,B0,L,B1,L); terminal(0);
+                expect_word(32,L);expect_word(36,L);
+                expect_word(40,checksum(0,B0,L));expect_word(44,checksum(1,B1,L));
+                for(p=0;p<2;p=p+1) begin
+                    expect_word('h100+'h80*p,'hf00);
+                    expect_word('h104+'h80*p,R);expect_word('h108+'h80*p,L/16);
+                    if($fscanf(fd,"%h",score_in)!=1) $fatal(1,"truncated checksum");
+                    expect_word('h10c+'h80*p,score_in[31:0]);expect_word('h110+'h80*p,score_in[63:32]);
+                    for(k=0;k<4;k=k+1) begin
+                        if($fscanf(fd,"%h %h",id_in,score_in)!=2) $fatal(1,"truncated rank");
+                        expect_word('h120+'h80*p+12*k,id_in);
+                        expect_word('h124+'h80*p+12*k,score_in[31:0]);
+                        expect_word('h128+'h80*p+12*k,score_in[63:32]);
+                    end
+                end
+            end
+            if($fscanf(fd,"%h",beat)==1) $fatal(1,"trailing fixture block");
+            $display("PASS KHH1 captured model replay: 32 full shell commands, 512 sampled real rows, 256 ranked score/ID pairs, 64 independent lane checksums; test-local global row IDs");
+            $finish;
+        end
+    endtask
     initial begin
         repeat(5) @(negedge clk); resetn=1;
+        if($value$plusargs("fixture=%s",fixture)) captured_scores();
         expect_word(4,32'h4b484831); expect_word('h30,5);
         row_weight[0]=1; row_weight[1]=2; row_weight[2]=7; row_weight[3]=3;
         row_weight[4]=5; row_weight[5]=-1; row_weight[6]=6; row_weight[7]=6;
@@ -244,6 +282,13 @@ module kv260_hp_head_tb;
         pause1=1;dispatch(3,B0,L,B1,L); repeat(50) @(negedge clk);
         expect_word(0,1);wr('h38,16,2);pause1=0;
         terminal(0);check_results();
+        // A short window returns deterministic zero for unoccupied ranks.
+        wr('h38,2,0);dispatch(3,B0,688+2*680,B1,688+2*680);terminal(0);
+        expect_word('h100,32'h300);expect_word('h180,32'h300);
+        for(p=0;p<2;p=p+1) for(k=2;k<4;k=k+1) begin
+            expect_word('h120+'h80*p+12*k,0);
+            expect_word('h124+'h80*p+12*k,0);expect_word('h128+'h80*p+12*k,0);
+        end
         if(!ddr0.ar_stalls || !ddr1.ar_stalls) $fatal(1,"unexercised address stalls");
         $display("PASS KHH1: 16 rows exact scores/IDs/valid/counters on two ports with stalled AR/R, ties, descriptor rejections and read-fault recovery");
         $finish;

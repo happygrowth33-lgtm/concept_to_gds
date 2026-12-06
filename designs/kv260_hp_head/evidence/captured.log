@@ -1,0 +1,2 @@
+PASS KHH1 captured model replay: 32 full shell commands, 512 sampled real rows, 256 ranked score/ID pairs, 64 independent lane checksums; test-local global row IDs
+designs/kv260_hp_head/tb/kv260_hp_head_tb.v:253: $finish called at 168035000 (1ps)
