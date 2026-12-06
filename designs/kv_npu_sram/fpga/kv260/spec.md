@@ -48,3 +48,8 @@ bootgen with `-process_bitstream bin` and a BIF entry
 `[destination_device = pl] kv260-npu.bit`. Use
 `bash package_q8.sh kv260-npu.bit.bin new-package-directory` to generate the
 device tree and firmware manifest for the separate `kv260-gemma-dot` app.
+
+On a Linux Vivado 2022.2 host with the KV260 board files and K26 support,
+`bash build_q8.sh /path/to/board-repo /absolute/new-run-directory` stages
+the RTL, runs implementation, checks routed DRC, converts the bitstream and
+verifies the firmware manifest. Each invocation uses a fresh directory.
