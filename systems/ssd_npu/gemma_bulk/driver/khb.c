@@ -321,13 +321,20 @@ static int khb_probe(struct platform_device *pdev)
     if (readl(d->regs + CONTROL) & BUSY)
         return -EBUSY;
     err = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(31));
-    if (err)
-        return err;
+    if (err) {
+        dev_info(dev, "31-bit platform DMA mask refused (%d); trying 32-bit allocator mask\n", err);
+        /* Some direct DMA ops require a 32-bit minimum allocator mask.
+         * khb_check_dma() below still enforces the actual 31-bit address
+         * window and verifies every segment before publishing the device. */
+        err = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32));
+        if (err)
+            return dev_err_probe(dev, err, "platform refused 32-bit DMA allocator mask\n");
+    }
     d->info.abi_version = KHB_ABI_VERSION;
     d->info.buffer_bytes = buffer_mib << 20;
     d->buffer = dma_alloc_coherent(dev, d->info.buffer_bytes, &d->dma, GFP_KERNEL);
     if (!d->buffer)
-        return -ENOMEM;
+        return dev_err_probe(dev, -ENOMEM, "DMA allocation failed for %u MiB\n", buffer_mib);
     err = khb_check_dma(d);
     if (err) {
         dev_err(dev, "unable to verify contiguous low-DDR DMA region: %d\n", err);
