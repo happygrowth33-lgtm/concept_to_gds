@@ -52,3 +52,11 @@ To publish verified, aggregated pairs to the live monitor, pass the exact source
 ```sh
 python3 publish.py run-001/runs.jsonl ollama.json /path/to/campaign/board-runs 90729b9d87c5450328a3702e1e7ea957778878e8
 ```
+
+A patched backend can run the same workload against an external reference with
+`--threads 4 --reference reference.json --paired-dot` and its `KV260_DOT_ROWS`
+environment variable enabled. Each prompt then runs on both paths using the
+same client and libraries. The runner alternates which path goes first by round.
+It clears the backend's offload variables for controls and saves both control
+and experimental timing rows, plus each process's diagnostics. Offload counts
+and bitstream identity require inspection before publishing a physical result.
