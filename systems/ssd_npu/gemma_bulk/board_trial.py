@@ -35,7 +35,12 @@ if clock.with_name("scaling_governor").read_text().strip()!="userspace": raise R
 amps=[cpu/"client",*sorted(cpu.glob("*.so")),patched/"client",*sorted(patched.glob("*.so")),plugin,root/"ollama.json",root/"holdout.json",root/"board_trial.py",root/"bw",
       root/("fullhead/driver/khh.ko" if is_head else "driver/khb.ko"),root/"driver/khb_quiescent",
       root/("fullhead/user/check_small" if is_head else "driver/khb_negative")]
-meta=dict(kind=args.kind,board=Path("/sys/firmware/devicetree/base/model").read_text().strip("\0"),
+def state():
+    sensors=list(Path("/sys/class/thermal").glob("thermal_zone*/temp"))
+    return dict(time=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                cpu_khz=int(clock.read_text()),governor=clock.with_name("scaling_governor").read_text().strip(),
+                thermal_millideg={str(f):int(f.read_text()) for f in sensors if os.access(f,os.R_OK)})
+meta=dict(before=state(),kind=args.kind,board=Path("/sys/firmware/devicetree/base/model").read_text().strip("\0"),
           bitstream_sha256=args.bitstream_sha256,artifact_sha256={str(f.relative_to(root.parent)):digest(f) for f in amps})
 (args.out/"manifest.json").write_text(json.dumps(meta,indent=2)+"\n")
 
@@ -102,3 +107,6 @@ with (args.out/"runs.jsonl").open("w") as out:
                 out.write(json.dumps(row,separators=(",",":"))+"\n");out.flush()
     for arm in arms:
         out.write(json.dumps(measure(arm,0,"holdout"),separators=(",",":"))+"\n")
+
+meta["after"]=state()
+(args.out/"manifest.json").write_text(json.dumps(meta,indent=2)+"\n")
