@@ -1,0 +1,135 @@
+[
+  {
+    "rows": 0,
+    "flags": 0,
+    "reset_after_accepted_beats": -1,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 1,
+    "flags": 0,
+    "reset_after_accepted_beats": -1,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 2,
+    "flags": 0,
+    "reset_after_accepted_beats": -1,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 3,
+    "flags": 0,
+    "reset_after_accepted_beats": -1,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 7,
+    "flags": 0,
+    "reset_after_accepted_beats": -1,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 8,
+    "flags": 0,
+    "reset_after_accepted_beats": -1,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 9,
+    "flags": 0,
+    "reset_after_accepted_beats": -1,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 15,
+    "flags": 0,
+    "reset_after_accepted_beats": -1,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 3,
+    "flags": 0,
+    "reset_after_accepted_beats": 1,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 3,
+    "flags": 0,
+    "reset_after_accepted_beats": 17,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 3,
+    "flags": 0,
+    "reset_after_accepted_beats": 42,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 3,
+    "flags": 0,
+    "reset_after_accepted_beats": 43,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 3,
+    "flags": 0,
+    "reset_after_accepted_beats": 44,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 3,
+    "flags": 0,
+    "reset_after_accepted_beats": 60,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 3,
+    "flags": 0,
+    "reset_after_accepted_beats": 100,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 3,
+    "flags": 0,
+    "reset_after_accepted_beats": 170,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 3,
+    "flags": 1,
+    "reset_after_accepted_beats": -1,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 3,
+    "flags": 2,
+    "reset_after_accepted_beats": -1,
+    "complete_commands": 2,
+    "pass": true
+  },
+  {
+    "rows": 3,
+    "flags": 3,
+    "reset_after_accepted_beats": -1,
+    "complete_commands": 2,
+    "pass": true
+  }
+]

@@ -1,0 +1,1 @@
+PASS arbitrary 128-bit data each cycle; 26-clock first-sector miter with three gaps, nonvacuous eight checked blocks. PASS original counter/reset/done/launch properties by temporal induction.

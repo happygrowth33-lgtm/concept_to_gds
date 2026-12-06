@@ -4,9 +4,9 @@
   "anchor_sha256": "245fa7b71978a66ac740850da0dbc2726a6b2e871b8b3a3707f07e326e092959",
   "session_sha256": "0752cf0b4f04ec0b0935d9ee14ec68214af70fec544351e221e6418b0736c31c",
   "first_task_event_utc": "2026-12-06T17:58:48.624Z",
-  "last_attributable_observation_utc": "2026-12-06T18:02:26.906Z",
-  "observed_wall_span_s": 218.282,
-  "receipt_count": 7,
+  "last_attributable_observation_utc": "2026-12-06T18:04:50.946Z",
+  "observed_wall_span_s": 362.322,
+  "receipt_count": 13,
   "models": [
     "claude-fable-5-2"
   ],
@@ -17,10 +17,10 @@
     "output_tokens"
   ],
   "known_additive_subtotals": {
-    "input_tokens": 14,
-    "cache_read_input_tokens": 498528,
-    "cache_creation_input_tokens": 89666,
-    "output_tokens": 18678
+    "input_tokens": 26,
+    "cache_read_input_tokens": 1249507,
+    "cache_creation_input_tokens": 111800,
+    "output_tokens": 34531
   },
   "missing_additive_fields_by_count": {
     "input_tokens": 0,
@@ -28,13 +28,13 @@
     "cache_creation_input_tokens": 0,
     "output_tokens": 0
   },
-  "known_engineering_tokens": 606886,
+  "known_engineering_tokens": 1395864,
   "usage": {
-    "input_tokens": 14,
-    "cache_read_input_tokens": 498528,
-    "cache_creation_input_tokens": 89666,
-    "output_tokens": 18678,
-    "thinking_tokens": 16385
+    "input_tokens": 26,
+    "cache_read_input_tokens": 1249507,
+    "cache_creation_input_tokens": 111800,
+    "output_tokens": 34531,
+    "thinking_tokens": 17797
   },
   "records": [
     {
@@ -119,6 +119,78 @@
         "cache_creation_input_tokens": 17610,
         "output_tokens": 3989,
         "thinking_tokens": 3582
+      }
+    },
+    {
+      "response_sha256": "e210e18697da0c64285cf071ff62af8cee788f9372af6bda3ea696020baa476e",
+      "timestamp_utc": "2026-12-06T18:03:15.882Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 112647,
+        "cache_creation_input_tokens": 7201,
+        "output_tokens": 5321,
+        "thinking_tokens": 89
+      }
+    },
+    {
+      "response_sha256": "7cd2bd50468d0fdab8a0aa0338441587d6f3d4afdde143a0048125a5145ebe67",
+      "timestamp_utc": "2026-12-06T18:03:30.490Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 119848,
+        "cache_creation_input_tokens": 5540,
+        "output_tokens": 1379,
+        "thinking_tokens": 410
+      }
+    },
+    {
+      "response_sha256": "268fca91f36a9773986c1b93b84eba10b043e61e815166cdc3849a51e8345746",
+      "timestamp_utc": "2026-12-06T18:03:53.852Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 125388,
+        "cache_creation_input_tokens": 2862,
+        "output_tokens": 2761,
+        "thinking_tokens": 133
+      }
+    },
+    {
+      "response_sha256": "35d014a7a9ca2bd491a27bbb64fb2764865f4d3401eed20f39176fd6ab391172",
+      "timestamp_utc": "2026-12-06T18:04:02.908Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 128250,
+        "cache_creation_input_tokens": 3375,
+        "output_tokens": 831,
+        "thinking_tokens": 113
+      }
+    },
+    {
+      "response_sha256": "4533bf3b98befec46192d22622e92dbeed7ee4fbefdb513b0cf56b8c14a9c767",
+      "timestamp_utc": "2026-12-06T18:04:13.989Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 131625,
+        "cache_creation_input_tokens": 1596,
+        "output_tokens": 1120,
+        "thinking_tokens": 108
+      }
+    },
+    {
+      "response_sha256": "da0cdc18d27e5a16868cbc01b4a5a956fab75d78e08a82bef910265de1fcc6e8",
+      "timestamp_utc": "2026-12-06T18:04:50.946Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 133221,
+        "cache_creation_input_tokens": 1560,
+        "output_tokens": 4441,
+        "thinking_tokens": 559
       }
     }
   ],

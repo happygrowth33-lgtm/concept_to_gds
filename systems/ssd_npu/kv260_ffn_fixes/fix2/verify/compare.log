@@ -1,0 +1,12 @@
+ffn 1 False 174134 0 0 True
+ffn 1 True 232056 0 0 True
+qkv 1 False 65334 0 0 True
+qkv 1 True 86968 0 0 True
+ffn 2 False 87094 0 0 True
+ffn 2 True 115999 0 0 True
+qkv 2 False 32694 0 0 True
+qkv 2 True 43399 0 0 True
+ffn 4 False 43574 0 0 True
+ffn 4 True 58433 0 0 True
+qkv 4 False 16374 0 0 True
+qkv 4 True 21955 0 0 True

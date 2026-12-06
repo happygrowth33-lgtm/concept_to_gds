@@ -5,10 +5,12 @@ The common workload is the Gemma 3 270M Q8_0 feed-forward network. This campaign
 | Experiment | Implementation owner | Controlled comparison | Evidence stage |
 |---|---|---|---|
 | Fix 1. Projection timing | Claude | Frozen operator and input workload, matched 125 MHz FPGA timing harness | In progress |
-| Fix 2. Compact packed gearbox | Codex | Original Q8_0 byte layout, same replay, engines, independent stalls, counters and score outputs | In progress |
+| [Fix 2. Compact packed gearbox](fix2/README.md) | Codex | Same Q8_0 bytes, score oracle, engine counts, stall patterns and completion clocks | RTL and logic mapping verified. Matched Vivado route pending. |
 | Fix 3. Prefill weight reuse | Antigravity | Several token positions per weight tile, scalar reference for each output and actual transfers counted | In progress |
 
 Each provider owns a different engineering hypothesis. Differences across the three runs combine task and implementation choices, so these measurements support candidate decisions. A comparison of the models themselves would require each provider to solve the same assignment on matched budgets.
+
+The fixed gearbox completed the simulated replay in exactly the same cycles as the baseline. Twelve full jobs checked 33,792 values, with 38 additional directed command checks. Under identical Yosys pre-placement mapping, four engines used **11,499 → 9,606 LUTs** and **9,641 → 9,201 FFs**, with 140 DSPs in both. These LUT counts come from generic primitive mapping and have a separate measurement boundary from the subsequent Vivado reports. [Replay, proof depth and mapped resources](fix2/README.md).
 
 ## Measurement boundaries
 
@@ -22,9 +24,9 @@ Each span runs from task dispatch to the last attributable native response or pr
 
 | Workstream | Responses | Known engineering tokens | Observed wall span (s) | Last event (UTC) |
 |---|---:|---:|---:|---|
-| [fix1-claude](usage/fix1-claude.json) | 7 | 606,886 | 218.3 | 2026-12-06T18:02:26.906Z |
-| [fix2-codex](usage/fix2-codex.json) | 21 | 3,883,949 | 299.5 | 2026-12-06T18:03:08.583Z |
-| [fix3-antigravity](usage/fix3-antigravity.json) | 8 | 2,524,113 | 222.0 | 2026-12-06T18:02:30.947Z |
+| [fix1-claude](usage/fix1-claude.json) | 13 | 1,395,864 | 362.3 | 2026-12-06T18:04:50.946Z |
+| [fix2-codex](usage/fix2-codex.json) | 31 | 5,862,110 | 434.5 | 2026-12-06T18:05:23.550Z |
+| [fix3-antigravity](usage/fix3-antigravity.json) | 9 | 2,867,452 | 384.2 | 2026-12-06T18:05:13.134Z |
 
 ## Reproduction
 

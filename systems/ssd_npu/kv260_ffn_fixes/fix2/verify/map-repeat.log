@@ -1,0 +1,3 @@
+verify/map-baseline.json: OK
+verify/map-candidate.json: OK
+verify/mapped.json: OK

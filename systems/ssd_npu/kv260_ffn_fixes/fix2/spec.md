@@ -1,0 +1,11 @@
+# Packed 17-beat Q8_0 gearbox
+
+FIX2-01. Preserve the existing projections and projections_parallel interfaces, synchronous active-low reset and single-clock dense FFN gate/up behavior. The host sends a 43-beat, 688-byte activation (eight padding bytes), then uninterrupted 34-byte Q8_0 weight blocks, 20 blocks per 640-wide row. Only the stream end may be padded. Keep signed Q40 values, global row IDs, beats, row counts and flags. A result sink accepts every valid result.
+
+FIX2-02. Eight blocks use exactly 17 accepted 128-bit beats. Replace the shifting 512-bit byte reservoir, runtime concatenation and byte-count arithmetic with a fixed accepted-beat schedule and constant slices. Advance only on accepted beats. A 680-byte row is 2.5 groups; retain phase across weight rows and reset phase between activation and weights. The 8-byte activation tail cannot leak into the weights.
+
+FIX2-03. Check the actual full 4096 layer-0 FFN gate/up outputs for one, two and four engines, no-source-stall and seeded independent-stall cases. Repeat the original source and gold tests for QKV. Compare all outputs, per-lane counts, bytes, first/last output and completion clocks against baseline. Exercise padding, zero/odd rows, reset recovery, subnormal/negative scales, nonfinite and overflow flags.
+
+FIX2-04. Preserve a frozen immutable RTL hash for common Vivado comparison. Locally check the gearbox mapping and compare resources under identical synthesis configuration. Record the simulated performance difference even if the data rate is unchanged. A shorter logical path is a hypothesis until matched physical STA.
+
+FIX2-01 to FIX2-03 passed for the full FFN/QKV replay and directed boundaries in verify/compare.json and verify/edge-results.json. The bounded formal miter compared all 272 bits of emitted blocks from arbitrary 128-bit symbolic data in the first 26 clocks, for a fixed three-gap input schedule with at least eight emitted blocks. The original reset, command, counter and completion properties passed temporal induction. Full numeric equivalence across arbitrary command sequences remains outside the formal proof. FIX2-04 is locally mapped and frozen for the independent physical campaign. The observed cycle delta is zero for every compared row and command.
