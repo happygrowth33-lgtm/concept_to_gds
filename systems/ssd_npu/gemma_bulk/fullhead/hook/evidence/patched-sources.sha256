@@ -1,0 +1,11 @@
+d559f5f269f8d09af2b8188d698143ef1dc9e1cca3c2461298e68b6482b546e8  client.cpp
+3644960814ada2014776e53888e029d8cb837674e5664a4d687ee113b671e557  src/ggml/src/ggml-cpu/ggml-cpu.c
+d6c0aa00292d7ecd920f310423fd274b2d0844c1efe8108ed22b003785babc59  src/ggml/src/ggml-cpu/khh_cpu.inc
+19e0dc58ef4c1719fb7187735bb44976d7ab5a8900f691e7fdc546c332498aa8  src/ggml/src/ggml-cpu/khh_user.h
+f847008dd7a0c6a258773118717f6223c770aa536c348841efe1e912d07468ba  src/ggml/src/ggml-cpu/q40_gate.c
+93fa6c9a33544d92c06aa8d69f18106a3fbc8fa166e01e64b2b4f29e80ab0d82  src/ggml/src/ggml-cpu/q40_gate.h
+b80cb692540fc01eb3089bfdb2a98857781b94b01a4abaf958b2be66c3efdb62  src/include/llama.h
+022466dae96b301a06e11a6cc2a54cc0577984a891cf561caa2f91385732e8b8  src/src/llama-context.cpp
+8121a559c0c25ca94d8df807980ea647636f787addbe2a8984e6d9d50ca1ad06  src/src/llama-context.h
+0106f1f0645e612addc16980403d7f48885878f4b49dba99d85fba5b31baf1bd  src/src/llama-cparams.h
+cb4200056045be361775d462f3cd5c824050d7293c9de39984f5436c7deb082e  src/src/llama-model.cpp

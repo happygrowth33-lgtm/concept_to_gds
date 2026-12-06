@@ -1,0 +1,505 @@
+{
+  "environment": "ARM64 Linux VM, software emulated KHH1",
+  "runtime": {
+    "client": "46dc5eb791350ed83d7fa1ef1d62f3b452aced03d80a08811170e909a20720e8",
+    "libggml-cpu.so": "51329094f1c88b0c1bf744e628be9fe6e657222c867d50480aba66813c6711a1",
+    "libllama.so": "54b95d6b179e49514b2ae09bdc4de1ebd07468d975c7a1330b5fa9e67e710d99"
+  },
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "runs": [
+    {
+      "prompt": "short",
+      "mode": "control",
+      "exact_tokens_and_bytes": true,
+      "output_ids": [
+        9079,
+        236761,
+        1030,
+        563,
+        506,
+        1346,
+        13896,
+        3207,
+        528,
+        506,
+        1902,
+        236761,
+        1030,
+        563,
+        506,
+        1346
+      ],
+      "counts": {}
+    },
+    {
+      "prompt": "short",
+      "mode": "qualified",
+      "exact_tokens_and_bytes": true,
+      "output_ids": [
+        9079,
+        236761,
+        1030,
+        563,
+        506,
+        1346,
+        13896,
+        3207,
+        528,
+        506,
+        1902,
+        236761,
+        1030,
+        563,
+        506,
+        1346
+      ],
+      "counts": {
+        "warmup": {
+          "calls": 1,
+          "certified": 1,
+          "fallback": 0,
+          "checked": 1,
+          "errors": 0
+        },
+        "prefill": {
+          "calls": 1,
+          "certified": 1,
+          "fallback": 0,
+          "checked": 1,
+          "errors": 0
+        },
+        "decode": {
+          "calls": 15,
+          "certified": 15,
+          "fallback": 0,
+          "checked": 15,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "prompt": "short",
+      "mode": "certified",
+      "exact_tokens_and_bytes": true,
+      "output_ids": [
+        9079,
+        236761,
+        1030,
+        563,
+        506,
+        1346,
+        13896,
+        3207,
+        528,
+        506,
+        1902,
+        236761,
+        1030,
+        563,
+        506,
+        1346
+      ],
+      "counts": {
+        "warmup": {
+          "calls": 1,
+          "certified": 1,
+          "fallback": 0,
+          "checked": 0,
+          "errors": 0
+        },
+        "prefill": {
+          "calls": 1,
+          "certified": 1,
+          "fallback": 0,
+          "checked": 0,
+          "errors": 0
+        },
+        "decode": {
+          "calls": 15,
+          "certified": 15,
+          "fallback": 0,
+          "checked": 0,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "prompt": "short",
+      "mode": "uncertain",
+      "exact_tokens_and_bytes": true,
+      "output_ids": [
+        9079,
+        236761,
+        1030,
+        563,
+        506,
+        1346,
+        13896,
+        3207,
+        528,
+        506,
+        1902,
+        236761,
+        1030,
+        563,
+        506,
+        1346
+      ],
+      "counts": {
+        "warmup": {
+          "calls": 1,
+          "certified": 0,
+          "fallback": 1,
+          "checked": 0,
+          "errors": 0
+        },
+        "prefill": {
+          "calls": 1,
+          "certified": 0,
+          "fallback": 1,
+          "checked": 0,
+          "errors": 0
+        },
+        "decode": {
+          "calls": 15,
+          "certified": 0,
+          "fallback": 15,
+          "checked": 0,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "fault": "false_cert",
+      "rejected": true
+    },
+    {
+      "fault": "transport",
+      "rejected": true
+    },
+    {
+      "prompt": "storage",
+      "mode": "control",
+      "exact_tokens_and_bytes": true,
+      "output_ids": [
+        577,
+        2735,
+        531,
+        1676,
+        506,
+        18441,
+        699,
+        6571,
+        532,
+        16333,
+        506,
+        5700,
+        236761,
+        108,
+        818,
+        54534
+      ],
+      "counts": {}
+    },
+    {
+      "prompt": "storage",
+      "mode": "qualified",
+      "exact_tokens_and_bytes": true,
+      "output_ids": [
+        577,
+        2735,
+        531,
+        1676,
+        506,
+        18441,
+        699,
+        6571,
+        532,
+        16333,
+        506,
+        5700,
+        236761,
+        108,
+        818,
+        54534
+      ],
+      "counts": {
+        "warmup": {
+          "calls": 1,
+          "certified": 1,
+          "fallback": 0,
+          "checked": 1,
+          "errors": 0
+        },
+        "prefill": {
+          "calls": 1,
+          "certified": 1,
+          "fallback": 0,
+          "checked": 1,
+          "errors": 0
+        },
+        "decode": {
+          "calls": 15,
+          "certified": 15,
+          "fallback": 0,
+          "checked": 15,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "prompt": "storage",
+      "mode": "certified",
+      "exact_tokens_and_bytes": true,
+      "output_ids": [
+        577,
+        2735,
+        531,
+        1676,
+        506,
+        18441,
+        699,
+        6571,
+        532,
+        16333,
+        506,
+        5700,
+        236761,
+        108,
+        818,
+        54534
+      ],
+      "counts": {
+        "warmup": {
+          "calls": 1,
+          "certified": 1,
+          "fallback": 0,
+          "checked": 0,
+          "errors": 0
+        },
+        "prefill": {
+          "calls": 1,
+          "certified": 1,
+          "fallback": 0,
+          "checked": 0,
+          "errors": 0
+        },
+        "decode": {
+          "calls": 15,
+          "certified": 15,
+          "fallback": 0,
+          "checked": 0,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "prompt": "storage",
+      "mode": "uncertain",
+      "exact_tokens_and_bytes": true,
+      "output_ids": [
+        577,
+        2735,
+        531,
+        1676,
+        506,
+        18441,
+        699,
+        6571,
+        532,
+        16333,
+        506,
+        5700,
+        236761,
+        108,
+        818,
+        54534
+      ],
+      "counts": {
+        "warmup": {
+          "calls": 1,
+          "certified": 0,
+          "fallback": 1,
+          "checked": 0,
+          "errors": 0
+        },
+        "prefill": {
+          "calls": 1,
+          "certified": 0,
+          "fallback": 1,
+          "checked": 0,
+          "errors": 0
+        },
+        "decode": {
+          "calls": 15,
+          "certified": 0,
+          "fallback": 15,
+          "checked": 0,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "prompt": "holdout",
+      "mode": "control",
+      "exact_tokens_and_bytes": true,
+      "output_ids": [
+        506,
+        1550,
+        236761,
+        108,
+        818,
+        2307,
+        563,
+        506,
+        1463,
+        529,
+        506,
+        7948,
+        236761,
+        108,
+        818,
+        1550
+      ],
+      "counts": {}
+    },
+    {
+      "prompt": "holdout",
+      "mode": "qualified",
+      "exact_tokens_and_bytes": true,
+      "output_ids": [
+        506,
+        1550,
+        236761,
+        108,
+        818,
+        2307,
+        563,
+        506,
+        1463,
+        529,
+        506,
+        7948,
+        236761,
+        108,
+        818,
+        1550
+      ],
+      "counts": {
+        "warmup": {
+          "calls": 1,
+          "certified": 1,
+          "fallback": 0,
+          "checked": 1,
+          "errors": 0
+        },
+        "prefill": {
+          "calls": 1,
+          "certified": 1,
+          "fallback": 0,
+          "checked": 1,
+          "errors": 0
+        },
+        "decode": {
+          "calls": 15,
+          "certified": 15,
+          "fallback": 0,
+          "checked": 15,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "prompt": "holdout",
+      "mode": "certified",
+      "exact_tokens_and_bytes": true,
+      "output_ids": [
+        506,
+        1550,
+        236761,
+        108,
+        818,
+        2307,
+        563,
+        506,
+        1463,
+        529,
+        506,
+        7948,
+        236761,
+        108,
+        818,
+        1550
+      ],
+      "counts": {
+        "warmup": {
+          "calls": 1,
+          "certified": 1,
+          "fallback": 0,
+          "checked": 0,
+          "errors": 0
+        },
+        "prefill": {
+          "calls": 1,
+          "certified": 1,
+          "fallback": 0,
+          "checked": 0,
+          "errors": 0
+        },
+        "decode": {
+          "calls": 15,
+          "certified": 15,
+          "fallback": 0,
+          "checked": 0,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "prompt": "holdout",
+      "mode": "uncertain",
+      "exact_tokens_and_bytes": true,
+      "output_ids": [
+        506,
+        1550,
+        236761,
+        108,
+        818,
+        2307,
+        563,
+        506,
+        1463,
+        529,
+        506,
+        7948,
+        236761,
+        108,
+        818,
+        1550
+      ],
+      "counts": {
+        "warmup": {
+          "calls": 1,
+          "certified": 0,
+          "fallback": 1,
+          "checked": 0,
+          "errors": 0
+        },
+        "prefill": {
+          "calls": 1,
+          "certified": 0,
+          "fallback": 1,
+          "checked": 0,
+          "errors": 0
+        },
+        "decode": {
+          "calls": 15,
+          "certified": 0,
+          "fallback": 15,
+          "checked": 0,
+          "errors": 0
+        }
+      }
+    }
+  ]
+}

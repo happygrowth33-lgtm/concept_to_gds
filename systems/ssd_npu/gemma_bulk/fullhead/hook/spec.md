@@ -1,0 +1,6 @@
+# Whole-head greedy CPU/PL boundary
+
+- H1. Specialize only the final plain Q8_0 tied Gemma matrix, one output vector of 262,144 rows and 640 columns. A dedicated greedy context returns one token ID. Ordinary contexts retain full logits, and logits accessors on a token-only context return null.
+- H2. Quantize the actual hidden vector with the pinned native ggml implementation. On a KHH1 transaction require complete nonoverlapping FPGA row ranges, all four reported candidates per partition ordered by score and ascending ID at ties, and successful transport. A certified global top-1 must strictly exceed runner-up plus twice the common error radius. Compute/check weight scale bounds from actual mapped data once and bind the model/driver with the external frozen SHA gate.
+- H3. Inconclusive separation or arithmetic flags run the original four-thread native head, followed by lowest-index greedy selection. No synthetic logits are returned to a consumer. Distinguish fallback, certificate and driver failures.
+- H4. For the pinned 16-token request record one warmup, one prefill and fifteen decode submissions. Qualification recomputes certified choices using the full native matrix; throughput mode skips all certified full-head row dot products. Include complete end-to-end model timing and an independent exact-output gate before admitting a speed result.
