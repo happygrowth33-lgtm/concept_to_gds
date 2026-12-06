@@ -55,7 +55,9 @@ foreach i {0 1} {
 
 create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 rst
 create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wiz:6.0 fabric_clock
-set_property -dict {CONFIG.PRIM_IN_FREQ 100.0 CONFIG.CLKOUT1_REQUESTED_OUT_FREQ 200.0 CONFIG.USE_RESET false} [get_bd_cells fabric_clock]
+set ps_hz [get_property CONFIG.FREQ_HZ [get_bd_pins ps/pl_clk0]]
+# Feed the exact fractional PS frequency from the preset into the clock wizard.
+set_property -dict [list CONFIG.PRIM_IN_FREQ [expr {$ps_hz / 1000000.0}] CONFIG.CLKOUT1_REQUESTED_OUT_FREQ [expr {2*$ps_hz / 1000000.0}] CONFIG.USE_RESET false] [get_bd_cells fabric_clock]
 connect_bd_net [get_bd_pins ps/pl_clk0] [get_bd_pins fabric_clock/clk_in1]
 connect_bd_net [get_bd_pins fabric_clock/clk_out1] [get_bd_pins ps/maxihpm0_fpd_aclk] [get_bd_pins ps/saxihp0_fpd_aclk] [get_bd_pins ps/saxihp1_fpd_aclk] [get_bd_pins control/aclk] [get_bd_pins dma0/aclk] [get_bd_pins dma1/aclk] [get_bd_pins rst/slowest_sync_clk] [get_bd_pins probe/clk]
 connect_bd_net [get_bd_pins ps/pl_resetn0] [get_bd_pins rst/ext_reset_in]
