@@ -237,6 +237,8 @@
   "usage/agy-discussion.json": "2688c5d1f47828837515889de86f24c6416b62d016049bce7c9df9a2aa33388f",
   "usage/agy-product-analysis.json": "f0f59adcddacc7b3a134def209b0d640b7538aa239aead90bcf1c090ac7a5b22",
   "usage/agy-product-initial.json": "8463d0bcf2a9791a3b243adc0aebe34266e0683052712bab5bb16a433a2e0062",
+  "usage/agy-scheduler-repair.json": "b11eeb16e97e848f8130005eb67a0b0d089f1f12e26e283e216cb126afab4195",
+  "usage/agy-wider-accumulator.json": "c36a901f3e2999b46b618f58f39eb67dfbc2474cc3f95aa7e42dd81af427327f",
   "usage/claude-analytic-review.json": "ae8581bb311181c84a0a1a4635eab343909ad25747270c86b29a7742d9f2e28c",
   "usage/claude-analytic.json": "549676a231485a0fa7adb3d06d32636177dd84383b6132d47b0ca09b350d951d",
   "usage/claude-correction.json": "48515eb8f3bfaf27cc8c30bee8d176cd22a026913f2453124d0c348dcf1d340f",

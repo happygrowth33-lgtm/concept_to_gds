@@ -41,9 +41,15 @@ The direct-I/O projection kernel run reached physical optimization. Its first de
 
 ## Agent usage
 
-As of the **13:47:20 UTC Codex cutoff**, the archive contains **109,326,764 known engineering tokens**, including **108,271,764 reported cache reads**. Codex contributed 102,967,875 tokens across 587 native response receipts for the coordinator and five direct roles. The QK implementation CLI reported **USD 4.648379** for its session. Actual per-run charges and total campaign dollars remain unknown. [Codex receipts and role totals](usage/codex-through-134720Z.json) · [QK cost provenance](usage/claude-qk-implementation.json).
+**119,024,430 known engineering tokens** are attributable to the archived offline tasks, including 117,448,032 reported cache reads. The Codex cutoff is 2026-12-06T13:47:20.000Z. Provider receipt ranges vary by task.
 
-[Sanitized provider receipts](usage) contain engineering input, cache, output and thinking as reported for uniquely scoped tasks. The verifier deduplicates response IDs and avoids adding cache-read or thinking subsets twice. Actual charges, subscription allocation and gaps in coverage remain unknown. The initial standalone Antigravity product-rate call was denied file access; its usage is still included. The deterministic replay uses the Codex worker’s archived calculation.
+| Provider | Known engineering tokens | Cache reads included | CLI-reported USD from available sessions |
+|---|---:|---:|---:|
+| Codex | 102,967,875 | 102,417,024 | Unknown |
+| Claude | 6,267,608 | 5,831,464 | 4.648379 (QK session only) |
+| Antigravity | 9,788,947 | 9,199,544 | Unknown |
+
+The verifier deduplicates native response IDs and adds only the provider-specific nonoverlapping components. Reused context is counted on each call that reads it. The QK CLI valuation is reported by the tool. Actual account charges, subscription allocation, and true total campaign dollars are unknown. The first standalone Antigravity product-rate call was denied file access and its usage is included. [Sanitized receipts](usage) · [QK valuation](usage/claude-qk-implementation.json).
 
 ## Reproduction
 

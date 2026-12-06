@@ -1,0 +1,165 @@
+{
+  "provider": "Antigravity",
+  "purpose": "agy-scheduler-repair",
+  "model": "gemini-4-carbon",
+  "session_sha256": "9268beeec273e71eac785c504c3ab377d8891d6fc045b00317613130173f93f0",
+  "anchor_sha256": "355d8c0ee4e5698eaed38b96aab64dbf0ad72eca3e352183be6e957e9d9230a7",
+  "attribution": "Independent copies of native per-step and generation receipts match by message ID and step. Input, cache reads, output are reported separately, thinking and response are subsets of output. Missing cache write is unknown.",
+  "units": "tokens",
+  "usage": {
+    "input_tokens": 78880,
+    "output_tokens": 59397,
+    "cache_write_tokens": null,
+    "cache_read_tokens": 1702063,
+    "thinking_output_tokens": 27897,
+    "response_output_tokens": 31500,
+    "known_total_tokens": 1840340
+  },
+  "additive_token_fields": [
+    "input_tokens",
+    "cache_read_tokens",
+    "output_tokens"
+  ],
+  "messages": [
+    {
+      "step": 356,
+      "message_sha256": "d3e602627033c5a527b2d94c65be6e23f2e0f35ec7a051063e8432563ebc77c6",
+      "usage": {
+        "input_tokens": 2483,
+        "output_tokens": 9414,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 122996,
+        "thinking_output_tokens": 9269,
+        "response_output_tokens": 145
+      }
+    },
+    {
+      "step": 359,
+      "message_sha256": "a0bf08a266cf0cf3acab0269ce061e61cc91238c3d2bac27317e63c8a4efc319",
+      "usage": {
+        "input_tokens": 11418,
+        "output_tokens": 307,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 125319,
+        "thinking_output_tokens": 145,
+        "response_output_tokens": 162
+      }
+    },
+    {
+      "step": 363,
+      "message_sha256": "9d4d09174b96b06dc7041363d90fba4f3009a7ae0c4cfb3c6cdf1d4b84c9bbdc",
+      "usage": {
+        "input_tokens": 7431,
+        "output_tokens": 178,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 136738,
+        "thinking_output_tokens": 98,
+        "response_output_tokens": 80
+      }
+    },
+    {
+      "step": 365,
+      "message_sha256": "3de738b170e7131eea1d24be46240fa83ee655c7a19a9f04638bfacc0e141909",
+      "usage": {
+        "input_tokens": 2771,
+        "output_tokens": 102,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 142120,
+        "thinking_output_tokens": 44,
+        "response_output_tokens": 58
+      }
+    },
+    {
+      "step": 367,
+      "message_sha256": "939471accbe6cc707bb16ed6325a279f8a04a0defd3a38eccd12f7679fb8f584",
+      "usage": {
+        "input_tokens": 2327,
+        "output_tokens": 17231,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 144348,
+        "thinking_output_tokens": 12466,
+        "response_output_tokens": 4765
+      }
+    },
+    {
+      "step": 370,
+      "message_sha256": "85483a641def5a34501c668f6c7a01b82fb8499bbc09d3cbc81f8cea8be4af26",
+      "usage": {
+        "input_tokens": 17317,
+        "output_tokens": 4534,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 146676,
+        "thinking_output_tokens": 1814,
+        "response_output_tokens": 2720
+      }
+    },
+    {
+      "step": 375,
+      "message_sha256": "96a57d6c86b5cf6016fcf88b8a107d4b6409e63410f4d09fd5104b7436f20906",
+      "usage": {
+        "input_tokens": 4870,
+        "output_tokens": 5861,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 163925,
+        "thinking_output_tokens": 375,
+        "response_output_tokens": 5486
+      }
+    },
+    {
+      "step": 378,
+      "message_sha256": "aea793fab67b68ac892ee96a306a04df774ad5b866d6aaa8c009c81c7bad8168",
+      "usage": {
+        "input_tokens": 6045,
+        "output_tokens": 8044,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 168753,
+        "thinking_output_tokens": 2304,
+        "response_output_tokens": 5740
+      }
+    },
+    {
+      "step": 381,
+      "message_sha256": "6e08b15e873927e7b99c470aa127ec97f515053fc23680fdd3a0608911fe7df5",
+      "usage": {
+        "input_tokens": 8211,
+        "output_tokens": 12618,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 174728,
+        "thinking_output_tokens": 839,
+        "response_output_tokens": 11779
+      }
+    },
+    {
+      "step": 384,
+      "message_sha256": "f9349729f904ab9a57bc2ae40362c9659db53fe3d5fd457c438fffedd7662da7",
+      "usage": {
+        "input_tokens": 12787,
+        "output_tokens": 938,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 182861,
+        "thinking_output_tokens": 452,
+        "response_output_tokens": 486
+      }
+    },
+    {
+      "step": 387,
+      "message_sha256": "9c06e7947af8462b5e302d345000f55b47bc729b39401cf2576784d717abe802",
+      "usage": {
+        "input_tokens": 3220,
+        "output_tokens": 170,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 193599,
+        "thinking_output_tokens": 91,
+        "response_output_tokens": 79
+      }
+    }
+  ],
+  "actual_paid_usd": null,
+  "subscription_allocation_usd": null,
+  "provider_reported_usd": null,
+  "metadata": {
+    "start_step": 355,
+    "end_step": 387,
+    "next_user_step": 388
+  }
+}
