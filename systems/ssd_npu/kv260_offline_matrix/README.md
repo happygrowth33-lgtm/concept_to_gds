@@ -33,6 +33,8 @@ Standalone Vivado attempt 02 stopped during KHH2 synthesis when the guest kernel
 
 The initial streamed-attention software and descriptor study reported **three failed requirements** across the canonical accuracy, tail and large-logit stress checks, despite 84 descriptor simulations matching their model. Its 240 synthetic numerical runs and 84 RTL schedules use different acceptance gates. Original evidence and failed requirement IDs are preserved separately from later repairs. [First numerical verdict](attention/first-attempt/summary.json) · [per-case data](attention/first-attempt/matrix_results.json).
 
+The next revision rejects invalid and wrapping descriptors and handles aligned bursts down to 16 bytes. All 96 scheduling testbench cases agree with the software scheduler. Its synthetic numerical gate still rejected tail/NaN padding and large-logit stress cases. A passing canonical accuracy test alone cannot authorize replacement. [Second frozen verdict and original gate IDs](attention/second-attempt/summary.json) · [source and execution hashes](attention/second-attempt/artifacts.sha256).
+
 ## Agent usage
 
 As of the **13:47:20 UTC Codex cutoff**, the archive contains **109,326,764 known engineering tokens**, including **108,271,764 reported cache reads**. Codex contributed 102,967,875 tokens across 587 native response receipts for the coordinator and five direct roles. The QK implementation CLI reported **USD 4.648379** for its session. Actual per-run charges and total campaign dollars remain unknown. [Codex receipts and role totals](usage/codex-through-134720Z.json) · [QK cost provenance](usage/claude-qk-implementation.json).
