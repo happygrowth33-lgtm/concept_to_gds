@@ -1,7 +1,12 @@
 # Route a standalone synchronous RTL block, then re-time the same routed fabric.
 # No PS, DMA, data source/sink, clock tree from the board, or bitstream is included.
-if {[llength $argv] != 2} {error "usage: ooc_timing.tcl top immutable-rtl-directory"}
-lassign $argv top rtl
+if {[llength $argv] < 2 || [llength $argv] > 3} {error "usage: ooc_timing.tcl top immutable-rtl-directory ?NAME=integer?"}
+lassign $argv top rtl parameter
+set options {}
+if {$parameter ne {}} {
+    if {![regexp {^[A-Za-z_][A-Za-z_0-9]*=[0-9]+$} $parameter]} {error "invalid integer parameter"}
+    set options [list -generic $parameter]
+}
 set_param general.maxThreads 2
 set part xck26-sfvc784-2LV-c
 create_project -in_memory -part $part
@@ -21,7 +26,7 @@ proc constraints {period} {
 }
 set fp [open boundary.xdc w]; puts $fp [constraints 5.000]; close $fp
 read_xdc boundary.xdc
-synth_design -mode out_of_context -top $top -part $part
+synth_design -mode out_of_context -top $top -part $part {*}$options
 opt_design
 place_design
 phys_opt_design
