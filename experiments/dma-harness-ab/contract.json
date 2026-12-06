@@ -1,0 +1,26 @@
+{
+  "parent": "58ad23338ec1bf8672c3d684c917ff2b2f6e0c12",
+  "vectors": {
+    "gemma": {
+      "sha256": "c069d2073f0d151fd53018d254f39bcbfbf90107b787ed22e01296ca212e18c9",
+      "expected_summary": "36 descriptors, 36 results, 0 errors, 0 resets",
+      "four_page_cases": 15
+    },
+    "seed1958": {
+      "sha256": "08c142be2b2907592a5de11ea2c6295b9b57fb62d75921bc69b0353d8514bcd3",
+      "expected_summary": "22 descriptors, 16 results, 5 errors, 1 resets"
+    },
+    "seed598": {
+      "sha256": "cc2f0fab2956a38f6e98ffe48a34c5222774730b81e5aef3e2b18819dfb630dd",
+      "expected_summary": "22 descriptors, 16 results, 5 errors, 1 resets"
+    }
+  },
+  "metric": "Median descriptor acceptance through first completion cycles on four-page Gemma-derived vectors. Minimize among candidates passing every frozen suite.",
+  "model": "gpt-6.2-astra",
+  "effort": "low",
+  "attempts_per_arm": 1,
+  "wall_cap_seconds": 90,
+  "max_accepted_output_bytes": 12000,
+  "max_candidate_edits": 10,
+  "budget_note": "Equal output admission limit (UTF-8 bytes); the CLI exposes no hard generated-token cap for this run."
+}

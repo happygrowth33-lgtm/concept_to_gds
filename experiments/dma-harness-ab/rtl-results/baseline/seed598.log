@@ -1,0 +1,18 @@
+RESULT tag=1 pages=4 source_bytes=112 source_last_cycle=164 cycles=269 denominator=98312 sums=fac8035033fe72039809105affe1
+RESULT tag=3 pages=1 source_bytes=28 source_last_cycle=39 cycles=100 denominator=32771 sums=fc0806e0107f2101c7ff201e7fb7
+RESULT tag=4 pages=2 source_bytes=56 source_last_cycle=82 cycles=161 denominator=32774 sums=fc080770107ee801c7ff001e7fd2
+RESULT tag=5 pages=3 source_bytes=84 source_last_cycle=124 cycles=219 denominator=65544 sums=fc2003501dfe72031809103effe1
+RESULT tag=32 pages=1 source_bytes=28 source_last_cycle=39 cycles=92 denominator=65536 sums=fdc0000fd70000ff38000fa58000
+RESULT tag=33 pages=2 source_bytes=56 source_last_cycle=81 cycles=150 denominator=32771 sums=ff0ffbe01e7f88febff9a00d7f7a
+RESULT tag=34 pages=3 source_bytes=84 source_last_cycle=123 cycles=216 denominator=196611 sums=020ff95f7b806c017ffb40157f7b
+RESULT tag=35 pages=4 source_bytes=112 source_last_cycle=164 cycles=273 denominator=197667 sums=05ddb26014e57b0350643024843c
+RESULT tag=36 pages=1 source_bytes=28 source_last_cycle=40 cycles=89 denominator=1 sums=fffffd6fffff8b000006d0000065
+RESULT tag=37 pages=2 source_bytes=56 source_last_cycle=80 cycles=151 denominator=98306 sums=ff300610467fe2005004902a7f85
+RESULT tag=38 pages=3 source_bytes=84 source_last_cycle=123 cycles=210 denominator=65538 sums=0200039001ff7a021ff8b0047f9e
+RESULT tag=39 pages=4 source_bytes=112 source_last_cycle=164 cycles=267 denominator=66051 sums=fb9b5e2022c3aa018ec7ffb9f831
+RESULT tag=40 pages=1 source_bytes=28 source_last_cycle=38 cycles=95 denominator=6 sums=fffffa10000012fffff1dfffff54
+RESULT tag=41 pages=2 source_bytes=56 source_last_cycle=80 cycles=159 denominator=98339 sums=0658559f8a8403fdf0e9903b82e2
+RESULT tag=42 pages=3 source_bytes=84 source_last_cycle=124 cycles=215 denominator=65540 sums=01380acfe2009cf8c8058faf7ff9
+RESULT tag=43 pages=4 source_bytes=112 source_last_cycle=164 cycles=263 denominator=164177 sums=03aa7ae00b0b0b0253db107fafee
+PASS: 22 descriptors, 16 results, 5 errors, 1 resets
+kv_npu_dma_tb.v:156: $finish called at 30340000 (1ps)
