@@ -21,3 +21,14 @@ The initial table lists planned experiments; result rows will be linked as acqui
 3. Fit the selected integration in Vivado. Record utilized/available LUTs, FFs, DSPs, BRAM and URAM, setup/hold slack, clocks, route status and bitstream/overlay hashes.
 4. Use one board owner for image readback, DMA bytes, cycles, checksum, error status, physical clock and restoration. Record wall times, unique buffer sizes and repeat counts alongside PL counters.
 5. Measure application tokens/s only under the frozen benchmark after full-model in-path execution is evidenced. Log failed attempts, unavailable measurements and subsequent remediation.
+
+## Recorded evidence
+
+The [event ledger](events.jsonl) pins report digests and the earlier physical control. [KHC1 mode 2](projection-v1.md) extends the original KHB1 transport with an exact 640-element model row. It is a versioned candidate extension to the unchanged full-model metric.
+
+| Physical reference from earlier campaign | CPU | CPU plus PL | Result |
+|---|---:|---:|---|
+| End-to-end medians, matched two prompts, three rounds | 8.7677 token/s | 6.2531 token/s | Rejected Q8D1 GPIO candidate for serving speed |
+| Q8D1 route, Vivado 2022.2 at 100 MHz | | 2,246 LUT, 2,614 FF, 0 DSP/BRAM/URAM | +3.974 ns setup and +0.013 ns hold |
+
+The exact Q8D1 row consumed 420 CSR transactions via GPIO. Those historical runs motivate the bulk-transport experiment. They are excluded from current campaign improvements, experiment totals and engineering usage.
