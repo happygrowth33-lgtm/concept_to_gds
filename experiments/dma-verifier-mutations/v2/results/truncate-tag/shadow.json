@@ -1,0 +1,10 @@
+{
+  "frozen_v1": "f5f20eb6e1ec19236e57bda9c781ae4f978db91c",
+  "v1_status": "passed",
+  "rtl_sha256": "2351162ad68c05deed89ea050c198c6f98202b7692c1f8b6b98e9d597bccd185",
+  "shadow_status": "failed",
+  "tag_sweep_status": "failed",
+  "checked_tags": 128,
+  "tag_sweep_first_unchecked": 128,
+  "tag_sweep_vector_sha256": "a4e9ea7e2a18ef728d332eba474e0fe80ede9c70a6a01cac6cdfb26ce62a6665"
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "58ad23338ec1bf8672c3d684c917ff2b2f6e0c12",
+  "suites": {},
+  "status": "failed",
+  "median_four_page_cycles": null,
+  "rtl_sha256": "ffee85082845d1efba03cb9097c88f11f06cfb36d4e967f6d8d145045b026cb5",
+  "error": "ValueError gemma failed frozen descriptor/error/reset/result totals or RTL assertions",
+  "verifier_wall_s": 0.076
+}

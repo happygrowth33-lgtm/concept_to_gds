@@ -1,0 +1,6 @@
+variant	v1	v2	tag_sweep	checked_tags	first_unchecked
+control	passed	passed	passed	256	None
+stride8	failed	failed	skipped_v1_rejection	-	-
+ignore-response-error	failed	failed	skipped_v1_rejection	-	-
+truncate-tag	passed	failed	failed	128	128
+clear-tag-bit6	passed	failed	failed	64	64

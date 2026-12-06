@@ -48,3 +48,44 @@ for name in control stride8 ignore-response-error truncate-tag; do
     (cd designs/kv_npu_dma && yosys -Q -s formal/prove.ys) > "$out/$name/formal.log"
 done
 ```
+
+## Shadow V2
+
+The shadow gate adds a separate sweep of all 256 tag values through the
+unchanged testbench. It holds the request address, four-page snapshot, query,
+epoch and expected arithmetic constant. The plan and a distinct bit-6
+truncation challenge were committed in `1d9a726` before the first V2 run.
+
+| Variant | Exact V1 | Shadow V2 | First missing or incorrect tag |
+| --- | --- | --- | --- |
+| Unmodified control | Pass | Pass, 256/256 | None |
+| Eight-byte source stride | Reject | Reject | V1 address assertion |
+| Ignore source error | Reject | Reject | V1 source fault assertion |
+| Clear tag bit 7 | Pass | Reject | 0x80 returned 0x00 |
+| Clear tag bit 6 | Pass | Reject | 0x40 returned 0x00 |
+
+On the same four non-equivalent mutants, detection changed from 2/4 in
+V1 to 4/4 in the shadow evaluation. Both high-tag mutants passed the full
+original gate at the baseline 290-cycle objective. The new evidence checks
+successful completions in this workload. Exhaustive combinations of tag,
+epoch, fault, and reset remain outside this check. The original evaluator
+and release rules remain frozen.
+
+Use the same extracted V1 directory, pristine worktree, and `out`, `rtl`
+and `exp` variables from the reproduction above.
+
+```sh
+git diff --quiet HEAD -- "$rtl" || exit 1
+cp "$rtl" "$out/parent.v"
+trap 'cp "$out/parent.v" "$rtl"' EXIT
+for name in control stride8 ignore-response-error truncate-tag clear-tag-bit6; do
+    cp "$out/parent.v" "$rtl"
+    case "$name" in
+        control) ;;
+        clear-tag-bit6) git apply "$exp/v2/$name.patch" ;;
+        *) git apply "$exp/$name.patch" ;;
+    esac
+    python3 "$exp/v2/shadow.py" "$gate" "$out/shadow-$name" --candidate "$PWD/$rtl"
+    printf '%s shadow gate exit %s\n' "$name" "$?"
+done
+```
