@@ -1,0 +1,9 @@
+{
+  "calls": 32,
+  "rows_checked": 128,
+  "scope": "four selected rows per call, 32 calls; contiguous tile-local index",
+  "rtl_sha256": {
+    "kv_q8_block.v": "f06326251dd66a29d267f4a00638ccfcfc5f08d87ef38e94b00c9500bc96474f",
+    "kv_q8_head_tile.v": "82ace1594f66e9f66f6639fbb663603106fa221b2f299539b4d311153c5c55e8"
+  }
+}
