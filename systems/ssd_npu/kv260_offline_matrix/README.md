@@ -15,7 +15,7 @@ This sweep varies actual traffic volume, assumed bandwidth and sustained arithme
 
 ## Integrated four-port FPGA timing
 
-A complete KHH2 image for the K26 met **200 MHz** in Vivado 2022.2 after routing. Worst setup slack was **+0.296 ns**, hold **+0.011 ns**, and the pulse-width slack was **+1.000 ns**. All 38,868 routable nets completed, with 0 routing errors. The design used 27,505 LUTs, 17,282 FFs, 9 DSPs, 8 block-RAM tiles and 0 URAM. Nine DSP pipelining advisories remain. The full top contains four HP memory readers and four head tiles. Its end-to-end tokens/s, actual DDR bandwidth and power on the board remain unknown.
+A complete KHH2 image for the K26 met **200 MHz** in Vivado 2022.2 after routing. Worst setup slack was **+0.296 ns**, hold **+0.011 ns**, and the pulse-width slack was **+1.000 ns**. All 38,868 routable nets completed, with 0 routing errors. The design used 27,505 LUTs, 17,282 FFs, 9 DSPs, 8 block-RAM tiles and 0 URAM. Nine DSP pipelining advisories remain. The full top contains four HP memory readers and four head tiles. A fresh behavioral regression checked 1,024 sampled rows, 512 ranked score/token pairs and 128 checksums. [Simulation transcript](physical/khh2-img-04-offline/rtl-check/sim.log). Its end-to-end tokens/s, actual DDR bandwidth and power on the board remain unknown.
 
 [200 MHz build and STA](physical/khh2-img-04-offline/route-summary.json) · [Vivado timing](physical/khh2-img-04-offline/timing.rpt) · [source bundle](physical/khh2-img-04-offline/project-source.tar.gz) · [firmware, DTBO and shell descriptor](physical/khh2-img-04-offline/firmware.tar.gz) · [local checkpoint identifiers](physical/khh2-img-04-offline/checkpoints.sha256).
 

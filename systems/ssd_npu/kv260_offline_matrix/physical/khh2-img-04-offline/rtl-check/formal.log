@@ -1,0 +1,847 @@
+
+-- Executing script file `formal/control.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/kv_head_control.v
+Parsing formal SystemVerilog input from `rtl/kv_head_control.v' to AST representation.
+Generating RTLIL representation for module `\kv_head_control'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: formal/control.sv
+Parsing formal SystemVerilog input from `formal/control.sv' to AST representation.
+Generating RTLIL representation for module `\head_control_proof'.
+Successfully finished Verilog frontend.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \head_control_proof
+Used module:     \kv_head_control
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \head_control_proof
+Used module:     \kv_head_control
+Removed 0 unused modules.
+Module head_control_proof directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 4 switch rules as full_case in process $proc$rtl/kv_head_control.v:96$92 in module kv_head_control.
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 29 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\head_control_proof.$proc$formal/control.sv:9$228'.
+  Set init value: \past_valid = 1'0
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~22 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\head_control_proof.$proc$formal/control.sv:9$228'.
+Creating decoders for process `\head_control_proof.$proc$formal/control.sv:10$184'.
+     1/6: $assert$formal/control.sv:21$213_EN
+     2/6: $assert$formal/control.sv:20$206_EN
+     3/6: $assert$formal/control.sv:17$203_EN
+     4/6: $assert$formal/control.sv:16$200_EN
+     5/6: $assert$formal/control.sv:15$197_EN
+     6/6: $assume$formal/control.sv:12$193_EN
+Creating decoders for process `\kv_head_control.$proc$rtl/kv_head_control.v:90$164'.
+Creating decoders for process `\kv_head_control.$proc$rtl/kv_head_control.v:90$151'.
+Creating decoders for process `\kv_head_control.$proc$rtl/kv_head_control.v:89$138'.
+Creating decoders for process `\kv_head_control.$proc$rtl/kv_head_control.v:88$125'.
+Creating decoders for process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+     1/31: $0\start[0:0]
+     2/31: $0\expected_length[31:0]
+     3/31: $0\last_was_head[0:0]
+     4/31: $0\end3[32:0]
+     5/31: $0\end2[32:0]
+     6/31: $0\end1[32:0]
+     7/31: $0\end0[32:0]
+     8/31: $0\can_issue[0:0]
+     9/31: $0\deciding[0:0]
+    10/31: $0\validating[0:0]
+    11/31: $0\saved_strb[3:0]
+    12/31: $0\saved_data[31:0]
+    13/31: $0\saved_addr[11:0]
+    14/31: $0\have_w[0:0]
+    15/31: $0\have_aw[0:0]
+    16/31: $0\rows[31:0]
+    17/31: $0\head_mode[0:0]
+    18/31: $0\len3[31:0]
+    19/31: $0\base3[31:0]
+    20/31: $0\len2[31:0]
+    21/31: $0\base2[31:0]
+    22/31: $0\len1[31:0]
+    23/31: $0\base1[31:0]
+    24/31: $0\len0[31:0]
+    25/31: $0\base0[31:0]
+    26/31: $0\mode_dual[0:0]
+    27/31: $0\s_axi_rvalid[0:0]
+    28/31: $0\s_axi_rresp[1:0]
+    29/31: $0\s_axi_rdata[31:0]
+    30/31: $0\s_axi_bvalid[0:0]
+    31/31: $0\s_axi_bresp[1:0]
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:90$4.$result' from process `\kv_head_control.$proc$rtl/kv_head_control.v:90$164'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:90$8.$result' from process `\kv_head_control.$proc$rtl/kv_head_control.v:90$164'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:90$8.addr' from process `\kv_head_control.$proc$rtl/kv_head_control.v:90$164'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:90$8.length' from process `\kv_head_control.$proc$rtl/kv_head_control.v:90$164'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:90$8.end_exclusive' from process `\kv_head_control.$proc$rtl/kv_head_control.v:90$164'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:90$3.$result' from process `\kv_head_control.$proc$rtl/kv_head_control.v:90$151'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:90$7.$result' from process `\kv_head_control.$proc$rtl/kv_head_control.v:90$151'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:90$7.addr' from process `\kv_head_control.$proc$rtl/kv_head_control.v:90$151'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:90$7.length' from process `\kv_head_control.$proc$rtl/kv_head_control.v:90$151'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:90$7.end_exclusive' from process `\kv_head_control.$proc$rtl/kv_head_control.v:90$151'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:89$2.$result' from process `\kv_head_control.$proc$rtl/kv_head_control.v:89$138'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:89$6.$result' from process `\kv_head_control.$proc$rtl/kv_head_control.v:89$138'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:89$6.addr' from process `\kv_head_control.$proc$rtl/kv_head_control.v:89$138'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:89$6.length' from process `\kv_head_control.$proc$rtl/kv_head_control.v:89$138'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:89$6.end_exclusive' from process `\kv_head_control.$proc$rtl/kv_head_control.v:89$138'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:88$1.$result' from process `\kv_head_control.$proc$rtl/kv_head_control.v:88$125'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:88$5.$result' from process `\kv_head_control.$proc$rtl/kv_head_control.v:88$125'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:88$5.addr' from process `\kv_head_control.$proc$rtl/kv_head_control.v:88$125'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:88$5.length' from process `\kv_head_control.$proc$rtl/kv_head_control.v:88$125'.
+No latch inferred for signal `\kv_head_control.\legal_range$func$rtl/kv_head_control.v:88$5.end_exclusive' from process `\kv_head_control.$proc$rtl/kv_head_control.v:88$125'.
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\head_control_proof.\past_valid' using process `\head_control_proof.$proc$formal/control.sv:10$184'.
+  created $dff cell `$procdff$726' with positive edge clock.
+Creating register for signal `\head_control_proof.$past$formal/control.sv:13$177$0' using process `\head_control_proof.$proc$formal/control.sv:10$184'.
+  created $dff cell `$procdff$727' with positive edge clock.
+Creating register for signal `\head_control_proof.$past$formal/control.sv:14$178$0' using process `\head_control_proof.$proc$formal/control.sv:10$184'.
+  created $dff cell `$procdff$728' with positive edge clock.
+Creating register for signal `\head_control_proof.$past$formal/control.sv:15$179$0' using process `\head_control_proof.$proc$formal/control.sv:10$184'.
+  created $dff cell `$procdff$729' with positive edge clock.
+Creating register for signal `\head_control_proof.$past$formal/control.sv:16$180$0' using process `\head_control_proof.$proc$formal/control.sv:10$184'.
+  created $dff cell `$procdff$730' with positive edge clock.
+Creating register for signal `\head_control_proof.$past$formal/control.sv:16$181$0' using process `\head_control_proof.$proc$formal/control.sv:10$184'.
+  created $dff cell `$procdff$731' with positive edge clock.
+Creating register for signal `\head_control_proof.$past$formal/control.sv:17$182$0' using process `\head_control_proof.$proc$formal/control.sv:10$184'.
+  created $dff cell `$procdff$732' with positive edge clock.
+Creating register for signal `\head_control_proof.$past$formal/control.sv:18$183$0' using process `\head_control_proof.$proc$formal/control.sv:10$184'.
+  created $dff cell `$procdff$733' with positive edge clock.
+Creating register for signal `\kv_head_control.\s_axi_bresp' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$734' with positive edge clock.
+Creating register for signal `\kv_head_control.\s_axi_bvalid' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$735' with positive edge clock.
+Creating register for signal `\kv_head_control.\s_axi_rdata' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$736' with positive edge clock.
+Creating register for signal `\kv_head_control.\s_axi_rresp' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$737' with positive edge clock.
+Creating register for signal `\kv_head_control.\s_axi_rvalid' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$738' with positive edge clock.
+Creating register for signal `\kv_head_control.\start' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$739' with positive edge clock.
+Creating register for signal `\kv_head_control.\mode_dual' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$740' with positive edge clock.
+Creating register for signal `\kv_head_control.\base0' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$741' with positive edge clock.
+Creating register for signal `\kv_head_control.\len0' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$742' with positive edge clock.
+Creating register for signal `\kv_head_control.\base1' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$743' with positive edge clock.
+Creating register for signal `\kv_head_control.\len1' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$744' with positive edge clock.
+Creating register for signal `\kv_head_control.\base2' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$745' with positive edge clock.
+Creating register for signal `\kv_head_control.\len2' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$746' with positive edge clock.
+Creating register for signal `\kv_head_control.\base3' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$747' with positive edge clock.
+Creating register for signal `\kv_head_control.\len3' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$748' with positive edge clock.
+Creating register for signal `\kv_head_control.\head_mode' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$749' with positive edge clock.
+Creating register for signal `\kv_head_control.\rows' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$750' with positive edge clock.
+Creating register for signal `\kv_head_control.\have_aw' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$751' with positive edge clock.
+Creating register for signal `\kv_head_control.\have_w' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$752' with positive edge clock.
+Creating register for signal `\kv_head_control.\saved_addr' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$753' with positive edge clock.
+Creating register for signal `\kv_head_control.\saved_data' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$754' with positive edge clock.
+Creating register for signal `\kv_head_control.\saved_strb' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$755' with positive edge clock.
+Creating register for signal `\kv_head_control.\validating' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$756' with positive edge clock.
+Creating register for signal `\kv_head_control.\deciding' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$757' with positive edge clock.
+Creating register for signal `\kv_head_control.\can_issue' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$758' with positive edge clock.
+Creating register for signal `\kv_head_control.\end0' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$759' with positive edge clock.
+Creating register for signal `\kv_head_control.\end1' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$760' with positive edge clock.
+Creating register for signal `\kv_head_control.\end2' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$761' with positive edge clock.
+Creating register for signal `\kv_head_control.\end3' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$762' with positive edge clock.
+Creating register for signal `\kv_head_control.\last_was_head' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$763' with positive edge clock.
+Creating register for signal `\kv_head_control.\expected_length' using process `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+  created $dff cell `$procdff$764' with positive edge clock.
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `head_control_proof.$proc$formal/control.sv:9$228'.
+Found and cleaned up 6 empty switches in `\head_control_proof.$proc$formal/control.sv:10$184'.
+Removing empty process `head_control_proof.$proc$formal/control.sv:10$184'.
+Removing empty process `kv_head_control.$proc$rtl/kv_head_control.v:90$164'.
+Removing empty process `kv_head_control.$proc$rtl/kv_head_control.v:90$151'.
+Removing empty process `kv_head_control.$proc$rtl/kv_head_control.v:89$138'.
+Removing empty process `kv_head_control.$proc$rtl/kv_head_control.v:88$125'.
+Found and cleaned up 16 empty switches in `\kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+Removing empty process `kv_head_control.$proc$rtl/kv_head_control.v:96$92'.
+Cleaned up 22 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module head_control_proof.
+<suppressed ~1 debug messages>
+Optimizing module kv_head_control.
+<suppressed ~54 debug messages>
+
+3.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module kv_head_control.
+<suppressed ~1 debug messages>
+
+3.4. Executing FUTURE pass.
+
+3.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module head_control_proof.
+<suppressed ~1 debug messages>
+
+3.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \head_control_proof..
+Removed 3 unused cells and 213 unused wires.
+<suppressed ~6 debug messages>
+
+3.7. Executing CHECK pass (checking for obvious problems).
+Checking module head_control_proof...
+Found and reported 0 problems.
+
+3.8. Executing OPT pass (performing simple optimizations).
+
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module head_control_proof.
+
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\head_control_proof'.
+Computing hashes of 469 cells of `\head_control_proof'.
+Finding duplicate cells in `\head_control_proof'.
+Computing hashes of 408 cells of `\head_control_proof'.
+Finding duplicate cells in `\head_control_proof'.
+Computing hashes of 394 cells of `\head_control_proof'.
+Finding duplicate cells in `\head_control_proof'.
+<suppressed ~225 debug messages>
+Removed a total of 75 cells.
+
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \head_control_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\dut.$procmux$378: \dut.deciding -> 1'0
+      Replacing known input bits on port A of cell $flatten\dut.$procmux$402: \dut.validating -> 1'0
+      Replacing known input bits on port A of cell $flatten\dut.$procmux$400: \dut.validating -> 1'0
+      Replacing known input bits on port A of cell $flatten\dut.$procmux$398: \dut.validating -> 1'0
+      Replacing known input bits on port A of cell $flatten\dut.$procmux$396: \dut.validating -> 1'0
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~178 debug messages>
+
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \head_control_proof.
+    New ctrl vector for $pmux cell $flatten\dut.$procmux$617: $auto$opt_reduce.cc:137:opt_pmux$767
+    New ctrl vector for $pmux cell $flatten\dut.$procmux$649: { $flatten\dut.$procmux$639_CMP $flatten\dut.$procmux$638_CMP $flatten\dut.$procmux$637_CMP $flatten\dut.$procmux$636_CTRL $flatten\dut.$procmux$635_CTRL $flatten\dut.$procmux$634_CTRL $flatten\dut.$procmux$633_CTRL $flatten\dut.$procmux$632_CMP $flatten\dut.$procmux$631_CMP $flatten\dut.$procmux$630_CMP $flatten\dut.$procmux$629_CMP $flatten\dut.$procmux$619_CMP $flatten\dut.$procmux$618_CMP }
+    New ctrl vector for $pmux cell $flatten\dut.$procmux$704: { $flatten\dut.$procmux$469_CMP $auto$opt_reduce.cc:137:opt_pmux$769 }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$766: { $flatten\dut.$procmux$618_CMP $flatten\dut.$procmux$619_CMP $flatten\dut.$procmux$620_CMP $flatten\dut.$procmux$621_CMP $flatten\dut.$procmux$622_CMP $flatten\dut.$procmux$623_CMP $flatten\dut.$procmux$624_CMP $flatten\dut.$procmux$625_CMP $flatten\dut.$procmux$626_CMP $flatten\dut.$procmux$627_CMP $flatten\dut.$procmux$628_CMP $flatten\dut.$procmux$629_CMP $flatten\dut.$procmux$630_CMP $flatten\dut.$procmux$631_CMP $flatten\dut.$procmux$632_CMP $flatten\dut.$procmux$633_CMP $flatten\dut.$procmux$634_CMP $flatten\dut.$procmux$635_CMP $flatten\dut.$procmux$636_CMP $flatten\dut.$procmux$637_CMP $flatten\dut.$procmux$638_CMP $flatten\dut.$procmux$639_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$768: { $flatten\dut.$procmux$448_CMP $flatten\dut.$procmux$479_CMP $flatten\dut.$procmux$490_CMP $flatten\dut.$procmux$502_CMP $flatten\dut.$procmux$515_CMP $flatten\dut.$procmux$529_CMP $flatten\dut.$procmux$544_CMP $flatten\dut.$procmux$560_CMP $flatten\dut.$procmux$577_CMP }
+  Optimizing cells in module \head_control_proof.
+Performed a total of 5 changes.
+
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\head_control_proof'.
+Computing hashes of 396 cells of `\head_control_proof'.
+Finding duplicate cells in `\head_control_proof'.
+Computing hashes of 395 cells of `\head_control_proof'.
+Finding duplicate cells in `\head_control_proof'.
+Computing hashes of 394 cells of `\head_control_proof'.
+Finding duplicate cells in `\head_control_proof'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+3.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \head_control_proof..
+Removed 4 unused cells and 69 unused wires.
+<suppressed ~5 debug messages>
+
+3.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module head_control_proof.
+
+3.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \head_control_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~175 debug messages>
+
+3.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \head_control_proof.
+Performed a total of 0 changes.
+
+3.8.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\head_control_proof'.
+Computing hashes of 390 cells of `\head_control_proof'.
+Finding duplicate cells in `\head_control_proof'.
+Removed a total of 0 cells.
+
+3.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \head_control_proof..
+
+3.8.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module head_control_proof.
+
+3.8.14. Finished fast OPT passes. (There is nothing left to do.)
+
+3.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 22 bits (of 32) from port B of cell head_control_proof.$mul$formal/control.sv:21$219 ($mul).
+Removed top 22 bits (of 32) from port A of cell head_control_proof.$add$formal/control.sv:21$220 ($add).
+Removed top 9 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$638_CMP0 ($eq).
+Removed top 8 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$637_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$636_CMP1 ($eq).
+Removed top 8 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$636_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$635_CMP1 ($eq).
+Removed top 7 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$635_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$634_CMP1 ($eq).
+Removed top 7 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$634_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$633_CMP1 ($eq).
+Removed top 7 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$633_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$632_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$631_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$630_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$629_CMP0 ($eq).
+Removed top 7 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$628_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$627_CMP1 ($eq).
+Removed top 6 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$627_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$626_CMP1 ($eq).
+Removed top 6 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$626_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$625_CMP1 ($eq).
+Removed top 6 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$625_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$624_CMP1 ($eq).
+Removed top 6 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$624_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$623_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$622_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$621_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$620_CMP0 ($eq).
+Removed top 6 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$619_CMP0 ($eq).
+Removed top 6 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$618_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$577_CMP1 ($eq).
+Removed top 8 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$577_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$560_CMP1 ($eq).
+Removed top 7 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$560_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$544_CMP1 ($eq).
+Removed top 7 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$544_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$529_CMP1 ($eq).
+Removed top 7 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$529_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$515_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$502_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$490_CMP0 ($eq).
+Removed top 5 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$479_CMP0 ($eq).
+Removed top 8 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$469_CMP0 ($eq).
+Removed top 6 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$procmux$448_CMP0 ($eq).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:79$175 ($le).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:79$162 ($le).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:79$149 ($le).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:79$136 ($le).
+Removed top 29 bits (of 32) from mux cell head_control_proof.$flatten\dut.$ternary$rtl/kv_head_control.v:189$123 ($mux).
+Removed top 29 bits (of 32) from port B of cell head_control_proof.$flatten\dut.$eq$rtl/kv_head_control.v:150$106 ($eq).
+Removed top 31 bits (of 32) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:150$105 ($le).
+Removed top 1 bits (of 33) from port A of cell head_control_proof.$flatten\dut.$add$rtl/kv_head_control.v:146$104 ($add).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$add$rtl/kv_head_control.v:146$104 ($add).
+Removed top 1 bits (of 33) from port A of cell head_control_proof.$flatten\dut.$add$rtl/kv_head_control.v:145$103 ($add).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$add$rtl/kv_head_control.v:145$103 ($add).
+Removed top 1 bits (of 33) from port A of cell head_control_proof.$flatten\dut.$add$rtl/kv_head_control.v:144$102 ($add).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$add$rtl/kv_head_control.v:144$102 ($add).
+Removed top 1 bits (of 33) from port A of cell head_control_proof.$flatten\dut.$add$rtl/kv_head_control.v:143$101 ($add).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$add$rtl/kv_head_control.v:143$101 ($add).
+Removed top 22 bits (of 32) from port A of cell head_control_proof.$flatten\dut.$add$rtl/kv_head_control.v:142$100 ($add).
+Removed top 15 bits (of 32) from port A of cell head_control_proof.$flatten\dut.$mul$rtl/kv_head_control.v:142$99 ($mul).
+Removed top 22 bits (of 32) from port B of cell head_control_proof.$flatten\dut.$mul$rtl/kv_head_control.v:142$99 ($mul).
+Removed top 5 bits (of 32) from port Y of cell head_control_proof.$flatten\dut.$mul$rtl/kv_head_control.v:142$99 ($mul).
+Removed top 31 bits (of 32) from port B of cell head_control_proof.$flatten\dut.$eq$rtl/kv_head_control.v:141$98 ($eq).
+Removed top 15 bits (of 32) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:94$86 ($le).
+Removed top 30 bits (of 32) from port B of cell head_control_proof.$flatten\dut.$ge$rtl/kv_head_control.v:94$84 ($ge).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:87$63 ($le).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:87$62 ($le).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:86$60 ($le).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:86$59 ($le).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:85$57 ($le).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:85$56 ($le).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:84$54 ($le).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:84$53 ($le).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:83$51 ($le).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:83$50 ($le).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:82$48 ($le).
+Removed top 1 bits (of 33) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:82$47 ($le).
+Removed top 1 bits (of 5) from port B of cell head_control_proof.$flatten\dut.$ge$rtl/kv_head_control.v:72$36 ($ge).
+Removed top 2 bits (of 5) from port B of cell head_control_proof.$flatten\dut.$le$rtl/kv_head_control.v:71$35 ($le).
+Removed top 2 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$lt$rtl/kv_head_control.v:70$31 ($lt).
+Removed top 3 bits (of 12) from port B of cell head_control_proof.$flatten\dut.$ge$rtl/kv_head_control.v:70$30 ($ge).
+Removed top 29 bits (of 32) from wire head_control_proof.$flatten\dut.$ternary$rtl/kv_head_control.v:189$123_Y.
+Removed top 5 bits (of 32) from wire head_control_proof.$flatten\dut.$mul$rtl/kv_head_control.v:142$99_Y.
+
+3.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \head_control_proof..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+3.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.12. Executing OPT pass (performing simple optimizations).
+
+3.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module head_control_proof.
+
+3.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\head_control_proof'.
+Computing hashes of 390 cells of `\head_control_proof'.
+Finding duplicate cells in `\head_control_proof'.
+Removed a total of 0 cells.
+
+3.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \head_control_proof..
+
+3.12.4. Finished fast OPT passes.
+
+3.13. Executing SORT pass.
+
+3.14. Printing statistics.
+
+=== head_control_proof ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      443 wires
+     4841 wire bits
+      128 public wires
+     1803 public wire bits
+       14 ports
+       70 port bits
+      390 cells
+        6   $add
+        6   $check
+       39   $dff
+       57   $eq
+        3   $ge
+       19   $le
+       65   $logic_and
+       26   $logic_not
+       13   $logic_or
+        2   $lt
+        2   $mul
+      134   $mux
+        2   $pmux
+        5   $reduce_bool
+       10   $reduce_or
+        1   $scopeinfo
+
+3.15. Executing CHECK pass (checking for obvious problems).
+Checking module head_control_proof...
+Found and reported 0 problems.
+
+4. Executing ASYNC2SYNC pass.
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module head_control_proof.
+<suppressed ~2 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\head_control_proof'.
+Computing hashes of 420 cells of `\head_control_proof'.
+Finding duplicate cells in `\head_control_proof'.
+Computing hashes of 414 cells of `\head_control_proof'.
+Finding duplicate cells in `\head_control_proof'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \head_control_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~175 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \head_control_proof.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\head_control_proof'.
+Computing hashes of 414 cells of `\head_control_proof'.
+Finding duplicate cells in `\head_control_proof'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\dut.$procdff$764 ($dff) from module head_control_proof (D = $flatten\dut.$add$rtl/kv_head_control.v:142$100_Y, Q = \dut.expected_length).
+Adding SRST signal on $flatten\dut.$procdff$763 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$280_Y, Q = \dut.last_was_head, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$841 ($sdff) from module head_control_proof (D = \dut.head_mode, Q = \dut.last_was_head).
+Adding EN signal on $flatten\dut.$procdff$762 ($dff) from module head_control_proof (D = $flatten\dut.$add$rtl/kv_head_control.v:146$104_Y, Q = \dut.end3).
+Adding EN signal on $flatten\dut.$procdff$761 ($dff) from module head_control_proof (D = $flatten\dut.$add$rtl/kv_head_control.v:145$103_Y, Q = \dut.end2).
+Adding EN signal on $flatten\dut.$procdff$760 ($dff) from module head_control_proof (D = $flatten\dut.$add$rtl/kv_head_control.v:144$102_Y, Q = \dut.end1).
+Adding EN signal on $flatten\dut.$procdff$759 ($dff) from module head_control_proof (D = $flatten\dut.$add$rtl/kv_head_control.v:143$101_Y, Q = \dut.end0).
+Adding SRST signal on $flatten\dut.$procdff$758 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$373_Y, Q = \dut.can_issue, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$857 ($sdff) from module head_control_proof (D = \dut.legal, Q = \dut.can_issue).
+Adding SRST signal on $flatten\dut.$procdff$757 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$378_Y, Q = \dut.deciding, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$756 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$396_Y, Q = \dut.validating, rval = 1'0).
+Adding EN signal on $flatten\dut.$procdff$755 ($dff) from module head_control_proof (D = \s_axi_wstrb, Q = \dut.saved_strb).
+Adding EN signal on $flatten\dut.$procdff$754 ($dff) from module head_control_proof (D = \s_axi_wdata, Q = \dut.saved_data).
+Adding EN signal on $flatten\dut.$procdff$753 ($dff) from module head_control_proof (D = \s_axi_awaddr, Q = \dut.saved_addr).
+Adding SRST signal on $flatten\dut.$procdff$752 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$424_Y, Q = \dut.have_w, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$884 ($sdff) from module head_control_proof (D = 1'1, Q = \dut.have_w).
+Adding SRST signal on $flatten\dut.$procdff$751 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$431_Y, Q = \dut.have_aw, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$890 ($sdff) from module head_control_proof (D = 1'1, Q = \dut.have_aw).
+Adding SRST signal on $flatten\dut.$procdff$750 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$451_Y, Q = \dut.rows, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$896 ($sdff) from module head_control_proof (D = \dut.wr_data, Q = \dut.rows).
+Adding SRST signal on $flatten\dut.$procdff$749 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$472_Y, Q = \dut.head_mode, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$900 ($sdff) from module head_control_proof (D = $flatten\dut.$eq$rtl/kv_head_control.v:150$106_Y, Q = \dut.head_mode).
+Adding SRST signal on $flatten\dut.$procdff$748 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$482_Y, Q = \dut.len3, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$904 ($sdff) from module head_control_proof (D = \dut.wr_data, Q = \dut.len3).
+Adding SRST signal on $flatten\dut.$procdff$747 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$493_Y, Q = \dut.base3, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$908 ($sdff) from module head_control_proof (D = \dut.wr_data, Q = \dut.base3).
+Adding SRST signal on $flatten\dut.$procdff$746 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$505_Y, Q = \dut.len2, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$912 ($sdff) from module head_control_proof (D = \dut.wr_data, Q = \dut.len2).
+Adding SRST signal on $flatten\dut.$procdff$745 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$518_Y, Q = \dut.base2, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$916 ($sdff) from module head_control_proof (D = \dut.wr_data, Q = \dut.base2).
+Adding SRST signal on $flatten\dut.$procdff$744 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$532_Y, Q = \dut.len1, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$920 ($sdff) from module head_control_proof (D = \dut.wr_data, Q = \dut.len1).
+Adding SRST signal on $flatten\dut.$procdff$743 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$547_Y, Q = \dut.base1, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$924 ($sdff) from module head_control_proof (D = \dut.wr_data, Q = \dut.base1).
+Adding SRST signal on $flatten\dut.$procdff$742 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$563_Y, Q = \dut.len0, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$928 ($sdff) from module head_control_proof (D = \dut.wr_data, Q = \dut.len0).
+Adding SRST signal on $flatten\dut.$procdff$741 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$580_Y, Q = \dut.base0, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$932 ($sdff) from module head_control_proof (D = \dut.wr_data, Q = \dut.base0).
+Adding SRST signal on $flatten\dut.$procdff$740 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$601_Y, Q = \dut.mode_dual, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$936 ($sdff) from module head_control_proof (D = $flatten\dut.$ne$rtl/kv_head_control.v:151$108_Y, Q = \dut.mode_dual).
+Adding SRST signal on $flatten\dut.$procdff$739 ($dff) from module head_control_proof (D = $flatten\dut.$logic_and$rtl/kv_head_control.v:176$111_Y, Q = \dut.start, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$738 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$608_Y, Q = \dut.s_axi_rvalid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$943 ($sdff) from module head_control_proof (D = $flatten\dut.$procmux$608_Y, Q = \dut.s_axi_rvalid).
+Adding SRST signal on $flatten\dut.$procdff$737 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$640_Y, Q = \dut.s_axi_rresp, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$947 ($sdff) from module head_control_proof (D = $flatten\dut.$procmux$617_Y, Q = \dut.s_axi_rresp).
+Adding SRST signal on $flatten\dut.$procdff$736 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$672_Y, Q = \dut.s_axi_rdata, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$949 ($sdff) from module head_control_proof (D = $flatten\dut.$procmux$649_Y, Q = \dut.s_axi_rdata).
+Adding SRST signal on $flatten\dut.$procdff$735 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$698_Y, Q = \dut.s_axi_bvalid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$951 ($sdff) from module head_control_proof (D = $flatten\dut.$procmux$698_Y, Q = \dut.s_axi_bvalid).
+Adding SRST signal on $flatten\dut.$procdff$734 ($dff) from module head_control_proof (D = $flatten\dut.$procmux$721_Y, Q = \dut.s_axi_bresp, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$955 ($sdff) from module head_control_proof (D = $flatten\dut.$procmux$721_Y, Q = \dut.s_axi_bresp).
+Adding SRST signal on $auto$async2sync.cc:110:execute$774 ($dff) from module head_control_proof (D = $procmux$245_Y, Q = $auto$async2sync.cc:107:execute$772, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$780 ($dff) from module head_control_proof (D = $procmux$241_Y, Q = $auto$async2sync.cc:107:execute$778, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$786 ($dff) from module head_control_proof (D = $procmux$237_Y, Q = $auto$async2sync.cc:107:execute$784, rval = 1'0).
+Adding SRST signal on $auto$async2sync.cc:110:execute$798 ($dff) from module head_control_proof (D = $procmux$229_Y, Q = $auto$async2sync.cc:107:execute$796, rval = 1'0).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \head_control_proof..
+Removed 120 unused cells and 127 unused wires.
+<suppressed ~121 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module head_control_proof.
+<suppressed ~3 debug messages>
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \head_control_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~43 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \head_control_proof.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\head_control_proof'.
+Computing hashes of 328 cells of `\head_control_proof'.
+Finding duplicate cells in `\head_control_proof'.
+Computing hashes of 319 cells of `\head_control_proof'.
+Finding duplicate cells in `\head_control_proof'.
+Computing hashes of 318 cells of `\head_control_proof'.
+Finding duplicate cells in `\head_control_proof'.
+<suppressed ~30 debug messages>
+Removed a total of 10 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \head_control_proof..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module head_control_proof.
+
+5.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \head_control_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~43 debug messages>
+
+5.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \head_control_proof.
+Performed a total of 0 changes.
+
+5.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\head_control_proof'.
+Computing hashes of 318 cells of `\head_control_proof'.
+Finding duplicate cells in `\head_control_proof'.
+Removed a total of 0 cells.
+
+5.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \head_control_proof..
+
+5.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module head_control_proof.
+
+5.23. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$772 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$776 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$778 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$782 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$784 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$788 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$794 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$796 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$800 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$802 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$806 = 1'1
+Import set-constraint from init attribute: \past_valid = 1'0
+Final init constraint equation: { \past_valid $auto$async2sync.cc:116:execute$806 $auto$async2sync.cc:107:execute$802 $auto$async2sync.cc:116:execute$800 $auto$async2sync.cc:107:execute$796 $auto$async2sync.cc:116:execute$794 $auto$async2sync.cc:116:execute$788 $auto$async2sync.cc:107:execute$784 $auto$async2sync.cc:116:execute$782 $auto$async2sync.cc:107:execute$778 $auto$async2sync.cc:116:execute$776 $auto$async2sync.cc:107:execute$772 } = 12'010101101010
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 7:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 8:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 9:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 10:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 11:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 12:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 13:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 14:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 15:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 16:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 17:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Setting up time step 18:
+Final constraint equation: { } = { }
+Imported 318 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$806 when $auto$async2sync.cc:107:execute$802.
+Import proof for assert: $auto$async2sync.cc:116:execute$794 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$800 when $auto$async2sync.cc:107:execute$796.
+Import proof for assert: $auto$async2sync.cc:116:execute$776 when $auto$async2sync.cc:107:execute$772.
+Import proof for assert: $auto$async2sync.cc:116:execute$782 when $auto$async2sync.cc:107:execute$778.
+Import proof for assert: $auto$async2sync.cc:116:execute$788 when $auto$async2sync.cc:107:execute$784.
+
+Solving problem with 344677 variables and 999561 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 0253115930, time: 14.62s, user: 14.36s, system: 0.20s, MEM: 273.98 MB peak
+Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)
+Time spent: 99% 1x sat (14 sec), 0% 8x opt_clean (0 sec), ...
