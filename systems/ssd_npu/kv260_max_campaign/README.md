@@ -43,3 +43,5 @@ To verify this archive locally, run `python3 systems/ssd_npu/kv260_max_campaign/
 | KHB1 split AXI4-Lite transactions and DDR descriptor checks | [Independent Icarus Verilog replay](evidence/control-sim/result.txt) | Passed directed RTL simulation at source revision `72fa1a6`. |
 
 The paired CPU experiment used two search prompts, an additional correctness-only prompt, and 16 output tokens per query. The shape, clock target and CPU/PL deployment state are recorded in the contract and per-event fields. Clock readback during this CPU trial and marginal provider charges are unknown. The earlier GPIO experiment remains a separate cohort. Exact argv, source commits and local evidence digests are in the event ledger.
+
+The integrated KHB1/KHC1 simulation at `b5e3f0d` exercised single and dual high-performance ports, signed row results, transaction backpressure and an interrupted row. [Replay outputs](evidence/khc-sim/result.txt) are from behavioral DDR. A separate [KHH1 whole-vocabulary head candidate](head-v1.md) must qualify its CPU fallback/certification and board deployment before its application rate can enter comparison.
