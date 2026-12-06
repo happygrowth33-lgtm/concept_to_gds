@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-module control_tb;
+module control_tb #(parameter ENABLE_ROW = 1'b0);
     reg clk = 0, resetn = 0;
     always #2.5 clk = ~clk;
     reg [11:0] s_axi_awaddr = 0, s_axi_araddr = 0;
@@ -16,7 +16,12 @@ module control_tb;
     reg busy = 0, done = 0, fault = 0;
     reg [31:0] cycles = 32'h1234, bytes0 = 32'h5678, bytes1 = 32'h9abc,
                check0 = 32'h76543210, check1 = 32'hfedcba98;
-    kv_hp_control dut(.*);
+    wire row_mode;
+    reg [5:0] blocks = 0;
+    wire [6:0] result_index;
+    reg [31:0] result_memory [0:79];
+    wire [31:0] result_data = result_memory[result_index];
+    kv_hp_control #(.ENABLE_ROW(ENABLE_ROW)) dut(.*);
 
     localparam OK = 2'b00, ERR = 2'b10;
     integer writes = 0, reads = 0, starts = 0, expected_starts = 0;
@@ -132,12 +137,13 @@ module control_tb;
     initial begin
         repeat (2) @(negedge clk);
         resetn = 1;
-        rd(4,32'h4b484231,OK); rd('h30,1,OK); rd(0,0,OK);
+        rd(4,ENABLE_ROW ? 32'h4b484331 : 32'h4b484231,OK);
+        rd('h30,ENABLE_ROW ? 3 : 1,OK); rd(0,0,OK);
         rd('h1c,cycles,OK); rd('h20,bytes0,OK); rd('h24,bytes1,OK);
         rd('h28,check0,OK); rd('h2c,check1,OK);
-        rd('h34,0,ERR); rd('h105,0,ERR); rd(2,0,ERR);
+        rd('h34,0,ENABLE_ROW ? OK : ERR); rd('h105,0,ERR); rd(2,0,ERR);
         wr(4,123,15,ERR); wr('h30,0,15,ERR); wr('h02,1,15,ERR);
-        wr(8,2,15,ERR); wr(0,0,15,ERR); wr(0,2,15,ERR);
+        wr(8,ENABLE_ROW ? 3 : 2,15,ERR); wr(0,0,15,ERR); wr(0,2,15,ERR);
         wr('h0c,32'h4321,3,ERR); rd('h0c,0,OK);
         descriptor(0,0,0,0,0);
         descriptor(0,16,32'hffffffff,0,0);
@@ -198,8 +204,45 @@ module control_tb;
             endcase
             descriptor(a,n,b,m,i % 3 != 0);
         end
+        // Both versions decode the entire 4 KiB CSR page without aliasing.
+        rd('h100,0,ERR); rd('h240,0,ERR);
+        if (ENABLE_ROW) begin
+            for (i=0; i<80; i=i+1)
+                result_memory[i] = 32'h8001f710 ^ (32'h01040711 * i);
+            wr(8,2,15,OK);
+            rd(8,2,OK);
+            if (mode_dual || !row_mode) $fatal(1,"row command selected HP1");
+            wr('h0c,'h7ffffb00,15,OK);
+            wr('h14,'hffffffff,15,OK); wr('h18,1,15,OK);
+            wr('h10,1264,15,OK); wr(0,1,15,ERR);
+            wr('h10,1296,15,OK); wr(0,1,15,ERR);
+            wr('h10,1280,15,OK);
+            wr('h0c,'h7ffffb10,15,OK); wr(0,1,15,ERR);
+            wr('h0c,'h1001,15,OK); wr(0,1,15,ERR);
+            wr('h0c,'h7ffffb00,15,OK); wr(0,1,15,OK);
+            expected_starts = expected_starts + 1;
+            busy=1; blocks=7; done=0;
+            rd('h34,7,OK); rd('h100,0,ERR); wr(8,0,15,ERR);
+            busy=0; blocks=19; done=1;
+            rd('h100,0,ERR);
+            blocks=20; fault=1; rd('h100,0,ERR);
+            fault=0;
+            // A new configuration does not change the completed row.
+            wr(8,0,15,OK);
+            for (i=0; i<80; i=i+1)
+                rd('h100+i*4,32'h8001f710 ^ (32'h01040711 * i),OK);
+            rd('h102,0,ERR); rd('h23d,0,ERR); rd('h240,0,ERR); rd('h500,0,ERR);
+            wr('h100,0,15,ERR); wr('h34,0,15,ERR);
+            // Rejected commands preserve previous results; an accepted bandwidth command retires them.
+            wr(0,2,15,ERR); rd('h100,32'h8001f710,OK);
+            wr(0,1,15,OK); expected_starts = expected_starts + 1;
+            rd('h100,0,ERR);
+        end else begin
+            blocks=20; done=1; fault=0;
+            rd('h34,0,ERR); rd('h100,0,ERR); rd('h23c,0,ERR);
+        end
         if (starts != expected_starts) $fatal(1,"unexpected extra start");
-        $display("PASS KHB1 CSR writes=%0d reads=%0d accepted starts=%0d",writes,reads,starts);
+        $display("PASS ENABLE_ROW=%0d CSR writes=%0d reads=%0d accepted starts=%0d",ENABLE_ROW,writes,reads,starts);
         $finish;
     end
     initial begin #1000000; $fatal(1,"testbench timeout"); end
