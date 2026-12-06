@@ -1,6 +1,7 @@
 """Publish verified physical KHC1/KHH1 pairs to the project's existing live monitor."""
 import argparse
 import hashlib
+from head_ports import validate_ports, validate_staging
 import json
 from pathlib import Path
 import re
@@ -29,6 +30,8 @@ for r in [*rows,q]:
         or r["delivered_hex"]!=oracle["response"].encode().hex() or not 0<r["prefill_s"]<=r["ttft_s"]<r["elapsed_s"]):
         raise ValueError("trace mismatch")
     if r["arm"]=="pl":
+        if summary["kind"] == "KHH2":
+            validate_staging(r["staging"][0])
         for phase,n in [("warmup",1),("prefill",1),("decode",15)]:
             h,d=r["hook"][phase],r["dma"][phase]
             if summary["kind"]=="KHC1":
@@ -37,7 +40,9 @@ for r in [*rows,q]:
                     raise ValueError("KHC1 work mismatch")
             elif (h["calls"]!=n or h["certified"]+h["fallback"]!=n or h["errors"] or
                   h["checked"]!=(h["certified"] if r["verified_native"] else 0) or d["calls"]!=n or
-                  d["bytes"]!=178259296*n or d["rows"]!=262144*n): raise ValueError("KHH1 work mismatch")
+                  d["bytes"]!=(178260672 if summary["kind"]=="KHH2" else 178259296)*n or d["rows"]!=262144*n): raise ValueError("KHH1 work mismatch")
+            if summary["kind"] == "KHH2":
+                validate_ports(d, n)
             if min(d["cycles"],d["ioctl_ns"])<=0: raise ValueError("missing hardware counters")
     elif r["dma"] or r["hook"]: raise ValueError("hardware-active CPU control")
 out=a.campaign/"board-runs";out.mkdir(parents=True,exist_ok=True)

@@ -43,7 +43,7 @@ result=dict(kind=meta["kind"],qualified_queries=len(rows)+1,workload="2 prompts 
             hash_sha256=hashlib.sha256((p/"runs.jsonl").read_bytes()).hexdigest(),
             arms=arms,paired=paired,
             timed_hardware_counters=dict(hw),firmware=meta["bitstream_sha256"])
-if meta["kind"]=="KHH1":
+if meta["kind"] in ("KHH1", "KHH2"):
     result["certified"]=sum(x["hook"][phase]["certified"] for x in pl for phase in ("prefill","decode"))
     result["fallback"]=sum(x["hook"][phase]["fallback"] for x in pl for phase in ("prefill","decode"))
 print(json.dumps(result,indent=2))

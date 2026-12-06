@@ -6,9 +6,10 @@ import json
 import os
 from pathlib import Path
 import subprocess
+from head_ports import validate_ports, validate_staging
 
 p=argparse.ArgumentParser()
-p.add_argument("--kind",choices=("KHC1","KHH1"),default="KHC1")
+p.add_argument("--kind",choices=("KHC1","KHH1","KHH2"),default="KHC1")
 p.add_argument("--out",type=Path,required=True)
 p.add_argument("--bitstream-sha256",required=True)
 args=p.parse_args()
@@ -21,10 +22,13 @@ if digest(model)!="e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694
     raise RuntimeError("model digest mismatch")
 args.out.mkdir(parents=True,exist_ok=False)
 cpu=root.parent/"evolution-v1/a53"
-is_head = args.kind == "KHH1"
+is_head = args.kind in ("KHH1", "KHH2")
+four_port = args.kind == "KHH2"
+head_bytes = 178260672 if four_port else 178259296
+head_root = "fullhead4" if four_port else "fullhead"
 patched=root/args.kind.lower()
 prefix="KHH" if is_head else "KHC"
-plugin=root/("lib"+prefix.lower()+"_user.so")
+plugin=root/("libkhh2_user.so" if four_port else "lib"+prefix.lower()+"_user.so")
 frozen=json.loads((root/"binary-manifest.json").read_text())["a53"]
 if {q.name:digest(q) for q in [cpu/"client",*sorted(cpu.glob("*.so"))]} != frozen:
     raise RuntimeError("external CPU binary identity mismatch")
@@ -32,9 +36,10 @@ oracle=json.loads((root/"ollama.json").read_text())["prompts"]
 oracle["holdout"]=json.loads((root/"holdout.json").read_text())
 clock=Path("/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq")
 if clock.with_name("scaling_governor").read_text().strip()!="userspace": raise RuntimeError("wrong governor")
-amps=[cpu/"client",*sorted(cpu.glob("*.so")),patched/"client",*sorted(patched.glob("*.so")),plugin,root/"ollama.json",root/"holdout.json",root/"board_trial.py",root/"bw",
-      root/("fullhead/driver/khh.ko" if is_head else "driver/khb.ko"),root/"driver/khb_quiescent",
-      root/("fullhead/user/check_small" if is_head else "driver/khb_negative")]
+module_name = {"KHC1": "driver/khb.ko", "KHH1": "fullhead/driver/khh.ko", "KHH2": "fullhead4/driver/khh2.ko"}[args.kind]
+amps=[cpu/"client",*sorted(cpu.glob("*.so")),patched/"client",*sorted(patched.glob("*.so")),plugin,root/"ollama.json",root/"holdout.json",root/"board_trial.py",root/"head_ports.py",root/"bw",
+      root/module_name,root/"driver/khb_quiescent",
+      root/(head_root+"/user/check_small" if is_head else "driver/khb_negative")]
 def state():
     sensors=list(Path("/sys/class/thermal").glob("thermal_zone*/temp"))
     return dict(time=datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -75,15 +80,19 @@ def measure(arm,rnd,name,verify=False):
     h=counters(proc.stderr,"KHH_HOOK" if is_head else "KHC1_HOOK");d=counters(proc.stderr,prefix+"_DMA")
     stage=[ln for ln in proc.stderr.splitlines() if ln.startswith("KHH_STAGE ")]
     if is_head and arm=="pl":
-        if len(stage)!=1 or "unique_weight_bytes=178257920 " not in stage[0] or "layout_bytes=178259296 " not in stage[0]:
+        if len(stage)!=1 or "unique_weight_bytes=178257920 " not in stage[0] or f"layout_bytes={head_bytes} " not in stage[0]:
             raise RuntimeError("weight cache staging mismatch")
+        if four_port:
+            validate_staging(stage[0])
     for phase,num in [("warmup",1),("prefill",1),("decode",15)]:
         if arm=="pl" and is_head:
             a,b=h[phase],d[phase]
             if (a["calls"]!=num or a["certified"]+a["fallback"]!=num or a["errors"]!=0 or
                 a["checked"]!=(a["certified"] if verify else 0) or b["calls"]!=num or
-                b["bytes"]!=178259296*num or b["rows"]!=262144*num or min(b["cycles"],b["ioctl_ns"])<=0):
+                b["bytes"]!=head_bytes*num or b["rows"]!=262144*num or min(b["cycles"],b["ioctl_ns"])<=0):
                 raise RuntimeError("invalid full-head hardware counters: "+label)
+            if four_port:
+                validate_ports(b, num)
         elif arm=="pl":
             a,b=h[phase],d[phase]
             if (a["tensor"] not in ("token_embd.weight","output.weight") or
