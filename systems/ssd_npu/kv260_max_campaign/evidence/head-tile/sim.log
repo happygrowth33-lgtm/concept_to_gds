@@ -1,0 +1,2 @@
+PASS: 225 block dot products and 11 tile commands (4216 stream beats) matched the integer reference
+tb/kv_q8_head_tb.v:138: $finish called at 28323000 (1ps)

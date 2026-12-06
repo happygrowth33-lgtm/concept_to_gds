@@ -6,13 +6,13 @@ Started 2026-12-06. Integration parent `cf70dc54ed156a69b05277fd0d496288e9a1ca12
 
 | Experiment | Owner or worktree | Evidence requested | Status |
 |---|---|---|---|
-| Exact integer Q8 dot32 | Claude compute role | Signed reference comparisons, stalls, fitted DSP/LUT/FF and routed slack | Assigned |
-| DDR bulk reader | Antigravity reader role | AXI boundary/response/backpressure tests, bytes, checksum and PL cycles per port | Assigned |
-| Dual-port shell and route | Codex integration and controller roles | Validated image identity, all utilization resources, route status, timing at target and wall-clock frequency readback | Assigned |
-| Runtime and board | Host and board owners | Held-out correctness, per-arm outputs, timed inference and in-path counters, board restore | Awaiting qualified image |
+| Exact integer Q8 dot32 | Claude compute role | Signed reference comparisons, stalls, fitted DSP/LUT/FF and routed slack | Exact numeric and tile RTL replay passed |
+| DDR bulk reader | Antigravity reader role | AXI boundary/response/backpressure tests, bytes, checksum and PL cycles per port | KHC1 behavioral-DDR replay passed |
+| Dual-port shell and route | Codex integration and controller roles | Validated image identity, all utilization resources, route status, timing at target and wall-clock frequency readback | KHC1 image 02 implementation in progress |
+| Runtime and board | Host and board owners | Held-out correctness, per-arm outputs, timed inference and in-path counters, board restore | CPU compound candidate qualified; PL pending |
 | Campaign measurement | Evidence role on branch `evidence/kv260-max-campaign` | Immutable manifests, result provenance, exact sanitized commands and artifact digests | Recording |
 
-The initial table lists planned experiments; result rows will be linked as acquired. Campaign resource counts, routed timing, hardware throughput, energy, run-specific agent tokens and actual billed USD are currently unknown. Report observation time, role, candidate and parent, Git/RTL/tool identity, command, input and output digests and stage for each recorded outcome. Retain rejected and incomplete runs. Where a provider omits a usage or billing field it stays unknown. Count each provider/session identity once across evidence imports.
+The [event ledger](events.jsonl) links each qualified result or rejection to its evidence. Missing stage metrics and billing data are recorded as unknown. Report observation time, role, candidate and parent, Git/RTL/tool identity, command, input and output digests and stage for each recorded outcome. Retain rejected and incomplete runs. Where a provider omits a usage or billing field it stays unknown. Count each provider/session identity once across evidence imports.
 
 ## Measurement sequence
 
@@ -49,3 +49,5 @@ The integrated KHC1 simulation at `b5e3f0d` exercised single and dual high-perfo
 **FPGA build attempts.** The original HP reader failed elaboration on a negative-width field; no Git snapshot exists for that attempt. The first KHC1 build (`b5e3f0d`) failed Vivado block design validation because the nominal 100 MHz input differed from the PS-reported 99,999,001 Hz. The second build (`ff5e22b`) derives the reference from the PS configuration. [Initial Vivado errors](evidence/image-01/errors.txt) · [source checksums](evidence/image-01/sources.sha256).
 
 **Numeric evidence for whole-head exploration.** The Q40 host replay enclosed 8,388,608 reference logits across 32 greedy selections. A separate RTL test checked 128 selected rows. [Host replay](evidence/certified-head/measured.json) · [RTL subset](evidence/certified-head/slice-evidence.json). These experiments measured numerical agreement.
+
+**Single head tile.** The Claude RTL completed 80 replay commands covering the full pinned vocabulary for 32 captured inputs and matching the integer reference. Yosys mapped 35 DSP48E2, 3,550 individual LUT primitives and 2,862 FFs for one tile. These are synthesis counts. [Replay summary](evidence/head-tile/replay-summary.json) · [mapping breakdown](evidence/head-tile/synthesis.txt).

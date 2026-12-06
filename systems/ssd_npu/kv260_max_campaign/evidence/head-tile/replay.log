@@ -1,0 +1,1 @@
+PASS: RTL matched the integer reference on 32 head calls, 8388608 real weight rows, 80 tile runs (16 with source stalls); 5570614 cycles per 131072-row tile
