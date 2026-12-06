@@ -1,0 +1,6 @@
+read_verilog -sv -formal rtl/projections.v rtl/kv_q8_block.v guard_formal.sv
+prep -top guard_formal -flatten
+async2sync
+chformal -lower
+opt -full
+sat -verify -set s_valid 1 -seq 184 -prove-asserts -show nr,phase,accepted,s_valid,s_ready,done -dump_vcd verify/guard-counterexample.vcd

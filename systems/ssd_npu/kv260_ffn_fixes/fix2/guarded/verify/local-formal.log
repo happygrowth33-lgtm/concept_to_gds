@@ -1,0 +1,916 @@
+
+-- Executing script file `guard-local.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/projections.v
+Parsing formal SystemVerilog input from `rtl/projections.v' to AST representation.
+Generating RTLIL representation for module `\projections'.
+Warning: Replacing memory \expo with list of registers. See rtl/projections.v:171
+Warning: Replacing memory \man with list of registers. See rtl/projections.v:170
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/kv_q8_block.v
+Parsing formal SystemVerilog input from `rtl/kv_q8_block.v' to AST representation.
+Generating RTLIL representation for module `\kv_q8_block'.
+Warning: Replacing memory \partial with list of registers. See rtl/kv_q8_block.v:43
+Warning: Replacing memory \pair with list of registers. See rtl/kv_q8_block.v:40
+Warning: Replacing memory \product with list of registers. See rtl/kv_q8_block.v:37
+Successfully finished Verilog frontend.
+
+3. Executing EXPOSE pass (exposing internal signals as outputs).
+New module port: projections/block_index
+New module port: projections/complete
+New module port: projections/beat_phase
+New module port: projections/rows_left
+New module port: projections/state
+
+4. Executing Verilog-2005 frontend: guard_local.sv
+Parsing formal SystemVerilog input from `guard_local.sv' to AST representation.
+Generating RTLIL representation for module `\guard_local'.
+Successfully finished Verilog frontend.
+
+5. Executing PREP pass.
+
+5.1. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1.1. Analyzing design hierarchy..
+Top module:  \guard_local
+Used module:     \projections
+Used module:         \kv_q8_block
+
+5.1.2. Analyzing design hierarchy..
+Top module:  \guard_local
+Used module:     \projections
+Used module:         \kv_q8_block
+Removed 0 unused modules.
+Module guard_local directly or indirectly contains formal properties -> setting "keep" attribute.
+
+5.2. Executing PROC pass (convert processes to netlists).
+
+5.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$rtl/kv_q8_block.v:30$2580 in module kv_q8_block.
+Marked 2 switch rules as full_case in process $proc$rtl/projections.v:213$101 in module projections.
+Marked 5 switch rules as full_case in process $proc$rtl/projections.v:81$33 in module projections.
+Removed a total of 0 dead cases.
+
+5.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 8 redundant assignments.
+Promoted 54 assignments to connections.
+
+5.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\guard_local.$proc$guard_local.sv:13$2749'.
+  Set init value: \past = 1'0
+
+5.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+5.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~28 debug messages>
+
+5.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\guard_local.$proc$guard_local.sv:13$2749'.
+Creating decoders for process `\guard_local.$proc$guard_local.sv:14$2716'.
+     1/4: $assert$guard_local.sv:21$2737_EN
+     2/4: $assert$guard_local.sv:20$2732_EN
+     3/4: $assert$guard_local.sv:18$2730_EN
+     4/4: $assume$guard_local.sv:16$2721_EN
+Creating decoders for process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+     1/86: $1\i[31:0]
+     2/86: $1\extend$func$rtl/kv_q8_block.v:44$2577.$result[31:0]$2644
+     3/86: $1\extend$func$rtl/kv_q8_block.v:44$2577.value[16:0]$2645
+     4/86: $1\extend$func$rtl/kv_q8_block.v:44$2576.$result[31:0]$2642
+     5/86: $1\extend$func$rtl/kv_q8_block.v:44$2576.value[16:0]$2643
+     6/86: $1\extend$func$rtl/kv_q8_block.v:43$2575.$result[31:0]$2640
+     7/86: $1\extend$func$rtl/kv_q8_block.v:43$2575.value[16:0]$2641
+     8/86: $1\extend$func$rtl/kv_q8_block.v:43$2574.$result[31:0]$2638
+     9/86: $1\extend$func$rtl/kv_q8_block.v:43$2574.value[16:0]$2639
+    10/86: $1\extend$func$rtl/kv_q8_block.v:44$2573.$result[31:0]$2636
+    11/86: $1\extend$func$rtl/kv_q8_block.v:44$2573.value[16:0]$2637
+    12/86: $1\extend$func$rtl/kv_q8_block.v:44$2572.$result[31:0]$2634
+    13/86: $1\extend$func$rtl/kv_q8_block.v:44$2572.value[16:0]$2635
+    14/86: $1\extend$func$rtl/kv_q8_block.v:43$2571.$result[31:0]$2632
+    15/86: $1\extend$func$rtl/kv_q8_block.v:43$2571.value[16:0]$2633
+    16/86: $1\extend$func$rtl/kv_q8_block.v:43$2570.$result[31:0]$2630
+    17/86: $1\extend$func$rtl/kv_q8_block.v:43$2570.value[16:0]$2631
+    18/86: $1\extend$func$rtl/kv_q8_block.v:44$2569.$result[31:0]$2628
+    19/86: $1\extend$func$rtl/kv_q8_block.v:44$2569.value[16:0]$2629
+    20/86: $1\extend$func$rtl/kv_q8_block.v:44$2568.$result[31:0]$2626
+    21/86: $1\extend$func$rtl/kv_q8_block.v:44$2568.value[16:0]$2627
+    22/86: $1\extend$func$rtl/kv_q8_block.v:43$2567.$result[31:0]$2624
+    23/86: $1\extend$func$rtl/kv_q8_block.v:43$2567.value[16:0]$2625
+    24/86: $1\extend$func$rtl/kv_q8_block.v:43$2566.$result[31:0]$2622
+    25/86: $1\extend$func$rtl/kv_q8_block.v:43$2566.value[16:0]$2623
+    26/86: $1\extend$func$rtl/kv_q8_block.v:44$2565.$result[31:0]$2620
+    27/86: $1\extend$func$rtl/kv_q8_block.v:44$2565.value[16:0]$2621
+    28/86: $1\extend$func$rtl/kv_q8_block.v:44$2564.$result[31:0]$2618
+    29/86: $1\extend$func$rtl/kv_q8_block.v:44$2564.value[16:0]$2619
+    30/86: $1\extend$func$rtl/kv_q8_block.v:43$2563.$result[31:0]$2616
+    31/86: $1\extend$func$rtl/kv_q8_block.v:43$2563.value[16:0]$2617
+    32/86: $1\extend$func$rtl/kv_q8_block.v:43$2562.$result[31:0]$2614
+    33/86: $1\extend$func$rtl/kv_q8_block.v:43$2562.value[16:0]$2615
+    34/86: $0\partial[3][31:0]
+    35/86: $0\partial[2][31:0]
+    36/86: $0\partial[1][31:0]
+    37/86: $0\partial[0][31:0]
+    38/86: $0\pair[15][16:0]
+    39/86: $0\pair[14][16:0]
+    40/86: $0\pair[13][16:0]
+    41/86: $0\pair[12][16:0]
+    42/86: $0\pair[11][16:0]
+    43/86: $0\pair[10][16:0]
+    44/86: $0\pair[9][16:0]
+    45/86: $0\pair[8][16:0]
+    46/86: $0\pair[7][16:0]
+    47/86: $0\pair[6][16:0]
+    48/86: $0\pair[5][16:0]
+    49/86: $0\pair[4][16:0]
+    50/86: $0\pair[3][16:0]
+    51/86: $0\pair[2][16:0]
+    52/86: $0\pair[1][16:0]
+    53/86: $0\pair[0][16:0]
+    54/86: $0\product[31][15:0]
+    55/86: $0\product[30][15:0]
+    56/86: $0\product[29][15:0]
+    57/86: $0\product[28][15:0]
+    58/86: $0\product[27][15:0]
+    59/86: $0\product[26][15:0]
+    60/86: $0\product[25][15:0]
+    61/86: $0\product[24][15:0]
+    62/86: $0\product[23][15:0]
+    63/86: $0\product[22][15:0]
+    64/86: $0\product[21][15:0]
+    65/86: $0\product[20][15:0]
+    66/86: $0\product[19][15:0]
+    67/86: $0\product[18][15:0]
+    68/86: $0\product[17][15:0]
+    69/86: $0\product[16][15:0]
+    70/86: $0\product[15][15:0]
+    71/86: $0\product[14][15:0]
+    72/86: $0\product[13][15:0]
+    73/86: $0\product[12][15:0]
+    74/86: $0\product[11][15:0]
+    75/86: $0\product[10][15:0]
+    76/86: $0\product[9][15:0]
+    77/86: $0\product[8][15:0]
+    78/86: $0\product[7][15:0]
+    79/86: $0\product[6][15:0]
+    80/86: $0\product[5][15:0]
+    81/86: $0\product[4][15:0]
+    82/86: $0\product[3][15:0]
+    83/86: $0\product[2][15:0]
+    84/86: $0\product[1][15:0]
+    85/86: $0\product[0][15:0]
+    86/86: $0\valid[2:0]
+Creating decoders for process `\projections.$proc$rtl/projections.v:213$101'.
+     1/24: $0\flags[1:0] [1]
+     2/24: $0\flags[1:0] [0]
+     3/24: $0\term_valid[0:0]
+     4/24: $0\prod_valid[0:0]
+     5/24: $0\sum_valid[0:0]
+     6/24: $0\dot_stage[2:0]
+     7/24: $0\row_number[31:0]
+     8/24: $0\row_value[63:0]
+     9/24: $0\acc[63:0]
+    10/24: $0\term[63:0]
+    11/24: $0\term_flag[0:0]
+    12/24: $0\term_last[0:0]
+    13/24: $0\prod_expo[5:0]
+    14/24: $0\prod[43:0]
+    15/24: $0\prod_special[0:0]
+    16/24: $0\prod_last[0:0]
+    17/24: $0\sum_expo[5:0]
+    18/24: $0\sum_man[21:0]
+    19/24: $0\sum[20:0]
+    20/24: $0\sum_special[0:0]
+    21/24: $0\sum_negative[0:0]
+    22/24: $0\sum_last[0:0]
+    23/24: $0\rows_done[31:0]
+    24/24: $0\row_valid[0:0]
+Creating decoders for process `\projections.$proc$rtl/projections.v:169$85'.
+Creating decoders for process `\projections.$proc$rtl/projections.v:81$33'.
+     1/49: $5$memwr$\act_scale$rtl/projections.v:125$3_EN[17:0]$77
+     2/49: $5$memwr$\act_scale$rtl/projections.v:125$3_DATA[17:0]$76
+     3/49: $5$memwr$\act_scale$rtl/projections.v:125$3_ADDR[4:0]$75
+     4/49: $5$memwr$\act_values$rtl/projections.v:124$2_EN[255:0]$74
+     5/49: $5$memwr$\act_values$rtl/projections.v:124$2_DATA[255:0]$73
+     6/49: $5$memwr$\act_values$rtl/projections.v:124$2_ADDR[4:0]$72
+     7/49: $4$memwr$\act_scale$rtl/projections.v:125$3_EN[17:0]$68
+     8/49: $4$memwr$\act_scale$rtl/projections.v:125$3_DATA[17:0]$67
+     9/49: $4$memwr$\act_scale$rtl/projections.v:125$3_ADDR[4:0]$66
+    10/49: $4$memwr$\act_values$rtl/projections.v:124$2_EN[255:0]$65
+    11/49: $4$memwr$\act_values$rtl/projections.v:124$2_DATA[255:0]$64
+    12/49: $4$memwr$\act_values$rtl/projections.v:124$2_ADDR[4:0]$63
+    13/49: $3$memwr$\act_scale$rtl/projections.v:125$3_EN[17:0]$59
+    14/49: $3$memwr$\act_scale$rtl/projections.v:125$3_DATA[17:0]$58
+    15/49: $3$memwr$\act_scale$rtl/projections.v:125$3_ADDR[4:0]$57
+    16/49: $3$memwr$\act_values$rtl/projections.v:124$2_EN[255:0]$56
+    17/49: $3$memwr$\act_values$rtl/projections.v:124$2_DATA[255:0]$55
+    18/49: $3$memwr$\act_values$rtl/projections.v:124$2_ADDR[4:0]$54
+    19/49: $2$memwr$\act_scale$rtl/projections.v:125$3_EN[17:0]$53
+    20/49: $2$memwr$\act_scale$rtl/projections.v:125$3_DATA[17:0]$52
+    21/49: $2$memwr$\act_scale$rtl/projections.v:125$3_ADDR[4:0]$51
+    22/49: $2$memwr$\act_values$rtl/projections.v:124$2_EN[255:0]$50
+    23/49: $2$memwr$\act_values$rtl/projections.v:124$2_DATA[255:0]$49
+    24/49: $2$memwr$\act_values$rtl/projections.v:124$2_ADDR[4:0]$48
+    25/49: $0\blk_valid[0:0]
+    26/49: $0\complete[7:0]
+    27/49: $0\done[0:0]
+    28/49: $1$memwr$\act_scale$rtl/projections.v:125$3_EN[17:0]$46
+    29/49: $1$memwr$\act_scale$rtl/projections.v:125$3_DATA[17:0]$45
+    30/49: $1$memwr$\act_scale$rtl/projections.v:125$3_ADDR[4:0]$44
+    31/49: $1$memwr$\act_values$rtl/projections.v:124$2_EN[255:0]$43
+    32/49: $1$memwr$\act_values$rtl/projections.v:124$2_DATA[255:0]$42
+    33/49: $1$memwr$\act_values$rtl/projections.v:124$2_ADDR[4:0]$41
+    34/49: $0\blk_xscale[17:0]
+    35/49: $0\blk_wscale[17:0]
+    36/49: $0\blk_act[255:0]
+    37/49: $0\blk_weights[255:0]
+    38/49: $0\blk_last[0:0]
+    39/49: $0\block_index[4:0]
+    40/49: $0\act_beats[5:0]
+    41/49: $0\beat_phase[16:0]
+    42/49: $0\newest[127:0]
+    43/49: $0\middle[127:0]
+    44/49: $0\oldest[127:0]
+    45/49: $0\base[31:0]
+    46/49: $0\rows_left[31:0]
+    47/49: $0\state[1:0]
+    48/49: $0\beats_in[31:0]
+    49/49: $0\busy[0:0]
+
+5.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+5.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\guard_local.\past' using process `\guard_local.$proc$guard_local.sv:14$2716'.
+  created $dff cell `$procdff$3680' with positive edge clock.
+Creating register for signal `\guard_local.$past$guard_local.sv:17$2706$0' using process `\guard_local.$proc$guard_local.sv:14$2716'.
+  created $dff cell `$procdff$3681' with positive edge clock.
+Creating register for signal `\guard_local.$past$guard_local.sv:19$2707$0' using process `\guard_local.$proc$guard_local.sv:14$2716'.
+  created $dff cell `$procdff$3682' with positive edge clock.
+Creating register for signal `\guard_local.$past$guard_local.sv:21$2708$0' using process `\guard_local.$proc$guard_local.sv:14$2716'.
+  created $dff cell `$procdff$3683' with positive edge clock.
+Creating register for signal `\kv_q8_block.\i' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3684' with positive edge clock.
+Creating register for signal `\kv_q8_block.\valid' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3685' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[0]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3686' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[1]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3687' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[2]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3688' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[3]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3689' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[4]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3690' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[5]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3691' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[6]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3692' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[7]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3693' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[8]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3694' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[9]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3695' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[10]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3696' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[11]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3697' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[12]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3698' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[13]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3699' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[14]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3700' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[15]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3701' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[16]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3702' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[17]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3703' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[18]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3704' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[19]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3705' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[20]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3706' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[21]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3707' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[22]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3708' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[23]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3709' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[24]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3710' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[25]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3711' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[26]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3712' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[27]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3713' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[28]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3714' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[29]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3715' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[30]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3716' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[31]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3717' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[0]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3718' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[1]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3719' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[2]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3720' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[3]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3721' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[4]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3722' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[5]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3723' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[6]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3724' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[7]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3725' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[8]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3726' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[9]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3727' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[10]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3728' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[11]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3729' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[12]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3730' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[13]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3731' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[14]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3732' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[15]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3733' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[0]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3734' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[1]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3735' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[2]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3736' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[3]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3737' with positive edge clock.
+Creating register for signal `\projections.\flags' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3738' with positive edge clock.
+Creating register for signal `\projections.\rows_done' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3739' with positive edge clock.
+Creating register for signal `\projections.\dot_stage' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3740' with positive edge clock.
+Creating register for signal `\projections.\sum_valid' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3741' with positive edge clock.
+Creating register for signal `\projections.\prod_valid' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3742' with positive edge clock.
+Creating register for signal `\projections.\term_valid' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3743' with positive edge clock.
+Creating register for signal `\projections.\row_valid' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3744' with positive edge clock.
+Creating register for signal `\projections.\sum_last' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3745' with positive edge clock.
+Creating register for signal `\projections.\sum_negative' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3746' with positive edge clock.
+Creating register for signal `\projections.\sum_special' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3747' with positive edge clock.
+Creating register for signal `\projections.\sum' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3748' with positive edge clock.
+Creating register for signal `\projections.\sum_man' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3749' with positive edge clock.
+Creating register for signal `\projections.\sum_expo' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3750' with positive edge clock.
+Creating register for signal `\projections.\prod_last' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3751' with positive edge clock.
+Creating register for signal `\projections.\prod_special' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3752' with positive edge clock.
+Creating register for signal `\projections.\prod' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3753' with positive edge clock.
+Creating register for signal `\projections.\prod_expo' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3754' with positive edge clock.
+Creating register for signal `\projections.\term_last' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3755' with positive edge clock.
+Creating register for signal `\projections.\term_flag' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3756' with positive edge clock.
+Creating register for signal `\projections.\term' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3757' with positive edge clock.
+Creating register for signal `\projections.\acc' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3758' with positive edge clock.
+Creating register for signal `\projections.\row_value' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3759' with positive edge clock.
+Creating register for signal `\projections.\row_number' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3760' with positive edge clock.
+Creating register for signal `\projections.\negative' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3761' with positive edge clock.
+Creating register for signal `\projections.\special' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3762' with positive edge clock.
+Creating register for signal `\projections.\last' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3763' with positive edge clock.
+Creating register for signal `\projections.\k' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3764' with positive edge clock.
+Creating register for signal `\projections.\man[1]' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3765' with positive edge clock.
+Creating register for signal `\projections.\man[2]' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3766' with positive edge clock.
+Creating register for signal `\projections.\man[3]' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3767' with positive edge clock.
+Creating register for signal `\projections.\expo[1]' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3768' with positive edge clock.
+Creating register for signal `\projections.\expo[2]' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3769' with positive edge clock.
+Creating register for signal `\projections.\expo[3]' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3770' with positive edge clock.
+Creating register for signal `\projections.\busy' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3771' with positive edge clock.
+Creating register for signal `\projections.\done' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3772' with positive edge clock.
+Creating register for signal `\projections.\beats_in' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3773' with positive edge clock.
+Creating register for signal `\projections.\state' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3774' with positive edge clock.
+Creating register for signal `\projections.\rows_left' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3775' with positive edge clock.
+Creating register for signal `\projections.\base' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3776' with positive edge clock.
+Creating register for signal `\projections.\blk_valid' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3777' with positive edge clock.
+Creating register for signal `\projections.\oldest' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3778' with positive edge clock.
+Creating register for signal `\projections.\middle' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3779' with positive edge clock.
+Creating register for signal `\projections.\newest' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3780' with positive edge clock.
+Creating register for signal `\projections.\beat_phase' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3781' with positive edge clock.
+Creating register for signal `\projections.\complete' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3782' with positive edge clock.
+Creating register for signal `\projections.\act_beats' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3783' with positive edge clock.
+Creating register for signal `\projections.\block_index' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3784' with positive edge clock.
+Creating register for signal `\projections.\blk_last' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3785' with positive edge clock.
+Creating register for signal `\projections.\blk_weights' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3786' with positive edge clock.
+Creating register for signal `\projections.\blk_act' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3787' with positive edge clock.
+Creating register for signal `\projections.\blk_wscale' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3788' with positive edge clock.
+Creating register for signal `\projections.\blk_xscale' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3789' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_values$rtl/projections.v:124$2_ADDR' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3790' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_values$rtl/projections.v:124$2_DATA' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3791' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_values$rtl/projections.v:124$2_EN' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3792' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_scale$rtl/projections.v:125$3_ADDR' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3793' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_scale$rtl/projections.v:125$3_DATA' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3794' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_scale$rtl/projections.v:125$3_EN' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3795' with positive edge clock.
+
+5.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `guard_local.$proc$guard_local.sv:13$2749'.
+Found and cleaned up 5 empty switches in `\guard_local.$proc$guard_local.sv:14$2716'.
+Removing empty process `guard_local.$proc$guard_local.sv:14$2716'.
+Found and cleaned up 3 empty switches in `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+Removing empty process `kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+Found and cleaned up 7 empty switches in `\projections.$proc$rtl/projections.v:213$101'.
+Removing empty process `projections.$proc$rtl/projections.v:213$101'.
+Removing empty process `projections.$proc$rtl/projections.v:169$85'.
+Found and cleaned up 13 empty switches in `\projections.$proc$rtl/projections.v:81$33'.
+Removing empty process `projections.$proc$rtl/projections.v:81$33'.
+Cleaned up 28 empty switches.
+
+5.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_local.
+<suppressed ~3 debug messages>
+Optimizing module kv_q8_block.
+<suppressed ~1 debug messages>
+Optimizing module projections.
+<suppressed ~82 debug messages>
+
+5.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module kv_q8_block.
+Deleting now unused module projections.
+<suppressed ~2 debug messages>
+
+5.4. Executing FUTURE pass.
+
+5.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_local.
+<suppressed ~87 debug messages>
+
+5.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \guard_local..
+Removed 2811 unused cells and 3778 unused wires.
+<suppressed ~3217 debug messages>
+
+5.7. Executing CHECK pass (checking for obvious problems).
+Checking module guard_local...
+Found and reported 0 problems.
+
+5.8. Executing OPT pass (performing simple optimizations).
+
+5.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_local.
+
+5.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\guard_local'.
+Computing hashes of 162 cells of `\guard_local'.
+Finding duplicate cells in `\guard_local'.
+Computing hashes of 144 cells of `\guard_local'.
+Finding duplicate cells in `\guard_local'.
+Computing hashes of 142 cells of `\guard_local'.
+Finding duplicate cells in `\guard_local'.
+<suppressed ~60 debug messages>
+Removed a total of 20 cells.
+
+5.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \guard_local..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~96 debug messages>
+
+5.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \guard_local.
+    New input vector for $reduce_or cell $reduce_or$guard_local.sv:11$2710: { \dut.beat_phase [16] \dut.beat_phase [14] \dut.beat_phase [12] \dut.beat_phase [10] \dut.beat_phase [8] \dut.beat_phase [6] \dut.beat_phase [4] \dut.beat_phase [2] }
+  Optimizing cells in module \guard_local.
+Performed a total of 1 changes.
+
+5.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\guard_local'.
+Computing hashes of 142 cells of `\guard_local'.
+Finding duplicate cells in `\guard_local'.
+Removed a total of 0 cells.
+
+5.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \guard_local..
+Removed 0 unused cells and 20 unused wires.
+<suppressed ~1 debug messages>
+
+5.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_local.
+
+5.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \guard_local..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~96 debug messages>
+
+5.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \guard_local.
+Performed a total of 0 changes.
+
+5.8.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\guard_local'.
+Computing hashes of 142 cells of `\guard_local'.
+Finding duplicate cells in `\guard_local'.
+Removed a total of 0 cells.
+
+5.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \guard_local..
+
+5.8.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_local.
+
+5.8.14. Finished fast OPT passes. (There is nothing left to do.)
+
+5.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 bits (of 32) from port B of cell guard_local.$flatten\dut.$eq$rtl/projections.v:140$83 ($eq).
+Removed top 31 bits (of 32) from port B of cell guard_local.$flatten\dut.$sub$rtl/projections.v:139$82 ($sub).
+Removed top 1 bits (of 2) from mux cell guard_local.$flatten\dut.$ternary$rtl/projections.v:129$79 ($mux).
+Removed top 1 bits (of 2) from port B of cell guard_local.$flatten\dut.$eq$rtl/projections.v:123$71 ($eq).
+Removed top 4 bits (of 5) from port B of cell guard_local.$flatten\dut.$add$rtl/projections.v:122$69 ($add).
+Removed top 5 bits (of 6) from port B of cell guard_local.$flatten\dut.$add$rtl/projections.v:119$62 ($add).
+Removed top 1 bits (of 2) from wire guard_local.$flatten\dut.$ternary$rtl/projections.v:129$79_Y.
+
+5.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \guard_local..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+5.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.12. Executing OPT pass (performing simple optimizations).
+
+5.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_local.
+
+5.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\guard_local'.
+Computing hashes of 142 cells of `\guard_local'.
+Finding duplicate cells in `\guard_local'.
+Removed a total of 0 cells.
+
+5.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \guard_local..
+
+5.12.4. Finished fast OPT passes.
+
+5.13. Executing SORT pass.
+
+5.14. Printing statistics.
+
+=== guard_local ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      166 wires
+     1156 wire bits
+       57 public wires
+      564 public wire bits
+        7 ports
+      196 port bits
+      142 cells
+        2   $add
+        4   $check
+       22   $dff
+        5   $eq
+       16   $logic_and
+        6   $logic_not
+        9   $logic_or
+       71   $mux
+        1   $ne
+        1   $reduce_bool
+        2   $reduce_or
+        2   $scopeinfo
+        1   $sub
+
+5.15. Executing CHECK pass (checking for obvious problems).
+Checking module guard_local...
+Found and reported 0 problems.
+
+6. Executing ASYNC2SYNC pass.
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_local.
+<suppressed ~18 debug messages>
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\guard_local'.
+Computing hashes of 157 cells of `\guard_local'.
+Finding duplicate cells in `\guard_local'.
+Computing hashes of 154 cells of `\guard_local'.
+Finding duplicate cells in `\guard_local'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \guard_local..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~70 debug messages>
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \guard_local.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\guard_local'.
+Computing hashes of 154 cells of `\guard_local'.
+Finding duplicate cells in `\guard_local'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_SHARE pass.
+
+7.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\dut.\dot.$procdff$3685 ($dff) from module guard_local (D = { \dut.dot.valid [1:0] \dut.blk_valid }, Q = \dut.dot.valid, rval = 3'000).
+Adding EN signal on $flatten\dut.$procdff$3785 ($dff) from module guard_local (D = \dut.last_block, Q = \dut.blk_last).
+Adding SRST signal on $flatten\dut.$procdff$3784 ($dff) from module guard_local (D = $flatten\dut.$procmux$3524_Y, Q = \dut.block_index, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$3853 ($sdff) from module guard_local (D = $flatten\dut.$procmux$3524_Y, Q = \dut.block_index).
+Adding SRST signal on $flatten\dut.$procdff$3783 ($dff) from module guard_local (D = $flatten\dut.$procmux$3539_Y, Q = \dut.act_beats, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:337:slice$3863 ($sdff) from module guard_local (D = $flatten\dut.$procmux$3539_Y, Q = \dut.act_beats).
+Adding SRST signal on $flatten\dut.$procdff$3782 ($dff) from module guard_local (D = { \dut.beat_phase [16] \dut.beat_phase [14] \dut.beat_phase [12] \dut.beat_phase [10] \dut.beat_phase [8] \dut.beat_phase [6] \dut.beat_phase [4] \dut.beat_phase [2] }, Q = \dut.complete, rval = 8'00000000).
+Adding SRST signal on $flatten\dut.$procdff$3781 ($dff) from module guard_local (D = $flatten\dut.$procmux$3560_Y, Q = \dut.beat_phase, rval = 17'00000000000000001).
+Adding EN signal on $auto$ff.cc:337:slice$3884 ($sdff) from module guard_local (D = $flatten\dut.$procmux$3560_Y, Q = \dut.beat_phase).
+Adding SRST signal on $flatten\dut.$procdff$3775 ($dff) from module guard_local (D = $flatten\dut.$procmux$3620_Y, Q = \dut.rows_left, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3892 ($sdff) from module guard_local (D = $flatten\dut.$procmux$3620_Y, Q = \dut.rows_left).
+Adding SRST signal on $flatten\dut.$procdff$3774 ($dff) from module guard_local (D = $flatten\dut.$procmux$3647_Y, Q = \dut.state, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$3906 ($sdff) from module guard_local (D = $flatten\dut.$procmux$3647_Y, Q = \dut.state).
+Adding EN signal on $flatten\dut.$procdff$3755 ($dff) from module guard_local (D = \dut.prod_last, Q = \dut.term_last).
+Adding EN signal on $flatten\dut.$procdff$3751 ($dff) from module guard_local (D = \dut.sum_last, Q = \dut.prod_last).
+Adding EN signal on $flatten\dut.$procdff$3745 ($dff) from module guard_local (D = \dut.last [2], Q = \dut.sum_last).
+Adding SRST signal on $flatten\dut.$procdff$3740 ($dff) from module guard_local (D = { \dut.dot_stage [1:0] \dut.blk_valid }, Q = \dut.dot_stage, rval = 3'000).
+
+7.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \guard_local..
+Removed 27 unused cells and 36 unused wires.
+<suppressed ~28 debug messages>
+
+7.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_local.
+<suppressed ~31 debug messages>
+
+7.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \guard_local..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+7.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \guard_local.
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$3638:
+      Old ports: A=2'11, B=$flatten\dut.$procmux$3636_Y, Y=$flatten\dut.$procmux$3638_Y
+      New ports: A=1'1, B=$auto$wreduce.cc:514:run$3800 [0], Y=$flatten\dut.$procmux$3638_Y [0]
+      New connections: $flatten\dut.$procmux$3638_Y [1] = 1'1
+  Optimizing cells in module \guard_local.
+Performed a total of 1 changes.
+
+7.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\guard_local'.
+Computing hashes of 137 cells of `\guard_local'.
+Finding duplicate cells in `\guard_local'.
+Computing hashes of 128 cells of `\guard_local'.
+Finding duplicate cells in `\guard_local'.
+<suppressed ~27 debug messages>
+Removed a total of 9 cells.
+
+7.14. Executing OPT_SHARE pass.
+
+7.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \guard_local..
+Removed 0 unused cells and 30 unused wires.
+<suppressed ~1 debug messages>
+
+7.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_local.
+
+7.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \guard_local..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+7.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \guard_local.
+Performed a total of 0 changes.
+
+7.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\guard_local'.
+Computing hashes of 128 cells of `\guard_local'.
+Finding duplicate cells in `\guard_local'.
+Removed a total of 0 cells.
+
+7.22. Executing OPT_SHARE pass.
+
+7.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \guard_local..
+
+7.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_local.
+
+7.26. Finished fast OPT passes. (There is nothing left to do.)
+
+8. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$3823 when $auto$async2sync.cc:107:execute$3819.
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$3801 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$3805 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$3807 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$3811 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$3813 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$3817 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$3819 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$3823 = 1'1
+Import set-constraint from init attribute: \past = 1'0
+Final init constraint equation: { \past $auto$async2sync.cc:116:execute$3823 $auto$async2sync.cc:107:execute$3819 $auto$async2sync.cc:116:execute$3817 $auto$async2sync.cc:107:execute$3813 $auto$async2sync.cc:116:execute$3811 $auto$async2sync.cc:107:execute$3807 $auto$async2sync.cc:116:execute$3805 $auto$async2sync.cc:107:execute$3801 } = 9'010101010
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$3823 when $auto$async2sync.cc:107:execute$3819.
+Import proof for assert: $auto$async2sync.cc:116:execute$3811 when $auto$async2sync.cc:107:execute$3807.
+Import proof for assert: $auto$async2sync.cc:116:execute$3805 when $auto$async2sync.cc:107:execute$3801.
+Import proof for assert: $auto$async2sync.cc:116:execute$3817 when $auto$async2sync.cc:107:execute$3813.
+
+** Trying induction with length 1 **
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$3823 when $auto$async2sync.cc:107:execute$3819.
+Import proof for assert: $auto$async2sync.cc:116:execute$3811 when $auto$async2sync.cc:107:execute$3807.
+Import proof for assert: $auto$async2sync.cc:116:execute$3805 when $auto$async2sync.cc:107:execute$3801.
+Import proof for assert: $auto$async2sync.cc:116:execute$3817 when $auto$async2sync.cc:107:execute$3813.
+
+[base case 1] Solving problem with 4483 variables and 11918 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$3823 when $auto$async2sync.cc:107:execute$3819.
+Import proof for assert: $auto$async2sync.cc:116:execute$3811 when $auto$async2sync.cc:107:execute$3807.
+Import proof for assert: $auto$async2sync.cc:116:execute$3805 when $auto$async2sync.cc:107:execute$3801.
+Import proof for assert: $auto$async2sync.cc:116:execute$3817 when $auto$async2sync.cc:107:execute$3813.
+
+[induction step 1] Solving problem with 4468 variables and 11867 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                                       Dec       Hex                                 Bin
+  ---- ----------------------------------------- ----------- --------- -----------------------------------
+  init $auto$async2sync.cc:107:execute$3801                0         0                                   0
+  init $auto$async2sync.cc:107:execute$3807                0         0                                   0
+  init $auto$async2sync.cc:107:execute$3813                0         0                                   0
+  init $auto$async2sync.cc:107:execute$3819                0         0                                   0
+  init $auto$async2sync.cc:116:execute$3805                0         0                                   0
+  init $auto$async2sync.cc:116:execute$3811                0         0                                   0
+  init $auto$async2sync.cc:116:execute$3817                0         0                                   0
+  init $auto$async2sync.cc:116:execute$3823                0         0                                   0
+  init $past$guard_local.sv:17$2706$0                      1         1                                   1
+  init $past$guard_local.sv:19$2707$0                      1         1                                   1
+  init $past$guard_local.sv:21$2708$0                      0         0                                   0
+  init \dut.act_beats                                     63        3f                              111111
+  init \dut.beat_phase                                    12         c                   00000000000001100
+  init \dut.blk_last                                       0         0                                   0
+  init \dut.blk_valid                                      0         0                                   0
+  init \dut.block_index                                   19        13                               10011
+  init \dut.complete                                      16        10                            00010000
+  init \dut.dot.valid                                      0         0                                 000
+  init \dut.dot_stage                                      0         0                                 000
+  init \dut.last                                           0         0                                 000
+  init \dut.prod_last                                      0         0                                   0
+  init \dut.prod_valid                                     0         0                                   0
+  init \dut.row_valid                                      0         0                                   0
+  init \dut.rows_left                             1073741824  40000000    01000000000000000000000000000000
+  init \dut.state                                          1         1                                  01
+  init \dut.sum_last                                       0         0                                   0
+  init \dut.sum_valid                                      0         0                                   0
+  init \dut.term_last                                      0         0                                   0
+  init \dut.term_valid                                     0         0                                   0
+  init \past                                               1         1                                   1
+
+** Trying induction with length 2 **
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$3823 when $auto$async2sync.cc:107:execute$3819.
+Import proof for assert: $auto$async2sync.cc:116:execute$3811 when $auto$async2sync.cc:107:execute$3807.
+Import proof for assert: $auto$async2sync.cc:116:execute$3805 when $auto$async2sync.cc:107:execute$3801.
+Import proof for assert: $auto$async2sync.cc:116:execute$3817 when $auto$async2sync.cc:107:execute$3813.
+
+[base case 2] Solving problem with 7344 variables and 19884 clauses..
+Base case for induction length 2 proven.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+Import constraint from assume cell: $auto$async2sync.cc:116:execute$3823 when $auto$async2sync.cc:107:execute$3819.
+Import proof for assert: $auto$async2sync.cc:116:execute$3811 when $auto$async2sync.cc:107:execute$3807.
+Import proof for assert: $auto$async2sync.cc:116:execute$3805 when $auto$async2sync.cc:107:execute$3801.
+Import proof for assert: $auto$async2sync.cc:116:execute$3817 when $auto$async2sync.cc:107:execute$3813.
+
+[induction step 2] Solving problem with 7630 variables and 20835 clauses..
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+Warnings: 5 unique messages, 5 total
+End of script. Logfile hash: 5130bfac03, time: 0.86s, user: 0.61s, system: 0.07s, MEM: 58.36 MB peak
+Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)
+Time spent: 60% 5x read_verilog (0 sec), 8% 1x sat (0 sec), ...

@@ -1,0 +1,1 @@
+PASS 4 over-offer failures reproduced in rev1, 4 exact guarded passes; all twelve bounded-source jobs unchanged, 33792 exact row results, 84 additional mapped LUTs and equal FF/DSP counts.

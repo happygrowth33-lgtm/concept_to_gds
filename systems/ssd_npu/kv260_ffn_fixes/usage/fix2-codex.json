@@ -4,9 +4,9 @@
   "anchor_sha256": "afc76390948df27ec7ecae03e9dee390f22d70efa998b0f272bf0cb5dda5310c",
   "session_sha256": "9543e98c0f8b9c81700cf63ec9dc899d12f4c409bbf4ca1e8dda7438b9729778",
   "first_task_event_utc": "2026-12-06T17:58:09.093Z",
-  "last_attributable_observation_utc": "2026-12-06T18:05:23.550Z",
-  "observed_wall_span_s": 434.457,
-  "receipt_count": 31,
+  "last_attributable_observation_utc": "2026-12-06T18:15:32.655Z",
+  "observed_wall_span_s": 1043.562,
+  "receipt_count": 56,
   "models": [
     "gpt-6.2-astra"
   ],
@@ -15,21 +15,21 @@
     "output_tokens"
   ],
   "known_additive_subtotals": {
-    "input_tokens": 5846225,
-    "output_tokens": 15885
+    "input_tokens": 11136061,
+    "output_tokens": 25147
   },
   "missing_additive_fields_by_count": {
     "input_tokens": 0,
     "output_tokens": 0
   },
-  "known_engineering_tokens": 5862110,
+  "known_engineering_tokens": 11161208,
   "usage": {
-    "input_tokens": 5846225,
-    "cached_input_tokens": 5823488,
+    "input_tokens": 11136061,
+    "cached_input_tokens": 11099776,
     "cache_write_input_tokens": 0,
-    "output_tokens": 15885,
-    "reasoning_output_tokens": 3263,
-    "total_tokens": 5862110
+    "output_tokens": 25147,
+    "reasoning_output_tokens": 5952,
+    "total_tokens": 11161208
   },
   "records": [
     {
@@ -433,6 +433,331 @@
         "output_tokens": 489,
         "reasoning_output_tokens": 21,
         "total_tokens": 201423
+      }
+    },
+    {
+      "response_sha256": "457df3c8f5b4cea3a9e0afc67e4fbd48603fca33f1b9d3297720bff7196916d7",
+      "timestamp_utc": "2026-12-06T18:11:12.599Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 201577,
+        "cached_input_tokens": 201216,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 180,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 201757
+      }
+    },
+    {
+      "response_sha256": "51f4b63efaf37af3ec10db136c1554950ac574f79d97d129c45a8372ac739a4d",
+      "timestamp_utc": "2026-12-06T18:11:25.960Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 202636,
+        "cached_input_tokens": 201600,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 422,
+        "reasoning_output_tokens": 340,
+        "total_tokens": 203058
+      }
+    },
+    {
+      "response_sha256": "e0c13c57fb613df0625f6c4e472659fba4b3097d9de49796637eade0c0087e8a",
+      "timestamp_utc": "2026-12-06T18:11:30.778Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 206157,
+        "cached_input_tokens": 202880,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 90,
+        "reasoning_output_tokens": 77,
+        "total_tokens": 206247
+      }
+    },
+    {
+      "response_sha256": "bfccfb5833d789614d337e49efae4d0074f5040ff0575acda4a68e6e1579965f",
+      "timestamp_utc": "2026-12-06T18:11:35.849Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 206338,
+        "cached_input_tokens": 205952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 139,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 206477
+      }
+    },
+    {
+      "response_sha256": "db1a2858d761de62ecab19efb9bb66e102fe8bebf7b725e62fdbc0b6759a7545",
+      "timestamp_utc": "2026-12-06T18:11:59.266Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 206489,
+        "cached_input_tokens": 206336,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1012,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 207501
+      }
+    },
+    {
+      "response_sha256": "f1b60475a753beac20b724bccf9a7dfaad618b47239dc8f542563a6c9f0a03a2",
+      "timestamp_utc": "2026-12-06T18:12:03.108Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 207824,
+        "cached_input_tokens": 207360,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 84,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 207908
+      }
+    },
+    {
+      "response_sha256": "29f4c8005427a03f93aa8c0e00490f4657669382e3370cb2a98a972844149585",
+      "timestamp_utc": "2026-12-06T18:12:10.874Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 208099,
+        "cached_input_tokens": 207744,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 252,
+        "reasoning_output_tokens": 100,
+        "total_tokens": 208351
+      }
+    },
+    {
+      "response_sha256": "7a389ee8b4698bfad8e0a39717d3fb7d3c2143c1a4fbeddb1b0d8577f41358ed",
+      "timestamp_utc": "2026-12-06T18:12:14.855Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 208545,
+        "cached_input_tokens": 208128,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 82,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 208627
+      }
+    },
+    {
+      "response_sha256": "d06f79316484955b27f7f1e98ea1ddde098b6a3a06ccccb02ff4b983aea31c90",
+      "timestamp_utc": "2026-12-06T18:12:20.300Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 208780,
+        "cached_input_tokens": 208384,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 167,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 208947
+      }
+    },
+    {
+      "response_sha256": "a5c0d280bfc5de93d26c8cf4db03c99c1b8f7db3d89da537adf8bffdab2a47ee",
+      "timestamp_utc": "2026-12-06T18:12:25.545Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 208959,
+        "cached_input_tokens": 208768,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 131,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 209090
+      }
+    },
+    {
+      "response_sha256": "0f3ed4530ed2f8b0bb5cca846a8675632d0e8b7795f39a441621818131a37259",
+      "timestamp_utc": "2026-12-06T18:12:50.178Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 209102,
+        "cached_input_tokens": 208896,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 940,
+        "reasoning_output_tokens": 495,
+        "total_tokens": 210042
+      }
+    },
+    {
+      "response_sha256": "d1e6d658025b19fe18b94d79f21e903b25ef4bf16079406ad2fb9dad9b41c9cf",
+      "timestamp_utc": "2026-12-06T18:13:01.102Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 210249,
+        "cached_input_tokens": 209792,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 189,
+        "reasoning_output_tokens": 103,
+        "total_tokens": 210438
+      }
+    },
+    {
+      "response_sha256": "9eaeeed99d69ef19a5616eb807e14653fb7edd5fe5df79cb2dc219ac06e1664a",
+      "timestamp_utc": "2026-12-06T18:13:09.354Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 211718,
+        "cached_input_tokens": 210304,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 304,
+        "reasoning_output_tokens": 88,
+        "total_tokens": 212022
+      }
+    },
+    {
+      "response_sha256": "5dda130d26d4b6e1721047b35a1d95d95357b198cac037642575cc7ce6dde002",
+      "timestamp_utc": "2026-12-06T18:13:17.094Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 212243,
+        "cached_input_tokens": 211840,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 210,
+        "reasoning_output_tokens": 42,
+        "total_tokens": 212453
+      }
+    },
+    {
+      "response_sha256": "256e58cd9a5547d3b68a82b68fb376b4018c8474c6aab06647fb87b722c0ea26",
+      "timestamp_utc": "2026-12-06T18:13:31.920Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 212465,
+        "cached_input_tokens": 212224,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 388,
+        "reasoning_output_tokens": 212,
+        "total_tokens": 212853
+      }
+    },
+    {
+      "response_sha256": "5436f9528318b3be72684dffe8b7bf488c18b02d37a360a227fbaec7bd203e65",
+      "timestamp_utc": "2026-12-06T18:14:02.460Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 213305,
+        "cached_input_tokens": 212608,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1366,
+        "reasoning_output_tokens": 117,
+        "total_tokens": 214671
+      }
+    },
+    {
+      "response_sha256": "9d55864fe68a5822713a81d47181c40edc597be84bd3a26db9323566c8455990",
+      "timestamp_utc": "2026-12-06T18:14:21.822Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 214826,
+        "cached_input_tokens": 214528,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 641,
+        "reasoning_output_tokens": 530,
+        "total_tokens": 215467
+      }
+    },
+    {
+      "response_sha256": "afdf243c2cbc9cb277cc09191b0875c1108e6c6295f930fd2c8816e8c85540b1",
+      "timestamp_utc": "2026-12-06T18:14:28.626Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 215693,
+        "cached_input_tokens": 215296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 206,
+        "reasoning_output_tokens": 45,
+        "total_tokens": 215899
+      }
+    },
+    {
+      "response_sha256": "35a821b8914c0ec7f4e2e113ad90d500e3c0d4d86d68421aa1f877ed003bf248",
+      "timestamp_utc": "2026-12-06T18:14:32.480Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 216083,
+        "cached_input_tokens": 215680,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 100,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 216183
+      }
+    },
+    {
+      "response_sha256": "2c725c636775d27ecb94c389184d33ddff251715c1287f31f42f0ca528632c6d",
+      "timestamp_utc": "2026-12-06T18:14:51.165Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 216635,
+        "cached_input_tokens": 215936,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 835,
+        "reasoning_output_tokens": 310,
+        "total_tokens": 217470
+      }
+    },
+    {
+      "response_sha256": "1feaf3b108f4e743430be56715f554aa55555718c3eca2afa63ce905dc3a1748",
+      "timestamp_utc": "2026-12-06T18:14:56.235Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 217545,
+        "cached_input_tokens": 217344,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 123,
+        "reasoning_output_tokens": 42,
+        "total_tokens": 217668
+      }
+    },
+    {
+      "response_sha256": "5c80c589ff4381134321d88a6a2631417df58620b0df12e03f89ab59001d682f",
+      "timestamp_utc": "2026-12-06T18:15:12.843Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 217776,
+        "cached_input_tokens": 217472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 738,
+        "reasoning_output_tokens": 188,
+        "total_tokens": 218514
+      }
+    },
+    {
+      "response_sha256": "e56027bd639d1c5a045f0196f30c7e6aade5169e3211a12a4af69374638e9b6b",
+      "timestamp_utc": "2026-12-06T18:15:17.042Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 218799,
+        "cached_input_tokens": 218368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 120,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 218919
+      }
+    },
+    {
+      "response_sha256": "ba42344a7a80111e40286f4bd904830db07314d5f0eaac02e73641601dcaa03f",
+      "timestamp_utc": "2026-12-06T18:15:22.081Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 218931,
+        "cached_input_tokens": 218752,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 119,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 219050
+      }
+    },
+    {
+      "response_sha256": "031e3fd4dfd8ad3a584e1121738e49371bf4edc46c03013b646c28f42374e0a8",
+      "timestamp_utc": "2026-12-06T18:15:32.655Z",
+      "model": "gpt-6.2-astra",
+      "usage": {
+        "input_tokens": 219062,
+        "cached_input_tokens": 218880,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 424,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 219486
       }
     }
   ],

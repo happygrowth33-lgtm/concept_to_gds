@@ -1,0 +1,8 @@
+read_verilog -sv -formal rtl/projections.v rtl/kv_q8_block.v
+expose projections/w:state projections/w:rows_left projections/w:block_index projections/w:beat_phase projections/w:complete
+read_verilog -sv -formal guard_local.sv
+prep -top guard_local -flatten
+async2sync
+chformal -lower
+opt -full
+sat -verify -set-assumes -tempinduct -maxsteps 7 -seq 1 -prove-asserts

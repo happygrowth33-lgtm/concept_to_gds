@@ -1,0 +1,2 @@
+{'implementation': 'baseline', 'DSP48E2': 140, 'FF': 9201, 'LUT1_to_6': 9606, 'RAMB18E2': 0, 'RAMB36E2': 0}
+{'implementation': 'candidate', 'DSP48E2': 140, 'FF': 9201, 'LUT1_to_6': 9690, 'RAMB18E2': 0, 'RAMB36E2': 0}

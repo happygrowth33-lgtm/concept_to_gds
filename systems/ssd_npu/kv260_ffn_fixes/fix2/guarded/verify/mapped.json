@@ -1,0 +1,56 @@
+[
+  {
+    "implementation": "baseline",
+    "DSP48E2": 140,
+    "FF": 9201,
+    "LUT1_to_6": 9606,
+    "RAMB18E2": 0,
+    "RAMB36E2": 0,
+    "cells": {
+      "$scopeinfo": 8,
+      "CARRY4": 784,
+      "DSP48E2": 140,
+      "FDRE": 9197,
+      "FDSE": 4,
+      "INV": 701,
+      "LUT1": 128,
+      "LUT2": 3310,
+      "LUT3": 1014,
+      "LUT4": 822,
+      "LUT5": 684,
+      "LUT6": 3648,
+      "MUXF7": 379,
+      "MUXF8": 96,
+      "MUXF9": 34,
+      "RAM32M16": 72,
+      "SRL16E": 128
+    }
+  },
+  {
+    "implementation": "candidate",
+    "DSP48E2": 140,
+    "FF": 9201,
+    "LUT1_to_6": 9690,
+    "RAMB18E2": 0,
+    "RAMB36E2": 0,
+    "cells": {
+      "$scopeinfo": 8,
+      "CARRY4": 784,
+      "DSP48E2": 140,
+      "FDRE": 9197,
+      "FDSE": 4,
+      "INV": 830,
+      "LUT1": 122,
+      "LUT2": 3535,
+      "LUT3": 1010,
+      "LUT4": 888,
+      "LUT5": 636,
+      "LUT6": 3499,
+      "MUXF7": 428,
+      "MUXF8": 94,
+      "MUXF9": 34,
+      "RAM32M16": 72,
+      "SRL16E": 128
+    }
+  }
+]

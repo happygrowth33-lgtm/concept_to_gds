@@ -1,0 +1,41 @@
+{
+  "rtl_sha256": {
+    "projections_parallel.v": "fc45c60e73ae098867e35f63f33d6f2df0294145d53929985d9a4e659d3b1493",
+    "projections.v": "6fe434d26464e53c6a4d5373fcf0a3ab54718d037f1fc3b41e5c4a6e4ccce6cb",
+    "kv_q8_block.v": "f06326251dd66a29d267f4a00638ccfcfc5f08d87ef38e94b00c9500bc96474f"
+  },
+  "cases": [
+    {
+      "seeded_stalls": false,
+      "idle_gap_cycles": 0,
+      "simulator_exit": 0,
+      "status": "pass",
+      "row_results": 160,
+      "exact_beats": 8531
+    },
+    {
+      "seeded_stalls": false,
+      "idle_gap_cycles": 3,
+      "simulator_exit": 0,
+      "status": "pass",
+      "row_results": 160,
+      "exact_beats": 8531
+    },
+    {
+      "seeded_stalls": true,
+      "idle_gap_cycles": 0,
+      "simulator_exit": 0,
+      "status": "pass",
+      "row_results": 160,
+      "exact_beats": 8531
+    },
+    {
+      "seeded_stalls": true,
+      "idle_gap_cycles": 3,
+      "simulator_exit": 0,
+      "status": "pass",
+      "row_results": 160,
+      "exact_beats": 8531
+    }
+  ]
+}

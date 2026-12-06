@@ -1,0 +1,2327 @@
+
+-- Executing script file `guard-always-valid.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/projections.v
+Parsing formal SystemVerilog input from `rtl/projections.v' to AST representation.
+Generating RTLIL representation for module `\projections'.
+Warning: Replacing memory \expo with list of registers. See rtl/projections.v:171
+Warning: Replacing memory \man with list of registers. See rtl/projections.v:170
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/kv_q8_block.v
+Parsing formal SystemVerilog input from `rtl/kv_q8_block.v' to AST representation.
+Generating RTLIL representation for module `\kv_q8_block'.
+Warning: Replacing memory \partial with list of registers. See rtl/kv_q8_block.v:43
+Warning: Replacing memory \pair with list of registers. See rtl/kv_q8_block.v:40
+Warning: Replacing memory \product with list of registers. See rtl/kv_q8_block.v:37
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: guard_formal.sv
+Parsing formal SystemVerilog input from `guard_formal.sv' to AST representation.
+Generating RTLIL representation for module `\guard_formal'.
+Successfully finished Verilog frontend.
+
+4. Executing PREP pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \guard_formal
+Used module:     \projections
+Used module:         \kv_q8_block
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \guard_formal
+Used module:     \projections
+Used module:         \kv_q8_block
+Removed 0 unused modules.
+Module guard_formal directly or indirectly contains formal properties -> setting "keep" attribute.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$guard_formal.sv:15$2718 in module guard_formal.
+Marked 2 switch rules as full_case in process $proc$rtl/kv_q8_block.v:30$2580 in module kv_q8_block.
+Marked 2 switch rules as full_case in process $proc$rtl/projections.v:213$101 in module projections.
+Marked 5 switch rules as full_case in process $proc$rtl/projections.v:81$33 in module projections.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 8 redundant assignments.
+Promoted 51 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\guard_formal.$proc$guard_formal.sv:14$2733'.
+  Set init value: \accepted = 9'000000000
+Found init rule in `\guard_formal.$proc$guard_formal.sv:6$2732'.
+  Set init value: \phase = 2'00
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~29 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\guard_formal.$proc$guard_formal.sv:14$2733'.
+Creating decoders for process `\guard_formal.$proc$guard_formal.sv:6$2732'.
+Creating decoders for process `\guard_formal.$proc$guard_formal.sv:15$2718'.
+     1/4: $assert$guard_formal.sv:21$2730_EN
+     2/4: $assert$guard_formal.sv:20$2728_EN
+     3/4: $assert$guard_formal.sv:19$2725_EN
+     4/4: $0\accepted[8:0]
+Creating decoders for process `\guard_formal.$proc$guard_formal.sv:7$2707'.
+     1/1: $0\phase[1:0]
+Creating decoders for process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+     1/86: $1\i[31:0]
+     2/86: $1\extend$func$rtl/kv_q8_block.v:44$2577.$result[31:0]$2644
+     3/86: $1\extend$func$rtl/kv_q8_block.v:44$2577.value[16:0]$2645
+     4/86: $1\extend$func$rtl/kv_q8_block.v:44$2576.$result[31:0]$2642
+     5/86: $1\extend$func$rtl/kv_q8_block.v:44$2576.value[16:0]$2643
+     6/86: $1\extend$func$rtl/kv_q8_block.v:43$2575.$result[31:0]$2640
+     7/86: $1\extend$func$rtl/kv_q8_block.v:43$2575.value[16:0]$2641
+     8/86: $1\extend$func$rtl/kv_q8_block.v:43$2574.$result[31:0]$2638
+     9/86: $1\extend$func$rtl/kv_q8_block.v:43$2574.value[16:0]$2639
+    10/86: $1\extend$func$rtl/kv_q8_block.v:44$2573.$result[31:0]$2636
+    11/86: $1\extend$func$rtl/kv_q8_block.v:44$2573.value[16:0]$2637
+    12/86: $1\extend$func$rtl/kv_q8_block.v:44$2572.$result[31:0]$2634
+    13/86: $1\extend$func$rtl/kv_q8_block.v:44$2572.value[16:0]$2635
+    14/86: $1\extend$func$rtl/kv_q8_block.v:43$2571.$result[31:0]$2632
+    15/86: $1\extend$func$rtl/kv_q8_block.v:43$2571.value[16:0]$2633
+    16/86: $1\extend$func$rtl/kv_q8_block.v:43$2570.$result[31:0]$2630
+    17/86: $1\extend$func$rtl/kv_q8_block.v:43$2570.value[16:0]$2631
+    18/86: $1\extend$func$rtl/kv_q8_block.v:44$2569.$result[31:0]$2628
+    19/86: $1\extend$func$rtl/kv_q8_block.v:44$2569.value[16:0]$2629
+    20/86: $1\extend$func$rtl/kv_q8_block.v:44$2568.$result[31:0]$2626
+    21/86: $1\extend$func$rtl/kv_q8_block.v:44$2568.value[16:0]$2627
+    22/86: $1\extend$func$rtl/kv_q8_block.v:43$2567.$result[31:0]$2624
+    23/86: $1\extend$func$rtl/kv_q8_block.v:43$2567.value[16:0]$2625
+    24/86: $1\extend$func$rtl/kv_q8_block.v:43$2566.$result[31:0]$2622
+    25/86: $1\extend$func$rtl/kv_q8_block.v:43$2566.value[16:0]$2623
+    26/86: $1\extend$func$rtl/kv_q8_block.v:44$2565.$result[31:0]$2620
+    27/86: $1\extend$func$rtl/kv_q8_block.v:44$2565.value[16:0]$2621
+    28/86: $1\extend$func$rtl/kv_q8_block.v:44$2564.$result[31:0]$2618
+    29/86: $1\extend$func$rtl/kv_q8_block.v:44$2564.value[16:0]$2619
+    30/86: $1\extend$func$rtl/kv_q8_block.v:43$2563.$result[31:0]$2616
+    31/86: $1\extend$func$rtl/kv_q8_block.v:43$2563.value[16:0]$2617
+    32/86: $1\extend$func$rtl/kv_q8_block.v:43$2562.$result[31:0]$2614
+    33/86: $1\extend$func$rtl/kv_q8_block.v:43$2562.value[16:0]$2615
+    34/86: $0\partial[3][31:0]
+    35/86: $0\partial[2][31:0]
+    36/86: $0\partial[1][31:0]
+    37/86: $0\partial[0][31:0]
+    38/86: $0\pair[15][16:0]
+    39/86: $0\pair[14][16:0]
+    40/86: $0\pair[13][16:0]
+    41/86: $0\pair[12][16:0]
+    42/86: $0\pair[11][16:0]
+    43/86: $0\pair[10][16:0]
+    44/86: $0\pair[9][16:0]
+    45/86: $0\pair[8][16:0]
+    46/86: $0\pair[7][16:0]
+    47/86: $0\pair[6][16:0]
+    48/86: $0\pair[5][16:0]
+    49/86: $0\pair[4][16:0]
+    50/86: $0\pair[3][16:0]
+    51/86: $0\pair[2][16:0]
+    52/86: $0\pair[1][16:0]
+    53/86: $0\pair[0][16:0]
+    54/86: $0\product[31][15:0]
+    55/86: $0\product[30][15:0]
+    56/86: $0\product[29][15:0]
+    57/86: $0\product[28][15:0]
+    58/86: $0\product[27][15:0]
+    59/86: $0\product[26][15:0]
+    60/86: $0\product[25][15:0]
+    61/86: $0\product[24][15:0]
+    62/86: $0\product[23][15:0]
+    63/86: $0\product[22][15:0]
+    64/86: $0\product[21][15:0]
+    65/86: $0\product[20][15:0]
+    66/86: $0\product[19][15:0]
+    67/86: $0\product[18][15:0]
+    68/86: $0\product[17][15:0]
+    69/86: $0\product[16][15:0]
+    70/86: $0\product[15][15:0]
+    71/86: $0\product[14][15:0]
+    72/86: $0\product[13][15:0]
+    73/86: $0\product[12][15:0]
+    74/86: $0\product[11][15:0]
+    75/86: $0\product[10][15:0]
+    76/86: $0\product[9][15:0]
+    77/86: $0\product[8][15:0]
+    78/86: $0\product[7][15:0]
+    79/86: $0\product[6][15:0]
+    80/86: $0\product[5][15:0]
+    81/86: $0\product[4][15:0]
+    82/86: $0\product[3][15:0]
+    83/86: $0\product[2][15:0]
+    84/86: $0\product[1][15:0]
+    85/86: $0\product[0][15:0]
+    86/86: $0\valid[2:0]
+Creating decoders for process `\projections.$proc$rtl/projections.v:213$101'.
+     1/24: $0\flags[1:0] [1]
+     2/24: $0\flags[1:0] [0]
+     3/24: $0\term_valid[0:0]
+     4/24: $0\prod_valid[0:0]
+     5/24: $0\sum_valid[0:0]
+     6/24: $0\dot_stage[2:0]
+     7/24: $0\row_number[31:0]
+     8/24: $0\row_value[63:0]
+     9/24: $0\acc[63:0]
+    10/24: $0\term[63:0]
+    11/24: $0\term_flag[0:0]
+    12/24: $0\term_last[0:0]
+    13/24: $0\prod_expo[5:0]
+    14/24: $0\prod[43:0]
+    15/24: $0\prod_special[0:0]
+    16/24: $0\prod_last[0:0]
+    17/24: $0\sum_expo[5:0]
+    18/24: $0\sum_man[21:0]
+    19/24: $0\sum[20:0]
+    20/24: $0\sum_special[0:0]
+    21/24: $0\sum_negative[0:0]
+    22/24: $0\sum_last[0:0]
+    23/24: $0\rows_done[31:0]
+    24/24: $0\row_valid[0:0]
+Creating decoders for process `\projections.$proc$rtl/projections.v:169$85'.
+Creating decoders for process `\projections.$proc$rtl/projections.v:81$33'.
+     1/49: $5$memwr$\act_scale$rtl/projections.v:125$3_EN[17:0]$77
+     2/49: $5$memwr$\act_scale$rtl/projections.v:125$3_DATA[17:0]$76
+     3/49: $5$memwr$\act_scale$rtl/projections.v:125$3_ADDR[4:0]$75
+     4/49: $5$memwr$\act_values$rtl/projections.v:124$2_EN[255:0]$74
+     5/49: $5$memwr$\act_values$rtl/projections.v:124$2_DATA[255:0]$73
+     6/49: $5$memwr$\act_values$rtl/projections.v:124$2_ADDR[4:0]$72
+     7/49: $4$memwr$\act_scale$rtl/projections.v:125$3_EN[17:0]$68
+     8/49: $4$memwr$\act_scale$rtl/projections.v:125$3_DATA[17:0]$67
+     9/49: $4$memwr$\act_scale$rtl/projections.v:125$3_ADDR[4:0]$66
+    10/49: $4$memwr$\act_values$rtl/projections.v:124$2_EN[255:0]$65
+    11/49: $4$memwr$\act_values$rtl/projections.v:124$2_DATA[255:0]$64
+    12/49: $4$memwr$\act_values$rtl/projections.v:124$2_ADDR[4:0]$63
+    13/49: $3$memwr$\act_scale$rtl/projections.v:125$3_EN[17:0]$59
+    14/49: $3$memwr$\act_scale$rtl/projections.v:125$3_DATA[17:0]$58
+    15/49: $3$memwr$\act_scale$rtl/projections.v:125$3_ADDR[4:0]$57
+    16/49: $3$memwr$\act_values$rtl/projections.v:124$2_EN[255:0]$56
+    17/49: $3$memwr$\act_values$rtl/projections.v:124$2_DATA[255:0]$55
+    18/49: $3$memwr$\act_values$rtl/projections.v:124$2_ADDR[4:0]$54
+    19/49: $2$memwr$\act_scale$rtl/projections.v:125$3_EN[17:0]$53
+    20/49: $2$memwr$\act_scale$rtl/projections.v:125$3_DATA[17:0]$52
+    21/49: $2$memwr$\act_scale$rtl/projections.v:125$3_ADDR[4:0]$51
+    22/49: $2$memwr$\act_values$rtl/projections.v:124$2_EN[255:0]$50
+    23/49: $2$memwr$\act_values$rtl/projections.v:124$2_DATA[255:0]$49
+    24/49: $2$memwr$\act_values$rtl/projections.v:124$2_ADDR[4:0]$48
+    25/49: $0\blk_valid[0:0]
+    26/49: $0\complete[7:0]
+    27/49: $0\done[0:0]
+    28/49: $1$memwr$\act_scale$rtl/projections.v:125$3_EN[17:0]$46
+    29/49: $1$memwr$\act_scale$rtl/projections.v:125$3_DATA[17:0]$45
+    30/49: $1$memwr$\act_scale$rtl/projections.v:125$3_ADDR[4:0]$44
+    31/49: $1$memwr$\act_values$rtl/projections.v:124$2_EN[255:0]$43
+    32/49: $1$memwr$\act_values$rtl/projections.v:124$2_DATA[255:0]$42
+    33/49: $1$memwr$\act_values$rtl/projections.v:124$2_ADDR[4:0]$41
+    34/49: $0\blk_xscale[17:0]
+    35/49: $0\blk_wscale[17:0]
+    36/49: $0\blk_act[255:0]
+    37/49: $0\blk_weights[255:0]
+    38/49: $0\blk_last[0:0]
+    39/49: $0\block_index[4:0]
+    40/49: $0\act_beats[5:0]
+    41/49: $0\beat_phase[16:0]
+    42/49: $0\newest[127:0]
+    43/49: $0\middle[127:0]
+    44/49: $0\oldest[127:0]
+    45/49: $0\base[31:0]
+    46/49: $0\rows_left[31:0]
+    47/49: $0\state[1:0]
+    48/49: $0\beats_in[31:0]
+    49/49: $0\busy[0:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\guard_formal.\accepted' using process `\guard_formal.$proc$guard_formal.sv:15$2718'.
+  created $dff cell `$procdff$3667' with positive edge clock.
+Creating register for signal `\guard_formal.\phase' using process `\guard_formal.$proc$guard_formal.sv:7$2707'.
+  created $dff cell `$procdff$3668' with positive edge clock.
+Creating register for signal `\kv_q8_block.\i' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3669' with positive edge clock.
+Creating register for signal `\kv_q8_block.\valid' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3670' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[0]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3671' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[1]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3672' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[2]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3673' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[3]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3674' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[4]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3675' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[5]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3676' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[6]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3677' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[7]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3678' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[8]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3679' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[9]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3680' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[10]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3681' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[11]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3682' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[12]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3683' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[13]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3684' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[14]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3685' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[15]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3686' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[16]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3687' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[17]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3688' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[18]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3689' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[19]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3690' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[20]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3691' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[21]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3692' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[22]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3693' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[23]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3694' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[24]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3695' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[25]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3696' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[26]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3697' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[27]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3698' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[28]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3699' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[29]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3700' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[30]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3701' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[31]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3702' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[0]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3703' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[1]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3704' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[2]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3705' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[3]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3706' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[4]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3707' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[5]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3708' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[6]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3709' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[7]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3710' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[8]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3711' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[9]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3712' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[10]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3713' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[11]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3714' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[12]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3715' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[13]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3716' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[14]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3717' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[15]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3718' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[0]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3719' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[1]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3720' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[2]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3721' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[3]' using process `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+  created $dff cell `$procdff$3722' with positive edge clock.
+Creating register for signal `\projections.\flags' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3723' with positive edge clock.
+Creating register for signal `\projections.\rows_done' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3724' with positive edge clock.
+Creating register for signal `\projections.\dot_stage' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3725' with positive edge clock.
+Creating register for signal `\projections.\sum_valid' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3726' with positive edge clock.
+Creating register for signal `\projections.\prod_valid' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3727' with positive edge clock.
+Creating register for signal `\projections.\term_valid' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3728' with positive edge clock.
+Creating register for signal `\projections.\row_valid' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3729' with positive edge clock.
+Creating register for signal `\projections.\sum_last' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3730' with positive edge clock.
+Creating register for signal `\projections.\sum_negative' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3731' with positive edge clock.
+Creating register for signal `\projections.\sum_special' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3732' with positive edge clock.
+Creating register for signal `\projections.\sum' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3733' with positive edge clock.
+Creating register for signal `\projections.\sum_man' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3734' with positive edge clock.
+Creating register for signal `\projections.\sum_expo' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3735' with positive edge clock.
+Creating register for signal `\projections.\prod_last' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3736' with positive edge clock.
+Creating register for signal `\projections.\prod_special' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3737' with positive edge clock.
+Creating register for signal `\projections.\prod' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3738' with positive edge clock.
+Creating register for signal `\projections.\prod_expo' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3739' with positive edge clock.
+Creating register for signal `\projections.\term_last' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3740' with positive edge clock.
+Creating register for signal `\projections.\term_flag' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3741' with positive edge clock.
+Creating register for signal `\projections.\term' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3742' with positive edge clock.
+Creating register for signal `\projections.\acc' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3743' with positive edge clock.
+Creating register for signal `\projections.\row_value' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3744' with positive edge clock.
+Creating register for signal `\projections.\row_number' using process `\projections.$proc$rtl/projections.v:213$101'.
+  created $dff cell `$procdff$3745' with positive edge clock.
+Creating register for signal `\projections.\negative' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3746' with positive edge clock.
+Creating register for signal `\projections.\special' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3747' with positive edge clock.
+Creating register for signal `\projections.\last' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3748' with positive edge clock.
+Creating register for signal `\projections.\k' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3749' with positive edge clock.
+Creating register for signal `\projections.\man[1]' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3750' with positive edge clock.
+Creating register for signal `\projections.\man[2]' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3751' with positive edge clock.
+Creating register for signal `\projections.\man[3]' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3752' with positive edge clock.
+Creating register for signal `\projections.\expo[1]' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3753' with positive edge clock.
+Creating register for signal `\projections.\expo[2]' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3754' with positive edge clock.
+Creating register for signal `\projections.\expo[3]' using process `\projections.$proc$rtl/projections.v:169$85'.
+  created $dff cell `$procdff$3755' with positive edge clock.
+Creating register for signal `\projections.\busy' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3756' with positive edge clock.
+Creating register for signal `\projections.\done' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3757' with positive edge clock.
+Creating register for signal `\projections.\beats_in' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3758' with positive edge clock.
+Creating register for signal `\projections.\state' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3759' with positive edge clock.
+Creating register for signal `\projections.\rows_left' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3760' with positive edge clock.
+Creating register for signal `\projections.\base' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3761' with positive edge clock.
+Creating register for signal `\projections.\blk_valid' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3762' with positive edge clock.
+Creating register for signal `\projections.\oldest' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3763' with positive edge clock.
+Creating register for signal `\projections.\middle' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3764' with positive edge clock.
+Creating register for signal `\projections.\newest' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3765' with positive edge clock.
+Creating register for signal `\projections.\beat_phase' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3766' with positive edge clock.
+Creating register for signal `\projections.\complete' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3767' with positive edge clock.
+Creating register for signal `\projections.\act_beats' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3768' with positive edge clock.
+Creating register for signal `\projections.\block_index' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3769' with positive edge clock.
+Creating register for signal `\projections.\blk_last' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3770' with positive edge clock.
+Creating register for signal `\projections.\blk_weights' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3771' with positive edge clock.
+Creating register for signal `\projections.\blk_act' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3772' with positive edge clock.
+Creating register for signal `\projections.\blk_wscale' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3773' with positive edge clock.
+Creating register for signal `\projections.\blk_xscale' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3774' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_values$rtl/projections.v:124$2_ADDR' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3775' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_values$rtl/projections.v:124$2_DATA' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3776' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_values$rtl/projections.v:124$2_EN' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3777' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_scale$rtl/projections.v:125$3_ADDR' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3778' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_scale$rtl/projections.v:125$3_DATA' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3779' with positive edge clock.
+Creating register for signal `\projections.$memwr$\act_scale$rtl/projections.v:125$3_EN' using process `\projections.$proc$rtl/projections.v:81$33'.
+  created $dff cell `$procdff$3780' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `guard_formal.$proc$guard_formal.sv:14$2733'.
+Removing empty process `guard_formal.$proc$guard_formal.sv:6$2732'.
+Found and cleaned up 5 empty switches in `\guard_formal.$proc$guard_formal.sv:15$2718'.
+Removing empty process `guard_formal.$proc$guard_formal.sv:15$2718'.
+Found and cleaned up 1 empty switch in `\guard_formal.$proc$guard_formal.sv:7$2707'.
+Removing empty process `guard_formal.$proc$guard_formal.sv:7$2707'.
+Found and cleaned up 3 empty switches in `\kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+Removing empty process `kv_q8_block.$proc$rtl/kv_q8_block.v:30$2580'.
+Found and cleaned up 7 empty switches in `\projections.$proc$rtl/projections.v:213$101'.
+Removing empty process `projections.$proc$rtl/projections.v:213$101'.
+Removing empty process `projections.$proc$rtl/projections.v:169$85'.
+Found and cleaned up 13 empty switches in `\projections.$proc$rtl/projections.v:81$33'.
+Removing empty process `projections.$proc$rtl/projections.v:81$33'.
+Cleaned up 29 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_formal.
+<suppressed ~3 debug messages>
+Optimizing module kv_q8_block.
+<suppressed ~1 debug messages>
+Optimizing module projections.
+<suppressed ~82 debug messages>
+
+4.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module kv_q8_block.
+Deleting now unused module projections.
+<suppressed ~2 debug messages>
+
+4.4. Executing FUTURE pass.
+
+4.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_formal.
+<suppressed ~87 debug messages>
+
+4.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \guard_formal..
+Removed 2805 unused cells and 3772 unused wires.
+<suppressed ~3210 debug messages>
+
+4.7. Executing CHECK pass (checking for obvious problems).
+Checking module guard_formal...
+Found and reported 0 problems.
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_formal.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\guard_formal'.
+Computing hashes of 156 cells of `\guard_formal'.
+Finding duplicate cells in `\guard_formal'.
+Computing hashes of 148 cells of `\guard_formal'.
+Finding duplicate cells in `\guard_formal'.
+<suppressed ~24 debug messages>
+Removed a total of 8 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \guard_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~108 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \guard_formal.
+Performed a total of 0 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\guard_formal'.
+Computing hashes of 148 cells of `\guard_formal'.
+Finding duplicate cells in `\guard_formal'.
+Removed a total of 0 cells.
+
+4.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \guard_formal..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+4.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_formal.
+
+4.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \guard_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~108 debug messages>
+
+4.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \guard_formal.
+Performed a total of 0 changes.
+
+4.8.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\guard_formal'.
+Computing hashes of 148 cells of `\guard_formal'.
+Finding duplicate cells in `\guard_formal'.
+Removed a total of 0 cells.
+
+4.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \guard_formal..
+
+4.8.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_formal.
+
+4.8.14. Finished fast OPT passes. (There is nothing left to do.)
+
+4.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 bits (of 32) from port B of cell guard_formal.$add$guard_formal.sv:7$2709 ($add).
+Removed top 30 bits (of 32) from port Y of cell guard_formal.$add$guard_formal.sv:7$2709 ($add).
+Removed top 1 bits (of 2) from port B of cell guard_formal.$eq$guard_formal.sv:9$2711 ($eq).
+Removed top 1 bits (of 2) from port B of cell guard_formal.$eq$guard_formal.sv:13$2713 ($eq).
+Removed top 3 bits (of 9) from mux cell guard_formal.$ternary$guard_formal.sv:13$2715 ($mux).
+Removed top 1 bits (of 9) from mux cell guard_formal.$ternary$guard_formal.sv:13$2716 ($mux).
+Removed top 1 bits (of 9) from mux cell guard_formal.$ternary$guard_formal.sv:13$2717 ($mux).
+Removed top 31 bits (of 32) from port B of cell guard_formal.$add$guard_formal.sv:17$2723 ($add).
+Removed top 23 bits (of 32) from port Y of cell guard_formal.$add$guard_formal.sv:17$2723 ($add).
+Removed top 1 bits (of 9) from port B of cell guard_formal.$le$guard_formal.sv:19$2726 ($le).
+Removed top 1 bits (of 9) from port B of cell guard_formal.$eq$guard_formal.sv:21$2731 ($eq).
+Removed top 31 bits (of 32) from port B of cell guard_formal.$flatten\dut.$eq$rtl/projections.v:140$83 ($eq).
+Removed top 31 bits (of 32) from port B of cell guard_formal.$flatten\dut.$sub$rtl/projections.v:139$82 ($sub).
+Removed top 1 bits (of 2) from mux cell guard_formal.$flatten\dut.$ternary$rtl/projections.v:129$79 ($mux).
+Removed top 1 bits (of 2) from port B of cell guard_formal.$flatten\dut.$eq$rtl/projections.v:123$71 ($eq).
+Removed top 4 bits (of 5) from port B of cell guard_formal.$flatten\dut.$add$rtl/projections.v:122$69 ($add).
+Removed top 5 bits (of 6) from port B of cell guard_formal.$flatten\dut.$add$rtl/projections.v:119$62 ($add).
+Removed top 1 bits (of 2) from wire guard_formal.$flatten\dut.$ternary$rtl/projections.v:129$79_Y.
+Removed top 23 bits (of 32) from wire guard_formal.$add$guard_formal.sv:17$2723_Y.
+Removed top 1 bits (of 9) from wire guard_formal.$ternary$guard_formal.sv:13$2716_Y.
+Removed top 3 bits (of 9) from wire guard_formal.$ternary$guard_formal.sv:13$2715_Y.
+Removed top 30 bits (of 32) from wire guard_formal.$add$guard_formal.sv:7$2709_Y.
+Removed top 1 bits (of 9) from wire guard_formal.expected.
+
+4.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \guard_formal..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+4.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.12. Executing OPT pass (performing simple optimizations).
+
+4.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_formal.
+
+4.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\guard_formal'.
+Computing hashes of 148 cells of `\guard_formal'.
+Finding duplicate cells in `\guard_formal'.
+Removed a total of 0 cells.
+
+4.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \guard_formal..
+
+4.12.4. Finished fast OPT passes.
+
+4.13. Executing SORT pass.
+
+4.14. Printing statistics.
+
+=== guard_formal ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      165 wires
+      997 wire bits
+       53 public wires
+      360 public wire bits
+        2 ports
+        2 port bits
+      148 cells
+        4   $add
+        1   $anyconst
+        3   $check
+       21   $dff
+       10   $eq
+        1   $le
+        8   $logic_and
+        5   $logic_not
+        7   $logic_or
+       80   $mux
+        2   $ne
+        2   $reduce_bool
+        1   $reduce_or
+        2   $scopeinfo
+        1   $sub
+
+4.15. Executing CHECK pass (checking for obvious problems).
+Checking module guard_formal...
+Found and reported 0 problems.
+
+5. Executing ASYNC2SYNC pass.
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_formal.
+<suppressed ~19 debug messages>
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\guard_formal'.
+Computing hashes of 158 cells of `\guard_formal'.
+Finding duplicate cells in `\guard_formal'.
+Computing hashes of 156 cells of `\guard_formal'.
+Finding duplicate cells in `\guard_formal'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \guard_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~82 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \guard_formal.
+    Consolidated identical input bits for $mux cell $ternary$guard_formal.sv:13$2715:
+      Old ports: A=6'101011, B=6'000000, Y=$auto$wreduce.cc:514:run$3788 [5:0]
+      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:514:run$3788 [0]
+      New connections: $auto$wreduce.cc:514:run$3788 [5:1] = { $auto$wreduce.cc:514:run$3788 [0] 1'0 $auto$wreduce.cc:514:run$3788 [0] 1'0 $auto$wreduce.cc:514:run$3788 [0] }
+  Optimizing cells in module \guard_formal.
+    Consolidated identical input bits for $mux cell $ternary$guard_formal.sv:13$2716:
+      Old ports: A={ 2'10 $auto$wreduce.cc:514:run$3788 [5:0] }, B=8'01010110, Y=$auto$wreduce.cc:514:run$3787 [7:0]
+      New ports: A={ 2'10 $auto$wreduce.cc:514:run$3788 [0] $auto$wreduce.cc:514:run$3788 [0] }, B=4'0110, Y={ $auto$wreduce.cc:514:run$3787 [7] $auto$wreduce.cc:514:run$3787 [2:0] }
+      New connections: $auto$wreduce.cc:514:run$3787 [6:3] = { $auto$wreduce.cc:514:run$3787 [2] $auto$wreduce.cc:514:run$3787 [0] $auto$wreduce.cc:514:run$3787 [2] $auto$wreduce.cc:514:run$3787 [0] }
+  Optimizing cells in module \guard_formal.
+    Consolidated identical input bits for $mux cell $ternary$guard_formal.sv:13$2717:
+      Old ports: A=$auto$wreduce.cc:514:run$3787 [7:0], B=8'00101011, Y=\expected
+      New ports: A={ $auto$wreduce.cc:514:run$3787 [7] $auto$wreduce.cc:514:run$3787 [2:0] }, B=4'0011, Y={ \expected [7] \expected [2:0] }
+      New connections: \expected [6:3] = { \expected [2] \expected [0] \expected [2] \expected [0] }
+  Optimizing cells in module \guard_formal.
+Performed a total of 3 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\guard_formal'.
+Computing hashes of 156 cells of `\guard_formal'.
+Finding duplicate cells in `\guard_formal'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_SHARE pass.
+
+6.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$3668 ($dff) from module guard_formal (D = $add$guard_formal.sv:7$2709_Y, Q = \phase).
+Adding SRST signal on $procdff$3667 ($dff) from module guard_formal (D = $procmux$2744_Y, Q = \accepted, rval = 9'000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3825 ($sdff) from module guard_formal (D = $add$guard_formal.sv:17$2723_Y, Q = \accepted).
+Adding SRST signal on $flatten\dut.\dot.$procdff$3670 ($dff) from module guard_formal (D = { \dut.dot.valid [1:0] \dut.blk_valid }, Q = \dut.dot.valid, rval = 3'000).
+Adding EN signal on $flatten\dut.$procdff$3770 ($dff) from module guard_formal (D = \dut.last_block, Q = \dut.blk_last).
+Adding SRST signal on $flatten\dut.$procdff$3769 ($dff) from module guard_formal (D = $flatten\dut.$procmux$3511_Y, Q = \dut.block_index, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$3835 ($sdff) from module guard_formal (D = $flatten\dut.$procmux$3511_Y, Q = \dut.block_index).
+Adding SRST signal on $flatten\dut.$procdff$3768 ($dff) from module guard_formal (D = $flatten\dut.$procmux$3526_Y, Q = \dut.act_beats, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:337:slice$3845 ($sdff) from module guard_formal (D = $flatten\dut.$procmux$3526_Y, Q = \dut.act_beats).
+Adding SRST signal on $flatten\dut.$procdff$3767 ($dff) from module guard_formal (D = { \dut.beat_phase [16] \dut.beat_phase [14] \dut.beat_phase [12] \dut.beat_phase [10] \dut.beat_phase [8] \dut.beat_phase [6] \dut.beat_phase [4] \dut.beat_phase [2] }, Q = \dut.complete, rval = 8'00000000).
+Adding SRST signal on $flatten\dut.$procdff$3766 ($dff) from module guard_formal (D = $flatten\dut.$procmux$3547_Y, Q = \dut.beat_phase, rval = 17'00000000000000001).
+Adding EN signal on $auto$ff.cc:337:slice$3866 ($sdff) from module guard_formal (D = $flatten\dut.$procmux$3547_Y, Q = \dut.beat_phase).
+Adding SRST signal on $flatten\dut.$procdff$3760 ($dff) from module guard_formal (D = $flatten\dut.$procmux$3607_Y, Q = \dut.rows_left, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3874 ($sdff) from module guard_formal (D = $flatten\dut.$procmux$3607_Y, Q = \dut.rows_left).
+Adding SRST signal on $flatten\dut.$procdff$3759 ($dff) from module guard_formal (D = $flatten\dut.$procmux$3634_Y, Q = \dut.state, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$3888 ($sdff) from module guard_formal (D = $flatten\dut.$procmux$3634_Y, Q = \dut.state).
+Adding EN signal on $flatten\dut.$procdff$3740 ($dff) from module guard_formal (D = \dut.prod_last, Q = \dut.term_last).
+Adding EN signal on $flatten\dut.$procdff$3736 ($dff) from module guard_formal (D = \dut.sum_last, Q = \dut.prod_last).
+Adding EN signal on $flatten\dut.$procdff$3730 ($dff) from module guard_formal (D = \dut.last [2], Q = \dut.sum_last).
+Adding SRST signal on $flatten\dut.$procdff$3725 ($dff) from module guard_formal (D = { \dut.dot_stage [1:0] \dut.blk_valid }, Q = \dut.dot_stage, rval = 3'000).
+
+6.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \guard_formal..
+Removed 28 unused cells and 36 unused wires.
+<suppressed ~29 debug messages>
+
+6.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_formal.
+<suppressed ~32 debug messages>
+
+6.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \guard_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~29 debug messages>
+
+6.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \guard_formal.
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$3625:
+      Old ports: A=2'11, B=$flatten\dut.$procmux$3623_Y, Y=$flatten\dut.$procmux$3625_Y
+      New ports: A=1'1, B=$auto$wreduce.cc:514:run$3785 [0], Y=$flatten\dut.$procmux$3625_Y [0]
+      New connections: $flatten\dut.$procmux$3625_Y [1] = 1'1
+  Optimizing cells in module \guard_formal.
+Performed a total of 1 changes.
+
+6.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\guard_formal'.
+Computing hashes of 138 cells of `\guard_formal'.
+Finding duplicate cells in `\guard_formal'.
+Computing hashes of 129 cells of `\guard_formal'.
+Finding duplicate cells in `\guard_formal'.
+<suppressed ~27 debug messages>
+Removed a total of 9 cells.
+
+6.14. Executing OPT_SHARE pass.
+
+6.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \guard_formal..
+Removed 0 unused cells and 30 unused wires.
+<suppressed ~1 debug messages>
+
+6.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_formal.
+
+6.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \guard_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~29 debug messages>
+
+6.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \guard_formal.
+Performed a total of 0 changes.
+
+6.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\guard_formal'.
+Computing hashes of 129 cells of `\guard_formal'.
+Finding duplicate cells in `\guard_formal'.
+Removed a total of 0 cells.
+
+6.22. Executing OPT_SHARE pass.
+
+6.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \guard_formal..
+
+6.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module guard_formal.
+
+6.26. Finished fast OPT passes. (There is nothing left to do.)
+
+7. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$3791 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$3795 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$3797 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$3801 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$3803 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$3807 = 1'1
+Import set-constraint from init attribute: \accepted = 9'000000000
+Import set-constraint from init attribute: \phase = 2'00
+Final init constraint equation: { \phase \accepted $auto$async2sync.cc:116:execute$3807 $auto$async2sync.cc:107:execute$3803 $auto$async2sync.cc:116:execute$3801 $auto$async2sync.cc:107:execute$3797 $auto$async2sync.cc:116:execute$3795 $auto$async2sync.cc:107:execute$3791 } = 17'00000000000101010
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 2:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 3:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 4:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 5:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 6:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 7:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 8:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 9:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 10:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 11:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 12:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 13:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 14:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 15:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 16:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 17:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 18:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 19:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 20:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 21:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 22:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 23:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 24:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 25:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 26:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 27:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 28:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 29:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 30:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 31:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 32:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 33:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 34:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 35:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 36:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 37:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 38:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 39:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 40:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 41:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 42:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 43:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 44:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 45:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 46:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 47:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 48:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 49:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 50:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 51:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 52:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 53:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 54:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 55:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 56:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 57:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 58:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 59:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 60:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 61:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 62:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 63:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 64:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 65:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 66:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 67:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 68:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 69:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 70:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 71:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 72:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 73:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 74:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 75:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 76:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 77:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 78:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 79:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 80:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 81:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 82:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 83:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 84:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 85:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 86:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 87:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 88:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 89:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 90:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 91:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 92:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 93:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 94:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 95:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 96:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 97:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 98:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 99:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 100:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 101:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 102:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 103:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 104:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 105:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 106:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 107:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 108:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 109:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 110:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 111:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 112:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 113:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 114:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 115:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 116:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 117:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 118:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 119:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 120:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 121:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 122:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 123:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 124:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 125:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 126:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 127:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 128:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 129:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 130:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 131:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 132:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 133:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 134:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 135:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 136:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 137:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 138:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 139:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 140:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 141:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 142:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 143:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 144:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 145:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 146:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 147:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 148:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 149:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 150:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 151:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 152:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 153:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 154:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 155:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 156:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 157:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 158:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 159:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 160:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 161:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 162:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 163:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 164:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 165:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 166:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 167:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 168:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 169:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 170:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 171:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 172:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 173:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 174:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 175:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 176:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 177:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 178:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 179:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 180:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 181:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 182:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 183:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+
+Setting up time step 184:
+Import set-constraint: \s_valid = 1'1
+Final constraint equation: \s_valid = 1'1
+Imported 129 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$3795 when $auto$async2sync.cc:107:execute$3791.
+Import proof for assert: $auto$async2sync.cc:116:execute$3807 when $auto$async2sync.cc:107:execute$3803.
+Import proof for assert: $auto$async2sync.cc:116:execute$3801 when $auto$async2sync.cc:107:execute$3797.
+Import show expression: { \nr \phase \accepted \s_valid \s_ready \done }
+
+Solving problem with 522043 variables and 1443121 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+Warnings: 5 unique messages, 5 total
+End of script. Logfile hash: 626856e2c6, time: 6.43s, user: 4.28s, system: 0.48s, MEM: 228.70 MB peak
+Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)
+Time spent: 81% 1x sat (3 sec), 13% 4x read_verilog (0 sec), ...
