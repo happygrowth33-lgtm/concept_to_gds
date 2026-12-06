@@ -1,0 +1,45 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (lin64) Build 3671981 Fri Oct 14 04:59:54 MDT 2022
+| Date         : Sun Dec  6 19:01:11 2026
+| Host         : 68eed3175837 running 64-bit unknown
+| Command      : report_utilization -hierarchical -file hierarchy.rpt
+| Design       : projection4_timing
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Routed
+------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------+----------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+|        Instance        |        Module        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++------------------------+----------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+| projection4_timing     |                (top) |      17420 |      16819 |     557 |   44 | 11080 |      0 |      0 |    0 |          8 |
+|   (projection4_timing) |                (top) |          0 |          0 |       0 |    0 |    32 |      0 |      0 |    0 |          0 |
+|   boundary             |        scan_boundary |        658 |        658 |       0 |    0 |  2090 |      0 |      0 |    0 |          0 |
+|   dut                  | projections_parallel |      16762 |      16161 |     557 |   44 |  8958 |      0 |      0 |    0 |          8 |
+|     (dut)              | projections_parallel |       1180 |       1180 |       0 |    0 |     8 |      0 |      0 |    0 |          0 |
+|     engine[0].tile     |          projections |       3867 |       3716 |     140 |   11 |  2234 |      0 |      0 |    0 |          2 |
+|       (engine[0].tile) |          projections |       1761 |       1611 |     140 |   10 |  1373 |      0 |      0 |    0 |          2 |
+|       dot              |        kv_q8_block_5 |       2106 |       2105 |       0 |    1 |   861 |      0 |      0 |    0 |          0 |
+|     engine[1].tile     |        projections_0 |       3892 |       3743 |     138 |   11 |  2235 |      0 |      0 |    0 |          2 |
+|       (engine[1].tile) |        projections_0 |       1786 |       1638 |     138 |   10 |  1374 |      0 |      0 |    0 |          2 |
+|       dot              |        kv_q8_block_4 |       2106 |       2105 |       0 |    1 |   861 |      0 |      0 |    0 |          0 |
+|     engine[2].tile     |        projections_1 |       3897 |       3746 |     140 |   11 |  2236 |      0 |      0 |    0 |          2 |
+|       (engine[2].tile) |        projections_1 |       1791 |       1641 |     140 |   10 |  1375 |      0 |      0 |    0 |          2 |
+|       dot              |        kv_q8_block_3 |       2106 |       2105 |       0 |    1 |   861 |      0 |      0 |    0 |          0 |
+|     engine[3].tile     |        projections_2 |       3927 |       3777 |     139 |   11 |  2245 |      0 |      0 |    0 |          2 |
+|       (engine[3].tile) |        projections_2 |       1821 |       1672 |     139 |   10 |  1384 |      0 |      0 |    0 |          2 |
+|       dot              |          kv_q8_block |       2106 |       2105 |       0 |    1 |   861 |      0 |      0 |    0 |          0 |
++------------------------+----------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
