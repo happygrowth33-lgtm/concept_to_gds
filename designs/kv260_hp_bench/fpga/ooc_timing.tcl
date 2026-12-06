@@ -24,7 +24,7 @@ proc constraints {period} {
         set_output_delay -clock [get_clocks core_clk] -max 0.500 [get_ports -filter {DIRECTION == OUT}]
     }]
 }
-set fp [open boundary.xdc w]; puts $fp [constraints 5.000]; close $fp
+set fp [open boundary.xdc w]; puts $fp [constraints 5.000]; puts $fp {set_property HD.CLK_SRC BUFGCE_X0Y76 [get_ports clk]}; close $fp
 read_xdc boundary.xdc
 synth_design -mode out_of_context -top $top -part $part {*}$options
 opt_design
