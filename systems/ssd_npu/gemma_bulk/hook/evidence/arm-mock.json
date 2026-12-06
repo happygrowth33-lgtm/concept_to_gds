@@ -1,0 +1,184 @@
+{
+  "environment": "ARM64 Linux VM; software callback only",
+  "client_sha256": "259285c8a25941f514ac67b4066656ca9beb0c25a673eab9b5817dcf7939cccb",
+  "cpu_library_sha256": "249ccc5643e6e92d7905f39a3bed67a9483f1e22efd46c85f0cc4b1c85346f80",
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "runs": [
+    {
+      "prompt": "short",
+      "mode": "control",
+      "exact_tokens": true,
+      "rows": {}
+    },
+    {
+      "prompt": "short",
+      "mode": "qualification",
+      "exact_tokens": true,
+      "rows": {
+        "warmup": {
+          "rows": 1,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        },
+        "prefill": {
+          "rows": 1,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        },
+        "decode": {
+          "rows": 15,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        }
+      }
+    },
+    {
+      "prompt": "short",
+      "mode": "timed",
+      "exact_tokens": true,
+      "rows": {
+        "warmup": {
+          "rows": 1,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        },
+        "prefill": {
+          "rows": 1,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        },
+        "decode": {
+          "rows": 15,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        }
+      }
+    },
+    {
+      "fault": "corrupt_sum",
+      "rejected": true
+    },
+    {
+      "fault": "missing_callback",
+      "rejected": true
+    },
+    {
+      "prompt": "storage",
+      "mode": "control",
+      "exact_tokens": true,
+      "rows": {}
+    },
+    {
+      "prompt": "storage",
+      "mode": "qualification",
+      "exact_tokens": true,
+      "rows": {
+        "warmup": {
+          "rows": 1,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        },
+        "prefill": {
+          "rows": 1,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        },
+        "decode": {
+          "rows": 15,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        }
+      }
+    },
+    {
+      "prompt": "storage",
+      "mode": "timed",
+      "exact_tokens": true,
+      "rows": {
+        "warmup": {
+          "rows": 1,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        },
+        "prefill": {
+          "rows": 1,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        },
+        "decode": {
+          "rows": 15,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        }
+      }
+    },
+    {
+      "prompt": "holdout",
+      "mode": "control",
+      "exact_tokens": true,
+      "rows": {}
+    },
+    {
+      "prompt": "holdout",
+      "mode": "qualification",
+      "exact_tokens": true,
+      "rows": {
+        "warmup": {
+          "rows": 1,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        },
+        "prefill": {
+          "rows": 1,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        },
+        "decode": {
+          "rows": 15,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        }
+      }
+    },
+    {
+      "prompt": "holdout",
+      "mode": "timed",
+      "exact_tokens": true,
+      "rows": {
+        "warmup": {
+          "rows": 1,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        },
+        "prefill": {
+          "rows": 1,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        },
+        "decode": {
+          "rows": 15,
+          "tensor": "token_embd.weight",
+          "K": 640,
+          "N": 262144
+        }
+      }
+    }
+  ]
+}
