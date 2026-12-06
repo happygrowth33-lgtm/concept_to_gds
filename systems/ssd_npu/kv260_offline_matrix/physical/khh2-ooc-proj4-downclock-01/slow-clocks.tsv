@@ -1,0 +1,5 @@
+MHz	setup_ns	hold_ns	kernel_setup_ns	kernel_hold_ns	kernel_source	kernel_destination	kernel_hold_source	kernel_hold_destination
+50.0	12.392	-2.867	12.392	-0.083	dut/engine[0].tile/count_reg[3]/C	dut/engine[0].tile/bytes_reg[212]/D	dut/engine[3].tile/bytes_reg[41]/C	dut/engine[3].tile/act_values_reg_0_31_25_25/SP/I
+75.00187504687617	5.725	-2.867	5.725	-0.083	dut/engine[0].tile/count_reg[3]/C	dut/engine[0].tile/bytes_reg[212]/D	dut/engine[3].tile/bytes_reg[41]/C	dut/engine[3].tile/act_values_reg_0_31_25_25/SP/I
+100.0	2.392	-2.867	2.392	-0.083	dut/engine[0].tile/count_reg[3]/C	dut/engine[0].tile/bytes_reg[212]/D	dut/engine[3].tile/bytes_reg[41]/C	dut/engine[3].tile/act_values_reg_0_31_25_25/SP/I
+125.0	0.392	-2.867	0.392	-0.083	dut/engine[0].tile/count_reg[3]/C	dut/engine[0].tile/bytes_reg[212]/D	dut/engine[3].tile/bytes_reg[41]/C	dut/engine[3].tile/act_values_reg_0_31_25_25/SP/I

@@ -1,0 +1,41 @@
+{
+  "kind": "downclock",
+  "operator": "qk8",
+  "elapsed_s": 111.31182479858398,
+  "input_design": "khh2-ooc-qk8-registered-01",
+  "input_routed_checkpoint_sha256": "c02a6e2659d0c8c9834a194511abfaa38e2c3ee53adecd6edc41fbca41ceed7f",
+  "tool_exit": 0,
+  "board_token_s": null,
+  "replay": "vivado -mode batch -source run.tcl -tclargs /path/to/input/routed-200.dcp",
+  "rows": [
+    {
+      "MHz": 50.0,
+      "setup_ns": 12.445,
+      "hold_ns": -2.561,
+      "kernel_setup_ns": 12.445,
+      "kernel_hold_ns": -0.185
+    },
+    {
+      "MHz": 75.00187504687617,
+      "setup_ns": 5.778,
+      "hold_ns": -2.561,
+      "kernel_setup_ns": 5.778,
+      "kernel_hold_ns": -0.185
+    },
+    {
+      "MHz": 100.0,
+      "setup_ns": 2.445,
+      "hold_ns": -2.561,
+      "kernel_setup_ns": 2.445,
+      "kernel_hold_ns": -0.185
+    },
+    {
+      "MHz": 125.0,
+      "setup_ns": 0.445,
+      "hold_ns": -2.561,
+      "kernel_setup_ns": 0.445,
+      "kernel_hold_ns": -0.185
+    }
+  ],
+  "timing_path_scope": "global includes wrapper and I/O; kernel uses only operator register endpoints"
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "downclock",
+  "operator": "proj4",
+  "elapsed_s": 118.25142192840576,
+  "input_design": "khh2-ooc-proj4-registered-01",
+  "input_routed_checkpoint_sha256": "eb060874477b275d76393290963c3200230597fa6cc988d7ba459a904e3b76dd",
+  "tool_exit": 0,
+  "board_token_s": null,
+  "replay": "vivado -mode batch -source run.tcl -tclargs /path/to/input/routed-200.dcp",
+  "rows": [
+    {
+      "MHz": 50.0,
+      "setup_ns": 12.392,
+      "hold_ns": -2.867,
+      "kernel_setup_ns": 12.392,
+      "kernel_hold_ns": -0.083
+    },
+    {
+      "MHz": 75.00187504687617,
+      "setup_ns": 5.725,
+      "hold_ns": -2.867,
+      "kernel_setup_ns": 5.725,
+      "kernel_hold_ns": -0.083
+    },
+    {
+      "MHz": 100.0,
+      "setup_ns": 2.392,
+      "hold_ns": -2.867,
+      "kernel_setup_ns": 2.392,
+      "kernel_hold_ns": -0.083
+    },
+    {
+      "MHz": 125.0,
+      "setup_ns": 0.392,
+      "hold_ns": -2.867,
+      "kernel_setup_ns": 0.392,
+      "kernel_hold_ns": -0.083
+    }
+  ],
+  "timing_path_scope": "global includes wrapper and I/O; kernel uses only operator register endpoints"
+}

@@ -51,6 +51,8 @@ The registered eight-lane QK kernel routed all 21,751 nets. At 200 MHz its own r
 
 The four-lane projection kernel routed **25,859 of 25,859 nets** with zero routing errors in 479 s. Its internal 200 MHz setup and hold slacks were **−2.608 and −0.083 ns**. The first failing setup path runs from the tile byte counter to a data register. The original operator used 17,206 LUTs, 9,364 FFs and 8 DSPs. All four periods from roughly 150 to 250 MHz also failed timing for this kernel. [Placement, raw timing and resources](physical/khh2-ooc-proj4-registered-01/summary.json) · [operator-only endpoints](physical/khh2-ooc-proj4-registered-01/kernel-sweep.tsv).
 
+A second STA run used each same routed checkpoint at **50, 75, 100 and 125 MHz**. At 125 MHz the QK and projection datapaths met setup with +0.445 ns and +0.392 ns respectively. Both still failed hold on internal register paths, by 0.185 ns and 0.083 ns, with the same deficits at every lower clock tested. These unchanged routes provide no qualifying kernel frequency across the eight tested points. [QK downclock results](physical/khh2-ooc-qk8-downclock-01/slow-clocks.tsv) · [projection downclock results](physical/khh2-ooc-proj4-downclock-01/slow-clocks.tsv).
+
 ## Agent usage
 
 **120,646,345 known engineering tokens** are attributable to the archived offline tasks, including 119,037,570 reported cache reads. The Codex cutoff is 2026-12-06T13:47:20.000Z. Provider receipt ranges vary by task.
