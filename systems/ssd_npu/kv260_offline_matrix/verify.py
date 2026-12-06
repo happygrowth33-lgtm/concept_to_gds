@@ -77,6 +77,16 @@ def replay():
         modeled = json.loads(subprocess.check_output([sys.executable, product]))
         if modeled != json.loads((HERE / 'product-rate/comparison.json').read_text()):
             raise ValueError('per-request product-rate projection differs')
+        shadow = root / 'offline-matrix/shadow'
+        shutil.copytree(HERE / 'shadow', shadow)
+        (shadow.parent / 'projections').symlink_to(HERE / 'projections')
+        reference = workspace / 'build/claude-kv260-compute/capture-data'
+        reference.parent.mkdir()
+        reference.symlink_to(HERE / 'shadow/reference')
+        subprocess.run([sys.executable, shadow / 'check.py'], stdout=subprocess.PIPE, check=True)
+        if json.loads((shadow / 'results.json').read_text()) != json.loads((HERE / 'shadow/results.json').read_text()):
+            raise ValueError('fixed-point substitution replay differs')
+
 
     print(f'PASS: {len(expected)} file digests, physical-reference and product-rate replay, '
           f'{measured_usage():,} engineering tokens in available receipt sets')

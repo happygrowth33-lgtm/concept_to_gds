@@ -1,0 +1,18 @@
+short baseline tokens_equal True first_diff -1 max_logit_diff 0 changed 0 / 4194304 first_changed_step -1 min_margin 0.119043 margin_change 0
+short ffn tokens_equal True first_diff -1 max_logit_diff 0 changed 0 / 4194304 first_changed_step -1 min_margin 0.119043 margin_change 0
+short qkv tokens_equal True first_diff -1 max_logit_diff 0.489 changed 2097149 / 4194304 first_changed_step 8 min_margin 0.0179081 margin_change 0.149
+short all tokens_equal True first_diff -1 max_logit_diff 0.489 changed 2097149 / 4194304 first_changed_step 8 min_margin 0.0179081 margin_change 0.149
+short control: {'step_1_logits_changed': 262144, 'step_1_max_abs_logit_difference': 2.33071446}
+short ffn {'blk.0.attn_output.weight': {'decode_graphs_compared': 15, 'float_input_differs': 0, 'quantized_input_differs': 0, 'first_step_quantized_differs': -1}, 'blk.0.ffn_down.weight': {'decode_graphs_compared': 15, 'float_input_differs': 15, 'quantized_input_differs': 0, 'first_step_quantized_differs': -1}}
+short qkv {'blk.0.attn_output.weight': {'decode_graphs_compared': 15, 'float_input_differs': 13, 'quantized_input_differs': 1, 'first_step_quantized_differs': 8}, 'blk.0.ffn_down.weight': {'decode_graphs_compared': 15, 'float_input_differs': 1, 'quantized_input_differs': 1, 'first_step_quantized_differs': 8}}
+short baseline equals earlier local capture: True
+storage baseline tokens_equal True first_diff -1 max_logit_diff 0 changed 0 / 4194304 first_changed_step -1 min_margin 0.132723 margin_change 0
+storage ffn tokens_equal True first_diff -1 max_logit_diff 0 changed 0 / 4194304 first_changed_step -1 min_margin 0.132723 margin_change 0
+storage qkv tokens_equal True first_diff -1 max_logit_diff 0.616 changed 1835002 / 4194304 first_changed_step 9 min_margin 0.132723 margin_change 0.189
+storage all tokens_equal True first_diff -1 max_logit_diff 0.616 changed 1835002 / 4194304 first_changed_step 9 min_margin 0.132723 margin_change 0.189
+storage control: {'step_1_logits_changed': 262144, 'step_1_max_abs_logit_difference': 1.32194424}
+storage ffn {'blk.0.attn_output.weight': {'decode_graphs_compared': 15, 'float_input_differs': 0, 'quantized_input_differs': 0, 'first_step_quantized_differs': -1}, 'blk.0.ffn_down.weight': {'decode_graphs_compared': 15, 'float_input_differs': 15, 'quantized_input_differs': 0, 'first_step_quantized_differs': -1}}
+storage qkv {'blk.0.attn_output.weight': {'decode_graphs_compared': 15, 'float_input_differs': 6, 'quantized_input_differs': 2, 'first_step_quantized_differs': 9}, 'blk.0.ffn_down.weight': {'decode_graphs_compared': 15, 'float_input_differs': 2, 'quantized_input_differs': 2, 'first_step_quantized_differs': 9}}
+storage baseline equals earlier local capture: True
+shadow vs RTL study: {'gate': True, 'up': True, 'q': True, 'k': True, 'v': True}
+PASS: substitution executed; checks hold

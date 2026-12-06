@@ -1,0 +1,26 @@
+{
+  "provider": "Antigravity CLI",
+  "purpose": "product-rate advisory arithmetic follow-up",
+  "model": null,
+  "session_sha256": "184de5ba4a4d2570f92ef3d8fe071f1af737767e7279e09ba63bfc2c6cd7868a",
+  "provider_status": "SUCCESS",
+  "outcome": "advisory numerical estimate returned; primary reproducible result from comparison.py",
+  "duration_seconds": 308.393277,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 12179,
+    "output_tokens": 22548,
+    "thinking_tokens": 18919,
+    "cache_read_tokens": 0,
+    "total_tokens": 34727,
+    "known_total_tokens": 34727
+  },
+  "additive_token_fields": [
+    "input_tokens",
+    "output_tokens"
+  ],
+  "attribution": "Standalone native CLI aggregate from the explicit offline product-rate peer assignment. No model or dollar charge in the CLI result.",
+  "actual_paid_usd": null,
+  "provider_reported_usd": null,
+  "subscription_allocation_usd": null
+}

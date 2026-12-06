@@ -1,0 +1,6 @@
+e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881  kv260-gemma-board/build/local/model.gguf
+eef451a5a2393bf3cc6bb2cae77d6d74b5ed3a8b2091c16c290486b07e16cdd9  claude-kv260-compute/llama-build/src/libllama.a
+e998c6ab70175abfef0b12d1951f10bc3ba7477f0ef790a8e22414a8f78e2d74  claude-kv260-compute/llama-build/ggml/src/libggml-cpu.a
+8da7146a00f0342a59e947e9bee913d417cd13674162671baf84dc15d1aad06b  kv260-gemma-board/systems/ssd_npu/gemma_board/prompts.json
+deb9d4f2b1304c3dfcb9cfdadefafd80bb62603cadec979a1c682157d2081a67  shadow.cpp
+9f02ed45ec9d2dd3884c394a51fe7eb526aa73f4687083b8f54ad78882807cdd  raw.json
