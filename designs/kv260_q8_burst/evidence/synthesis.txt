@@ -1,0 +1,28 @@
+=== kv260_q8_burst ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      512 wires
+     2364 wire bits
+       61 public wires
+      686 public wire bits
+       37 ports
+      231 port bits
+      858 cells
+       23   CARRY4
+        8   DSP48E2
+      216   FDRE
+      133   INV
+       69   LUT2
+      119   LUT3
+       25   LUT4
+       21   LUT5
+      186   LUT6
+       34   MUXF7
+       13   MUXF8
+        6   MUXF9
+        5   RAM32M16
+
+End of script. Logfile hash: 75c4c551fb, time: 2.94s, user: 2.48s, system: 0.09s, MEM: 131.50 MB peak
+Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)
+Time spent: 69% 20x read_verilog (1 sec), 10% 1x abc (0 sec), ...

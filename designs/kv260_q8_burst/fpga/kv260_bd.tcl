@@ -48,7 +48,6 @@ connect_bd_intf_net $dma [get_bd_intf_pins dma/S00_AXI]
 connect_bd_intf_net [get_bd_intf_pins dma/M00_AXI] [get_bd_intf_pins ps/S_AXI_HP0_FPD]
 
 create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 rst
-set_property CONFIG.C_EXT_RESET_HIGH 0 [get_bd_cells rst]
 create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 locked
 set_property CONFIG.CONST_VAL 1 [get_bd_cells locked]
 connect_bd_net [get_bd_pins ps/pl_clk0] [get_bd_pins ps/maxihpm0_fpd_aclk] \
@@ -65,4 +64,7 @@ if {[llength $regs] != 1 || [llength $master] != 1} {error "Missing probe addres
 assign_bd_address -target_address_space [get_bd_addr_spaces ps/Data] -offset 0xA0020000 -range 4K $regs
 assign_bd_address -target_address_space $master -offset 0x0 -range 0x80000000 [get_bd_addr_segs ps/SAXIGP2/HP0_DDR_LOW]
 validate_bd_design
+set ext_high [get_property CONFIG.C_EXT_RESET_HIGH [get_bd_cells rst]]
+if {$ext_high != 0} {error "Reset polarity mismatch: C_EXT_RESET_HIGH=$ext_high"}
+puts "Validated reset polarity, CLK and address paths for HPM0 register access and HP0 DDR reads"
 save_bd_design

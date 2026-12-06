@@ -1,0 +1,2 @@
+PASS BR-1..5: 69 successful signed dots, 3 response faults, 1 mid-burst reset; 73 bursts, 574 accepted beats, 842 stalled AR cycles
+tb/kv260_q8_burst_tb.v:185: $finish called at 60590000 (1ps)

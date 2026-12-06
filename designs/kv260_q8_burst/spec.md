@@ -11,3 +11,17 @@ One AXI4-Lite command causes a single 64-byte AXI4 INCR burst on a read-only mas
 | BR-5 | Offline acceptance includes signed extrema, deterministic random vectors and response stalls; independently check the burst signals, ordering, result, counter, error and repeated-command semantics. Compare single fixed burst against the measured GPIO candidate's 21 software-visible transfers per block. Hardware latency, board accuracy and model throughput require physical validation. |
 
 The unit is a single-command bring-up stage. Fixed 64-byte alignment and layout keep page-splitting and a general gather engine out of this experiment. Production would need a packed-weight layout or a DMA scatter/gather contract, DDR allocator/cache synchronization and PL DDR access through PS S_AXI_HP0_FPD.
+
+## Reproduce
+
+Run `make DESIGN=kv260_q8_burst PLATFORM=kv260 BUILD="$PWD/build/burst-run" check` with Python 3, Icarus, Verilator and Yosys. This runs functional simulation, a 12-cycle bounded protocol proof and standalone UltraScale+ synthesis. The proof explores arbitrary address/control handshakes and stalls, constraining the data channel payload to zero; independent scalar vectors check arithmetic. The reset test assumes master and subordinate share reset and drop an outstanding transaction.
+
+For the block design, run `vivado -mode batch -source designs/kv260_q8_burst/fpga/kv260_bd.tcl -tclargs /path/to/kv260-board-definition /absolute/fresh/project` with Vivado 2022.2 and K26 support. The command creates and validates the block design. PS M_AXI_HPM0_FPD accesses the four control registers at 0xA0020000. The probe's M_AXI uses a separate SmartConnect to S_AXI_HP0_FPD with a 64-bit data width and access to the 2 GiB DDR_LOW aperture. Linux must allocate/map DMA memory and synchronize CPU caches before handing the buffer to PL.
+
+Applying this to the live model requires returning four A53-ordered partial sums per Q8_0 block and applying each weight/activation scale, or independently qualifying another reduction. The scalar sum in this probe is an integer datapath test. It does not implement the original vector-lane floating-point reduction. Transfer of many adjacent blocks in one command, reuse of an activation vector across rows and coalesced result writeback remain separate design changes. DDR throughput, application token/s and routed timing must be measured on an implemented candidate.
+
+## Results
+
+Simulation passed 69 signed dot products, three read faults and a mid-burst reset. It observed 73 address handshakes, 574 accepted data beats and 842 cycles of address backpressure. Bounded protocol proof, lint and synthesis passed. Standalone logic synthesis estimated eight DSP48E2, 216 FDRE and 420 LUT2–6 for this probe. [Simulation](evidence/sim.log) · [Protocol proof](evidence/formal.txt) · [Synthesis](evidence/synthesis.txt)
+
+Vivado 2022.2 validated the block design with the target board preset, control window, HP0 DDR segment and active-low reset. The control interconnect warned about unsupported WRAP accesses and the read-only DMA interconnect warned about the unused write-channel AWUSER width. The build did not target timing closure or emit a bitstream. [Vivado transcript](evidence/vivado-bd.log) · [Verified inputs](evidence/inputs.sha256)

@@ -1,0 +1,110 @@
+
+****** Vivado v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source fpga/kv260_bd.tcl
+# if {[llength $argv] != 2} {error "usage: kv260_bd.tcl kv260-board-repo fresh-project-dir"}
+# lassign $argv board_repo out
+# if {![file isdirectory $board_repo] || [file exists $out]} {
+#     error "expected existing board repo and a fresh output directory"
+# }
+# set rtl [file normalize [file join [file dirname [info script]] .. rtl kv260_q8_burst.v]]
+# set_param board.repoPaths [list [file normalize $board_repo]]
+# set board [get_board_parts -quiet xilinx.com:kv260_som:part0:* -latest_file_version]
+# set part xck26-sfvc784-2LV-c
+# if {[llength $board] != 1 || [get_property PART_NAME $board] ne $part} {error "KV260 SOM board definition missing"}
+# create_project burst_probe [file normalize $out] -part $part
+# set_property board_part $board [current_project]
+WARNING: [Board 49-151] The current board 'xilinx.com::kv260_som:1.4' is from a local repo. The vivado install has a corresponding board with version greater than or equal to the local repo board. Please use boards from vivado install to avoid any upgrade/migrate issues
+# add_files $rtl
+# update_compile_order -fileset sources_1
+# create_bd_design burst_probe
+Wrote  : </opt/vivado-installer/kv260-bd.U80yaImK/final/burst_probe.srcs/sources_1/bd/burst_probe/burst_probe.bd> 
+# create_bd_cell -type ip -vlnv xilinx.com:ip:zynq_ultra_ps_e:3.4 ps
+# apply_bd_automation -rule xilinx.com:bd_rule:zynq_ultra_ps_e \
+#     -config {apply_board_preset "1"} [get_bd_cells ps]
+# set_property -dict {
+#     CONFIG.PSU__USE__M_AXI_GP0 1
+#     CONFIG.PSU__USE__M_AXI_GP1 0
+#     CONFIG.PSU__USE__M_AXI_GP2 0
+#     CONFIG.PSU__USE__S_AXI_GP2 1
+#     CONFIG.PSU__SAXIGP2__DATA_WIDTH 64
+#     CONFIG.PSU__FPGA_PL0_ENABLE 1
+#     CONFIG.PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ 100
+# } [get_bd_cells ps]
+# create_bd_cell -type module -reference kv260_q8_burst probe
+INFO: [IP_Flow 19-1976] HDL Parser: Replacing 'IDLE' by 0 for port or parameter 'busy'
+INFO: [IP_Flow 19-5107] Inferred bus interface 'CLK' of definition 'xilinx.com:signal:clock:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'CLK' of definition 'xilinx.com:signal:clock:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'RST' of definition 'xilinx.com:signal:reset:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'RST' of definition 'xilinx.com:signal:reset:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI' of definition 'xilinx.com:interface:aximm:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'S_AXI' of definition 'xilinx.com:interface:aximm:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'M_AXI' of definition 'xilinx.com:interface:aximm:1.0' (from X_INTERFACE_INFO parameter from HDL file).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'M_AXI' of definition 'xilinx.com:interface:aximm:1.0' (from 'X_INTERFACE_INFO' attribute).
+INFO: [IP_Flow 19-4728] Bus Interface 'CLK': Added interface parameter 'ASSOCIATED_BUSIF' with value 'S_AXI'.
+INFO: [IP_Flow 19-4728] Bus Interface 'CLK': Added interface parameter 'ASSOCIATED_RESET' with value 'RST'.
+INFO: [IP_Flow 19-4728] Bus Interface 'RST': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI': Added interface parameter 'PROTOCOL' with value 'AXI4LITE'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI': Added interface parameter 'DATA_WIDTH' with value '32'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI': Added interface parameter 'ADDR_WIDTH' with value '6'.
+INFO: [IP_Flow 19-4728] Bus Interface 'S_AXI': Added interface parameter 'READ_WRITE_MODE' with value 'READ_WRITE'.
+INFO: [IP_Flow 19-4728] Bus Interface 'M_AXI': Added interface parameter 'PROTOCOL' with value 'AXI4'.
+INFO: [IP_Flow 19-4728] Bus Interface 'M_AXI': Added interface parameter 'DATA_WIDTH' with value '64'.
+INFO: [IP_Flow 19-4728] Bus Interface 'M_AXI': Added interface parameter 'ADDR_WIDTH' with value '32'.
+INFO: [IP_Flow 19-4728] Bus Interface 'M_AXI': Added interface parameter 'READ_WRITE_MODE' with value 'READ_ONLY'.
+INFO: [IP_Flow 19-4728] Bus Interface 'M_AXI': Added interface parameter 'NUM_READ_OUTSTANDING' with value '1'.
+INFO: [IP_Flow 19-4728] Bus Interface 'M_AXI': Added interface parameter 'MAX_BURST_LENGTH' with value '8'.
+INFO: [IP_Flow 19-4728] Bus Interface 'M_AXI': Added interface parameter 'ARUSER_WIDTH' with value '1'.
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+# foreach net {control dma} {
+#     create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 $net
+#     set_property -dict {CONFIG.NUM_SI 1 CONFIG.NUM_MI 1 CONFIG.NUM_CLKS 1} [get_bd_cells $net]
+# }
+# proc probe_interface {name} {
+#     foreach port [get_bd_intf_pins -of_objects [get_bd_cells probe]] {
+#         if {[string equal -nocase [file tail $port] $name]} {return $port}
+#     }
+#     error "AXI interface $name was not inferred"
+# }
+# set csr [probe_interface S_AXI]
+# set dma [probe_interface M_AXI]
+# connect_bd_intf_net [get_bd_intf_pins ps/M_AXI_HPM0_FPD] [get_bd_intf_pins control/S00_AXI]
+# connect_bd_intf_net [get_bd_intf_pins control/M00_AXI] $csr
+# connect_bd_intf_net $dma [get_bd_intf_pins dma/S00_AXI]
+# connect_bd_intf_net [get_bd_intf_pins dma/M00_AXI] [get_bd_intf_pins ps/S_AXI_HP0_FPD]
+# create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 rst
+INFO: [Ipptcl 7-1463] No Compatible Board Interface found. Board Tab not created in customize GUI
+# create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 locked
+# set_property CONFIG.CONST_VAL 1 [get_bd_cells locked]
+# connect_bd_net [get_bd_pins ps/pl_clk0] [get_bd_pins ps/maxihpm0_fpd_aclk] \
+#     [get_bd_pins ps/saxihp0_fpd_aclk] [get_bd_pins control/aclk] [get_bd_pins dma/aclk] \
+#     [get_bd_pins rst/slowest_sync_clk] [get_bd_pins probe/clk]
+# connect_bd_net [get_bd_pins ps/pl_resetn0] [get_bd_pins rst/ext_reset_in]
+# connect_bd_net [get_bd_pins locked/dout] [get_bd_pins rst/dcm_locked]
+# connect_bd_net [get_bd_pins rst/interconnect_aresetn] [get_bd_pins control/aresetn] [get_bd_pins dma/aresetn]
+# connect_bd_net [get_bd_pins rst/peripheral_aresetn] [get_bd_pins probe/resetn]
+# set regs [get_bd_addr_segs -of_objects $csr]
+# set master [get_bd_addr_spaces -of_objects $dma]
+# if {[llength $regs] != 1 || [llength $master] != 1} {error "Missing probe address map"}
+# assign_bd_address -target_address_space [get_bd_addr_spaces ps/Data] -offset 0xA0020000 -range 4K $regs
+Slave segment '/probe/S_AXI/reg0' is being assigned into address space '/ps/Data' at <0xA002_0000 [ 4K ]>.
+# assign_bd_address -target_address_space $master -offset 0x0 -range 0x80000000 [get_bd_addr_segs ps/SAXIGP2/HP0_DDR_LOW]
+Slave segment '/ps/SAXIGP2/HP0_DDR_LOW' is being assigned into address space '/probe/M_AXI' at <0x0000_0000 [ 2G ]>.
+# validate_bd_design
+INFO: [xilinx.com:ip:smartconnect:1.0-1] burst_probe_control_0: SmartConnect burst_probe_control_0 is in Low-Area Mode.
+WARNING: [xilinx.com:ip:smartconnect:1.0-1] burst_probe_control_0: IP burst_probe_control_0 is configured in Low-area mode as all propagated traffic is low-bandwidth (AXI4LITE). SI S00_AXI has property HAS_BURST == 1. WRAP bursts are not supported in Low-area mode and will result in DECERR if received.
+WARNING: [xilinx.com:ip:smartconnect:1.0-1] burst_probe_control_0: If WRAP transactions are required then turn off Low-area mode using ADVANCED_PROPERTIES. Execute following: set_property CONFIG.ADVANCED_PROPERTIES {__experimental_features__ {disable_low_area_mode 1}} [get_bd_cells /burst_probe_control_0]
+INFO: [Ipptcl 7-1463] No Compatible Board Interface found. Board Tab not created in customize GUI
+INFO: [xilinx.com:ip:smartconnect:1.0-1] burst_probe_dma_0: SmartConnect burst_probe_dma_0 is in High-performance Mode.
+WARNING: [BD 41-237] Bus Interface property AWUSER_WIDTH does not match between /ps/S_AXI_HP0_FPD(1) and /dma/M00_AXI(0)
+# set ext_high [get_property CONFIG.C_EXT_RESET_HIGH [get_bd_cells rst]]
+# if {$ext_high != 0} {error "Reset polarity mismatch: C_EXT_RESET_HIGH=$ext_high"}
+# puts "Validated reset polarity, CLK and address paths for HPM0 register access and HP0 DDR reads"
+Validated reset polarity, CLK and address paths for HPM0 register access and HP0 DDR reads
+# save_bd_design
+Wrote  : </opt/vivado-installer/kv260-bd.U80yaImK/final/burst_probe.srcs/sources_1/bd/burst_probe/burst_probe.bd> 
+INFO: [Common 17-206] Exiting Vivado at Sun Dec  6 11:52:48 2026...

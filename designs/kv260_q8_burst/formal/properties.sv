@@ -12,7 +12,7 @@ module burst_properties(input clk, resetn,
     wire s_axi_awready, s_axi_wready, s_axi_arready;
     wire [2:0] m_axi_arprot;
     wire [3:0] m_axi_arcache, m_axi_arqos;
-    wire m_axi_arlock;
+    wire m_axi_arlock, m_axi_aruser;
     kv260_q8_burst dut(.m_axi_rdata(64'b0),.s_axi_awprot(3'b0),.s_axi_arprot(3'b0),.*);
 
     reg past_valid = 0;
