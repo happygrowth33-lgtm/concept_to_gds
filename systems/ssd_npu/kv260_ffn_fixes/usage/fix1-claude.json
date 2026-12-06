@@ -1,0 +1,129 @@
+{
+  "study": "fix1-claude",
+  "provider": "Claude",
+  "anchor_sha256": "245fa7b71978a66ac740850da0dbc2726a6b2e871b8b3a3707f07e326e092959",
+  "session_sha256": "0752cf0b4f04ec0b0935d9ee14ec68214af70fec544351e221e6418b0736c31c",
+  "first_task_event_utc": "2026-12-06T17:58:48.624Z",
+  "last_attributable_observation_utc": "2026-12-06T18:02:26.906Z",
+  "observed_wall_span_s": 218.282,
+  "receipt_count": 7,
+  "models": [
+    "claude-fable-5-2"
+  ],
+  "additive_components": [
+    "input_tokens",
+    "cache_read_input_tokens",
+    "cache_creation_input_tokens",
+    "output_tokens"
+  ],
+  "known_additive_subtotals": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 498528,
+    "cache_creation_input_tokens": 89666,
+    "output_tokens": 18678
+  },
+  "missing_additive_fields_by_count": {
+    "input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "output_tokens": 0
+  },
+  "known_engineering_tokens": 606886,
+  "usage": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 498528,
+    "cache_creation_input_tokens": 89666,
+    "output_tokens": 18678,
+    "thinking_tokens": 16385
+  },
+  "records": [
+    {
+      "response_sha256": "b62f693a02138de8615f592dabc1c4b4bd0c0fc4a87ad43b7a766a5a80431f8f",
+      "timestamp_utc": "2026-12-06T17:58:52.244Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 22981,
+        "cache_creation_input_tokens": 40977,
+        "output_tokens": 227,
+        "thinking_tokens": 15
+      }
+    },
+    {
+      "response_sha256": "44aebf31640d27e698f663cff4748ac9acd3dcbe5eea6331d7e9839566fafd5a",
+      "timestamp_utc": "2026-12-06T17:58:57.431Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 63958,
+        "cache_creation_input_tokens": 3828,
+        "output_tokens": 447,
+        "thinking_tokens": 0
+      }
+    },
+    {
+      "response_sha256": "f81f063f02dab04a8eca495793ae56aab7c366a42debb656a99fd8742d90da0a",
+      "timestamp_utc": "2026-12-06T17:59:01.562Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 67786,
+        "cache_creation_input_tokens": 2125,
+        "output_tokens": 303,
+        "thinking_tokens": 0
+      }
+    },
+    {
+      "response_sha256": "3cb428b0a0e94b08f834ff42b86b0938578bdf9cca95baaf4b1fff6fc0f3925a",
+      "timestamp_utc": "2026-12-06T17:59:04.632Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 69911,
+        "cache_creation_input_tokens": 16867,
+        "output_tokens": 264,
+        "thinking_tokens": 0
+      }
+    },
+    {
+      "response_sha256": "a270739ca56d96ed303468a7835733f3c6ee9e0efa16699693dae42eea7c1352",
+      "timestamp_utc": "2026-12-06T17:59:07.962Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 86778,
+        "cache_creation_input_tokens": 5299,
+        "output_tokens": 307,
+        "thinking_tokens": 0
+      }
+    },
+    {
+      "response_sha256": "806b0bd05e28f408c3455010189279dbba8c1be3ecef6735ea5423028be215cc",
+      "timestamp_utc": "2026-12-06T18:01:43.686Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 92077,
+        "cache_creation_input_tokens": 2960,
+        "output_tokens": 13141,
+        "thinking_tokens": 12788
+      }
+    },
+    {
+      "response_sha256": "265ee0be2dfae47d0aee254610bf8304d5cce299d8b4fc06c406acbaaa0bf38c",
+      "timestamp_utc": "2026-12-06T18:02:26.906Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 95037,
+        "cache_creation_input_tokens": 17610,
+        "output_tokens": 3989,
+        "thinking_tokens": 3582
+      }
+    }
+  ],
+  "provider_reported_cost_usd": null,
+  "actual_billed_usd": null,
+  "subscription_allocation_usd": null,
+  "method": "Unique native assistant responses, same user task from exact Herdr anchor to next independent user text, excludes sidechains; latest native usage per response ID, thinking is included in output. Observed span ends at last attributable response timestamp."
+}

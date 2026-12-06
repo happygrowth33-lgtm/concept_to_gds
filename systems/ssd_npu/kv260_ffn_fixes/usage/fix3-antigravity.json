@@ -1,0 +1,155 @@
+{
+  "study": "fix3-antigravity",
+  "provider": "Antigravity",
+  "anchor_sha256": "4a30a219a9d7663fdd35c0a5df49c8d55018f13a0c53e10dd8efe8f7e4cc5d89",
+  "session_sha256": "9268beeec273e71eac785c504c3ab377d8891d6fc045b00317613130173f93f0",
+  "first_task_event_utc": "2026-12-06T17:58:48.917Z",
+  "last_attributable_observation_utc": "2026-12-06T18:02:30.947Z",
+  "observed_wall_span_s": 222.03,
+  "receipt_count": 8,
+  "models": [
+    "gemini-4-carbon"
+  ],
+  "additive_components": [
+    "input_tokens",
+    "cache_read_tokens",
+    "output_tokens"
+  ],
+  "known_additive_subtotals": {
+    "input_tokens": 329974,
+    "cache_read_tokens": 2182301,
+    "output_tokens": 11838
+  },
+  "missing_additive_fields_by_count": {
+    "input_tokens": 0,
+    "cache_read_tokens": 1,
+    "output_tokens": 0
+  },
+  "known_engineering_tokens": 2524113,
+  "usage": {
+    "input_tokens": 329974,
+    "output_tokens": 11838,
+    "cache_write_tokens": null,
+    "cache_read_tokens": null,
+    "thinking_output_tokens": 9510,
+    "response_output_tokens": 2328
+  },
+  "records": [
+    {
+      "response_sha256": "3eae02db45368dbd9a4f98eacf13eef84c9419f0099d0a0b50151e36d71cf8c3",
+      "timestamp_utc": "2026-12-06T17:59:37.081Z",
+      "step_index": 450,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 297918,
+        "output_tokens": 2443,
+        "cache_write_tokens": null,
+        "cache_read_tokens": null,
+        "thinking_output_tokens": 2139,
+        "response_output_tokens": 304
+      }
+    },
+    {
+      "response_sha256": "ed81a809c68d36c3dd489d2dae2dc91d5f714bc8193229e75532241733c15f09",
+      "timestamp_utc": "2026-12-06T17:59:47.870Z",
+      "step_index": 453,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 4799,
+        "output_tokens": 482,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 297551,
+        "thinking_output_tokens": 139,
+        "response_output_tokens": 343
+      }
+    },
+    {
+      "response_sha256": "59ba7ddb7eaba3d0f3fd2c2bd4f203a2eca1044e02e77048bf3185e7c905a407",
+      "timestamp_utc": "2026-12-06T18:00:03.360Z",
+      "step_index": 459,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 7328,
+        "output_tokens": 399,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 302351,
+        "thinking_output_tokens": 109,
+        "response_output_tokens": 290
+      }
+    },
+    {
+      "response_sha256": "55233d962d7c7a1ab92088578dc7dab30f926e4ea608afd0df9d87bd2f8c2650",
+      "timestamp_utc": "2026-12-06T18:00:17.199Z",
+      "step_index": 464,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 7615,
+        "output_tokens": 673,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 309196,
+        "thinking_output_tokens": 318,
+        "response_output_tokens": 355
+      }
+    },
+    {
+      "response_sha256": "1365d67dab425fceab1313b81f002d2385273426e407d9ecc329ed5c7874f568",
+      "timestamp_utc": "2026-12-06T18:00:35.539Z",
+      "step_index": 467,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 4190,
+        "output_tokens": 639,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 314431,
+        "thinking_output_tokens": 486,
+        "response_output_tokens": 153
+      }
+    },
+    {
+      "response_sha256": "ad53671aaa7b3bf22358cc1345d422f2dffdab6acab7cbd3b4bf8d0ef06455b5",
+      "timestamp_utc": "2026-12-06T18:00:48.719Z",
+      "step_index": 469,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 2266,
+        "output_tokens": 469,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 317928,
+        "thinking_output_tokens": 307,
+        "response_output_tokens": 162
+      }
+    },
+    {
+      "response_sha256": "f75f207baa0df9d11878e884c507a1c89dbf758d4a693d74ed3e44063db23e56",
+      "timestamp_utc": "2026-12-06T18:01:04.929Z",
+      "step_index": 473,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 2503,
+        "output_tokens": 495,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 320195,
+        "thinking_output_tokens": 382,
+        "response_output_tokens": 113
+      }
+    },
+    {
+      "response_sha256": "81bb7ec0645c536d53e3ef0f1151d309cd632d672741165febd634553c9f71f6",
+      "timestamp_utc": "2026-12-06T18:02:30.947Z",
+      "step_index": 476,
+      "model": "gemini-4-carbon",
+      "usage": {
+        "input_tokens": 3355,
+        "output_tokens": 6238,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 320649,
+        "thinking_output_tokens": 5630,
+        "response_output_tokens": 608
+      }
+    }
+  ],
+  "provider_reported_cost_usd": null,
+  "actual_billed_usd": null,
+  "subscription_allocation_usd": null,
+  "method": "Native per-step and per-generation receipt match on ID, fields and step index. User marker starts this task, next independent user step ends attribution. Wall span uses provider step timestamps. Thinking and response are subsets of output; cache writes absent means unknown."
+}

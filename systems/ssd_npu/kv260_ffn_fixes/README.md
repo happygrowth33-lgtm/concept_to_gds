@@ -16,6 +16,16 @@ Simulation reports cycles per defined transaction alongside useful MAC, input/we
 
 Each published usage record identifies its provider, assigned workstream, native source, time interval, scope and cost provenance. Engineering token totals count native calls once, including cache reads where applicable. Concurrent tool jobs may overlap provider intervals.
 
+## Current metering snapshot
+
+Each span runs from task dispatch to the last attributable native response or provider step. It includes tool waits and may overlap the other workers. Missing token fields are excluded from the known lower bound. Actual billed dollars and allocation of each subscription are unknown.
+
+| Workstream | Responses | Known engineering tokens | Observed wall span (s) | Last event (UTC) |
+|---|---:|---:|---:|---|
+| [fix1-claude](usage/fix1-claude.json) | 7 | 606,886 | 218.3 | 2026-12-06T18:02:26.906Z |
+| [fix2-codex](usage/fix2-codex.json) | 21 | 3,883,949 | 299.5 | 2026-12-06T18:03:08.583Z |
+| [fix3-antigravity](usage/fix3-antigravity.json) | 8 | 2,524,113 | 222.0 | 2026-12-06T18:02:30.947Z |
+
 ## Reproduction
 
 Validated source, commands, fixture digests and reports will appear with each released candidate. The baseline references include [layer-0 trace and score hashes](../kv260_offline_matrix/projections/parallel-results.json) and [previous operator timing](../kv260_offline_matrix/physical/khh2-ooc-proj4-registered-01/summary.json).
