@@ -1,0 +1,6 @@
+FATAL: designs/kv260_hp_bench/tb/integrated_tb.v:136: CSR 004 got 4b484331, expected 4b484231
+       Time: 40000  Scope: integrated_tb.expect_word
+PASS shell row=1 HP0_bursts=27 HP1_bursts=9 ARstalls=37/11
+designs/kv260_hp_bench/tb/integrated_tb.v:238: $finish called at 7145000 (1ps)
+PASS KHC1 adapter: 2 complete rows, 160 exact partials, abandoned 7-beat row; input stalls=0
+designs/kv260_hp_bench/tb/row_tb.v:79: $finish called at 3278000 (1ps)
