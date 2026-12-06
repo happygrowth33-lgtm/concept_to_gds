@@ -13,6 +13,12 @@ GB denotes 10⁹ bytes. One MAC denotes one scalar multiply-accumulate. The expr
 
 This sweep varies actual traffic volume, assumed bandwidth and sustained arithmetic separately. The independent checker replays all 1,065 rows. The archived matrix was built against the [earlier physical calibration](analytic/review-input.json); the [final cross-check](review/results.json) verifies the resulting CSVs. The four-port counterfactual converts the earlier request timings to **12.620 end-to-end tokens/s if 10 GB/s is sustained**, with a paired +10.83% versus the measured two-port configuration; at 12.8 GB/s it yields 13.274 tokens/s and +16.58%. These results assume the same CPU residual and request cost. [Raw scenario inputs and output](product-rate/comparison.json).
 
+## Integrated four-port FPGA timing
+
+A complete KHH2 image for the K26 met **200 MHz** in Vivado 2022.2 after routing. Worst setup slack was **+0.296 ns**, hold **+0.011 ns**, and the pulse-width slack was **+1.000 ns**. All 38,868 routable nets completed, with 0 routing errors. The design used 27,505 LUTs, 17,282 FFs, 9 DSPs, 8 block-RAM tiles and 0 URAM. Nine DSP pipelining advisories remain. The full top contains four HP memory readers and four head tiles. Its end-to-end tokens/s, actual DDR bandwidth and power on the board remain unknown.
+
+[200 MHz build and STA](physical/khh2-img-04-offline/route-summary.json) · [Vivado timing](physical/khh2-img-04-offline/timing.rpt) · [source bundle](physical/khh2-img-04-offline/project-source.tar.gz) · [firmware, DTBO and shell descriptor](physical/khh2-img-04-offline/firmware.tar.gz) · [local checkpoint identifiers](physical/khh2-img-04-offline/checkpoints.sha256).
+
 ## Compute width and product-rate scenarios
 
 The isolated INT8 tree ran RTL simulation and generic UltraScale+ mapping for 16–512 lanes. Its reported DSP, LUT and FF use applies to that arithmetic block. Full-top timing, DDR stalls and scale conversion determine realized throughput. The two historical full-top reports measure 30.04 and 29.78 useful MAC/cycle at 200 and 213⅓ MHz respectively. [Source and lane sweep](capacity/README-capacity.md) · [mapping results](capacity/mapped-int8.csv) · [prior physical calibration](capacity/head-calibration.csv).

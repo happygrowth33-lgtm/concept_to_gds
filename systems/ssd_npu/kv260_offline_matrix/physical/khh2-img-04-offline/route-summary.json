@@ -1,0 +1,79 @@
+{
+  "scope": "Full integrated FPGA place-and-route / static timing; board clock, end-to-end model performance and physical power unmeasured on this image",
+  "source_commit": "48451ded003bbdc7add0c57da73cc4fc79a352b5",
+  "timing": {
+    "WNS_ns": 0.296,
+    "TNS_ns": 0.0,
+    "setup_violating": 0.0,
+    "setup_endpoints": 55651.0,
+    "WHS_ns": 0.011,
+    "THS_ns": 0.0,
+    "hold_violating": 0.0,
+    "hold_endpoints": 55651.0,
+    "WPWS_ns": 1.0,
+    "TPWS_ns": 0.0,
+    "pulse_violating": 0.0,
+    "pulse_endpoints": 20257.0
+  },
+  "utilization": {
+    "LUT": {
+      "used": 27505,
+      "available": 117120,
+      "percent": 23.48
+    },
+    "FF": {
+      "used": 17282,
+      "available": 234240,
+      "percent": 7.38
+    },
+    "BRAM_tile": {
+      "used": 8,
+      "available": 144,
+      "percent": 5.56
+    },
+    "URAM": {
+      "used": 0,
+      "available": 64,
+      "percent": 0.0
+    },
+    "DSP": {
+      "used": 9,
+      "available": 1248,
+      "percent": 0.72
+    }
+  },
+  "routing": {
+    "nets with routing errors": 0,
+    "fully routed nets": 38868,
+    "routable nets": 38868
+  },
+  "drc": {
+    "DPOP-3": {
+      "severity": "Warning",
+      "count": 4
+    },
+    "DPOP-4": {
+      "severity": "Warning",
+      "count": 5
+    }
+  },
+  "payload": {
+    "image.bit": "25b6551045b474adfd87aa28706ab425a15456055e9222e46b9c1a574edd5030",
+    "image.bit.bin": "baccdc8b192613ff22e19d579073371e015ceebf1e1f1e844b13ecd6c9990c9d"
+  },
+  "delivery": {
+    "firmware_tar_sha256": "41d814aebfe3193622b37d99ded5a362123c1567aba10fc79208f384fc556748",
+    "members": {
+      "kv260-head4.bit.bin": "baccdc8b192613ff22e19d579073371e015ceebf1e1f1e844b13ecd6c9990c9d",
+      "kv260-head4.dtbo": "4cadb97a839342be6542182eab556cf82719ed21110835abab6fb3edca45878c",
+      "shell.json": "870c32038d56a0b9ed3bba84c4ce3e458327304568a08d37be7343a78cb1944b",
+      "SHA256SUMS": "98a9b7a5b6478ac52693e97d5cf7f0d72ef0597a96dff66e935940be0892ffd8"
+    }
+  },
+  "checkpoint": {
+    "sha256": "42638f796aaf8e2834c4999b9ca3e686a0160fdfcb2265a8a11c1f5ba050066d",
+    "guest_path": "/opt/vivado-installer/khh2-img-04-offline/out/routed.dcp"
+  },
+  "full_model_output_tokens_s": null,
+  "measured_power_w": null
+}
