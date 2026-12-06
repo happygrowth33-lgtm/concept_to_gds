@@ -1,7 +1,7 @@
 {
   "provider": "Antigravity CLI",
   "purpose": "product-rate initial read-denied attempt",
-  "model": null,
+  "model": "gemini-4-carbon",
   "session_sha256": "08c9786d0609364a9ef17f451fcef09b09e6d1fbbc00e00d13a794218b2dee4a",
   "provider_status": "SUCCESS",
   "outcome": "read_file denied; no analysis artifact from this call",
@@ -19,8 +19,9 @@
     "input_tokens",
     "output_tokens"
   ],
-  "attribution": "Single native CLI summary for the dedicated task. The separately named second analysis attempt has its own receipt.",
+  "attribution": "Single native CLI summary for the dedicated task. The separately named second analysis attempt has its own receipt. The same dedicated conversation had a unique native initiating prompt, one generation record, matching input and output receipts, and the native model identity.",
   "actual_paid_usd": null,
   "provider_reported_usd": null,
-  "subscription_allocation_usd": null
+  "subscription_allocation_usd": null,
+  "model_display_name": "Gemini 4 Carbon (Medium)"
 }

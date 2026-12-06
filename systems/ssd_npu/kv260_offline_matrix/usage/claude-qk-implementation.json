@@ -1,0 +1,27 @@
+{
+  "provider": "Claude",
+  "purpose": "QK datapath implementation",
+  "model": "claude-fable-5-2",
+  "session_sha256": "fe841194012c5a1ad3b5dce5f0956428301abf4e2448e6991ddc25fae4cbd1ee",
+  "provider_status": "success",
+  "duration_ms": 741379,
+  "num_turns": 31,
+  "usage": {
+    "input_tokens": 22,
+    "cache_read_input_tokens": 504975,
+    "cache_creation_input_tokens": 92573,
+    "output_tokens": 76651,
+    "known_total_tokens": 674221,
+    "reasoning_output_tokens": 42790
+  },
+  "additive_token_fields": [
+    "input_tokens",
+    "cache_read_input_tokens",
+    "cache_creation_input_tokens",
+    "output_tokens"
+  ],
+  "attribution": "One dedicated standalone session with unique native initiating message. CLI aggregate and per-model reported cost agree. The reported USD field is a CLI valuation, separate from billed USD or subscription allocation.",
+  "actual_paid_usd": null,
+  "provider_reported_usd": 4.648379,
+  "subscription_allocation_usd": null
+}
