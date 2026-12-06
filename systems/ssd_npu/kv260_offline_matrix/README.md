@@ -29,6 +29,8 @@ A separate QK RTL block consumes four query heads against a half-input key vecto
 
 Standalone Vivado attempt 02 stopped during KHH2 synthesis when the guest kernel killed Vivado for memory exhaustion. The integration owner restarted the same source with a larger swap file under attempt 03. [Raw kernel diagnostic](physical/attempt-02/memory.txt) · [Vivado log](physical/attempt-02/vivado.log) · [source hashes](physical/attempt-02/sources.sha256).
 
+The initial streamed-attention software and descriptor study reported **three failed requirements** across the canonical accuracy, tail and large-logit stress checks, despite 84 descriptor simulations matching their model. Its 240 synthetic numerical runs and 84 RTL schedules use different acceptance gates. Original evidence and failed requirement IDs are preserved separately from later repairs. [First numerical verdict](attention/first-attempt/summary.json) · [per-case data](attention/first-attempt/matrix_results.json).
+
 ## Agent usage
 
 [Sanitized provider receipts](usage) contain engineering input, cache, output and thinking as reported for uniquely scoped tasks. The verifier deduplicates response IDs and avoids adding cache-read or thinking subsets twice. Actual charges, subscription allocation and gaps in coverage remain unknown. The initial standalone Antigravity product-rate call was denied file access; its usage is still included. The deterministic replay uses the Codex worker’s archived calculation.
