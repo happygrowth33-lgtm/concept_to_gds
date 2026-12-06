@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Vivado 2022.2, K26 board support, Bootgen and dtc must be on PATH.
 set -euo pipefail
-if [[ $# -lt 3 || $# -gt 4 || ! -d $1 || $2 != /* || -e $2 || ! $3 =~ ^kv260-(hp-bench|q8-row|head)$ ]]; then
+if [[ $# -lt 3 || $# -gt 4 || ! -d $1 || $2 != /* || -e $2 || ! $3 =~ ^kv260-(hp-bench|q8-row|head|head4)$ ]]; then
     echo 'usage: build.sh board-repo /absolute/new-output app-name [RTL-directory]' >&2
     exit 2
 fi

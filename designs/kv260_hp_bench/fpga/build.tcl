@@ -1,4 +1,4 @@
-# Vivado 2022.2: create and validate the isolated HP0 reader block design.
+# Vivado 2022.2 K26 design with one HPM control interface and two or four HP read ports.
 if {[llength $argv] < 2 || [llength $argv] > 3} {error "usage: build.tcl kv260-board-repo fresh-project-dir ?rtl-dir?"}
 lassign $argv board_repo out
 if {![file isdirectory $board_repo] || [file exists $out]} {
@@ -33,7 +33,24 @@ set_property -dict {
     CONFIG.PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ 100
 } [get_bd_cells ps]
 create_bd_cell -type module -reference kv260_hp_bench probe
-foreach net {control dma0 dma1} {
+set ports {0 1}
+set nets {control dma0 dma1}
+set names {}
+foreach pin [get_bd_intf_pins -of_objects [get_bd_cells probe]] {
+    lappend names [string toupper [file tail $pin]]
+}
+if {"M2_AXI" in $names || "M3_AXI" in $names} {
+    if {"M2_AXI" ni $names || "M3_AXI" ni $names} {error "incomplete pair of additional HP ports"}
+    set_property -dict {
+        CONFIG.PSU__USE__S_AXI_GP4 1
+        CONFIG.PSU__SAXIGP4__DATA_WIDTH 128
+        CONFIG.PSU__USE__S_AXI_GP5 1
+        CONFIG.PSU__SAXIGP5__DATA_WIDTH 128
+    } [get_bd_cells ps]
+    lappend ports 2 3
+    lappend nets dma2 dma3
+}
+foreach net $nets {
     create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 $net
     set_property -dict {CONFIG.NUM_SI 1 CONFIG.NUM_MI 1 CONFIG.NUM_CLKS 1} [get_bd_cells $net]
 }
@@ -50,7 +67,7 @@ set csr [probe_interface S_AXI]
 connect_bd_intf_net [get_bd_intf_pins ps/M_AXI_HPM0_FPD] [get_bd_intf_pins control/S00_AXI]
 connect_bd_intf_net [get_bd_intf_pins control/M00_AXI] $csr
 
-foreach i {0 1} {
+foreach i $ports {
     connect_bd_intf_net [probe_interface M${i}_AXI] [get_bd_intf_pins dma${i}/S00_AXI]
     connect_bd_intf_net [get_bd_intf_pins dma${i}/M00_AXI] [get_bd_intf_pins ps/S_AXI_HP${i}_FPD]
 }
@@ -61,17 +78,21 @@ set ps_hz [get_property CONFIG.FREQ_HZ [get_bd_pins ps/pl_clk0]]
 # Feed the exact fractional PS frequency from the preset into the clock wizard.
 set_property -dict [list CONFIG.PRIM_IN_FREQ [expr {$ps_hz / 1000000.0}] CONFIG.CLKOUT1_REQUESTED_OUT_FREQ [expr {2*$ps_hz / 1000000.0}] CONFIG.USE_RESET false] [get_bd_cells fabric_clock]
 connect_bd_net [get_bd_pins ps/pl_clk0] [get_bd_pins fabric_clock/clk_in1]
-connect_bd_net [get_bd_pins fabric_clock/clk_out1] [get_bd_pins ps/maxihpm0_fpd_aclk] [get_bd_pins ps/saxihp0_fpd_aclk] [get_bd_pins ps/saxihp1_fpd_aclk] [get_bd_pins control/aclk] [get_bd_pins dma0/aclk] [get_bd_pins dma1/aclk] [get_bd_pins rst/slowest_sync_clk] [get_bd_pins probe/clk]
+connect_bd_net [get_bd_pins fabric_clock/clk_out1] [get_bd_pins ps/maxihpm0_fpd_aclk] [get_bd_pins control/aclk] [get_bd_pins rst/slowest_sync_clk] [get_bd_pins probe/clk]
 connect_bd_net [get_bd_pins ps/pl_resetn0] [get_bd_pins rst/ext_reset_in]
 connect_bd_net [get_bd_pins fabric_clock/locked] [get_bd_pins rst/dcm_locked]
-connect_bd_net [get_bd_pins rst/interconnect_aresetn] [get_bd_pins control/aresetn] [get_bd_pins dma0/aresetn] [get_bd_pins dma1/aresetn]
+connect_bd_net [get_bd_pins rst/interconnect_aresetn] [get_bd_pins control/aresetn]
 connect_bd_net [get_bd_pins rst/peripheral_aresetn] [get_bd_pins probe/resetn]
 
+foreach i $ports {
+    connect_bd_net [get_bd_pins fabric_clock/clk_out1] [get_bd_pins ps/saxihp${i}_fpd_aclk] [get_bd_pins dma${i}/aclk]
+    connect_bd_net [get_bd_pins rst/interconnect_aresetn] [get_bd_pins dma${i}/aresetn]
+}
 set regs [get_bd_addr_segs -of_objects $csr]
 
 if {[llength $regs] != 1} {error "Missing probe address map"}
 assign_bd_address -target_address_space [get_bd_addr_spaces ps/Data] -offset 0xA0020000 -range 4K $regs
-foreach i {0 1} {
+foreach i $ports {
     set gp [expr {$i+2}]
     set master [get_bd_addr_spaces -of_objects [probe_interface M${i}_AXI]]
     assign_bd_address -target_address_space $master -offset 0x0 -range 0x80000000 [get_bd_addr_segs ps/SAXIGP${gp}/HP${i}_DDR_LOW]
@@ -79,7 +100,7 @@ foreach i {0 1} {
 validate_bd_design
 set ext_high [get_property CONFIG.C_EXT_RESET_HIGH [get_bd_cells rst]]
 if {$ext_high != 0} {error "Reset polarity mismatch: C_EXT_RESET_HIGH=$ext_high"}
-puts "Validated reset polarity, CLK and address paths for HPM0 register access and HP0 DDR reads"
+puts "Validated reset polarity, clock and address paths for HPM0 control and HP DDR ports: $ports"
 save_bd_design
 
 set bd [get_files hp_bench.bd]
