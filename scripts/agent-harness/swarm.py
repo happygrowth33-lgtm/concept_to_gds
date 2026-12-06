@@ -14,6 +14,8 @@ import signal
 import subprocess
 import time
 
+import meter
+
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -134,7 +136,7 @@ def capture_usage(provider, transcript):
         save(transcript.with_suffix(".usage.json"), {"provider": provider, "reported": reported})
 
 
-def launch(run, candidate, role, spec, timeout, model, dry_run):
+def launch(run, candidate, role, spec, timeout, model, dry_run, rates=None, allocation=None):
     home = run / "homes" / candidate / role
     tree = run / "worktrees" / candidate
     provider, mode = spec["provider"], spec["mode"]
@@ -170,8 +172,39 @@ def launch(run, candidate, role, spec, timeout, model, dry_run):
     with (home / "dispatch.json").open("x") as dispatch:
         json.dump({"provider": provider, "model_override": model, "timeout_seconds": timeout}, dispatch, indent=2)
         dispatch.write("\n")
-    invoke(command, cwd, transcript, timeout, stdin=prompt)
-    capture_usage(provider, transcript)
+    run_id = f"{candidate}--{role}"
+    path = run / "meter" / run_id / "metrics.json"
+    record = meter.new_record(run_id, "experiment", provider, model)
+    record.update(candidate=candidate, role=role, mode=mode,
+                  parent=json.loads((run / "freeze.json").read_text())["parent"])
+    meter.atomic_write(path, record)
+    started = time.monotonic()
+    status = "failed"
+    try:
+        invoke(command, cwd, transcript, timeout, stdin=prompt)
+        status = "completed"
+    except subprocess.TimeoutExpired:
+        status = "timeout"
+        raise
+    finally:
+        record.update(status=status, elapsed_s=round(time.monotonic() - started, 3),
+                      finished_at=meter.utc_now())
+        legacy_metrics = transcript.with_suffix(".metrics.json")
+        if legacy_metrics.is_file():
+            record["exit_code"] = json.loads(legacy_metrics.read_text())["exit_code"]
+        if transcript.exists():
+            record.update(meter.parse_output(provider, transcript.read_text(errors="replace"), model))
+            capture_usage(provider, transcript)
+        if status == "completed" and record.get("provider_error"):
+            record["status"] = "failed"
+        try:
+            meter.apply_cost(record, rates, allocation)
+        except (ValueError, KeyError, TypeError) as error:
+            # Preserve native observations when an optional cost model cannot apply.
+            record["cost_estimate_error"] = str(error)
+        meter.atomic_write(path, record)
+    if record["status"] == "failed":
+        raise RuntimeError(f"{provider} reported a failed turn. See {transcript}.")
 
 
 def check(run, candidate, frozen, timeout):
@@ -235,6 +268,8 @@ def main():
         if action != "check":
             step.add_argument("--dry-run", action="store_true")
             step.add_argument("--model", help="model override for this role")
+            step.add_argument("--rates", type=Path, help="optional provider/model rate card (meter.py schema)")
+            step.add_argument("--allocation-usd", type=float, help="explicit allocated USD per provider invocation")
         if action == "review":
             step.add_argument("--jobs", type=int, default=2)
             step.add_argument("--role", choices=[r for r, s in ROLES.items() if s["mode"] == "review"])
@@ -260,9 +295,14 @@ def main():
         )
         if args.model and len(roles) != 1:
             raise ValueError("choose one role when specifying a provider model")
+        if args.rates and len(roles) != 1:
+            raise ValueError("choose one provider role when passing a rate card")
+        if args.allocation_usd is not None and not meter.number(args.allocation_usd):
+            raise ValueError("allocation must be finite and non-negative")
+        rates = json.loads(args.rates.read_text()) if args.rates else None
         with ThreadPoolExecutor(max_workers=getattr(args, "jobs", 1)) as pool:
             futures = [pool.submit(launch, args.run, candidate, role, specs[role],
-                                   args.timeout, args.model, args.dry_run)
+                                   args.timeout, args.model, args.dry_run, rates, args.allocation_usd)
                        for candidate in args.candidates for role in roles]
             for future in futures:
                 future.result()
