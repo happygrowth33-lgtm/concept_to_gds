@@ -47,6 +47,8 @@ The FP64-accumulating software variant kept the same synthetic vectors and passe
 
 The direct-I/O projection kernel run reached physical optimization. Its first default router was stopped after 1,744.48 s without a completed route. The archived intermediate placement slack cannot qualify a clock. [Source, constraints and tool output](physical/projection-ooc-default/stdout.log).
 
+The registered eight-lane QK kernel routed all 21,751 nets. At 200 MHz its own register paths missed setup by **2.555 ns** and hold by **0.185 ns**. The launch/capture wrapper also has an external input hold violation. All four tested periods from about 150 to 250 MHz failed timing. QK alone used 13,615 LUTs, 13,080 FFs and 32 DSPs. The limiting setup path runs from the key-word counter to the query-register clock enable, which identifies a concrete redesign target. The job took 384 s. [Standalone route, source, translated constraints and checksums](physical/khh2-ooc-qk8-registered-01/summary.json) · [operator-only timing paths](physical/khh2-ooc-qk8-registered-01/kernel-sweep.tsv).
+
 ## Agent usage
 
 **120,646,345 known engineering tokens** are attributable to the archived offline tasks, including 119,037,570 reported cache reads. The Codex cutoff is 2026-12-06T13:47:20.000Z. Provider receipt ranges vary by task.

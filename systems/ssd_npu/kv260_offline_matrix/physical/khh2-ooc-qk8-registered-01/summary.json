@@ -1,0 +1,72 @@
+{
+  "scope": "Registered boundary out-of-context timing with four scalar pins and original kernel. One placed and routed implementation constrained at four periods. No PS, application, DDR, board rate or firmware.",
+  "top": "qk8_timing",
+  "part": "xck26-sfvc784-2LV-c",
+  "elapsed_runner_s": 384.0173120498657,
+  "route": {
+    "routable nets": 21751,
+    "fully routed nets": 21751,
+    "nets with routing errors": 0
+  },
+  "wrapped_top": {
+    "lut": 13749.0,
+    "ff": 13998.0,
+    "dsp": 32.0,
+    "bram_tiles": 0.0,
+    "uram": 0.0
+  },
+  "dut_resources": {
+    "lut": 13615.0,
+    "ff": 13080.0,
+    "dsp": 32.0,
+    "bram_tiles": 0.0,
+    "uram": 0.0
+  },
+  "sweep": [
+    {
+      "period_ns": 6.667,
+      "constraint_mhz": 149.99250037498126,
+      "worst_setup_ns": -0.888,
+      "worst_hold_ns": -2.561,
+      "worst_pulse_width_ns": 2.571,
+      "dut_internal_setup_ns": -0.888,
+      "dut_internal_hold_ns": -0.185,
+      "all_sta_met": false
+    },
+    {
+      "period_ns": 5.0,
+      "constraint_mhz": 200.0,
+      "worst_setup_ns": -2.555,
+      "worst_hold_ns": -2.561,
+      "worst_pulse_width_ns": 1.738,
+      "dut_internal_setup_ns": -2.555,
+      "dut_internal_hold_ns": -0.185,
+      "all_sta_met": false
+    },
+    {
+      "period_ns": 4.688,
+      "constraint_mhz": 213.31058020477818,
+      "worst_setup_ns": -2.867,
+      "worst_hold_ns": -2.561,
+      "worst_pulse_width_ns": 1.582,
+      "dut_internal_setup_ns": -2.867,
+      "dut_internal_hold_ns": -0.185,
+      "all_sta_met": false
+    },
+    {
+      "period_ns": 4.0,
+      "constraint_mhz": 250.0,
+      "worst_setup_ns": -3.555,
+      "worst_hold_ns": -2.561,
+      "worst_pulse_width_ns": 1.238,
+      "dut_internal_setup_ns": -3.555,
+      "dut_internal_hold_ns": -0.185,
+      "all_sta_met": false
+    }
+  ],
+  "source_bundle_sha256": "c180dacc6ae3ef4975161581ea18e839cee3ed5f22ecd7c53ca8c4a151e9556f",
+  "local_checkpoints": "build/kv260-max-campaign/khh2-ooc-qk8-registered-01/out",
+  "board_token_s": null,
+  "board_watts": null,
+  "replay": "vivado -mode batch -source source/run.tcl -tclargs qk8_timing source/rtl"
+}

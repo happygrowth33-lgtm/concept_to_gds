@@ -1,0 +1,73 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (lin64) Build 3671981 Fri Oct 14 04:59:54 MDT 2022
+| Date         : Sun Dec  6 14:41:38 2026
+| Host         : 68eed3175837 running 64-bit unknown
+| Command      : report_utilization -hierarchical -file hierarchy.rpt
+| Design       : qk8_timing
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Routed
+------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------+---------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+|         Instance         |     Module    | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++--------------------------+---------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+| qk8_timing               |         (top) |      13749 |      13138 |     372 |  239 | 13998 |      0 |      0 |    0 |         32 |
+|   boundary               | scan_boundary |        134 |        134 |       0 |    0 |   918 |      0 |      0 |    0 |          0 |
+|   dut                    | qk_score_unit |      13615 |      13004 |     372 |  239 | 13080 |      0 |      0 |    0 |         32 |
+|     (dut)                | qk_score_unit |        396 |         24 |     372 |    0 |  1177 |      0 |      0 |    0 |          0 |
+|     g_head[0].u_head     |       qk_head |       3194 |       3137 |       0 |   57 |  2781 |      0 |      0 |    0 |          8 |
+|       (g_head[0].u_head) |       qk_head |        510 |        509 |       0 |    1 |   781 |      0 |      0 |    0 |          0 |
+|       g_lane[0].u_lane   |    qk_lane_26 |        377 |        370 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[1].u_lane   |    qk_lane_27 |        294 |        287 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[2].u_lane   |    qk_lane_28 |        377 |        370 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[3].u_lane   |    qk_lane_29 |        294 |        287 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[4].u_lane   |    qk_lane_30 |        377 |        370 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[5].u_lane   |    qk_lane_31 |        294 |        287 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[6].u_lane   |    qk_lane_32 |        377 |        370 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[7].u_lane   |    qk_lane_33 |        294 |        287 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|     g_head[1].u_head     |     qk_head_0 |       3200 |       3140 |       0 |   60 |  2792 |      0 |      0 |    0 |          8 |
+|       (g_head[1].u_head) |     qk_head_0 |        508 |        504 |       0 |    4 |   792 |      0 |      0 |    0 |          0 |
+|       g_lane[0].u_lane   |    qk_lane_18 |        378 |        371 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[1].u_lane   |    qk_lane_19 |        295 |        288 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[2].u_lane   |    qk_lane_20 |        378 |        371 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[3].u_lane   |    qk_lane_21 |        295 |        288 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[4].u_lane   |    qk_lane_22 |        378 |        371 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[5].u_lane   |    qk_lane_23 |        295 |        288 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[6].u_lane   |    qk_lane_24 |        378 |        371 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[7].u_lane   |    qk_lane_25 |        295 |        288 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|     g_head[2].u_head     |     qk_head_1 |       3183 |       3126 |       0 |   57 |  2779 |      0 |      0 |    0 |          8 |
+|       (g_head[2].u_head) |     qk_head_1 |        499 |        498 |       0 |    1 |   779 |      0 |      0 |    0 |          0 |
+|       g_lane[0].u_lane   |    qk_lane_10 |        377 |        370 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[1].u_lane   |    qk_lane_11 |        294 |        287 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[2].u_lane   |    qk_lane_12 |        377 |        370 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[3].u_lane   |    qk_lane_13 |        294 |        287 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[4].u_lane   |    qk_lane_14 |        377 |        370 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[5].u_lane   |    qk_lane_15 |        294 |        287 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[6].u_lane   |    qk_lane_16 |        377 |        370 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[7].u_lane   |    qk_lane_17 |        294 |        287 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|     g_head[3].u_head     |     qk_head_2 |       3137 |       3080 |       0 |   57 |  2779 |      0 |      0 |    0 |          8 |
+|       (g_head[3].u_head) |     qk_head_2 |        453 |        452 |       0 |    1 |   779 |      0 |      0 |    0 |          0 |
+|       g_lane[0].u_lane   |       qk_lane |        377 |        370 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[1].u_lane   |     qk_lane_3 |        294 |        287 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[2].u_lane   |     qk_lane_4 |        377 |        370 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[3].u_lane   |     qk_lane_5 |        294 |        287 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[4].u_lane   |     qk_lane_6 |        377 |        370 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[5].u_lane   |     qk_lane_7 |        294 |        287 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[6].u_lane   |     qk_lane_8 |        377 |        370 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|       g_lane[7].u_lane   |     qk_lane_9 |        294 |        287 |       0 |    7 |   250 |      0 |      0 |    0 |          1 |
+|     u_round              |    qk_fx2fp32 |        524 |        516 |       0 |    8 |   772 |      0 |      0 |    0 |          0 |
++--------------------------+---------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

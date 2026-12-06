@@ -1,0 +1,5 @@
+period_ns	MHz	WNS_ns	WHS_ns	R2R_setup_ns	R2R_hold_ns	R2R_start	R2R_end
+6.667	149.99250037498126	-0.888	-2.561	-0.888	-0.185	dut/k_cnt_reg[0]_rep/C	dut/q_rd_reg[224]/CE
+5.000	200.0	-2.555	-2.561	-2.555	-0.185	dut/k_cnt_reg[0]_rep/C	dut/q_rd_reg[224]/CE
+4.688	213.31058020477818	-2.867	-2.561	-2.867	-0.185	dut/k_cnt_reg[0]_rep/C	dut/q_rd_reg[224]/CE
+4.000	250.0	-3.555	-2.561	-3.555	-0.185	dut/k_cnt_reg[0]_rep/C	dut/q_rd_reg[224]/CE

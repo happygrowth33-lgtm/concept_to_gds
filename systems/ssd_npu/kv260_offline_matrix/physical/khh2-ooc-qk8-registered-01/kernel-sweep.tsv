@@ -1,0 +1,5 @@
+period_ns	setup_ns	hold_ns	setup_start	setup_end	hold_start	hold_end
+6.667	-0.888	-0.185	dut/k_cnt_reg[0]_rep/C	dut/q_rd_reg[224]/CE	dut/res_sr_reg[112]/C	dut/fifo_reg_0_1_112_125/RAMA/I
+5.000	-2.555	-0.185	dut/k_cnt_reg[0]_rep/C	dut/q_rd_reg[224]/CE	dut/res_sr_reg[112]/C	dut/fifo_reg_0_1_112_125/RAMA/I
+4.688	-2.867	-0.185	dut/k_cnt_reg[0]_rep/C	dut/q_rd_reg[224]/CE	dut/res_sr_reg[112]/C	dut/fifo_reg_0_1_112_125/RAMA/I
+4.000	-3.555	-0.185	dut/k_cnt_reg[0]_rep/C	dut/q_rd_reg[224]/CE	dut/res_sr_reg[112]/C	dut/fifo_reg_0_1_112_125/RAMA/I

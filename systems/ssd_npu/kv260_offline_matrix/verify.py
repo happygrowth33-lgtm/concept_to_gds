@@ -1,4 +1,5 @@
 """Replay the offline matrix without a device. No network or third-party libraries."""
+import csv
 import hashlib
 import json
 import shutil
@@ -43,7 +44,34 @@ def measured_usage():
     return total
 
 
+def check_kernel_routes():
+    for path in sorted((HERE / 'physical').glob('*registered*/summary.json')):
+        summary = json.loads(path.read_text())
+        with (path.parent / 'kernel-sweep.tsv').open() as table:
+            internal = list(csv.DictReader(table, delimiter='\t'))
+        with (path.parent / 'sweep.tsv').open() as table:
+            wrapped = list(csv.DictReader(table, delimiter='\t'))
+        if len(internal) != len(wrapped) or len(internal) != len(summary['sweep']):
+            raise ValueError(f'inconsistent sweep length: {path}')
+        for measured, kernel, top in zip(summary['sweep'], internal, wrapped):
+            period = top['period_ns']
+            report = path.parent / ('timing-' + period.replace('.', '_') + '.rpt')
+            lines = report.read_text().splitlines()
+            heading = next(i for i, line in enumerate(lines) if line.lstrip().startswith('WNS(ns)'))
+            record = lines[heading + 2].split()
+            slacks = [float(record[i]) for i in (0, 4, 8)]
+            passing = min(slacks) >= 0 and all(int(record[i]) == 0 for i in (2, 6, 10))
+            if (float(period) != measured['period_ns'] or period != kernel['period_ns']
+                    or slacks != [measured['worst_setup_ns'], measured['worst_hold_ns'],
+                                  measured['worst_pulse_width_ns']]
+                    or float(kernel['setup_ns']) != measured['dut_internal_setup_ns']
+                    or float(kernel['hold_ns']) != measured['dut_internal_hold_ns']
+                    or passing != measured['all_sta_met']):
+                raise ValueError(f'registered kernel timing disagrees with raw report: {report}')
+
+
 def replay():
+    check_kernel_routes()
     expected = json.loads((HERE / 'artifacts.json').read_text())
     for name, digest in expected.items():
         path = (HERE / name).resolve()
