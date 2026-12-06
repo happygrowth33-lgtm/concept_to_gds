@@ -1,0 +1,2 @@
+PASS KHC1 adapter: 2 complete rows, 160 exact partials, abandoned 7-beat row; input stalls=0
+designs/kv260_hp_bench/tb/row_tb.v:79: $finish called at 3278000 (1ps)

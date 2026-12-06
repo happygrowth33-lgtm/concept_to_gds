@@ -1,0 +1,2 @@
+PASS ENABLE_ROW=1 CSR writes=601 reads=117 accepted starts=48
+designs/kv260_hp_bench/tb/control_tb.v:246: $finish called at 21960000 (1ps)

@@ -1,0 +1,2 @@
+PASS shell row=1 HP0_bursts=27 HP1_bursts=9 ARstalls=37/11
+designs/kv260_hp_bench/tb/integrated_tb.v:261: $finish called at 7145000 (1ps)
