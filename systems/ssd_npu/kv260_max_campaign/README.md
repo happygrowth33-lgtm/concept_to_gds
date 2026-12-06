@@ -53,3 +53,11 @@ The integrated KHC1 simulation at `b5e3f0d` exercised single and dual high-perfo
 **Single head tile.** The Claude RTL completed 80 replay commands covering the full pinned vocabulary for 32 captured inputs and matching the integer reference. Yosys mapped 35 DSP48E2, 3,550 individual LUT primitives and 2,862 FFs for one tile. These are synthesis counts. [Replay summary](evidence/head-tile/replay-summary.json) · [mapping breakdown](evidence/head-tile/synthesis.txt).
 
 **Dual-tile KHH1 shell.** The integrated shell matched 256 ranked score/ID pairs and 64 checksums on 512 captured sample rows. The control proof covered 18 steps. The standalone Yosys mapping used 72 DSP48E2, 4 RAMB36E2, 9,225 LUT primitives and 6,748 FFs, excluding PS and interconnect. [RTL replay](evidence/dual-head-shell/captured.log) · [bounded proof](evidence/dual-head-shell/formal.txt) · [mapping](evidence/dual-head-shell/xcup.txt).
+
+The standalone Antigravity reader passed six transfer vectors, three injected AXI faults, a mid-burst reset and 12-cycle bounded assertions. Its 178 MB board transfer plan awaits physical results. [Reader regression](evidence/transport-reader/sim.log) · [bounded proof result](evidence/transport-reader/formal-verdict.txt).
+
+### Permanent source snapshots
+
+- [Antigravity transport RTL and original reports](https://github.com/happygrowth33-lgtm/concept_to_gds/tree/ec30263cd2498399376e9b60b07c0cdcf611ca24/designs/kv260_hp_reader)
+- [Claude compute tile and original reports](https://github.com/happygrowth33-lgtm/concept_to_gds/tree/7addefc60a9b3da46c1835ff7ab2f7a5e00ebe16/designs/kv_q8_head)
+- [Compound CPU trial and qualification](https://github.com/happygrowth33-lgtm/concept_to_gds/tree/8090bdc6b8544320f7d0c65d97ce758b626f48be/systems/ssd_npu/gemma_bulk/evidence/cpu-combo)

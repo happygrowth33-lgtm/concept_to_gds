@@ -1,0 +1,11 @@
+PASS [sp_4k_cross_sink]: cycles=534 HP0=8288B(34 bursts, xor=0160cc20) HP1=0B(0 bursts, xor=00000000)
+PASS [dp_linerate_sink_32k]: cycles=1630 HP0=16384B(64 bursts, xor=18a41000) HP1=16384B(64 bursts, xor=199a1000)
+PASS [sp_compute_stalled]: cycles=797 HP0=8272B(34 bursts, xor=0713d3f0) HP1=0B(0 bursts, xor=00000000)
+PASS [dp_compute_asym_stall]: cycles=2041 HP0=20608B(82 bursts, xor=bc813c00) HP1=12352B(50 bursts, xor=2b5ef410)
+PASS [dp_long_128k_stalled]: cycles=6323 HP0=65536B(257 bursts, xor=2fd26000) HP1=65536B(257 bursts, xor=f138e000)
+PASS [dp_ddr_low_top_edge]: cycles=437 HP0=4608B(18 bursts, xor=2600e100) HP1=368B(2 bursts, xor=00967780)
+PASS [fault_mode=1]: Cleanly drained in-flight bursts and reported fault=1
+PASS [fault_mode=2]: Cleanly drained in-flight bursts and reported fault=1
+PASS [fault_mode=3]: Cleanly drained in-flight bursts and reported fault=1
+PASS [post_reset_recovery]: Verified 6 golden vector suites, 3 fault modes, and mid-burst reset
+tb/kv_hp_transport_tb.sv:709: $finish called at 68267500 (1ps)

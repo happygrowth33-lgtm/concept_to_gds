@@ -1,0 +1,2 @@
+SHA-256 of complete source report e81e3224d4fc12757233609dc767b3a152ee514ae7eeebdd4b2e9664dc957569
+SAT proof finished - no model found: SUCCESS!
