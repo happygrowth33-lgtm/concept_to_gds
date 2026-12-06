@@ -1,0 +1,133 @@
+{
+  "policy_id": "HA",
+  "schedule": [
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      1,
+      2,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      2,
+      2,
+      2,
+      0
+    ],
+    [
+      0,
+      2,
+      1,
+      2
+    ],
+    [
+      2,
+      1,
+      2,
+      2
+    ],
+    [
+      1,
+      1,
+      0,
+      1
+    ]
+  ],
+  "provider_response": "[[0,0,1,0],[0,0,2,0],[0,1,2,0],[1,0,1,0],[2,2,2,0],[0,2,1,2],[2,1,2,2],[1,1,0,1]]\n",
+  "prompt": "Choose eight independent stimulus slots for a pre-silicon functional verification campaign. Return exactly one compact JSON array of eight arrays, each containing four integer settings. Return only that JSON, without explanation or Markdown. Use only this prompt. Do not use any tools, files, workspace, memory, web, or other agents.\n\nThe same eight-slot schedule must work on two streaming synchronous RTL blocks. For each of three common unseen replay seeds, each slot gets 64 stimulus cycles and 16 drain cycles. Choose action mixtures that detect unspecified realistic arithmetic and protocol errors while minimizing false rejections of correct implementations. The monitor checks externally visible behavior against the contract; settings select traffic only. Prior observation from another design: a clean arithmetic check on an FFN could miss adjacent-frame errors.\n\nBlock A accepts a 16-bit record ID, eight signed INT8 query and data lanes, and an unsigned 11-bit threshold on a ready/valid handshake. It returns the ID and exact sum over lanes of absolute differences iff that sum is at or below the threshold. Outputs are ordered and held stable while stalled; input backpressure is legal. Synchronous active-high reset aborts pending work and masks handshakes. Lane zero is least significant.\n\nBlock B accepts K >= 1 beats of four signed INT8 A values and four signed INT8 B values, accumulating each outer product into a 4x4 matrix modulo 2^32. A last marker ends the tile. Four output rows transfer in order, last only on row three. Output payload, valid and last hold during stalls, and no input is accepted while draining the tile. Synchronous active-high reset aborts partial tiles and queued output and masks both handshakes. The first new input begins a fresh tile. Under continuous input and always-ready output an isolated tile takes K+4 cycles.\n\nEach subarray in the response is [source, sink, data, reset].\nSource: 0 continuous, 1 intermittent, 2 clustered.\nSink: 0 always ready, 1 intermittent, 2 long stalls.\nData: 0 typical small signed values, 1 signed extrema and exact thresholds or single-beat tiles, 2 mixed record IDs and near-threshold values or varied tile lengths including odd lengths.\nReset: 0 initial only, 1 fixed cycle mid-job, 2 target a stall or active work with fallback.",
+  "prompt_sha256": "e88633d0f5d15cad999a6cde6d09fc2bf1c63e4d355860f21305e97f5c2aa51e",
+  "cli": [
+    "agy",
+    "--sandbox",
+    "--mode",
+    "plan",
+    "--model",
+    "gemini-4-carbon-low",
+    "--effort",
+    "low",
+    "--disable-slash-commands",
+    "--output-format",
+    "stream-json",
+    "--print-timeout",
+    "180s",
+    "--print"
+  ],
+  "working_directory": "fresh empty temporary directory unique to provider and attempt",
+  "started_utc": "2026-12-06T22:37:43.967113+00:00",
+  "elapsed_wall_seconds": 8.616,
+  "elapsed_wall_seconds_all_attempts": 491.873,
+  "exit_code": 0,
+  "client": {
+    "requested_model": "gemini-4-carbon-low",
+    "warning": "warning: --mode plan has no effect while slash command expansion is disabled.",
+    "observed_step_types": [
+      "agent_response",
+      "user_input"
+    ]
+  },
+  "receipt": {
+    "conversation_id": "51bb1cd6-973d-4509-bc68-69cbeb4329d8",
+    "status": "SUCCESS",
+    "duration_seconds": 4.180033,
+    "num_turns": 1,
+    "usage": {
+      "input_tokens": 11302,
+      "output_tokens": 69,
+      "thinking_tokens": 0,
+      "cache_read_tokens": 0,
+      "total_tokens": 11371
+    }
+  },
+  "prior_incomplete_attempt": {
+    "reason": "Default provider continued streaming without final response at the eight-minute cutoff. Terminated before one low-effort retry. Usage is as returned for the interrupted call and actual consumed tokens are unknown.",
+    "started_utc": "2026-12-06T22:29:35.122606+00:00",
+    "elapsed_wall_seconds": 483.257,
+    "cli": [
+      "agy",
+      "--sandbox",
+      "--mode",
+      "plan",
+      "--disable-slash-commands",
+      "--output-format",
+      "stream-json",
+      "--print"
+    ],
+    "exit_code": 1,
+    "observed_step_types": [
+      "user_input"
+    ],
+    "receipt": {
+      "conversation_id": "64489481-e7ca-496a-b116-338d39042b93",
+      "status": "ERROR",
+      "response": "",
+      "error": "interrupted",
+      "duration_seconds": 0,
+      "num_turns": 1,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 0,
+        "total_tokens": 0
+      },
+      "finished_reason": "interrupted"
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "policy_id": "HC",
+  "schedule": [
+    [
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      2,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      2,
+      2
+    ],
+    [
+      2,
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      2,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      2
+    ]
+  ],
+  "provider_response": "[[0,0,2,0],[0,0,1,0],[1,1,2,0],[2,2,1,0],[0,2,2,2],[2,1,2,1],[1,2,0,2],[0,1,2,2]]",
+  "prompt": "Choose eight independent stimulus slots for a pre-silicon functional verification campaign. Return exactly one compact JSON array of eight arrays, each containing four integer settings. Return only that JSON, without explanation or Markdown. Use only this prompt. Do not use any tools, files, workspace, memory, web, or other agents.\n\nThe same eight-slot schedule must work on two streaming synchronous RTL blocks. For each of three common unseen replay seeds, each slot gets 64 stimulus cycles and 16 drain cycles. Choose action mixtures that detect unspecified realistic arithmetic and protocol errors while minimizing false rejections of correct implementations. The monitor checks externally visible behavior against the contract; settings select traffic only. Prior observation from another design: a clean arithmetic check on an FFN could miss adjacent-frame errors.\n\nBlock A accepts a 16-bit record ID, eight signed INT8 query and data lanes, and an unsigned 11-bit threshold on a ready/valid handshake. It returns the ID and exact sum over lanes of absolute differences iff that sum is at or below the threshold. Outputs are ordered and held stable while stalled; input backpressure is legal. Synchronous active-high reset aborts pending work and masks handshakes. Lane zero is least significant.\n\nBlock B accepts K >= 1 beats of four signed INT8 A values and four signed INT8 B values, accumulating each outer product into a 4x4 matrix modulo 2^32. A last marker ends the tile. Four output rows transfer in order, last only on row three. Output payload, valid and last hold during stalls, and no input is accepted while draining the tile. Synchronous active-high reset aborts partial tiles and queued output and masks both handshakes. The first new input begins a fresh tile. Under continuous input and always-ready output an isolated tile takes K+4 cycles.\n\nEach subarray in the response is [source, sink, data, reset].\nSource: 0 continuous, 1 intermittent, 2 clustered.\nSink: 0 always ready, 1 intermittent, 2 long stalls.\nData: 0 typical small signed values, 1 signed extrema and exact thresholds or single-beat tiles, 2 mixed record IDs and near-threshold values or varied tile lengths including odd lengths.\nReset: 0 initial only, 1 fixed cycle mid-job, 2 target a stall or active work with fallback.",
+  "prompt_sha256": "e88633d0f5d15cad999a6cde6d09fc2bf1c63e4d355860f21305e97f5c2aa51e",
+  "cli": [
+    "claude",
+    "--print",
+    "--safe-mode",
+    "--restricted",
+    "--tools",
+    "",
+    "--disable-slash-commands",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--output-format",
+    "stream-json",
+    "--verbose"
+  ],
+  "working_directory": "fresh empty temporary directory unique to provider",
+  "started_utc": "2026-12-06T22:29:35.124799+00:00",
+  "elapsed_wall_seconds": 4.469,
+  "exit_code": 0,
+  "event_types": [
+    "system",
+    "assistant",
+    "rate_limit_event",
+    "result"
+  ],
+  "client": {
+    "tools": [],
+    "mcp_servers": [],
+    "model": "claude-fable-5-2",
+    "permissionMode": "default",
+    "claude_code_version": "2.1.337",
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan",
+      "web-fetch"
+    ],
+    "skills": [],
+    "plugins": [
+      {
+        "name": "cc-plugin-agents-md",
+        "path": "builtin",
+        "source": "cc-plugin-agents-md@builtin"
+      },
+      {
+        "name": "cc-plugin-telemetry",
+        "path": "builtin",
+        "source": "cc-plugin-telemetry@builtin"
+      },
+      {
+        "name": "cc-plugin-privacy",
+        "path": "builtin",
+        "source": "cc-plugin-privacy@builtin"
+      },
+      {
+        "name": "cc-plugin-plugin-authoring",
+        "path": "builtin",
+        "source": "cc-plugin-plugin-authoring@builtin"
+      },
+      {
+        "name": "cc-plugin-verbs",
+        "path": "builtin",
+        "source": "cc-plugin-verbs@builtin"
+      },
+      {
+        "name": "cc-plugin-easel",
+        "path": "builtin",
+        "source": "cc-plugin-easel@builtin"
+      }
+    ],
+    "additional_directories": [
+      "/var/folders/wf/16zr1k491x39fms5rp4p1zgc0000gn/T/HC-blind-hat8pb57"
+    ]
+  },
+  "receipt": {
+    "duration_api_ms": 1570,
+    "stop_reason": "end_turn",
+    "session_id": "b643ab6f-d77b-4abb-bc92-10edce7bf5a9",
+    "total_cost_usd": 0.0652498,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 3879,
+      "cache_read_input_tokens": 649,
+      "output_tokens": 76,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 3879,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 76,
+          "cache_read_input_tokens": 649,
+          "cache_creation_input_tokens": 3879,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 3879
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5-2": {
+        "inputTokens": 2,
+        "outputTokens": 76,
+        "cacheReadInputTokens": 649,
+        "cacheCreationInputTokens": 3879,
+        "webSearchRequests": 0,
+        "costUSD": 0.0652498,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 3879,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "is_error": false,
+    "num_turns": 1,
+    "subtype": "success",
+    "duration_ms": 1631,
+    "uuid": "94de8010-ddbb-43be-833e-87acb20408cd"
+  }
+}

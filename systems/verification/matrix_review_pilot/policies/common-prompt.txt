@@ -1,0 +1,13 @@
+Choose eight independent stimulus slots for a pre-silicon functional verification campaign. Return exactly one compact JSON array of eight arrays, each containing four integer settings. Return only that JSON, without explanation or Markdown. Use only this prompt. Do not use any tools, files, workspace, memory, web, or other agents.
+
+The same eight-slot schedule must work on two streaming synchronous RTL blocks. For each of three common unseen replay seeds, each slot gets 64 stimulus cycles and 16 drain cycles. Choose action mixtures that detect unspecified realistic arithmetic and protocol errors while minimizing false rejections of correct implementations. The monitor checks externally visible behavior against the contract; settings select traffic only. Prior observation from another design: a clean arithmetic check on an FFN could miss adjacent-frame errors.
+
+Block A accepts a 16-bit record ID, eight signed INT8 query and data lanes, and an unsigned 11-bit threshold on a ready/valid handshake. It returns the ID and exact sum over lanes of absolute differences iff that sum is at or below the threshold. Outputs are ordered and held stable while stalled; input backpressure is legal. Synchronous active-high reset aborts pending work and masks handshakes. Lane zero is least significant.
+
+Block B accepts K >= 1 beats of four signed INT8 A values and four signed INT8 B values, accumulating each outer product into a 4x4 matrix modulo 2^32. A last marker ends the tile. Four output rows transfer in order, last only on row three. Output payload, valid and last hold during stalls, and no input is accepted while draining the tile. Synchronous active-high reset aborts partial tiles and queued output and masks both handshakes. The first new input begins a fresh tile. Under continuous input and always-ready output an isolated tile takes K+4 cycles.
+
+Each subarray in the response is [source, sink, data, reset].
+Source: 0 continuous, 1 intermittent, 2 clustered.
+Sink: 0 always ready, 1 intermittent, 2 long stalls.
+Data: 0 typical small signed values, 1 signed extrema and exact thresholds or single-beat tiles, 2 mixed record IDs and near-threshold values or varied tile lengths including odd lengths.
+Reset: 0 initial only, 1 fixed cycle mid-job, 2 target a stall or active work with fallback.
