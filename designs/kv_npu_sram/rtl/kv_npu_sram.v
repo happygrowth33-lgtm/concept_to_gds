@@ -52,12 +52,15 @@ module kv_npu_sram (
     wire accept = bus_req_valid && bus_req_ready;
     wire [4:0] host_word = bus_addr[6:2];
     wire host_access = accept && bus_addr[7] && bus_addr[1:0] == 0 && !busy;
-    wire sram_fetch = !reset && state == FETCH;
+    // Issue the next word while the previous registered read is collected.
+    wire next_word = state == COLLECT && word_index != 6;
+    wire sram_fetch = !reset && (state == FETCH || next_word);
+    wire [4:0] fetch_address = page_base + {2'b00, word_index} + {4'b0, next_word};
     wire sram_enable = sram_fetch || (host_access && (bus_write || initialized[host_word]));
     wire [31:0] read_data;
     kv_page_sram sram (
         .clk(clk), .enable(sram_enable), .write_enable(host_access && bus_write),
-        .address(sram_fetch ? page_base + {2'b00, word_index} : host_word),
+        .address(sram_fetch ? fetch_address : host_word),
         .write_data(bus_wdata), .read_data(read_data)
     );
 
@@ -106,7 +109,6 @@ module kv_npu_sram (
                         state <= SEND;
                     else begin
                         word_index <= word_index + 3'd1;
-                        state <= FETCH;
                     end
                 end
                 SEND: if (page_ready) begin
