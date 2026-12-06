@@ -115,7 +115,7 @@ def main():
         if session:
             observed_tokens += check_usage(event, messages)
     print(f'OK: contract, {len(event_ids)} events, {references} evidence references, '
-          f'{len(session_ids)} metered engineering sessions, {observed_tokens:,} observed engineering tokens')
+          f'{len(session_ids)} metered engineering receipt sets, {observed_tokens:,} observed engineering tokens')
 
 
 if __name__ == '__main__':

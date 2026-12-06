@@ -1,0 +1,236 @@
+{
+  "provider": "Antigravity CLI",
+  "response_model": "gemini-4-carbon",
+  "model_display_name": "Gemini 4 Carbon (High)",
+  "source_session_sha256": "9268beeec273e71eac785c504c3ab377d8891d6fc045b00317613130173f93f0",
+  "schema": "CortexStepMetadata.model_usage and ChatModelMetadata.usage, both ModelUsageStats. Field names checked against file descriptors in the installed CLI. Empty cache_write stays unknown. cache_read_tokens is separate from the provider input component and exceeds it. The subtotal adds only reported input, cache reads and output. Thinking and response are both included in output.",
+  "installed_cli_sha256": "da2e790b0ee453a3ad5f2325afacc88d9fc1ff3136e377113ab2edaf15c3edb5",
+  "confirmed_schema_fields": {
+    "CortexStepMetadata": {
+      "9": "model_usage"
+    },
+    "ModelUsageStats": {
+      "2": "input_tokens",
+      "3": "output_tokens",
+      "4": "cache_write_tokens",
+      "5": "cache_read_tokens",
+      "7": "message_id",
+      "9": "thinking_output_tokens",
+      "10": "response_output_tokens"
+    },
+    "CortexStepGeneratorMetadata": {
+      "1": "chat_model",
+      "2": "step_indices"
+    },
+    "ChatModelMetadata": {
+      "4": "usage",
+      "19": "response_model",
+      "21": "model_display_name"
+    }
+  },
+  "actual_billed_usd": null,
+  "provider_reported_usd": null,
+  "meter_identity": "agy:hp4-review:243-299",
+  "steps_inclusive": [
+    243,
+    299
+  ],
+  "user_turn_step_indices": [
+    243
+  ],
+  "boundary": "Unique HP4 transport-review user assignment; merge verified identical per-step and generation usage by native message ID and generation step index. Scope ends at archived step or next user assignment.",
+  "per_message": [
+    {
+      "step": 244,
+      "message_sha256": "b91089a6c5145eccf9fc82873582f14283766ff49d4cc389d43b802e72ef3eec",
+      "usage": {
+        "input_tokens": 3798,
+        "output_tokens": 1498,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 372613,
+        "thinking_output_tokens": 1142,
+        "response_output_tokens": 356
+      },
+      "completed_utc": "2026-12-06T12:48:05.110881+00:00"
+    },
+    {
+      "step": 249,
+      "message_sha256": "1220b3dd47ab0583d1e1eb41b25b8359d54bea47cc85e20d3dc50e272918f291",
+      "usage": {
+        "input_tokens": 8315,
+        "output_tokens": 975,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 376200,
+        "thinking_output_tokens": 621,
+        "response_output_tokens": 354
+      },
+      "completed_utc": "2026-12-06T12:48:28.690429+00:00"
+    },
+    {
+      "step": 254,
+      "message_sha256": "f626dd45145c52e5f8e8191335276ec80960f307e5518ffd776f208b539d6690",
+      "usage": {
+        "input_tokens": 9814,
+        "output_tokens": 830,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 384516,
+        "thinking_output_tokens": 477,
+        "response_output_tokens": 353
+      },
+      "completed_utc": "2026-12-06T12:49:00.242699+00:00"
+    },
+    {
+      "step": 259,
+      "message_sha256": "9f3de949dd2c25b8e3f9ff24eb2d38e1ded0656329d4ac5f7dedbaa78a9b7215",
+      "usage": {
+        "input_tokens": 9539,
+        "output_tokens": 1105,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 394331,
+        "thinking_output_tokens": 569,
+        "response_output_tokens": 536
+      },
+      "completed_utc": "2026-12-06T12:49:21.652004+00:00"
+    },
+    {
+      "step": 264,
+      "message_sha256": "1b52a852dc6d294281207e0362eeb1ee529c616a2bcf8b969e498a8ecddde1bc",
+      "usage": {
+        "input_tokens": 9933,
+        "output_tokens": 3180,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 403871,
+        "thinking_output_tokens": 2676,
+        "response_output_tokens": 504
+      },
+      "completed_utc": "2026-12-06T12:50:24.732466+00:00"
+    },
+    {
+      "step": 269,
+      "message_sha256": "1fa82b016dfb4fc246006238381ddeb52132ececec107be58ad42cb8bf3d9897",
+      "usage": {
+        "input_tokens": 7766,
+        "output_tokens": 866,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 413805,
+        "thinking_output_tokens": 521,
+        "response_output_tokens": 345
+      },
+      "completed_utc": "2026-12-06T12:50:43.963742+00:00"
+    },
+    {
+      "step": 272,
+      "message_sha256": "db3b0c34538478640c003f2d36392f25a031d4159f21524b7414299496bf46ea",
+      "usage": {
+        "input_tokens": 7186,
+        "output_tokens": 459,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 421572,
+        "thinking_output_tokens": 202,
+        "response_output_tokens": 257
+      },
+      "completed_utc": "2026-12-06T12:51:01.014456+00:00"
+    },
+    {
+      "step": 276,
+      "message_sha256": "831f4e6749fc10d3c62a145c839137c294fb3412f8266bc1b3dc08f7b16ced32",
+      "usage": {
+        "input_tokens": 27838,
+        "output_tokens": 996,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 428759,
+        "thinking_output_tokens": 654,
+        "response_output_tokens": 342
+      },
+      "completed_utc": "2026-12-06T12:51:29.274718+00:00"
+    },
+    {
+      "step": 280,
+      "message_sha256": "662633b1fe11c938dabf65e1f896c2c938984fbb8a0a7af2fe91cb989218f544",
+      "usage": {
+        "input_tokens": 6078,
+        "output_tokens": 1276,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 456598,
+        "thinking_output_tokens": 952,
+        "response_output_tokens": 324
+      },
+      "completed_utc": "2026-12-06T12:52:08.183503+00:00"
+    },
+    {
+      "step": 285,
+      "message_sha256": "d0040bd5d63d49ecd5524dd2c929962e24ec7427cda3404d1d2aabab4e9da9cb",
+      "usage": {
+        "input_tokens": 9381,
+        "output_tokens": 471,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 462677,
+        "thinking_output_tokens": 299,
+        "response_output_tokens": 172
+      },
+      "completed_utc": "2026-12-06T12:52:30.562794+00:00"
+    },
+    {
+      "step": 287,
+      "message_sha256": "03b56def15511be06559d73f53005f47f25152e9c5876812a7ad55084bfab3a8",
+      "usage": {
+        "input_tokens": 2066,
+        "output_tokens": 338,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 470578,
+        "thinking_output_tokens": 118,
+        "response_output_tokens": 220
+      },
+      "completed_utc": "2026-12-06T12:52:44.783590+00:00"
+    },
+    {
+      "step": 291,
+      "message_sha256": "816fc78875569d6cd8cd8b17a5728717010521b9146006a8414c42d28fe1e276",
+      "usage": {
+        "input_tokens": 5336,
+        "output_tokens": 754,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 472530,
+        "thinking_output_tokens": 505,
+        "response_output_tokens": 249
+      },
+      "completed_utc": "2026-12-06T12:54:02.341833+00:00"
+    },
+    {
+      "step": 295,
+      "message_sha256": "8b4cf94c5d329ca257e7dd15c412ee4b03216dafcc4f2a060479e94a35d7cf0b",
+      "usage": {
+        "input_tokens": 10290,
+        "output_tokens": 1132,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 477867,
+        "thinking_output_tokens": 694,
+        "response_output_tokens": 438
+      },
+      "completed_utc": "2026-12-06T12:54:30.789123+00:00"
+    },
+    {
+      "step": 298,
+      "message_sha256": "71480071056d970aeac90832f2f1d51791329e278c6508f24a19d3fd95e8742d",
+      "usage": {
+        "input_tokens": 15030,
+        "output_tokens": 9078,
+        "cache_write_tokens": null,
+        "cache_read_tokens": 488158,
+        "thinking_output_tokens": 5453,
+        "response_output_tokens": 3625
+      },
+      "completed_utc": "2026-12-06T12:56:35.634288+00:00"
+    }
+  ],
+  "unique_messages": 14,
+  "usage": {
+    "input_tokens": 132370,
+    "cache_read_tokens": 6024075,
+    "output_tokens": 22958,
+    "cache_write_tokens": null,
+    "thinking_output_tokens": 14883,
+    "response_output_tokens": 8075,
+    "known_input_cache_read_plus_output": 6179403
+  }
+}
