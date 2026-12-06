@@ -1,0 +1,15 @@
+{
+  "board": "KV260 revB",
+  "model": "Gemma 3 270M",
+  "model_and_tokenizer_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "quant": "Q8_0",
+  "runtime_revision": "5f7e166cbf7b9ca928c7fad990098ef32358ac75",
+  "clock_khz": 1333333,
+  "governor": "userspace",
+  "prompts_sha256": "8da7146a00f0342a59e947e9bee913d417cd13674162671baf84dc15d1aad06b",
+  "spec_sha256": "3505b3372747c9fe7a1fc7af8dc034ab1da55760fef18e32b1d181347cf9bad6",
+  "timer_client_sha256": "fdb52dfd26731e273c9cf8e5590aa3e53c6c2a8f29a259a7ea916fc650ea5103",
+  "scope": "warm_resident_batch1",
+  "max_new_tokens": 16,
+  "metric": "aggregate delivered tokens / sum of prompt-to-local-consumer wall times"
+}

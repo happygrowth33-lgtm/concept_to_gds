@@ -1,0 +1,131 @@
+{
+  "ollama_version": "0.31.1",
+  "prompts": {
+    "short": {
+      "request": {
+        "model": "kv260-reference",
+        "prompt": "The capital of France is",
+        "template": "{{.Prompt}}",
+        "stream": false,
+        "options": {
+          "temperature": 0,
+          "top_k": 1,
+          "repeat_penalty": 1,
+          "num_predict": 16,
+          "num_ctx": 256
+        }
+      },
+      "response": {
+        "model": "kv260-reference",
+        "created_at": "2026-12-06T11:13:35.664303Z",
+        "response": " Paris. It is the most visited city in the world. It is the most",
+        "done": true,
+        "done_reason": "length",
+        "context": [
+          818,
+          5279,
+          529,
+          7001,
+          563,
+          9079,
+          236761,
+          1030,
+          563,
+          506,
+          1346,
+          13896,
+          3207,
+          528,
+          506,
+          1902,
+          236761,
+          1030,
+          563,
+          506,
+          1346
+        ],
+        "total_duration": 512201083,
+        "load_duration": 279339791,
+        "prompt_eval_count": 6,
+        "prompt_eval_duration": 87253000,
+        "eval_count": 16,
+        "eval_duration": 129443999
+      },
+      "agrees": true
+    },
+    "storage": {
+      "request": {
+        "model": "kv260-reference",
+        "prompt": "An SSD controller reads a page of key and value tensors from storage into memory. To compute attention for the next token, the accelerator must",
+        "template": "{{.Prompt}}",
+        "stream": false,
+        "options": {
+          "temperature": 0,
+          "top_k": 1,
+          "repeat_penalty": 1,
+          "num_predict": 16,
+          "num_ctx": 256
+        }
+      },
+      "response": {
+        "model": "kv260-reference",
+        "created_at": "2026-12-06T11:13:36.092945Z",
+        "response": " be able to read the tensor from memory and compute the attention.\n\nThe accelerator",
+        "done": true,
+        "done_reason": "length",
+        "context": [
+          2267,
+          47801,
+          13372,
+          20838,
+          496,
+          3104,
+          529,
+          2307,
+          532,
+          1550,
+          102372,
+          699,
+          6310,
+          1131,
+          6571,
+          236761,
+          2282,
+          16333,
+          5700,
+          573,
+          506,
+          2148,
+          8369,
+          236764,
+          506,
+          54534,
+          1921,
+          577,
+          2735,
+          531,
+          1676,
+          506,
+          18441,
+          699,
+          6571,
+          532,
+          16333,
+          506,
+          5700,
+          236761,
+          108,
+          818,
+          54534
+        ],
+        "total_duration": 420395208,
+        "load_duration": 215722875,
+        "prompt_eval_count": 28,
+        "prompt_eval_duration": 42552000,
+        "eval_count": 16,
+        "eval_duration": 130162000
+      },
+      "agrees": true
+    }
+  }
+}
