@@ -1,0 +1,6 @@
+read_verilog -sv -formal rtl/kv_head_control.v formal/control.sv
+prep -top head_control_proof -flatten
+async2sync
+chformal -lower
+opt
+sat -verify -seq 18 -set-assumes -prove-asserts
