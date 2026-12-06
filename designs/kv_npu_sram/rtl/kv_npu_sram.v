@@ -10,7 +10,7 @@ module kv_npu_sram (
     output reg [31:0] bus_rdata,
     output reg bus_error
 );
-    localparam IDLE = 3'd0, START = 3'd1, FETCH = 3'd2, COLLECT = 3'd3,
+    localparam IDLE = 3'd0, START = 3'd1, COLLECT = 3'd3,
                SEND = 3'd4, WAIT_RESULT = 3'd5;
     reg [2:0] state;
     wire busy = state != IDLE;
@@ -19,12 +19,13 @@ module kv_npu_sram (
     reg [15:0] query;
     reg [14:0] config_word;
 
-    reg [4:0] page_base;
+    reg [4:0] read_addr;
     reg [2:0] word_index;
     reg [1:0] page_number;
     reg [3:0] mask;
     reg [63:0] keys;
-    reg [127:0] values;
+    reg [95:0] values;
+    wire [31:0] read_data;
 
     wire query_ready, page_ready, result_valid;
     wire [7:0] result_tag;
@@ -41,7 +42,7 @@ module kv_npu_sram (
         .req_pages(config_word[2:0]), .req_query(query),
         .page_valid(state == SEND), .page_ready(page_ready),
         .page_tag(config_word[10:3]), .page_epoch(config_word[14:11]),
-        .page_mask(mask), .page_index(page_number), .page_keys(keys), .page_values(values),
+        .page_mask(mask), .page_index(page_number), .page_keys(keys), .page_values({read_data, values}),
         .out_valid(result_valid), .out_ready(state == WAIT_RESULT),
         .out_tag(result_tag), .out_epoch(result_epoch),
         .out_denominator(denominator), .out_numerators(numerators)
@@ -52,12 +53,13 @@ module kv_npu_sram (
     wire accept = bus_req_valid && bus_req_ready;
     wire [4:0] host_word = bus_addr[6:2];
     wire host_access = accept && bus_addr[7] && bus_addr[1:0] == 0 && !busy;
-    wire sram_fetch = !reset && state == FETCH;
+    wire sram_fetch = !reset && ((state == START && query_ready) || state == COLLECT ||
+                                 (state == SEND && page_ready &&
+                                  {1'b0, page_number} + 3'd1 != config_word[2:0]));
     wire sram_enable = sram_fetch || (host_access && (bus_write || initialized[host_word]));
-    wire [31:0] read_data;
     kv_page_sram sram (
         .clk(clk), .enable(sram_enable), .write_enable(host_access && bus_write),
-        .address(sram_fetch ? page_base + {2'b00, word_index} : host_word),
+        .address(sram_fetch ? read_addr : host_word),
         .write_data(bus_wdata), .read_data(read_data)
     );
 
@@ -88,9 +90,11 @@ module kv_npu_sram (
                 read_pending <= 0;
             end
 
+            if (sram_fetch)
+                read_addr <= read_addr + 5'd1;
+
             case (state)
-                START: if (query_ready) state <= FETCH;
-                FETCH: state <= COLLECT;
+                START: if (query_ready) state <= COLLECT;
                 COLLECT: begin
                     case (word_index)
                         0: mask <= read_data[3:0];
@@ -99,24 +103,20 @@ module kv_npu_sram (
                         3: values[31:0] <= read_data;
                         4: values[63:32] <= read_data;
                         5: values[95:64] <= read_data;
-                        6: values[127:96] <= read_data;
                         default: begin end
                     endcase
-                    if (word_index == 6)
+                    if (word_index == 5)
                         state <= SEND;
-                    else begin
+                    else
                         word_index <= word_index + 3'd1;
-                        state <= FETCH;
-                    end
                 end
                 SEND: if (page_ready) begin
                     if ({1'b0, page_number} + 3'd1 == page_count)
                         state <= WAIT_RESULT;
                     else begin
                         page_number <= page_number + 2'd1;
-                        page_base <= page_base + 5'd7;
                         word_index <= 0;
-                        state <= FETCH;
+                        state <= COLLECT;
                     end
                 end
                 WAIT_RESULT: if (result_valid) begin
@@ -150,7 +150,7 @@ module kv_npu_sram (
                             if (bus_wdata == 1 && !busy && !done && pages_loaded) begin
                                 word_index <= 0;
                                 page_number <= 0;
-                                page_base <= 0;
+                                read_addr <= 0;
                                 state <= START;
                             end else if (bus_wdata == 2 && done)
                                 done <= 0;
