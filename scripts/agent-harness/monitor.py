@@ -82,8 +82,45 @@ def board_measurement(root, path):
                 rate=data["output_tokens"] / data["elapsed_s"])
 
 
+def model_matrix(observations):
+    """Group measurements by provider, model and purpose, tracking coverage per column."""
+    groups = {}
+    previous = {}
+    fields = ("total_tokens", "provider_reported_usd", "rate_estimate_usd",
+              "subscription_allocation_usd", "billed_usd")
+    for row in sorted(observations, key=lambda r: r["time"]):
+        key = (row["provider"], row["model"], row["purpose"])
+        if key not in groups:
+            groups[key] = dict(provider=key[0], model=key[1], purpose=key[2], runs=0,
+                               totals={f: [0, 0] for f in fields}, latest_rtl=None, latest_board=None)
+        group = groups[key]
+        group["runs"] += 1
+        group["last_time"] = row["time"]
+        for field in fields:
+            if number(row.get(field)):
+                group["totals"][field][0] += row[field]
+                group["totals"][field][1] += 1
+        for metric in ("rtl", "board", "total_tokens", "elapsed_s", "provider_reported_usd", "billed_usd"):
+            row[metric + "_change"] = None
+            value = row.get(metric)
+            cohort = row.get(metric + "_cohort")
+            if number(value):
+                if metric in ("rtl", "board"):
+                    group["latest_" + metric] = value
+                compare = (*key, metric, cohort)
+                # A missing model or round cannot establish a model-over-round comparison.
+                if key[1] and row.get("round") and cohort:
+                    earlier = previous.get(compare)
+                    if earlier and row["round"] != earlier[0] and row["time"] > earlier[2]:
+                        row[metric + "_change"] = value - earlier[1]
+                    previous[compare] = (row["round"], value, row["time"])
+    return list(groups.values())
+
+
 def snapshot(root):
     errors, roles, board, events = [], [], [], []
+    observed, linked_roles = [], set()
+    qualifications = {}
     error_types = (KeyError, TypeError, ValueError, OSError, OverflowError)
     baseline = None
     base = root / "publish/build/baseline-score/verified.json"
@@ -105,6 +142,7 @@ def snapshot(root):
         if path.exists():
             try:
                 data = read_record(root, path)
+                row["time"] = time_label(path)
                 if data["provider"] != role or not number(data["elapsed_s"]) or data["elapsed_s"] < 0:
                     raise ValueError("invalid trial")
                 row["elapsed"] = data["elapsed_s"]
@@ -113,6 +151,7 @@ def snapshot(root):
                     q = qualification(read_record(root, home / "qualification/verified.json"))
                     if (q["parent"], q["candidate"], q["total"]) != (data["parent"], data["candidate"], data["cycles"]) or data["functional_cases"] != 50:
                         raise ValueError("trial and qualifier disagree")
+                    qualifications[q["candidate"], q["parent"]] = q
                     row.update(status="RTL passed", candidate=q["candidate"], cycles=q["total"])
                     if baseline and all(baseline[k] == q[k] for k in ("parent", "fixture", "cases")):
                         row["delta"] = (baseline["total"] - q["total"]) * 100 / baseline["total"]
@@ -159,6 +198,12 @@ def snapshot(root):
         except error_types:
             errors.append(str(gds_path.relative_to(root)))
 
+    for verified in (root / "qualifications").glob("*/verified.json"):
+        try:
+            q = qualification(read_record(root, verified))
+            qualifications[q["candidate"], q["parent"]] = q
+        except error_types:
+            errors.append(str(verified.relative_to(root)))
     meter = []
     paths = set(root.glob("meter/*/metrics.json")) | set(root.glob("telemetry/*/metrics.json"))
     for path in sorted(paths):
@@ -174,7 +219,48 @@ def snapshot(root):
             ):
                 values = data.get(group) or {}
                 row.update({key: values.get(key) if number(values.get(key)) else None for key in fields})
+            if not isinstance(row["provider"], str) or not isinstance(row["run_id"], str):
+                raise ValueError("invalid provider run")
+            if row["model"] is not None and not isinstance(row["model"], str):
+                raise ValueError("invalid model")
             meter.append(row)
+            obs = dict(row, time=row.get("finished_at") or row.get("started_at") or time_label(path),
+                       round=None, harness=None, candidate=None, rtl=None, board=None)
+            round_id = data.get("round_id", data.get("round"))
+            if type(round_id) in (str, int):
+                obs["round"] = str(round_id)
+            cohort = data.get("cohort")
+            verdict = data.get("validator")
+            obs["check"] = verdict.get("passed") if isinstance(verdict, dict) else None
+            if type(obs["check"]) is not bool:
+                obs["check"] = None
+            obs["cohort"] = cohort if isinstance(cohort, str) else None
+            obs["origin"] = data.get("origin") or "native_cli"
+            if obs["cohort"] and obs["check"] is True:
+                for field in ("total_tokens", "elapsed_s", "provider_reported_usd", "billed_usd"):
+                    obs[field + "_cohort"] = obs["cohort"]
+            attribution = path.with_name("attribution.json")
+            if attribution.exists():
+                try:
+                    info = read_record(root, attribution)
+                    if (row["purpose"] != "experiment" or info["run_id"] != row["run_id"]
+                            or not digest(info["candidate"], SHA1) or not digest(info["harness"], SHA1)
+                            or not isinstance(info["round"], str) or not info["round"].strip()):
+                        raise ValueError("invalid attribution")
+                    obs.update(candidate=info["candidate"], harness=info["harness"], round=info["round"])
+                    q = qualifications.get((obs["candidate"], info.get("qualifier_parent")))
+                    if q and info.get("qualifier_parent") == q["parent"]:
+                        obs.update(rtl=q["total"], rtl_cohort=(q["parent"], q["fixture"], tuple(q["cases"])))
+                    matching = next((b for b in board if b["run"] == info.get("board_run")
+                                     and b["candidate"] == obs["candidate"]), None)
+                    if matching:
+                        obs.update(board=matching["rate"], board_cohort=matching["contract"])
+                    role_result = info.get("role_result")
+                    if any(r["role"] == role_result and r.get("candidate") == obs["candidate"] for r in roles):
+                        linked_roles.add(role_result)
+                except error_types:
+                    errors.append(str(attribution.relative_to(root)))
+            observed.append(obs)
             events.append([time_label(path), f"{row['provider']} · {row['purpose']} · {row['status']}", None])
         except error_types:
             errors.append(str(path.relative_to(root)))
@@ -194,11 +280,24 @@ def snapshot(root):
             events.append([time_label(path), f"{data['target']} · {data['status']}", data["candidate"]])
         except error_types:
             errors.append(str(path.relative_to(root)))
+    # Historical role outcomes carry provider identity but no model or metering.
+    for role in roles:
+        if role.get("time") and role["role"] not in linked_roles:
+            observed.append(dict(provider=role["role"], model=None, purpose="experiment",
+                                 time=role["time"], run_id="role-" + role["role"],
+                                 round=None, harness=None, candidate=role["candidate"],
+                                 rtl=role["cycles"], elapsed_s=role["elapsed"], board=None))
+    matrix = model_matrix(observed)
+    history = [{k: row.get(k) for k in ("provider", "model", "purpose", "time", "run_id",
+                "round", "cohort", "origin", "harness", "candidate", "rtl", "rtl_change", "board", "board_change",
+                "check", "elapsed_s", "elapsed_s_change", "total_tokens", "total_tokens_change",
+                "provider_reported_usd", "provider_reported_usd_change", "billed_usd")}
+               for row in sorted(observed, key=lambda r: r["time"], reverse=True)]
     meter.sort(key=lambda row: row.get("started_at") or "")
     board.sort(key=lambda x: x["time"])
     events.sort(reverse=True, key=lambda x: x[0])
     return dict(experiment=root.name, baseline=baseline, roles=roles, board=board,
-                events=events, errors=errors, hardware=hardware, meter=meter, stages=stages)
+                events=events, errors=errors, hardware=hardware, meter=meter, stages=stages, matrix=matrix, history=history)
 
 
 class Handler(BaseHTTPRequestHandler):

@@ -4,13 +4,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS · 실험 모니터</title>
 <style>
-:root{color-scheme:dark;--bg:#101716;--panel:#182220;--stroke:#32413d;--ink:#f1f5ea;--muted:#a8b7ae;--mint:#a4e7ae;--amber:#f2cf94;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1330px;margin:auto;padding:30px clamp(18px,4vw,64px) 48px}header,.heading,.meta,.metric{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.heading,header{justify-content:space-between}header{border-bottom:1px solid var(--stroke);padding-bottom:17px}.brand{font:600 14px var(--mono);letter-spacing:.13em}.brand:before{content:"";display:inline-block;border-radius:3px;width:13px;height:13px;background:var(--mint);margin-right:9px}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.06em;line-height:1.15;margin:28px 0 10px}h2{font-size:20px;margin:0 0 10px;letter-spacing:-.04em}.meta,p,small,dt{color:var(--muted)}.mono,td,.big,.tag{font-family:var(--mono)}.meta,.tag,small{font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}.card,.section{background:var(--panel);border:1px solid var(--stroke);border-radius:12px;padding:20px}.card{border-top:2px solid var(--mint)}.big{font-size:clamp(23px,3vw,34px);line-height:1.2;color:var(--mint)}.metric{margin:15px 0 4px}.tag{padding:3px 9px;border:1px solid var(--stroke);border-radius:20px;color:var(--muted)}.section{margin:14px 0;overflow:auto}.section p,.card p{margin:6px 0;font-size:13px}.section table{border-collapse:collapse;width:100%;white-space:nowrap;margin:12px 0 2px;font-size:13px}.section th,.section td{text-align:left;border-top:1px solid var(--stroke);padding:9px 12px 9px 0}.section th{font-weight:500;color:var(--muted);font-size:12px}.scroll{overflow-x:auto}.bar{height:7px;background:#34413c;min-width:65px;border-radius:4px}.fill{height:100%;border-radius:4px;background:var(--mint)}.error{color:var(--amber)}.events{list-style:none;margin:0;padding:0}.events li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--stroke);font-size:13px}.events time{color:var(--muted);font:12px var(--mono)}.events code{color:var(--mint)}@media(max-width:760px){.grid{grid-template-columns:1fr}.section,.card{padding:14px}main{padding-top:16px}}
+:root{color-scheme:dark;--bg:#101716;--panel:#182220;--stroke:#32413d;--ink:#f1f5ea;--muted:#a8b7ae;--mint:#a4e7ae;--amber:#f2cf94;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1330px;margin:auto;padding:30px clamp(18px,4vw,64px) 48px}header,.heading,.meta,.metric{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.heading,header{justify-content:space-between}header{border-bottom:1px solid var(--stroke);padding-bottom:17px}.brand{font:600 14px var(--mono);letter-spacing:.13em}.brand:before{content:"";display:inline-block;border-radius:3px;width:13px;height:13px;background:var(--mint);margin-right:9px}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.06em;line-height:1.15;margin:28px 0 10px}h2{font-size:20px;margin:0 0 10px;letter-spacing:-.04em}.meta,p,small,dt{color:var(--muted)}.mono,td,.big,.tag{font-family:var(--mono)}.meta,.tag,small{font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}.card,.section{background:var(--panel);border:1px solid var(--stroke);border-radius:12px;padding:20px}.card{border-top:2px solid var(--mint)}.big{font-size:clamp(23px,3vw,34px);line-height:1.2;color:var(--mint)}.metric{margin:15px 0 4px}.tag{padding:3px 9px;border:1px solid var(--stroke);border-radius:20px;color:var(--muted)}.section{margin:14px 0;overflow:auto}.section p,.card p{margin:6px 0;font-size:13px}.section table{border-collapse:collapse;width:100%;white-space:nowrap;margin:12px 0 2px;font-size:13px}.section th,.section td{text-align:left;border-top:1px solid var(--stroke);padding:9px 12px 9px 0}.section th{font-weight:500;color:var(--muted);font-size:12px}.scroll{overflow-x:auto}.bar{height:7px;background:#34413c;min-width:65px;border-radius:4px}.fill{height:100%;border-radius:4px;background:var(--mint)}.error{color:var(--amber)}select{background:var(--bg);border:1px solid var(--stroke);border-radius:5px;color:var(--ink);padding:5px 8px;font:12px var(--mono)}summary{cursor:pointer;font-size:13px;color:var(--muted);margin-top:8px}.events{list-style:none;margin:0;padding:0}.events li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--stroke);font-size:13px}.events time{color:var(--muted);font:12px var(--mono)}.events code{color:var(--mint)}@media(max-width:760px){.grid{grid-template-columns:1fr}.section,.card{padding:14px}main{padding-top:16px}}
 </style>
 <main><header><span class="brand">NEXUS / SILICON</span><span id="sync" class="tag">연결 중</span></header>
 <h1>실험 모니터</h1><div class="meta"><span id="experiment" class="mono"></span><span>3초마다 증거 파일 갱신</span></div>
 <div class="grid">
 <article class="card"><h2>KV260 · Gemma 3 270M</h2><div class="metric"><b id="speed" class="big">—</b><small>출력 tokens/s</small></div><p id="board-note"></p></article>
 <article class="card"><h2>에이전트 하네스</h2><div class="metric"><b id="pass" class="big">—</b><small>RTL 통과 / 결과 기록</small></div><p>정책 개선 판정은 동일 예산·홀드아웃 비교를 기다립니다.</p></article></div>
+<div class="section"><h2>모델별 실험 매트릭스</h2><p>모델·용도별 관측값 · 합계 옆 괄호는 보고한 실행 수 / 전체 실행 수</p><label class="meta">비교 코호트 <select id="cohort"></select></label><div id="pivot" class="scroll"></div><details><summary>모델별 전체 실행 및 비용 보고 범위</summary><div id="matrix" class="scroll"></div></details>
+<details open><summary>실행 및 라운드별 변화</summary><div id="rounds" class="scroll"></div></details></div>
 <div class="section"><h2>RTL 탐색 결과</h2><p>Gemma attention 36개 입력의 START → DONE 응답 총사이클 · 낮을수록 빠름</p><div id="trials" class="scroll"></div></div>
 <div class="section"><h2>에이전트 토큰 및 비용</h2><p>입력에 캐시 토큰이 포함됩니다. 대시는 미보고 값입니다. 계측 점검 실행은 별도 용도로 표시합니다.</p><div class="metric" id="meter-summary"></div><div id="meter" class="scroll"></div></div>
 <div class="section"><h2>검증 단계</h2><p>마지막으로 기록된 단계 상태 및 도구 실행 시간</p><div id="stages" class="scroll"></div><div id="physical" class="scroll"></div></div>
@@ -25,12 +27,33 @@ function table(id,head,rows,pending){
  for(const row of rows){const tr=el('tr');for(const v of row){const td=el('td');if(v instanceof Node)td.append(v);else td.textContent=v==null?'—':v;tr.append(td)}table.append(tr)}box.append(table)
 }
 function bar(value,max){const b=el('div'),f=el('div');b.className='bar';f.className='fill';f.style.width=(100*value/max)+'%';b.append(f);return b}
+let lastSnapshot;
+function pivot(d){
+ const pick=by('cohort'), cohorts=[...new Set(d.history.filter(r=>r.cohort&&r.round!=null).map(r=>r.cohort))].sort(),previous=pick.value;
+ pick.replaceChildren(...cohorts.map(c=>el('option',c)));if(cohorts.includes(previous))pick.value=previous;
+ const records=d.history.filter(r=>r.cohort===pick.value&&r.round!=null);
+ const rounds=[...new Set(records.map(r=>r.round))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+ const models=new Map();
+ for(const r of records){const label=r.provider+' / '+(r.model||'모델 미보고')+' · '+r.purpose;if(!models.has(label))models.set(label,new Map());const group=models.get(label);if(!group.has(r.round))group.set(r.round,[]);group.get(r.round).push(r)}
+ const rows=[...models].sort((a,b)=>a[0].localeCompare(b[0])).map(([label,group])=>[label,...rounds.map(id=>{
+   const rs=group.get(id);if(!rs)return '—';
+   const cell=el('div');for(const r of rs){const line=el('div');const state=r.check==null?'미확인':(r.check?'PASS':'FAIL');line.append(el('b',state+' · '+fmt(r.total_tokens)+' tokens'),el('br'),el('small',fmt(r.elapsed_s,2)+'s · 제공자 USD '+fmt(r.provider_reported_usd,8)));cell.append(line)}return cell
+ })]);
+ table('pivot',['Provider / 모델 · 용도',...rounds.map(r=>'Round '+r)],rows,'라운드·코호트가 지정된 실행을 기다립니다.');
+}
+by('cohort').onchange=()=>{if(lastSnapshot)pivot(lastSnapshot)};
 function render(d){
+ lastSnapshot=d;
+ pivot(d);
  by('experiment').textContent=d.experiment;const latest=d.board.at(-1);
  by('speed').textContent=latest?fmt(latest.rate,2):'미측정';
  by('board-note').textContent=latest?latest.execution+' · '+short(latest.candidate)+' · '+fmt(latest.tokens)+' tokens / '+fmt(latest.seconds,3)+' s':'전체 모델의 검증된 실보드 측정을 기다립니다.';
  const complete=d.roles.filter(r=>['Incomplete','Qualification failed','RTL passed'].includes(r.status));
  by('pass').textContent=d.roles.filter(r=>r.status==='RTL passed').length+' / '+complete.length;
+ const coverage=(r,k,dec=0)=>{const [sum,count]=r.totals[k];return (count?fmt(sum,dec):'—')+' ('+count+'/'+r.runs+')'};
+ table('matrix',['Provider / 모델','용도','실행','합계 토큰','제공자 USD','단가 추정 USD','구독 배분 USD','청구 USD','최근 RTL cycles','최근 실보드 t/s','마지막 관측'],d.matrix.map(r=>[r.provider+' / '+(r.model||'모델 미보고'),r.purpose,r.runs,coverage(r,'total_tokens'),...['provider_reported_usd','rate_estimate_usd','subscription_allocation_usd','billed_usd'].map(k=>coverage(r,k,8)),fmt(r.latest_rtl),fmt(r.latest_board,2),r.last_time]),'모델 실행 기록 대기 중');
+ const change=(v,dec=0)=>v==null?'—':(v>0?'+':'')+fmt(v,dec);
+ table('rounds',['시각','Provider / 모델','라운드','검증','총 토큰','Δ 토큰','실험 (s)','Δ 시간','제공자 USD','Δ USD','RTL cycles','Δ cycles','실보드 t/s','Δ t/s','평가 코호트','출처','하네스 Git','후보 Git','실행 ID'],d.history.map(r=>[r.time,r.provider+' / '+(r.model||'미보고'),r.round,r.check==null?'—':(r.check?'PASS':'FAIL'),fmt(r.total_tokens),change(r.total_tokens_change),fmt(r.elapsed_s,2),change(r.elapsed_s_change,2),fmt(r.provider_reported_usd,8),change(r.provider_reported_usd_change,8),fmt(r.rtl),change(r.rtl_change),fmt(r.board,2),change(r.board_change,2),r.cohort,r.origin,short(r.harness),short(r.candidate),r.run_id]),'라운드 증거 대기 중');
  const baseline=d.baseline;
  const rows=d.roles.map(r=>[r.role,r.status,short(r.candidate),r.cycles,r.delta,r.elapsed]);
  if(baseline)rows.unshift(['Baseline','RTL passed',short(baseline.candidate),baseline.total,0,null]);

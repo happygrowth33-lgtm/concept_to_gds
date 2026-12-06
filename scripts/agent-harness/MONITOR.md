@@ -53,3 +53,30 @@ and timer definition into one frozen contract and hash that file.
 
 Run `python3 scripts/agent-harness/test_monitor.py` to exercise live reads,
 digest failures, missing metrics and qualification consistency.
+
+## Model × round matrix
+
+The first table pivots observed provider/model/purpose rows against round IDs.
+Select one cohort. Model names and rounds come from the records, so adding a
+new provider requires no dashboard configuration. Set `cohort` (a frozen
+comparison protocol ID), `round_id` (string or integer) and a deterministic
+`validator.passed` boolean in each run's meter metrics. Each cell gives the
+observed verdict, provider tokens, wall time and provider-reported cost. A
+missing measurement appears as a dash. Repeats occupy separate lines. The
+details show aggregate totals with numerator/denominator coverage and all four
+cost sources. Chronological records show changes against the preceding
+validated observation for the same purpose/model/cohort in a different round.
+Use distinct cohorts when budgets, workloads or acceptance inputs change.
+This is descriptive telemetry; policy promotion requires independent repeats.
+
+To attribute physical or RTL performance to a particular agent invocation, the
+owner can write `meter/<run-id>/attribution.json` beside its metrics. Set
+`run_id`, `round` (string), `harness` and `candidate` (full Git commits).
+Set `qualifier_parent` to the exact frozen parent in a matching candidate's
+`qualifications/<name>/verified.json` or pilot role qualification file. For
+board throughput, set `board_run` to the basename of a verified board run.
+If this invocation is the historical `role-<provider>/result.json` trial,
+also set `role_result` to its role to prevent double counting. Hardware deltas
+compare matching qualifier parent/acceptance/case IDs for RTL, or matching
+board workload contract for throughput. Unlinked hardware results stay on
+their own evidence rows with the model labeled unknown.
