@@ -1,0 +1,8 @@
+{
+  "returncode": 0,
+  "elapsed_s": 118.25142192840576,
+  "top_or_checkpoint": [
+    "/opt/vivado-installer/khh2-ooc-proj4-registered-01/out/routed-200.dcp"
+  ],
+  "source_tar_sha256": "c049d48e4ca1a0f8bc1971cedf8bc99c11c19aa5cf675e51ad3dc81cb633b532"
+}
