@@ -16,7 +16,7 @@ The fixed gearbox completed the simulated replay in exactly the same cycles as t
 
 The continuous-valid test later found that Fix 2 revision 1 accepted one extra beat at a descriptor boundary, as did the baseline. **Guarded Fix 2 revision 2** passed all four 40-command modes, preserved all 33,792 checked outputs and the bounded-source cycle counts. Adding the guard cost 84 mapped LUTs (9,606 → 9,690), with unchanged FF/DSP counts. A physical result for revision 1 cannot establish timing for the guarded revision. [Directed regression, sources and proof scope](fix2/guarded/README.md).
 
-For eight real prompt positions with continuous source data, repeated scalar gate/up passes used **1,393,072 cycles and 22,287,744 input bytes**. Fix 3 consumed **2,790,784 bytes**. A single compute lane completed in **655,766 cycles** (2.12×), and four lanes completed in **174,483 cycles** (7.98×). Moving from four to eight lanes yielded 20 more cycles of savings on the single input port. Batch one showed no speedup. [Weight reuse assumptions, resource tradeoffs and independent row checks](fix3/README.md).
+For eight real prompt positions with continuous source data, repeated scalar gate/up passes used **1,393,072 cycles and 22,287,744 input bytes**. Fix 3 consumed **2,790,784 bytes**. A single compute lane completed in **655,766 cycles** (2.12×), and four lanes completed in **174,483 cycles** (7.98×). Moving from four to eight lanes yielded 20 more cycles of savings on the single input port. Batch one showed no speedup. The provider also ran the 28-position storage prompt as three batches of eight plus four and reported a 6.99× cycle speedup at four lanes. [Weight reuse assumptions, resource tradeoffs and independent row checks](fix3/README.md).
 
 ## Independent comparison and product interpretation
 
@@ -49,8 +49,9 @@ Each span runs from task dispatch to the last attributable native response or pr
 | Workstream | Responses | Known engineering tokens | Observed wall span (s) | Last event (UTC) |
 |---|---:|---:|---:|---|
 | [fix1-claude](usage/fix1-claude.json) | 21 | 2,584,961 | 641.5 | 2026-12-06T18:09:30.080Z |
+| [fix1-fallback-claude](usage/fix1-fallback-claude.json) | 3 | 469,092 | 12.9 | 2026-12-06T18:32:14.915Z |
 | [fix2-codex](usage/fix2-codex.json) | 56 | 11,161,208 | 1043.6 | 2026-12-06T18:15:32.655Z |
-| [fix3-antigravity](usage/fix3-antigravity.json) | 44 | 17,366,794 | 1822.5 | 2026-12-06T18:29:11.457Z |
+| [fix3-antigravity](usage/fix3-antigravity.json) | 46 | 18,326,899 | 1930.0 | 2026-12-06T18:30:58.939Z |
 
 ## Reproduction
 

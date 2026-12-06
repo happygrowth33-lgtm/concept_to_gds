@@ -15,7 +15,7 @@
 | `prefill_ws_proj` (`TOK_LANES = 8`, 1-port bound) | **`2,790,784`** (`7.99x` less) | **`174,463`** (`21,808`) | **`7.9849x`** (`1.0001x` vs `L4`) | `696,499` (`87,062`) | `7.9870x` | `0` |
 
 - **Honest zero-gain regimes:** At `B = 1`, `prefill_ws_proj (TOK_LANES = 1)` measures **`0.9999x`** vs. `projections.v` (no gain without multi-token reuse). On one `128-bit` (`16 B/cyc`) port, `TOK_LANES = 8` measures **`1.0001x`** vs. `TOK_LANES = 4` because delivering `680 B/row` takes `42.5` port cycles (`>= 40` compute cycles at `L4`).
-- **Batch tails & `MAX_BATCH = 32`:** Verified `B = 6` short prompt (`24,576` FFN + `9,216` QKV outputs), `28`-token storage prompt tiled as `3×8 + 1×4` (`MAX_BATCH = 8, L4`: `6.99x` speedup) and single-launch `B = 28` (`MAX_BATCH = 32, L4`: `114,688` outputs, **`27.85x`** speedup), plus Icarus Verilog edge/flag/reset/simulator-parity checks.
+- **Batch tails & `MAX_BATCH = 32`:** Verified `B = 6` short prompt (`24,576` FFN + `9,216` QKV outputs; `2.12x` at `L1`, `5.99x` at `L4`), `28`-token storage prompt tiled as `3×8 + 1×4` (`MAX_BATCH = 8, L4`: `6.99x` cycle speedup, `6.99x` byte reduction) and single-launch `B = 28` (`MAX_BATCH = 32, L4`: `114,688` outputs, `8.48x` cycle speedup, `27.81x` byte reduction), plus Icarus Verilog edge/flag/reset/simulator-parity checks.
 - **Local Yosys `xcup` primitive mapping:** Baseline `projections.v` (`2,948` LUT, `2,413` FF, `35` `DSP48E2`, `0` BRAM) vs. `TOK_LANES = 1` (`4,140` LUT, `3,253` FF, `37` `DSP48E2`, `4` BRAM) vs. `TOK_LANES = 4` (`7,499` LUT, `9,133` FF, `142` `DSP48E2`).
 
 ## Reproducible Commands

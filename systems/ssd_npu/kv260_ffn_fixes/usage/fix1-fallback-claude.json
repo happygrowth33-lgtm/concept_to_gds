@@ -1,0 +1,81 @@
+{
+  "study": "fix1-fallback-claude",
+  "provider": "Claude",
+  "anchor_sha256": "adfc693a3733e1b19a86f30824b50fea5be3e408b6e32f2b087f60234c7f4d79",
+  "session_sha256": "0752cf0b4f04ec0b0935d9ee14ec68214af70fec544351e221e6418b0736c31c",
+  "first_task_event_utc": "2026-12-06T18:32:02.031Z",
+  "last_attributable_observation_utc": "2026-12-06T18:32:14.915Z",
+  "observed_wall_span_s": 12.884,
+  "receipt_count": 3,
+  "models": [
+    "claude-fable-5-2"
+  ],
+  "additive_components": [
+    "input_tokens",
+    "cache_read_input_tokens",
+    "cache_creation_input_tokens",
+    "output_tokens"
+  ],
+  "known_additive_subtotals": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 466954,
+    "cache_creation_input_tokens": 1396,
+    "output_tokens": 734
+  },
+  "missing_additive_fields_by_count": {
+    "input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "output_tokens": 0
+  },
+  "known_engineering_tokens": 469092,
+  "usage": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 466954,
+    "cache_creation_input_tokens": 1396,
+    "output_tokens": 734,
+    "thinking_tokens": 0
+  },
+  "records": [
+    {
+      "response_sha256": "251c2211ca528e1618837a22a756f32e83e15c80b294f5b0ca65df944aa535b9",
+      "timestamp_utc": "2026-12-06T18:32:05.948Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 4,
+        "cache_read_input_tokens": 155286,
+        "cache_creation_input_tokens": 274,
+        "output_tokens": 265,
+        "thinking_tokens": 0
+      }
+    },
+    {
+      "response_sha256": "7ee1d114755585063f724941efbb185cd3fb8f360143f38adbb01c0b8fba7fc7",
+      "timestamp_utc": "2026-12-06T18:32:08.956Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 155560,
+        "cache_creation_input_tokens": 548,
+        "output_tokens": 200,
+        "thinking_tokens": 0
+      }
+    },
+    {
+      "response_sha256": "e0a5b68158d2686c9138c21ea9f697d55cba29046c831deaab7dab7870a7761d",
+      "timestamp_utc": "2026-12-06T18:32:14.915Z",
+      "model": "claude-fable-5-2",
+      "usage": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 156108,
+        "cache_creation_input_tokens": 574,
+        "output_tokens": 269,
+        "thinking_tokens": 0
+      }
+    }
+  ],
+  "provider_reported_cost_usd": null,
+  "actual_billed_usd": null,
+  "subscription_allocation_usd": null,
+  "method": "Unique native assistant responses, same user task from exact Herdr anchor to next independent user text, excludes sidechains; latest native usage per response ID, thinking is included in output. Observed span ends at last attributable response timestamp."
+}
