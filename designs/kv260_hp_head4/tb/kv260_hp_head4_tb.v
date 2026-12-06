@@ -372,7 +372,7 @@ module kv260_hp_head4_tb;
         wr('h58,base(3)+1,0); wr(0,1,2); // unaligned
         wr('h58,32'h7ffffff0,0); wr(0,1,2); // crosses aperture
         wr('h58,base(3),0); wr('h5c,L-16,0); wr(0,1,2);
-        wr('h5c,L,0); wr(8,3,0); wr(0,1,2); wr(8,4,0);
+        wr('h5c,L,0); wr(8,3,2); expect_word(8,4);
         repeat(16) @(negedge clk);
         if(issued_before!=ddr0.issued+ddr1.issued+ddr2.issued+ddr3.issued)
             $fatal(1,"invalid descriptor issued DDR transaction");
