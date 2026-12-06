@@ -1,0 +1,189 @@
+{
+  "selected_parent": "HC",
+  "eligible_rank": [
+    "HC",
+    "HA",
+    "H0"
+  ],
+  "designs": {
+    "gemm_tile": {
+      "H0": {
+        "unique_detected": 7,
+        "faults": 8,
+        "seed_counts": {
+          "17": 7,
+          "29": 7,
+          "43": 7
+        },
+        "false_positive_observations": 0,
+        "restricted_mean_first_edge": 140.8333,
+        "missed_families_unique": {
+          "arithmetic": 1
+        }
+      },
+      "HC": {
+        "unique_detected": 7,
+        "faults": 8,
+        "seed_counts": {
+          "17": 7,
+          "29": 7,
+          "43": 7
+        },
+        "false_positive_observations": 0,
+        "restricted_mean_first_edge": 163.7917,
+        "missed_families_unique": {
+          "arithmetic": 1
+        }
+      },
+      "HA": {
+        "unique_detected": 7,
+        "faults": 8,
+        "seed_counts": {
+          "17": 7,
+          "29": 7,
+          "43": 7
+        },
+        "false_positive_observations": 0,
+        "restricted_mean_first_edge": 187.9583,
+        "missed_families_unique": {
+          "arithmetic": 1
+        }
+      }
+    },
+    "storage_filter": {
+      "H0": {
+        "unique_detected": 7,
+        "faults": 8,
+        "seed_counts": {
+          "17": 7,
+          "29": 7,
+          "43": 7
+        },
+        "false_positive_observations": 0,
+        "restricted_mean_first_edge": 189.7917,
+        "missed_families_unique": {
+          "elastic_control": 1
+        }
+      },
+      "HC": {
+        "unique_detected": 8,
+        "faults": 8,
+        "seed_counts": {
+          "17": 8,
+          "29": 8,
+          "43": 8
+        },
+        "false_positive_observations": 0,
+        "restricted_mean_first_edge": 69.5,
+        "missed_families_unique": {}
+      },
+      "HA": {
+        "unique_detected": 8,
+        "faults": 8,
+        "seed_counts": {
+          "17": 8,
+          "29": 8,
+          "43": 8
+        },
+        "false_positive_observations": 0,
+        "restricted_mean_first_edge": 142.75,
+        "missed_families_unique": {}
+      }
+    },
+    "all": {
+      "H0": {
+        "unique_detected": 14,
+        "faults": 16,
+        "seed_counts": {
+          "17": 14,
+          "29": 14,
+          "43": 14
+        },
+        "false_positive_observations": 0,
+        "restricted_mean_first_edge": 165.3125,
+        "missed_families_unique": {
+          "arithmetic": 1,
+          "elastic_control": 1
+        }
+      },
+      "HC": {
+        "unique_detected": 15,
+        "faults": 16,
+        "seed_counts": {
+          "17": 15,
+          "29": 15,
+          "43": 15
+        },
+        "false_positive_observations": 0,
+        "restricted_mean_first_edge": 116.6458,
+        "missed_families_unique": {
+          "arithmetic": 1
+        }
+      },
+      "HA": {
+        "unique_detected": 15,
+        "faults": 16,
+        "seed_counts": {
+          "17": 15,
+          "29": 15,
+          "43": 15
+        },
+        "false_positive_observations": 0,
+        "restricted_mean_first_edge": 165.3542,
+        "missed_families_unique": {
+          "arithmetic": 1
+        }
+      }
+    }
+  },
+  "parent_schedule": [
+    [
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      2,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      2,
+      2
+    ],
+    [
+      2,
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      2,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      2
+    ]
+  ]
+}
