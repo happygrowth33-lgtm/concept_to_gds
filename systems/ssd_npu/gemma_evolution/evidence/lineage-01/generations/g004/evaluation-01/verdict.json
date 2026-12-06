@@ -1,0 +1,37 @@
+{
+  "promote": false,
+  "summary": {
+    "oracle_pass": true,
+    "search_prompts": 2,
+    "paired_rounds": 3,
+    "parent": {
+      "rates": [
+        8.838465030970374,
+        8.859052380559943,
+        8.898753743247902
+      ],
+      "median_tps": 8.859052380559943,
+      "mean_prefill_ms": 510.66131449999995,
+      "mean_first_token_over_prefill_ms": 7.652109666666688,
+      "mean_intertoken_ms": 85.76434744444444
+    },
+    "candidate": {
+      "rates": [
+        8.821179122905997,
+        8.883195098885428,
+        8.88451319210417
+      ],
+      "median_tps": 8.883195098885428,
+      "mean_prefill_ms": 510.2479963333333,
+      "mean_first_token_over_prefill_ms": 7.771306833333353,
+      "mean_intertoken_ms": 85.81775132222222
+    },
+    "paired_ratios": [
+      0.9980442409395969,
+      1.0027252032484268,
+      0.9983997139875302
+    ],
+    "median_paired_ratio": 0.9983997139875302
+  },
+  "output_sha256": "bb7519f9519ff3bd356b2c2aab9d6b0b45a748c0548e8fe28f06513b68cc2585"
+}

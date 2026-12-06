@@ -1,0 +1,41 @@
+{
+  "field": "ubatch",
+  "value": 16,
+  "source": "deterministic_fallback",
+  "reason": "no valid JSON proposal",
+  "hypothesis": "Screen the next untried single-field change in predefined order.",
+  "metrics": {
+    "schema_version": 1,
+    "run_id": "a1576f3c3f474e7f9ca3b04a81b3c343",
+    "purpose": "experiment",
+    "provider": "claude",
+    "started_at": "2026-12-06T11:26:12.303+00:00",
+    "finished_at": "2026-12-06T11:26:24.601+00:00",
+    "status": "completed",
+    "elapsed_s": 12.297,
+    "origin": "native_cli",
+    "model": "claude-fable-5-2",
+    "model_source": "reported",
+    "usage": {
+      "input_tokens": 6554,
+      "cached_input_tokens": 649,
+      "cache_write_input_tokens": 5903,
+      "output_tokens": 871,
+      "reasoning_output_tokens": 711,
+      "total_tokens": 7425
+    },
+    "cost": {
+      "provider_reported_usd": 0.12943380000000002,
+      "rate_estimate_usd": null,
+      "subscription_allocation_usd": null,
+      "billed_usd": null
+    },
+    "usage_source": "provider_report",
+    "provider_error": false,
+    "round_id": "4",
+    "candidate": "b250f2c19be343ad05991933997dfef301a3e05d",
+    "role": "proposer",
+    "cohort": "kv260-cpu-lineage",
+    "exit_code": 0
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "f96beb6d41024b22b85eb50c3ef7eae6",
+  "purpose": "experiment",
+  "provider": "agy",
+  "started_at": "2026-12-06T11:24:36.566+00:00",
+  "finished_at": "2026-12-06T11:24:54.368+00:00",
+  "status": "completed",
+  "elapsed_s": 17.801,
+  "origin": "native_cli",
+  "model": null,
+  "model_source": null,
+  "usage": {
+    "input_tokens": 13355,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": null,
+    "output_tokens": 590,
+    "reasoning_output_tokens": 546,
+    "total_tokens": 13945
+  },
+  "cost": {
+    "provider_reported_usd": null,
+    "rate_estimate_usd": null,
+    "subscription_allocation_usd": null,
+    "billed_usd": null
+  },
+  "usage_source": "provider_report",
+  "provider_error": false,
+  "round_id": "3",
+  "candidate": "b250f2c19be343ad05991933997dfef301a3e05d",
+  "role": "proposer",
+  "cohort": "kv260-cpu-lineage",
+  "exit_code": 0
+}

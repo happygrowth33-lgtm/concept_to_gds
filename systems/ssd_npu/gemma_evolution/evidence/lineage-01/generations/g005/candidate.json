@@ -1,0 +1,7 @@
+{
+  "sampler": "native",
+  "ubatch": 128,
+  "flash": "on",
+  "batch_threads": 4,
+  "cpu_tuning": "generic"
+}

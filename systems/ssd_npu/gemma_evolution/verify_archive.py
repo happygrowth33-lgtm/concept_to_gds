@@ -20,6 +20,12 @@ promotions = 0
 genome = "systems/ssd_npu/gemma_evolution/genome.json"
 def git(*argv):
     return subprocess.check_output(["git","-C",str(repo),*argv], text=True).strip()
+for source in ["client.patch", "board.py", "evaluate.py", "spec.md", "binary-manifest.json", "holdout.json",
+               "../gemma_board/client.cpp", "../gemma_board/contract.json", "../gemma_board/prompts.json",
+               "../gemma_board/evidence/ollama.json"]:
+    path = (here/source).resolve().relative_to(repo)
+    if git("hash-object", str(path)) != git("rev-parse", champion+":"+str(path)):
+        raise ValueError(f"working copy differs from frozen Genesis input {path}")
 for n in range(1, report["attempted"]+1):
     directory = args.archive/"generations"/f"g{n:03d}"
     result = json.loads((directory/"result.json").read_text())

@@ -1,0 +1,54 @@
+{
+  "generation": 1,
+  "parent": "b250f2c19be343ad05991933997dfef301a3e05d",
+  "candidate": "7df2522f7868c6af4cbfa823e291de705e3dcf42",
+  "genome": {
+    "sampler": "direct",
+    "ubatch": 128,
+    "flash": "auto",
+    "batch_threads": 4,
+    "cpu_tuning": "generic"
+  },
+  "mutation": {
+    "field": "sampler",
+    "value": "direct"
+  },
+  "proposal_source": "deterministic_fallback",
+  "promote": false,
+  "summary": {
+    "oracle_pass": true,
+    "search_prompts": 2,
+    "paired_rounds": 3,
+    "parent": {
+      "rates": [
+        8.89333389574777,
+        8.87601359997893,
+        8.838575042666736
+      ],
+      "median_tps": 8.87601359997893,
+      "mean_prefill_ms": 507.077341,
+      "mean_first_token_over_prefill_ms": 7.675308333333339,
+      "mean_intertoken_ms": 85.94888818888889
+    },
+    "candidate": {
+      "rates": [
+        9.086597041120388,
+        9.058452319131108,
+        9.05139620818729
+      ],
+      "median_tps": 9.058452319131108,
+      "mean_prefill_ms": 505.95445966666665,
+      "mean_first_token_over_prefill_ms": 2.35454200000001,
+      "mean_intertoken_ms": 83.7754986111111
+    },
+    "paired_ratios": [
+      1.0217312368610185,
+      1.0205541279423695,
+      1.0240786738239134
+    ],
+    "median_paired_ratio": 1.0217312368610185
+  },
+  "evaluator_evidence": "evaluation-01",
+  "champion": "b250f2c19be343ad05991933997dfef301a3e05d",
+  "finished_at": "2026-12-06T11:23:04.564+00:00"
+}

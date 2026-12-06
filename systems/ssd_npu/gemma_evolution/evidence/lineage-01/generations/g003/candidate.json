@@ -1,0 +1,7 @@
+{
+  "sampler": "neon",
+  "ubatch": 128,
+  "flash": "auto",
+  "batch_threads": 4,
+  "cpu_tuning": "generic"
+}

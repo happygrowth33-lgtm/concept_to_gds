@@ -1,0 +1,54 @@
+{
+  "generation": 2,
+  "parent": "b250f2c19be343ad05991933997dfef301a3e05d",
+  "candidate": "abd19f5e9ca96142bdf9b7dfc5127a57a678b6f8",
+  "genome": {
+    "sampler": "native",
+    "ubatch": 128,
+    "flash": "auto",
+    "batch_threads": 4,
+    "cpu_tuning": "a53"
+  },
+  "mutation": {
+    "field": "cpu_tuning",
+    "value": "a53"
+  },
+  "proposal_source": "codex",
+  "promote": false,
+  "summary": {
+    "oracle_pass": true,
+    "search_prompts": 2,
+    "paired_rounds": 3,
+    "parent": {
+      "rates": [
+        8.858290199024177,
+        8.883835797635445,
+        8.908755063754823
+      ],
+      "median_tps": 8.883835797635445,
+      "mean_prefill_ms": 506.9817086666667,
+      "mean_first_token_over_prefill_ms": 7.613858999999973,
+      "mean_intertoken_ms": 85.76535196666667
+    },
+    "candidate": {
+      "rates": [
+        8.968933360418166,
+        8.966434027566923,
+        8.934817062643123
+      ],
+      "median_tps": 8.966434027566923,
+      "mean_prefill_ms": 504.1392821666667,
+      "mean_first_token_over_prefill_ms": 7.426479833333318,
+      "mean_intertoken_ms": 84.98708076666666
+    },
+    "paired_ratios": [
+      1.012490351852119,
+      1.0092975862918878,
+      1.0029254366857985
+    ],
+    "median_paired_ratio": 1.0092975862918878
+  },
+  "evaluator_evidence": "evaluation-01",
+  "champion": "b250f2c19be343ad05991933997dfef301a3e05d",
+  "finished_at": "2026-12-06T11:24:36.534+00:00"
+}

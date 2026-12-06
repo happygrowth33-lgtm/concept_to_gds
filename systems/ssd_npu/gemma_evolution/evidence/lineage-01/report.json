@@ -1,0 +1,223 @@
+{
+  "genesis": "b250f2c19be343ad05991933997dfef301a3e05d",
+  "champion": "b250f2c19be343ad05991933997dfef301a3e05d",
+  "attempted": 5,
+  "promoted": 0,
+  "generations": [
+    {
+      "generation": 1,
+      "parent": "b250f2c19be343ad05991933997dfef301a3e05d",
+      "candidate": "7df2522f7868c6af4cbfa823e291de705e3dcf42",
+      "mutation": {
+        "field": "sampler",
+        "value": "direct"
+      },
+      "promote": false,
+      "summary": {
+        "oracle_pass": true,
+        "search_prompts": 2,
+        "paired_rounds": 3,
+        "parent": {
+          "rates": [
+            8.89333389574777,
+            8.87601359997893,
+            8.838575042666736
+          ],
+          "median_tps": 8.87601359997893,
+          "mean_prefill_ms": 507.077341,
+          "mean_first_token_over_prefill_ms": 7.675308333333339,
+          "mean_intertoken_ms": 85.94888818888889
+        },
+        "candidate": {
+          "rates": [
+            9.086597041120388,
+            9.058452319131108,
+            9.05139620818729
+          ],
+          "median_tps": 9.058452319131108,
+          "mean_prefill_ms": 505.95445966666665,
+          "mean_first_token_over_prefill_ms": 2.35454200000001,
+          "mean_intertoken_ms": 83.7754986111111
+        },
+        "paired_ratios": [
+          1.0217312368610185,
+          1.0205541279423695,
+          1.0240786738239134
+        ],
+        "median_paired_ratio": 1.0217312368610185
+      }
+    },
+    {
+      "generation": 2,
+      "parent": "b250f2c19be343ad05991933997dfef301a3e05d",
+      "candidate": "abd19f5e9ca96142bdf9b7dfc5127a57a678b6f8",
+      "mutation": {
+        "field": "cpu_tuning",
+        "value": "a53"
+      },
+      "promote": false,
+      "summary": {
+        "oracle_pass": true,
+        "search_prompts": 2,
+        "paired_rounds": 3,
+        "parent": {
+          "rates": [
+            8.858290199024177,
+            8.883835797635445,
+            8.908755063754823
+          ],
+          "median_tps": 8.883835797635445,
+          "mean_prefill_ms": 506.9817086666667,
+          "mean_first_token_over_prefill_ms": 7.613858999999973,
+          "mean_intertoken_ms": 85.76535196666667
+        },
+        "candidate": {
+          "rates": [
+            8.968933360418166,
+            8.966434027566923,
+            8.934817062643123
+          ],
+          "median_tps": 8.966434027566923,
+          "mean_prefill_ms": 504.1392821666667,
+          "mean_first_token_over_prefill_ms": 7.426479833333318,
+          "mean_intertoken_ms": 84.98708076666666
+        },
+        "paired_ratios": [
+          1.012490351852119,
+          1.0092975862918878,
+          1.0029254366857985
+        ],
+        "median_paired_ratio": 1.0092975862918878
+      }
+    },
+    {
+      "generation": 3,
+      "parent": "b250f2c19be343ad05991933997dfef301a3e05d",
+      "candidate": "9bfd2445c8ff143bb726d0e24eb47cf93c1da539",
+      "mutation": {
+        "field": "sampler",
+        "value": "neon"
+      },
+      "promote": false,
+      "summary": {
+        "oracle_pass": true,
+        "search_prompts": 2,
+        "paired_rounds": 3,
+        "parent": {
+          "rates": [
+            8.86123430825941,
+            8.911137764676896,
+            8.897361893578442
+          ],
+          "median_tps": 8.897361893578442,
+          "mean_prefill_ms": 505.83822833333335,
+          "mean_first_token_over_prefill_ms": 7.614915333333342,
+          "mean_intertoken_ms": 85.75666223333333
+        },
+        "candidate": {
+          "rates": [
+            9.124727453907758,
+            9.151862884483995,
+            9.165661652105202
+          ],
+          "median_tps": 9.151862884483995,
+          "mean_prefill_ms": 506.4823386666667,
+          "mean_first_token_over_prefill_ms": 1.4130968333333493,
+          "mean_intertoken_ms": 82.7492133222222
+        },
+        "paired_ratios": [
+          1.0297354901678595,
+          1.0270139600760428,
+          1.0301549787157025
+        ],
+        "median_paired_ratio": 1.0297354901678595
+      }
+    },
+    {
+      "generation": 4,
+      "parent": "b250f2c19be343ad05991933997dfef301a3e05d",
+      "candidate": "e9815eb0d75a808323d26b6022c71f7d6e787b7f",
+      "mutation": {
+        "field": "ubatch",
+        "value": 16
+      },
+      "promote": false,
+      "summary": {
+        "oracle_pass": true,
+        "search_prompts": 2,
+        "paired_rounds": 3,
+        "parent": {
+          "rates": [
+            8.838465030970374,
+            8.859052380559943,
+            8.898753743247902
+          ],
+          "median_tps": 8.859052380559943,
+          "mean_prefill_ms": 510.66131449999995,
+          "mean_first_token_over_prefill_ms": 7.652109666666688,
+          "mean_intertoken_ms": 85.76434744444444
+        },
+        "candidate": {
+          "rates": [
+            8.821179122905997,
+            8.883195098885428,
+            8.88451319210417
+          ],
+          "median_tps": 8.883195098885428,
+          "mean_prefill_ms": 510.2479963333333,
+          "mean_first_token_over_prefill_ms": 7.771306833333353,
+          "mean_intertoken_ms": 85.81775132222222
+        },
+        "paired_ratios": [
+          0.9980442409395969,
+          1.0027252032484268,
+          0.9983997139875302
+        ],
+        "median_paired_ratio": 0.9983997139875302
+      }
+    },
+    {
+      "generation": 5,
+      "parent": "b250f2c19be343ad05991933997dfef301a3e05d",
+      "candidate": "31da34089a107512a7f9b2e8ee51688cb04f80f3",
+      "mutation": {
+        "field": "flash",
+        "value": "on"
+      },
+      "promote": false,
+      "summary": {
+        "oracle_pass": true,
+        "search_prompts": 2,
+        "paired_rounds": 3,
+        "parent": {
+          "rates": [
+            8.861531445932181,
+            8.853959759397572,
+            8.881480162904454
+          ],
+          "median_tps": 8.861531445932181,
+          "mean_prefill_ms": 505.0971976666667,
+          "mean_first_token_over_prefill_ms": 7.633411999999992,
+          "mean_intertoken_ms": 86.13261615555555
+        },
+        "candidate": {
+          "rates": [
+            8.90381429095277,
+            8.880674223295824,
+            8.83336532101948
+          ],
+          "median_tps": 8.880674223295824,
+          "mean_prefill_ms": 506.47417716666666,
+          "mean_first_token_over_prefill_ms": 7.676239999999991,
+          "mean_intertoken_ms": 85.94468055555555
+        },
+        "paired_ratios": [
+          1.0047715053857873,
+          1.003017233489219,
+          0.9945825649551144
+        ],
+        "median_paired_ratio": 1.003017233489219
+      }
+    }
+  ]
+}

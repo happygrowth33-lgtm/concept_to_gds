@@ -1,0 +1,56 @@
+{
+  "genesis": "b250f2c19be343ad05991933997dfef301a3e05d",
+  "baseline": {
+    "genesis_median_tokens_s": 8.86609371372062,
+    "round_rates": [
+      8.876003178395774,
+      7.117815585655287,
+      8.86609371372062
+    ],
+    "prompt_times": [
+      {
+        "prompt": "short",
+        "round": 1,
+        "ttft_s": 0.237810268,
+        "prefill_s": 0.230432943,
+        "elapsed_s": 1.513705581
+      },
+      {
+        "prompt": "storage",
+        "round": 1,
+        "ttft_s": 0.802004638,
+        "prefill_s": 0.794010697,
+        "elapsed_s": 2.091520708
+      },
+      {
+        "prompt": "short",
+        "round": 2,
+        "ttft_s": 0.222919956,
+        "prefill_s": 0.215542902,
+        "elapsed_s": 1.518677777
+      },
+      {
+        "prompt": "storage",
+        "round": 2,
+        "ttft_s": 1.687486693,
+        "prefill_s": 1.67936436,
+        "elapsed_s": 2.977083544
+      },
+      {
+        "prompt": "short",
+        "round": 3,
+        "ttft_s": 0.225308424,
+        "prefill_s": 0.218055661,
+        "elapsed_s": 1.506380576
+      },
+      {
+        "prompt": "storage",
+        "round": 3,
+        "ttft_s": 0.803558305,
+        "prefill_s": 0.795564014,
+        "elapsed_s": 2.102875206
+      }
+    ]
+  },
+  "created_at": "2026-12-06T11:21:39.861+00:00"
+}
