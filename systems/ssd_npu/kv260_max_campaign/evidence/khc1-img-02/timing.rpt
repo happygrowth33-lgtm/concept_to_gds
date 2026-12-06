@@ -1,0 +1,418 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2022.2 (lin64) Build 3671981 Fri Oct 14 04:59:54 MDT 2022
+| Date              : Sun Dec  6 12:31:35 2026
+| Host              : 68eed3175837 running 64-bit unknown
+| Command           : report_timing_summary -file timing.rpt
+| Design            : hp_bench_wrapper
+| Device            : xck26-sfvc784
+| Speed File        : -2LV  PRODUCTION 1.30 05-15-2022
+| Temperature Grade : C
+-----------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (0)
+6. checking no_output_delay (0)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      0.122        0.000                      0                16911        0.012        0.000                      0                16911        1.000        0.000                       0                  5774  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock                                 Waveform(ns)         Period(ns)      Frequency(MHz)
+-----                                 ------------         ----------      --------------
+clk_pl_0                              {0.000 5.000}        10.000          100.000         
+clk_pl_1                              {0.000 5.000}        10.000          100.000         
+hp_bench_i/fabric_clock/inst/clk_in1  {0.000 5.000}        10.000          100.000         
+  clk_out1_hp_bench_fabric_clock_0    {0.000 2.500}        5.000           200.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock                                     WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----                                     -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+hp_bench_i/fabric_clock/inst/clk_in1                                                                                                                                                    2.000        0.000                       0                     1  
+  clk_out1_hp_bench_fabric_clock_0          0.122        0.000                      0                16911        0.012        0.000                      0                16911        1.000        0.000                       0                  5773  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  hp_bench_i/fabric_clock/inst/clk_in1
+  To Clock:  hp_bench_i/fabric_clock/inst/clk_in1
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        2.000ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         hp_bench_i/fabric_clock/inst/clk_in1
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { hp_bench_i/fabric_clock/inst/clk_in1 }
+
+Check Type        Corner  Lib Pin            Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location   Pin
+Min Period        n/a     MMCME4_ADV/CLKIN1  n/a            1.071         10.000      8.929      MMCM_X0Y3  hp_bench_i/fabric_clock/inst/mmcme4_adv_inst/CLKIN1
+Max Period        n/a     MMCME4_ADV/CLKIN1  n/a            100.000       10.000      90.000     MMCM_X0Y3  hp_bench_i/fabric_clock/inst/mmcme4_adv_inst/CLKIN1
+Low Pulse Width   Slow    MMCME4_ADV/CLKIN1  n/a            3.000         5.000       2.000      MMCM_X0Y3  hp_bench_i/fabric_clock/inst/mmcme4_adv_inst/CLKIN1
+High Pulse Width  Slow    MMCME4_ADV/CLKIN1  n/a            3.000         5.000       2.000      MMCM_X0Y3  hp_bench_i/fabric_clock/inst/mmcme4_adv_inst/CLKIN1
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_out1_hp_bench_fabric_clock_0
+  To Clock:  clk_out1_hp_bench_fabric_clock_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.122ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.012ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        1.000ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.122ns  (required time - arrival time)
+  Source:                 hp_bench_i/probe/inst/hp0/len_rd_ptr_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_hp_bench_fabric_clock_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            hp_bench_i/probe/inst/hp0/FSM_onehot_state_reg[2]/CE
+                            (rising edge-triggered cell FDRE clocked by clk_out1_hp_bench_fabric_clock_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_out1_hp_bench_fabric_clock_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk_out1_hp_bench_fabric_clock_0 rise@5.000ns - clk_out1_hp_bench_fabric_clock_0 rise@0.000ns)
+  Data Path Delay:        4.626ns  (logic 1.998ns (43.193%)  route 2.628ns (56.807%))
+  Logic Levels:           15  (CARRY8=2 LUT2=1 LUT4=2 LUT5=5 LUT6=4 RAMD32=1)
+  Clock Path Skew:        -0.110ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.026ns = ( 10.026 - 5.000 ) 
+    Source Clock Delay      (SCD):    4.657ns
+    Clock Pessimism Removal (CPR):    -0.479ns
+  Clock Uncertainty:      0.062ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.102ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.757ns (routing 1.579ns, distribution 1.178ns)
+  Clock Net Delay (Destination): 2.483ns (routing 1.450ns, distribution 1.033ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_hp_bench_fabric_clock_0 rise edge)
+                                                      0.000     0.000 r  
+    BUFG_PS_X0Y81        BUFG_PS                      0.000     0.000 r  hp_bench_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.611     1.611    hp_bench_i/fabric_clock/inst/clk_in1
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     1.508 r  hp_bench_i/fabric_clock/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.348     1.856    hp_bench_i/fabric_clock/inst/clk_out1_hp_bench_fabric_clock_0
+    BUFGCE_X0Y76         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     1.900 r  hp_bench_i/fabric_clock/inst/clkout1_buf/O
+    X0Y1 (CLOCK_ROOT)    net (fo=5771, routed)        2.757     4.657    hp_bench_i/probe/inst/hp0/clk
+    SLICE_X19Y121        FDRE                                         r  hp_bench_i/probe/inst/hp0/len_rd_ptr_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X19Y121        FDRE (Prop_CFF_SLICEL_C_Q)
+                                                      0.114     4.771 r  hp_bench_i/probe/inst/hp0/len_rd_ptr_reg[0]/Q
+                         net (fo=17, routed)          0.443     5.214    hp_bench_i/probe/inst/hp0/len_fifo_reg_0_7_0_7/ADDRA0
+    SLICE_X18Y121        RAMD32 (Prop_A6LUT_SLICEM_RADR0_O)
+                                                      0.226     5.440 r  hp_bench_i/probe/inst/hp0/len_fifo_reg_0_7_0_7/RAMA_D1/O
+                         net (fo=3, routed)           0.191     5.631    hp_bench_i/probe/inst/hp0/len_fifo_reg_0_7_0_7_n_0
+    SLICE_X19Y122        LUT4 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.227     5.858 f  hp_bench_i/probe/inst/hp0/data_fifo_reg_0_i_8/O
+                         net (fo=2, routed)           0.234     6.093    hp_bench_i/probe/inst/hp0/data_fifo_reg_0_i_8_n_0
+    SLICE_X20Y123        LUT6 (Prop_H6LUT_SLICEM_I4_O)
+                                                      0.189     6.282 r  hp_bench_i/probe/inst/hp0/err_latched_i_3/O
+                         net (fo=1, routed)           0.104     6.386    hp_bench_i/probe/inst/hp0/err_latched_i_3_n_0
+    SLICE_X19Y123        LUT5 (Prop_F6LUT_SLICEL_I4_O)
+                                                      0.150     6.536 f  hp_bench_i/probe/inst/hp0/err_latched_i_2/O
+                         net (fo=5, routed)           0.171     6.706    hp_bench_i/probe/inst/hp0/err_latched_i_2_n_0
+    SLICE_X19Y125        LUT5 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.057     6.763 r  hp_bench_i/probe/inst/hp0/data_fifo_reg_0_i_3/O
+                         net (fo=17, routed)          0.242     7.005    hp_bench_i/probe/inst/hp0/out_data_q
+    SLICE_X20Y126        LUT5 (Prop_G6LUT_SLICEM_I2_O)
+                                                      0.082     7.087 r  hp_bench_i/probe/inst/hp0/ar_addr_q[31]_i_27/O
+                         net (fo=1, routed)           0.105     7.192    hp_bench_i/probe/inst/hp0/ar_addr_q[31]_i_27_n_0
+    SLICE_X19Y126        LUT5 (Prop_E6LUT_SLICEL_I3_O)
+                                                      0.138     7.330 r  hp_bench_i/probe/inst/hp0/ar_addr_q[31]_i_16/O
+                         net (fo=1, routed)           0.011     7.341    hp_bench_i/probe/inst/hp0/ar_addr_q[31]_i_16_n_0
+    SLICE_X19Y126        CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.232     7.573 r  hp_bench_i/probe/inst/hp0/ar_addr_q_reg[31]_i_7/CO[7]
+                         net (fo=1, routed)           0.030     7.603    hp_bench_i/probe/inst/hp0/ar_addr_q_reg[31]_i_7_n_0
+    SLICE_X19Y127        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[1])
+                                                      0.059     7.662 r  hp_bench_i/probe/inst/hp0/ar_addr_q_reg[31]_i_21/CO[1]
+                         net (fo=1, routed)           0.267     7.929    hp_bench_i/probe/inst/hp0/ar_addr_q_reg[31]_i_21_n_6
+    SLICE_X20Y127        LUT4 (Prop_G6LUT_SLICEM_I2_O)
+                                                      0.082     8.011 r  hp_bench_i/probe/inst/hp0/ar_addr_q[31]_i_8/O
+                         net (fo=1, routed)           0.105     8.116    hp_bench_i/probe/inst/hp0/ar_addr_q[31]_i_8_n_0
+    SLICE_X19Y127        LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.057     8.173 r  hp_bench_i/probe/inst/hp0/ar_addr_q[31]_i_3/O
+                         net (fo=28, routed)          0.076     8.249    hp_bench_i/probe/inst/hp0/ar_addr_q[31]_i_3_n_0
+    SLICE_X19Y127        LUT2 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.056     8.305 f  hp_bench_i/probe/inst/hp0/ar_inflight[2]_i_2/O
+                         net (fo=13, routed)          0.104     8.409    hp_bench_i/probe/inst/hp0/can_load_ar
+    SLICE_X19Y127        LUT6 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.137     8.546 f  hp_bench_i/probe/inst/hp0/FSM_onehot_state[2]_i_8/O
+                         net (fo=1, routed)           0.100     8.646    hp_bench_i/probe/inst/hp0/FSM_onehot_state[2]_i_8_n_0
+    SLICE_X18Y127        LUT5 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.135     8.781 r  hp_bench_i/probe/inst/hp0/FSM_onehot_state[2]_i_4/O
+                         net (fo=2, routed)           0.159     8.940    hp_bench_i/probe/inst/hp0/FSM_onehot_state[2]_i_4_n_0
+    SLICE_X17Y127        LUT6 (Prop_G6LUT_SLICEM_I3_O)
+                                                      0.057     8.997 r  hp_bench_i/probe/inst/hp0/FSM_onehot_state[2]_i_1/O
+                         net (fo=4, routed)           0.286     9.283    hp_bench_i/probe/inst/hp0/FSM_onehot_state[2]_i_1_n_0
+    SLICE_X17Y128        FDRE                                         r  hp_bench_i/probe/inst/hp0/FSM_onehot_state_reg[2]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_hp_bench_fabric_clock_0 rise edge)
+                                                      5.000     5.000 r  
+    BUFG_PS_X0Y81        BUFG_PS                      0.000     5.000 r  hp_bench_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.458     6.458    hp_bench_i/fabric_clock/inst/clk_in1
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     7.197 r  hp_bench_i/fabric_clock/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.307     7.504    hp_bench_i/fabric_clock/inst/clk_out1_hp_bench_fabric_clock_0
+    BUFGCE_X0Y76         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039     7.543 r  hp_bench_i/fabric_clock/inst/clkout1_buf/O
+    X0Y1 (CLOCK_ROOT)    net (fo=5771, routed)        2.483    10.026    hp_bench_i/probe/inst/hp0/clk
+    SLICE_X17Y128        FDRE                                         r  hp_bench_i/probe/inst/hp0/FSM_onehot_state_reg[2]/C
+                         clock pessimism             -0.479     9.548    
+                         clock uncertainty           -0.062     9.486    
+    SLICE_X17Y128        FDRE (Setup_DFF_SLICEM_C_CE)
+                                                     -0.080     9.406    hp_bench_i/probe/inst/hp0/FSM_onehot_state_reg[2]
+  -------------------------------------------------------------------
+                         required time                          9.406    
+                         arrival time                          -9.283    
+  -------------------------------------------------------------------
+                         slack                                  0.122    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.012ns  (arrival time - required time)
+  Source:                 hp_bench_i/dma0/inst/s00_entry_pipeline/s00_si_converter/inst/converter.wrap_narrow_inst/ar_reg_slice/m_vector_i_reg[145]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_hp_bench_fabric_clock_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            hp_bench_i/dma0/inst/s00_nodes/s00_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_70_83/RAMG/I
+                            (rising edge-triggered cell RAMD32 clocked by clk_out1_hp_bench_fabric_clock_0  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk_out1_hp_bench_fabric_clock_0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_out1_hp_bench_fabric_clock_0 rise@0.000ns - clk_out1_hp_bench_fabric_clock_0 rise@0.000ns)
+  Data Path Delay:        0.301ns  (logic 0.111ns (36.877%)  route 0.190ns (63.123%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.185ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    4.616ns
+    Source Clock Delay      (SCD):    4.912ns
+    Clock Pessimism Removal (CPR):    -0.481ns
+  Clock Net Delay (Source):      2.369ns (routing 1.450ns, distribution 0.919ns)
+  Clock Net Delay (Destination): 2.716ns (routing 1.579ns, distribution 1.137ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_hp_bench_fabric_clock_0 rise edge)
+                                                      0.000     0.000 r  
+    BUFG_PS_X0Y81        BUFG_PS                      0.000     0.000 r  hp_bench_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.458     1.458    hp_bench_i/fabric_clock/inst/clk_in1
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     2.197 r  hp_bench_i/fabric_clock/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.307     2.504    hp_bench_i/fabric_clock/inst/clk_out1_hp_bench_fabric_clock_0
+    BUFGCE_X0Y76         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039     2.543 r  hp_bench_i/fabric_clock/inst/clkout1_buf/O
+    X0Y1 (CLOCK_ROOT)    net (fo=5771, routed)        2.369     4.912    hp_bench_i/dma0/inst/s00_entry_pipeline/s00_si_converter/inst/converter.wrap_narrow_inst/ar_reg_slice/aclk
+    SLICE_X4Y82          FDRE                                         r  hp_bench_i/dma0/inst/s00_entry_pipeline/s00_si_converter/inst/converter.wrap_narrow_inst/ar_reg_slice/m_vector_i_reg[145]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X4Y82          FDRE (Prop_BFF_SLICEM_C_Q)
+                                                      0.111     5.023 r  hp_bench_i/dma0/inst/s00_entry_pipeline/s00_si_converter/inst/converter.wrap_narrow_inst/ar_reg_slice/m_vector_i_reg[145]/Q
+                         net (fo=1, routed)           0.190     5.213    hp_bench_i/dma0/inst/s00_nodes/s00_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_70_83/DIG0
+    SLICE_X2Y80          RAMD32                                       r  hp_bench_i/dma0/inst/s00_nodes/s00_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_70_83/RAMG/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_hp_bench_fabric_clock_0 rise edge)
+                                                      0.000     0.000 r  
+    BUFG_PS_X0Y81        BUFG_PS                      0.000     0.000 r  hp_bench_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.611     1.611    hp_bench_i/fabric_clock/inst/clk_in1
+    MMCM_X0Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     1.508 r  hp_bench_i/fabric_clock/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.348     1.856    hp_bench_i/fabric_clock/inst/clk_out1_hp_bench_fabric_clock_0
+    BUFGCE_X0Y76         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     1.900 r  hp_bench_i/fabric_clock/inst/clkout1_buf/O
+    X0Y1 (CLOCK_ROOT)    net (fo=5771, routed)        2.716     4.616    hp_bench_i/dma0/inst/s00_nodes/s00_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_70_83/WCLK
+    SLICE_X2Y80          RAMD32                                       r  hp_bench_i/dma0/inst/s00_nodes/s00_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_70_83/RAMG/CLK
+                         clock pessimism              0.481     5.097    
+    SLICE_X2Y80          RAMD32 (Hold_G5LUT_SLICEM_CLK_I)
+                                                      0.104     5.201    hp_bench_i/dma0/inst/s00_nodes/s00_ar_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0_31_70_83/RAMG
+  -------------------------------------------------------------------
+                         required time                         -5.201    
+                         arrival time                           5.213    
+  -------------------------------------------------------------------
+                         slack                                  0.012    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_out1_hp_bench_fabric_clock_0
+Waveform(ns):       { 0.000 2.500 }
+Period(ns):         5.000
+Sources:            { hp_bench_i/fabric_clock/inst/mmcme4_adv_inst/CLKOUT0 }
+
+Check Type        Corner  Lib Pin          Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     PS8/MAXIGP0ACLK  n/a            3.000         5.000       2.000      PS8_X0Y0  hp_bench_i/ps/inst/PS8_i/MAXIGP0ACLK
+Low Pulse Width   Slow    PS8/MAXIGP0ACLK  n/a            1.500         2.500       1.000      PS8_X0Y0  hp_bench_i/ps/inst/PS8_i/MAXIGP0ACLK
+High Pulse Width  Slow    PS8/MAXIGP0ACLK  n/a            1.500         2.500       1.000      PS8_X0Y0  hp_bench_i/ps/inst/PS8_i/MAXIGP0ACLK
+
+
+
