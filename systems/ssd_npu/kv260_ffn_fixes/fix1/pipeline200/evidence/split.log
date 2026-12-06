@@ -1,0 +1,2 @@
+PASS split product cases=2000128
+tb/split_tb.sv:25: $finish called at 2000128 (1s)
