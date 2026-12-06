@@ -43,7 +43,7 @@ The [event ledger](events.jsonl) pins report digests and the earlier physical co
 
 The exact Q8D1 row consumed 420 CSR transactions via GPIO. Those historical runs motivate the bulk-transport experiment. They are excluded from current campaign improvements, experiment totals and engineering usage.
 
-To verify this archive locally, run `python3 systems/ssd_npu/kv260_max_campaign/verify.py` from the ledger checkout. This checks the frozen workload digest, every listed artifact and unique event and accounting session identities. A passing check establishes archive integrity; hardware correctness and performance depend on the stage-specific results.
+To verify this archive locally, run `python3 systems/ssd_npu/kv260_max_campaign/verify.py` from the ledger checkout. The verifier checks frozen inputs and every archived digest, deduplicates native engineering receipts, rebuilds the three-arm performance decisions from raw board times, and compares all delivered bytes and token IDs against the independent Ollama oracle.
 
 ### Current results
 
