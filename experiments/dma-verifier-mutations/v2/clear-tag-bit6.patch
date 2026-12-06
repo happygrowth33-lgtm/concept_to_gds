@@ -1,0 +1,11 @@
+--- a/designs/kv_npu_dma/rtl/kv_npu_dma.v
++++ b/designs/kv_npu_dma/rtl/kv_npu_dma.v
+@@ -112,7 +112,7 @@
+                     word_index <= 0;
+                     pages <= cmd_pages;
+                     query <= cmd_query;
+-                    cpl_tag <= cmd_tag;
++                    cpl_tag <= {cmd_tag[7], 1'b0, cmd_tag[5:0]};
+                     cpl_epoch <= cmd_epoch;
+                     cpl_error <= invalid_descriptor;
+                     operation <= LOAD;
