@@ -111,9 +111,12 @@ set top hp_bench_wrapper
 set_property top $top [current_fileset]
 update_compile_order -fileset sources_1
 synth_design -top $top -part $part
+write_checkpoint synthesized.dcp
 opt_design
 place_design
 phys_opt_design
+write_checkpoint placed.dcp
+report_timing_summary -file placed-timing.rpt
 route_design
 write_checkpoint routed.dcp
 report_route_status -file route.rpt
