@@ -8,5 +8,7 @@ driver/khb_quiescent > "$out/quiescence-start.json"
 user/check_transport > "$out/hp-smoke.jsonl"
 fullhead4/user/check_small > "$out/hardware-fixtures.json"
 python3 board_trial.py --kind KHH2 --bitstream-sha256 "$2" --out "$out/model"
+# Auxiliary acceptance has independent inputs and is excluded from all primary metrics.
+python3 long_decode/run.py --kind KHH2 --out "$out/auxiliary.jsonl"
 driver/khb_quiescent > "$out/quiescence-end.json"
 printf 'Completed %s\n' "$out"
