@@ -1,0 +1,14 @@
+{
+  "board": "KV260",
+  "model": "Gemma 3 270M",
+  "boundary": "prompt_to_final_delivery",
+  "exact_tokens_pass": true,
+  "execution": "cpu+pl",
+  "candidate": "7d9d2ce4b8bceaf9e2fd72cb836d4553f8053847",
+  "output_tokens": 32,
+  "elapsed_s": 5.0999239339999995,
+  "measured_at": "2026-12-06T11:19:19.087310+00:00",
+  "contract_sha256": "8f9df68ed6def613d26515cb23f27d4586bb49917d07ebed59c08cc03c1b1bca",
+  "evidence_sha256": "2b79dd49ab34721b805af6c6b32b5084568b85648a58e28cd71c5ccf626ac695",
+  "bitstream_sha256": "1c713f28271ee0290e8b43f17e63538c7fd8d9a3bbf285292e7c06fe31643377"
+}

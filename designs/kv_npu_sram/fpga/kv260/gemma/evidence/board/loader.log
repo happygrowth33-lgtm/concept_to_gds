@@ -1,0 +1,30 @@
+kv260-gemma-dot.bit.bin: OK
+kv260-gemma-dot.dtbo: OK
+shell.json: OK
+remove from slot 0 returns: 0 (Ok)
+kv260-gemma-dot: loaded to slot 0
+Board ZynqMP KV260 revB | kernel 5.15.0-1070-xilinx-zynqmp | FPGA firmware kv260-gemma-dot.bit.bin | manager operating
+Runtime                             pl0_ref       1        3        0    99999999          0     0  50000         Y
+Candidate evidence /home/ubuntu/gemma-kv260/pl-q8dot.GG28hulI
+KV260_DOT tensor=blk.0.attn_q.weight row=0 rows=16 blocks=320 hardware_blocks=320 row_wall_ns=825110883 verified_rows=16 transfers=6723
+control 1 short 4 10.514 token/s
+timed 1 short 4 7.120 token/s
+control 1 storage 4 7.525 token/s
+timed 1 storage 4 5.609 token/s
+timed 2 short 4 3.387 token/s
+control 2 short 4 10.580 token/s
+timed 2 storage 4 2.355 token/s
+control 2 storage 4 7.434 token/s
+control 3 short 4 10.465 token/s
+timed 3 short 4 7.096 token/s
+control 3 storage 4 7.544 token/s
+timed 3 storage 4 5.589 token/s
+KV260_DOT tensor=blk.0.attn_q.weight row=0 rows=16 blocks=320 hardware_blocks=320 row_wall_ns=785736623 verified_rows=0 transfers=6723
+KV260_DOT tensor=blk.0.attn_q.weight row=0 rows=16 blocks=320 hardware_blocks=320 row_wall_ns=786250824 verified_rows=0 transfers=6723
+KV260_DOT tensor=blk.0.attn_q.weight row=0 rows=16 blocks=320 hardware_blocks=320 row_wall_ns=812650725 verified_rows=0 transfers=6723
+KV260_DOT tensor=blk.0.attn_q.weight row=0 rows=16 blocks=320 hardware_blocks=320 row_wall_ns=798318902 verified_rows=0 transfers=6723
+KV260_DOT tensor=blk.0.attn_q.weight row=0 rows=16 blocks=320 hardware_blocks=320 row_wall_ns=780374074 verified_rows=0 transfers=6723
+KV260_DOT tensor=blk.0.attn_q.weight row=0 rows=16 blocks=320 hardware_blocks=320 row_wall_ns=788171096 verified_rows=0 transfers=6723
+remove from slot 0 returns: 0 (Ok)
+k26-starter-kits: loaded to slot 0
+Previous FPGA configuration restored.
