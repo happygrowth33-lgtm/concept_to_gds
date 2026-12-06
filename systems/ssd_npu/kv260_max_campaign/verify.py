@@ -33,6 +33,35 @@ def check_usage(event, seen_messages):
         total_name = 'known_input_cache_read_plus_output'
         detail_name = 'reported_input_cache_read_plus_output'
         usages = [row['usage'] for row in rows]
+    elif report['provider'] == 'Codex':
+        rows = report['messages']
+        parts = ['input_tokens', 'output_tokens']
+        total_name = 'total_tokens'
+        detail_name = 'total_engineering_tokens'
+        usages = [row['usage'] for row in rows]
+        groups = {}
+        for row in rows:
+            usage = row['usage']
+            if usage['total_tokens'] != usage['input_tokens'] + usage['output_tokens']:
+                raise ValueError('invalid native inclusive token total')
+            if (usage['cached_input_tokens'] > usage['input_tokens']
+                    or usage['reasoning_output_tokens'] > usage['output_tokens']):
+                raise ValueError('invalid native subset')
+            if not (report['interval_start_exclusive_utc'] < row['timestamp_utc']
+                    <= report['interval_end_inclusive_utc']):
+                raise ValueError('receipt outside campaign reporting interval')
+            group = groups.setdefault(row['role'], [])
+            group.append(row)
+        if groups.keys() != report['by_role'].keys():
+            raise ValueError('role set mismatch')
+        for role, receipts in groups.items():
+            summary = report['by_role'][role]
+            if (summary['unique_responses'] != len(receipts)
+                    or summary['models'] != sorted({r['model'] for r in receipts})):
+                raise ValueError('role receipt count or models mismatch')
+            for key, value in summary['usage'].items():
+                if sum(r['usage'][key] for r in receipts) != value:
+                    raise ValueError(f'role subtotal mismatch: {role}, {key}')
     else:
         raise ValueError(f"unknown report format for {report['provider']}")
     if len(rows) != report['unique_messages']:

@@ -74,6 +74,17 @@ The standalone Antigravity reader passed six transfer vectors, three injected AX
 
 ### Engineering token accounting
 
+**Through 12:52:32 UTC on 2026-12-06, the three providers reported 263,546,605 engineering tokens in the scoped records.** These include 261,662,717 repeated cache reads. This subtotal covers 1,255 Codex responses from six direct roles, 27 Claude messages and 28 Antigravity messages. The Codex component was 245,740,506 input plus 288,133 output, including 244,525,440 cached input and 53,614 reasoning output. Per-role native receipts and checkpoint cutoffs allow independent reconciliation. Additional nested roles and calls after the snapshot remain outside this subtotal. Actual USD charged, per-run allocation of subscriptions, hardware power and electricity costs are unknown. [Codex source receipt breakdown](evidence/usage/codex-through-125232Z.json).
+
+| Codex campaign role | Measured tokens including cache reads |
+|---|---:|
+| coordinator | 44,126,229 |
+| cost_telemetry | 29,437,179 |
+| gemma_npu_port | 42,394,949 |
+| gemma_board | 50,746,181 |
+| asic_evidence | 73,210,065 |
+| harness_instrument | 6,114,036 |
+
 Claude Fable 5.2 reported **8,135,211 engineering tokens** on its compute implementation assignment, including **7,974,586 cache reads**. The remainder comprised 56 fresh input, 91,418 cache-write and 69,151 output tokens. The 25,930 thinking tokens are included in output. The exact native prompt turn had 53 usage snapshots for 27 unique assistant messages. Counts include repeated reads of prior context. This is a measured subtotal for one role. Provider-reported USD, billed USD and subscription allocation for this run are unknown. [Sanitized per-message usage](evidence/usage/claude-compute.json).
 
 Antigravity's Gemini 4 Carbon (High) reported **9,382,755 tokens across known components** for the transport implementation and verification follow-up. These include 139,812 input, 9,162,691 cache-read and 80,252 output tokens, including 29,981 thinking tokens. Cache-write usage was absent. The 28 unique message IDs matched two independent native storage views of the same generations. Together the two metered assignments account for **17,517,966 observed tokens**, including 17,137,277 cache reads. Coordinator, Codex workers, separate tasks and billed costs are outside this subtotal. [Sanitized Antigravity usage](evidence/usage/agy-transport.json).
