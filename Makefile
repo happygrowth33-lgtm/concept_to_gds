@@ -60,7 +60,7 @@ netlist-sim: ready
 		"$(VERIFY)/functional-cells.v" "$(RESULTS)/6_final.v" "$(DESIGN_DIR)/tb/$(DESIGN)_tb.v"
 	vvp "$(VERIFY)/netlist.vvp" "+vectors=$(VERIFY)/netlist-vectors.txt"
 
-ifneq ($(filter $(DESIGN):$(PLATFORM),kv260_q8_burst:kv260 kv260_hp_bench:kv260),)
+ifneq ($(filter $(DESIGN):$(PLATFORM),kv260_q8_burst:kv260 kv260_hp_bench:kv260 kv260_hp_head:kv260),)
 check:
 	"$(DESIGN_DIR)/check.sh" "$(VERIFY)"
 else

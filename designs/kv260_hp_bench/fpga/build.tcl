@@ -1,10 +1,12 @@
 # Vivado 2022.2: create and validate the isolated HP0 reader block design.
-if {[llength $argv] != 2} {error "usage: kv260_bd.tcl kv260-board-repo fresh-project-dir"}
+if {[llength $argv] < 2 || [llength $argv] > 3} {error "usage: build.tcl kv260-board-repo fresh-project-dir ?rtl-dir?"}
 lassign $argv board_repo out
 if {![file isdirectory $board_repo] || [file exists $out]} {
     error "expected existing board repo and a fresh output directory"
 }
-set rtl [glob [file join [file dirname [info script]] .. rtl *.v]]
+set rtl_dir [lindex $argv 2]
+if {$rtl_dir eq ""} {set rtl_dir [file join [file dirname [info script]] .. rtl]}
+set rtl [glob [file join $rtl_dir *.v]]
 set_param board.repoPaths [list [file normalize $board_repo]]
 set board [get_board_parts -quiet xilinx.com:kv260_som:part0:* -latest_file_version]
 set part xck26-sfvc784-2LV-c
