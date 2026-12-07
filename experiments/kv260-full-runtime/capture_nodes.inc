@@ -28,9 +28,30 @@ static void gather(const ggml_tensor *t, unsigned id){
         }
     } else throw std::runtime_error("gather source");
 }
+static void store_lanes(const ggml_tensor *t,unsigned id){
+    const char *prefix=getenv("FC_CAPTURE_KV_STORE");
+    if(!prefix || t->op!=GGML_OP_SET_ROWS)return;
+    const auto *v=t->src[0],*idx=t->src[1];
+    if(!v || !idx || v->type!=GGML_TYPE_F32 || t->type!=GGML_TYPE_F16 || idx->type!=GGML_TYPE_I64 ||
+       idx->ne[0]!=v->ne[1] || v->nb[0]!=4 || t->nb[0]!=2 || v->ne[0]!=256)throw std::runtime_error("cache capture geometry");
+    const std::string base=std::string(prefix)+".g"+std::to_string(graph_index)+".s"+std::to_string(id);
+    std::vector<float> orig(v->ne[1]*256);
+    std::vector<uint16_t> stored(v->ne[1]*256);
+    std::vector<int64_t> where(v->ne[1]);
+    for(int64_t j=0;j<v->ne[1];j++){
+        int64_t at;memcpy(&at,(const char*)idx->data+j*idx->nb[0],8);
+        if(at<0 || at>=t->ne[1])throw std::runtime_error("cache row index");
+        where[j]=at;
+        memcpy(&orig[j*256],(const char*)v->data+j*v->nb[1],256*4);
+        memcpy(&stored[j*256],(const char*)t->data+at*t->nb[1],256*2);
+    }
+    dump_bytes(base+".rows.i64",where.data(),where.size()*8);
+    dump_bytes(base+".input.f32",orig.data(),orig.size()*4);
+    dump_bytes(base+".stored.f16",stored.data(),stored.size()*2);
+}
 static bool observe(ggml_tensor *t,bool ask,void*) {
     if(ask) return true;
-    const unsigned id=seq++;gather(t,id);
+    const unsigned id=seq++;gather(t,id);store_lanes(t,id);
     fprintf(nodes,"%d\t%u\t%s\t%s\t%s\t",graph_index,id,ggml_op_name(t->op),t->name,ggml_type_name(t->type));
     dims(nodes,t);
     fprintf(nodes,"\t%zu,%zu,%zu,%zu",t->nb[0],t->nb[1],t->nb[2],t->nb[3]);
