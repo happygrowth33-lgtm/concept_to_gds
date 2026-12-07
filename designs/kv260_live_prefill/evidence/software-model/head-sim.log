@@ -1,0 +1,2 @@
+PASS KHH1: 16 rows exact scores/IDs/valid/counters on two ports with stalled AR/R, ties, descriptor rejections and read-fault recovery
+build/kv260-gemma-live-ffn/hw/designs/kv260_hp_head/tb/kv260_hp_head_tb.v:294: $finish called at 12270000 (1ps)

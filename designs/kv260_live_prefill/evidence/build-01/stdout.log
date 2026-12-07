@@ -1,0 +1,28 @@
+
+****** Vivado v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source ../fpga/build.tcl
+# if {[llength $argv] < 2 || [llength $argv] > 3} {
+#     error "usage: build.tcl kv260-board-repo fresh-project-dir ?prefill-rtl-dir?"
+# }
+# lassign $argv board_repo out prefill_dir
+# set here [file dirname [file normalize [info script]]]
+# if {$prefill_dir eq ""} {set prefill_dir [file join $here .. rtl]}
+# if {$head_dir eq ""} {
+#     # Deployment may stage the immutable KHH1 and new PFL1 in a single directory.
+#     if {[file isfile [file join $prefill_dir kv260_hp_bench.v]]} {
+#         set head_dir $prefill_dir
+#     } else {
+#         set head_dir [file join $here .. .. kv260_hp_head rtl]
+#     }
+# }
+can't read "head_dir": no such variable
+    while executing
+"if {$head_dir eq ""} {
+    # Deployment may stage the immutable KHH1 and new PFL1 in a single directory.
+    if {[file isfile [file join $prefill_dir ..."
+    (file "../fpga/build.tcl" line 8)
+INFO: [Common 17-206] Exiting Vivado at Mon Dec  7 18:06:17 2026...
