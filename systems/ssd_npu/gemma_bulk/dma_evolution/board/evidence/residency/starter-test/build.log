@@ -1,0 +1,7 @@
+make: Entering directory '/usr/src/linux-headers-5.15.0-1070-xilinx-zynqmp'
+  CC [M]  /home/ubuntu/gemma-kv260/dma-evolve-v1/seal-final.oMtXKUna/body4-resident-src/prj4.o
+  MODPOST /home/ubuntu/gemma-kv260/dma-evolve-v1/seal-final.oMtXKUna/body4-resident-src/Module.symvers
+  CC [M]  /home/ubuntu/gemma-kv260/dma-evolve-v1/seal-final.oMtXKUna/body4-resident-src/prj4.mod.o
+  LD [M]  /home/ubuntu/gemma-kv260/dma-evolve-v1/seal-final.oMtXKUna/body4-resident-src/prj4.ko
+  BTF [M] /home/ubuntu/gemma-kv260/dma-evolve-v1/seal-final.oMtXKUna/body4-resident-src/prj4.ko
+make: Leaving directory '/usr/src/linux-headers-5.15.0-1070-xilinx-zynqmp'
