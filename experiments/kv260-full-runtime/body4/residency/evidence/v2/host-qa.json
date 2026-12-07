@@ -1,0 +1,349 @@
+{
+  "per_call": {
+    "counter_ioctl_count": 3,
+    "commands": 252,
+    "python_integer_checks": 756,
+    "all_q40_sha256": "21c27e4838936411f8cbe08bedb0fae39634c37bed9add92f084945ba38fa91d",
+    "physical": false,
+    "ports": 1008,
+    "stage": {
+      "mode": "per_call",
+      "gguf_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+      "slots": "0",
+      "host_weight_bytes": "0",
+      "epoch": "0",
+      "hash_ns": "515597000",
+      "open_ns": "26000",
+      "stage_ns": "10000",
+      "cold_ns": "515633000",
+      "spin_us": "0"
+    },
+    "final": {
+      "mode": "per_call",
+      "source": "kernel_ioctl",
+      "valid": "1",
+      "commands": "252",
+      "initial_total": "321",
+      "prepared_total": "321",
+      "final_total": "213074241",
+      "stage_weight_user_bytes": "0",
+      "command_weight_user_bytes": "213073920",
+      "expected_command_weight_bytes": "213073920",
+      "errno": "0"
+    },
+    "command_weight_user_bytes": 213073920,
+    "command_activation_user_bytes": 239904,
+    "per_leaf_weight_reads": 213073920
+  },
+  "resident": {
+    "counter_ioctl_count": 3,
+    "commands": 252,
+    "python_integer_checks": 756,
+    "all_q40_sha256": "21c27e4838936411f8cbe08bedb0fae39634c37bed9add92f084945ba38fa91d",
+    "physical": false,
+    "ports": 1008,
+    "stage": {
+      "mode": "resident",
+      "gguf_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+      "slots": "126",
+      "host_weight_bytes": "106536960",
+      "epoch": "701",
+      "hash_ns": "296696000",
+      "open_ns": "5000",
+      "stage_ns": "40315000",
+      "cold_ns": "337016000",
+      "spin_us": "0"
+    },
+    "final": {
+      "mode": "resident",
+      "source": "kernel_ioctl",
+      "valid": "1",
+      "commands": "252",
+      "initial_total": "321",
+      "prepared_total": "106537281",
+      "final_total": "106537281",
+      "stage_weight_user_bytes": "106536960",
+      "command_weight_user_bytes": "0",
+      "expected_command_weight_bytes": "0",
+      "errno": "0"
+    },
+    "command_weight_user_bytes": 0,
+    "command_activation_user_bytes": 239904,
+    "per_leaf_weight_reads": 213073920
+  },
+  "per_call-probed": {
+    "counter_ioctl_count": 255,
+    "commands": 252,
+    "python_integer_checks": 756,
+    "all_q40_sha256": "21c27e4838936411f8cbe08bedb0fae39634c37bed9add92f084945ba38fa91d",
+    "physical": false,
+    "ports": 1008,
+    "stage": {
+      "mode": "per_call",
+      "gguf_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+      "slots": "0",
+      "host_weight_bytes": "0",
+      "epoch": "0",
+      "hash_ns": "389978000",
+      "open_ns": "8000",
+      "stage_ns": "8000",
+      "cold_ns": "389994000",
+      "spin_us": "0"
+    },
+    "final": {
+      "mode": "per_call",
+      "source": "kernel_ioctl",
+      "valid": "1",
+      "commands": "252",
+      "initial_total": "321",
+      "prepared_total": "321",
+      "final_total": "213074241",
+      "stage_weight_user_bytes": "0",
+      "command_weight_user_bytes": "213073920",
+      "expected_command_weight_bytes": "213073920",
+      "errno": "0"
+    },
+    "command_weight_user_bytes": 213073920,
+    "command_activation_user_bytes": 239904,
+    "per_leaf_weight_reads": 213073920
+  },
+  "resident-probed": {
+    "counter_ioctl_count": 255,
+    "commands": 252,
+    "python_integer_checks": 756,
+    "all_q40_sha256": "21c27e4838936411f8cbe08bedb0fae39634c37bed9add92f084945ba38fa91d",
+    "physical": false,
+    "ports": 1008,
+    "stage": {
+      "mode": "resident",
+      "gguf_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+      "slots": "126",
+      "host_weight_bytes": "106536960",
+      "epoch": "701",
+      "hash_ns": "206856000",
+      "open_ns": "8000",
+      "stage_ns": "33419000",
+      "cold_ns": "240283000",
+      "spin_us": "0"
+    },
+    "final": {
+      "mode": "resident",
+      "source": "kernel_ioctl",
+      "valid": "1",
+      "commands": "252",
+      "initial_total": "321",
+      "prepared_total": "106537281",
+      "final_total": "106537281",
+      "stage_weight_user_bytes": "106536960",
+      "command_weight_user_bytes": "0",
+      "expected_command_weight_bytes": "0",
+      "errno": "0"
+    },
+    "command_weight_user_bytes": 0,
+    "command_activation_user_bytes": 239904,
+    "per_leaf_weight_reads": 213073920
+  },
+  "negative": [
+    {
+      "case": "name",
+      "pass_": true,
+      "physical": false,
+      "receipt": {
+        "mode": "resident",
+        "source": "kernel_ioctl",
+        "valid": "0",
+        "commands": "0",
+        "initial_total": "321",
+        "prepared_total": "106537281",
+        "final_total": "106537281",
+        "stage_weight_user_bytes": "106536960",
+        "command_weight_user_bytes": "0",
+        "expected_command_weight_bytes": "0",
+        "errno": "94"
+      }
+    },
+    {
+      "case": "bad_weight",
+      "pass_": true,
+      "physical": false,
+      "receipt": {
+        "mode": "resident",
+        "source": "kernel_ioctl",
+        "valid": "0",
+        "commands": "0",
+        "initial_total": "321",
+        "prepared_total": "106537281",
+        "final_total": "106537281",
+        "stage_weight_user_bytes": "106536960",
+        "command_weight_user_bytes": "0",
+        "expected_command_weight_bytes": "0",
+        "errno": "94"
+      }
+    },
+    {
+      "case": "1",
+      "pass_": true,
+      "physical": false,
+      "receipt": {
+        "mode": "resident",
+        "source": "kernel_ioctl",
+        "valid": "0",
+        "commands": "0",
+        "initial_total": "321",
+        "prepared_total": "106537281",
+        "final_total": "106537281",
+        "stage_weight_user_bytes": "106536960",
+        "command_weight_user_bytes": "0",
+        "expected_command_weight_bytes": "0",
+        "errno": "100"
+      }
+    },
+    {
+      "case": "2",
+      "pass_": true,
+      "physical": false,
+      "receipt": {
+        "mode": "resident",
+        "source": "kernel_ioctl",
+        "valid": "0",
+        "commands": "0",
+        "initial_total": "321",
+        "prepared_total": "106537281",
+        "final_total": "106537281",
+        "stage_weight_user_bytes": "106536960",
+        "command_weight_user_bytes": "0",
+        "expected_command_weight_bytes": "0",
+        "errno": "100"
+      }
+    },
+    {
+      "case": "3",
+      "pass_": true,
+      "physical": false,
+      "receipt": {
+        "mode": "resident",
+        "source": "kernel_ioctl",
+        "valid": "0",
+        "commands": "0",
+        "initial_total": "321",
+        "prepared_total": "106537281",
+        "final_total": "106537281",
+        "stage_weight_user_bytes": "106536960",
+        "command_weight_user_bytes": "0",
+        "expected_command_weight_bytes": "0",
+        "errno": "100"
+      }
+    },
+    {
+      "case": "4",
+      "pass_": true,
+      "physical": false,
+      "receipt": {
+        "mode": "resident",
+        "source": "kernel_ioctl",
+        "valid": "0",
+        "commands": "0",
+        "initial_total": "321",
+        "prepared_total": "106537281",
+        "final_total": "106537281",
+        "stage_weight_user_bytes": "106536960",
+        "command_weight_user_bytes": "0",
+        "expected_command_weight_bytes": "0",
+        "errno": "100"
+      }
+    },
+    {
+      "case": "5",
+      "pass_": true,
+      "physical": false,
+      "receipt": {
+        "mode": "resident",
+        "source": "kernel_ioctl",
+        "valid": "0",
+        "commands": "0",
+        "initial_total": "321",
+        "prepared_total": "106537281",
+        "final_total": "106537281",
+        "stage_weight_user_bytes": "106536960",
+        "command_weight_user_bytes": "0",
+        "expected_command_weight_bytes": "0",
+        "errno": "5"
+      }
+    },
+    {
+      "case": "9",
+      "pass_": true,
+      "physical": false,
+      "receipt": {
+        "mode": "per_call",
+        "source": "kernel_ioctl",
+        "valid": "0",
+        "commands": "0",
+        "initial_total": "321",
+        "prepared_total": "321",
+        "final_total": "338",
+        "stage_weight_user_bytes": "0",
+        "command_weight_user_bytes": "17",
+        "expected_command_weight_bytes": "0",
+        "errno": "14"
+      }
+    },
+    {
+      "case": "mandatory_missing",
+      "pass_": true
+    },
+    {
+      "case": "optional_missing",
+      "pass_": true,
+      "receipt": {
+        "mode": "resident",
+        "source": "unavailable",
+        "valid": "0",
+        "commands": "1",
+        "errno": "25"
+      }
+    },
+    {
+      "case": "receipt_corrupt",
+      "pass_": true,
+      "receipt": {
+        "mode": "resident",
+        "source": "kernel_ioctl",
+        "valid": "0",
+        "commands": "1",
+        "initial_total": "321",
+        "prepared_total": "106537281",
+        "final_total": "106537298",
+        "stage_weight_user_bytes": "106536960",
+        "command_weight_user_bytes": "17",
+        "expected_command_weight_bytes": "0",
+        "errno": "100"
+      }
+    },
+    {
+      "case": "regression",
+      "pass_": true,
+      "receipt": {
+        "mode": "resident",
+        "source": "kernel_ioctl",
+        "valid": "0",
+        "commands": "1",
+        "initial_total": "321",
+        "prepared_total": "106537281",
+        "final_total": "1",
+        "errno": "100"
+      }
+    },
+    {
+      "case": "lost_counter",
+      "pass_": true,
+      "receipt": {
+        "mode": "resident",
+        "source": "kernel_ioctl",
+        "valid": "0",
+        "commands": "1",
+        "errno": "25"
+      }
+    }
+  ]
+}

@@ -14,7 +14,9 @@ struct tensor {const char *name;unsigned L,R,ofs,packed;const char *sha;};
 static const struct tensor cat[]={
 #include "../catalog.inc"
 };
-static unsigned reads,commands;
+static unsigned reads,commands,copy_queries;
+static uint64_t copy_total=321; /* Nonzero starting value tests subtraction. */
+unsigned qa_queries(void){return copy_queries;}
 static int64_t scores[4096];
 static int fault;
 void qa_fault(int code){fault=code;}
@@ -26,6 +28,12 @@ static int bad(int e){errno=e;return -1;}
 int r4_ioctl(int fd,unsigned long cmd,void *arg)
 {
     if(fd!=79)return bad(EBADF);
+    if(cmd==PRJ4_GET_COPY_TOTAL){
+        copy_queries++;
+        if(getenv("MOCK_MISSING_COPY") || fault==8)return bad(ENOTTY);
+        *(__u64*)arg=fault==6?copy_total+17:fault==7?1:copy_total;
+        return 0;
+    }
     if(cmd==PRJ4_INFO){
         *(struct prj4_info*)arg=(struct prj4_info){.abi=1,.workers=4,.max_rows=4096,.leaf_cap=PRJ4_LEAF_CAP,.pl_hz=200000000};
         return 0;
@@ -39,7 +47,7 @@ int r4_ioctl(int fd,unsigned long cmd,void *arg)
         size_t bytes=34*t->R*t->L;
         slots[l->slot]=malloc(bytes);if(!slots[l->slot])return bad(ENOMEM);
         memcpy(slots[l->slot],(void*)(uintptr_t)l->weight,bytes);
-        state.load_weight_user_bytes+=bytes;state.slots_loaded++;return 0;
+        copy_total+=bytes;state.load_weight_user_bytes+=bytes;state.slots_loaded++;return 0;
     }
     if(cmd==PRJ4_R_SEAL){
         if(((struct prj4_r_state*)arg)->epoch!=state.epoch || state.slots_loaded!=126 || state.load_weight_user_bytes!=PRJ4_R_BYTES)
@@ -57,6 +65,9 @@ int r4_ioctl(int fd,unsigned long cmd,void *arg)
     else return bad(ENOTTY);
     unsigned stride=34*j->blocks;
     if(!weight || !j->activation || j->batch!=1 || j->rows>4096)return bad(EINVAL);
+    if(fault==9 && cmd==PRJ4_SUBMIT){memcpy(scores,weight,17);copy_total+=17;return bad(EFAULT);}
+    /* The real kernel calls copy_from_user for each shard. Count actual bytes
+     * copied independently of the provider's job geometry. */
     unsigned done=0;
     for(unsigned p=0;p<4;p++){
         struct prj4_child *c=&j->child[p];
@@ -65,8 +76,15 @@ int r4_ioctl(int fd,unsigned long cmd,void *arg)
         c->act_beats=(stride+15)/16;c->weight_beats=(n*stride+15)/16;
         c->bytes=16*(c->weight_beats+c->act_beats);
         c->rows_done=c->emitted=n;c->write_bytes=n*8;c->b_responses=(n+31)/32;
+        uint8_t *tmp=NULL;
+        const uint8_t *shard=weight+stride*done;
+        if(cmd==PRJ4_SUBMIT){
+            tmp=malloc(stride*n);if(!tmp)return bad(ENOMEM);
+            memcpy(tmp,shard,stride*n);copy_total+=stride*n;shard=tmp;
+        }
         for(unsigned r=0;r<n;r++)
-            if(fc_q40(weight+stride*(done+r),(void*)(uintptr_t)j->activation,j->blocks,scores+done+r))return bad(ERANGE);
+            if(fc_q40(shard+stride*r,(void*)(uintptr_t)j->activation,j->blocks,scores+done+r))return bad(ERANGE);
+        free(tmp);
         done+=n;
     }
     if(done!=j->rows)return bad(EINVAL);

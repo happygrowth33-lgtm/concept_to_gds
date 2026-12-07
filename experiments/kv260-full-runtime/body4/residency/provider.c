@@ -38,7 +38,10 @@ static int fd=-1,sticky_error;
 static bool resident;
 static pid_t owner;
 static unsigned spin_us;
-static uint64_t seq;
+static uint64_t seq, expected_command_copies;
+static uint64_t copy_initial, copy_prepared, last_command_total;
+static bool counter_available, prepared, finished, probe_each;
+static int finish_error;
 static int64_t scores[4096];
 static pthread_mutex_t mutex=PTHREAD_MUTEX_INITIALIZER;
 
@@ -123,6 +126,7 @@ static int upload(void)
 static int prepare(void)
 {
     const char *mode=getenv("FC_PRJ4_WEIGHTS"),*path=getenv("FC_PRJ4_MODEL"),*spin=getenv("FC_PRJ4_SPIN_US");
+    if(finished)return fail(ESHUTDOWN);
     if(sticky_error)return fail(sticky_error);
     if(fd>=0)return owner==getpid()?0:fail(EPERM);
     uint64_t t0=now(),t1,t2;
@@ -153,8 +157,29 @@ static int prepare(void)
     if(r4_ioctl(fd,PRJ4_INFO,&info)<0)goto error;
     if(info.abi!=PRJ4_ABI || info.workers!=4 || info.max_rows!=4096 ||
        info.leaf_cap!=PRJ4_LEAF_CAP || !info.pl_hz){errno=EPROTO;goto error;}
+    const char *require=getenv("FC_PRJ4_REQUIRE_COPY_TOTAL");
+    if(require && strcmp(require,"0") && strcmp(require,"1")){errno=EINVAL;goto error;}
+    const char *each=getenv("FC_PRJ4_PROBE_EACH");
+    if(each && strcmp(each,"0") && strcmp(each,"1")){errno=EINVAL;goto error;}
+    probe_each=each && !strcmp(each,"1");
+    if(r4_ioctl(fd,PRJ4_GET_COPY_TOTAL,&copy_initial)<0){
+        int lost=errno;
+        fprintf(stderr,"FC_PRJ4_COPY_UNAVAILABLE phase=initial errno=%d\n",lost);
+        if(lost!=ENOTTY || probe_each || !require || strcmp(require,"0")){errno=lost;goto error;}
+    }else counter_available=true;
     t2=now();
     if(resident && upload()<0)goto error;
+    if(counter_available){
+        if(r4_ioctl(fd,PRJ4_GET_COPY_TOTAL,&copy_prepared)<0)goto error;
+        if(copy_prepared<copy_initial || copy_prepared-copy_initial!=(resident?PRJ4_R_BYTES:0)){
+            errno=EPROTO;goto error;
+        }
+    }
+    last_command_total=copy_prepared;
+    if(counter_available)
+        fprintf(stderr,"FC_PRJ4_COPY_PREPARED mode=%s source=kernel_ioctl initial_total=%"PRIu64" prepared_total=%"PRIu64" stage_weight_user_bytes=%"PRIu64" probe_each=%u\n",
+                mode,copy_initial,copy_prepared,copy_prepared-copy_initial,probe_each);
+    prepared=true;
     uint64_t end=now();
     fprintf(stderr,"FC_PRJ4_STAGE mode=%s gguf_sha256=%s slots=%u host_weight_bytes=%"PRIu64
             " epoch=%"PRIu64" hash_ns=%"PRIu64" open_ns=%"PRIu64" stage_ns=%"PRIu64" cold_ns=%"PRIu64" spin_us=%u\n",
@@ -162,7 +187,14 @@ static int prepare(void)
             t1-t0,t2-t1,end-t2,end-t0,spin_us);
     return 0;
 error:
-    e=errno;cleanup();return fail(e);
+    e=errno;
+    if(counter_available){
+        uint64_t total;
+        if(!r4_ioctl(fd,PRJ4_GET_COPY_TOTAL,&total) && total>=copy_initial)
+            fprintf(stderr,"FC_PRJ4_COPY_ABORT source=kernel_ioctl initial_total=%"PRIu64" final_total=%"PRIu64" stage_weight_user_bytes=%"PRIu64" error=%d\n",
+                    copy_initial,total,total-copy_initial,e);
+    }
+    cleanup();return fail(e);
 }
 int fc_prj4_prepare(void)
 {
@@ -177,7 +209,52 @@ __attribute__((constructor)) static void start(void)
     if(getenv("FC_PRJ4_WEIGHTS") && fc_prj4_prepare()<0)
         fprintf(stderr,"FC_PRJ4_STAGE_ERROR errno=%d\n",errno);
 }
-__attribute__((destructor)) static void finish(void){cleanup();}
+/* Finish the owning file's measurement once. The explicit entry point lets
+ * qualification reject a missing receipt before process exit. */
+int fc_prj4_finish(void)
+{
+    pthread_mutex_lock(&mutex);
+    if(finished){
+        int e=finish_error;
+        pthread_mutex_unlock(&mutex);
+        return e?fail(e):0;
+    }
+    if(!prepared || owner!=getpid()){
+        int e=sticky_error?sticky_error:ENXIO;
+        pthread_mutex_unlock(&mutex);
+        return fail(e);
+    }
+    finished=true;
+    int err=sticky_error;
+    uint64_t total=0;
+    const char *mode=resident?"resident":"per_call";
+    if(!counter_available){
+        fprintf(stderr,"FC_PRJ4_COPY_FINAL mode=%s source=unavailable valid=0 commands=%"PRIu64" errno=%d\n",
+                mode,seq,ENOTTY);
+    }else if(r4_ioctl(fd,PRJ4_GET_COPY_TOTAL,&total)<0){
+        err=errno;
+        fprintf(stderr,"FC_PRJ4_COPY_FINAL mode=%s source=kernel_ioctl valid=0 commands=%"PRIu64" errno=%d\n",
+                mode,seq,err);
+    }else if(total<copy_prepared){
+        err=EPROTO;
+        fprintf(stderr,"FC_PRJ4_COPY_FINAL mode=%s source=kernel_ioctl valid=0 commands=%"PRIu64" initial_total=%"PRIu64" prepared_total=%"PRIu64" final_total=%"PRIu64" errno=%d\n",
+                mode,seq,copy_initial,copy_prepared,total,err);
+    }else{
+        uint64_t delta=total-copy_prepared;
+        if(delta!=expected_command_copies && !err)err=EPROTO;
+        fprintf(stderr,"FC_PRJ4_COPY_FINAL mode=%s source=kernel_ioctl valid=%d commands=%"PRIu64" initial_total=%"PRIu64" prepared_total=%"PRIu64" final_total=%"PRIu64" stage_weight_user_bytes=%"PRIu64" command_weight_user_bytes=%"PRIu64" expected_command_weight_bytes=%"PRIu64" errno=%d\n",
+                mode,!err,seq,copy_initial,copy_prepared,total,copy_prepared-copy_initial,delta,expected_command_copies,err);
+    }
+    finish_error=err;
+    cleanup();
+    pthread_mutex_unlock(&mutex);
+    return err?fail(err):0;
+}
+__attribute__((destructor)) static void finish(void)
+{
+    if(prepared && owner==getpid())(void)fc_prj4_finish();
+    else cleanup();
+}
 
 #ifndef __APPLE__
 /* Translate an immutable read-only GGML file mapping to its GGUF offset. */
@@ -266,6 +343,17 @@ int fc_submit_body4(const char *name,const uint8_t *weights,const uint8_t *act,
     uint64_t start_ns=now();
     if(r4_ioctl(fd,resident?PRJ4_R_RUN:PRJ4_SUBMIT,resident?(void*)&run:(void*)j)<0)goto done;
     struct fc_stats s={.ioctl_ns=now()-start_ns,.pack_ns=j->stage_ns};
+    if(probe_each){
+        uint64_t total;
+        if(r4_ioctl(fd,PRJ4_GET_COPY_TOTAL,&total)<0)goto done;
+        unsigned expected=resident?0:34*L*R;
+        if(total<last_command_total){errno=EPROTO;goto done;}
+        uint64_t delta=total-last_command_total;
+        fprintf(stderr,"FC_PRJ4_COPY_CMD seq=%"PRIu64" source=kernel_ioctl before_total=%"PRIu64" after_total=%"PRIu64" command_weight_user_bytes=%"PRIu64" valid=%d\n",
+                seq+1,last_command_total,total,delta,delta==expected);
+        if(delta!=expected){errno=EPROTO;goto done;}
+        last_command_total=total;
+    }
     if(resident && !valid_bank(&run.state,bank.resident_runs+1)){errno=EPROTO;goto done;}
     if(validate(j,L,R,&s)<0)goto done;
     uint64_t read_ns=now();
@@ -275,16 +363,17 @@ int fc_submit_body4(const char *name,const uint8_t *weights,const uint8_t *act,
     if(resident)bank=run.state;
     seq++;
     unsigned act_bytes=0,wt_bytes=0,host_weights=resident?0:34*L*R;
+    expected_command_copies+=host_weights;
     for(unsigned p=0;p<4;p++){
         const struct prj4_child *c=&j->child[p];
         act_bytes+=16*c->act_beats;wt_bytes+=16*c->weight_beats;
         fprintf(stderr,"FC_BODY4_CHILD seq=%"PRIu64" port=%u start=%u rows=%u cycles=%u input_bytes=%u act_read=%u weight_read=%u output_bytes=%u b_responses=%u\n",
                 seq,p,c->first,c->count,c->cycles,c->bytes,16*c->act_beats,16*c->weight_beats,c->write_bytes,c->b_responses);
     }
-    fprintf(stderr,"FC_BODY4 seq=%"PRIu64" tensor=%s blocks=%u rows=%u mask=%u act_read=%u weight_read=%u input_stage_bytes=%u output_bytes=%u stage_ns=%"PRIu64" command_ns=%"PRIu64" read_ns=%"PRIu64" mode=%s slot=%u epoch=%"PRIu64" host_weight_bytes=%u host_activation_bytes=%u warm_weight_user_bytes=%"PRIu64" resident_runs=%"PRIu64"\n",
+    fprintf(stderr,"FC_BODY4 seq=%"PRIu64" tensor=%s blocks=%u rows=%u mask=%u act_read=%u weight_read=%u input_stage_bytes=%u output_bytes=%u stage_ns=%"PRIu64" command_ns=%"PRIu64" read_ns=%"PRIu64" mode=%s slot=%u epoch=%"PRIu64" host_weight_bytes=%u host_weight_source=api_geometry host_activation_bytes=%u resident_state_applicable=%u warm_weight_user_bytes=%"PRIu64" resident_runs=%"PRIu64"\n",
             seq,cat[i].name,L,R,j->valid_mask,act_bytes,wt_bytes,host_weights+34*L,s.out_bytes,
             (uint64_t)j->stage_ns,(uint64_t)j->command_ns,s.return_ns,resident?"resident":"per_call",i,
-            (uint64_t)bank.epoch,host_weights,34*L,(uint64_t)bank.warm_weight_user_bytes,(uint64_t)bank.resident_runs);
+            (uint64_t)bank.epoch,host_weights,34*L,resident?1U:0U,(uint64_t)bank.warm_weight_user_bytes,(uint64_t)bank.resident_runs);
     memcpy(out,scores,8U*R);*stats=s;rc=0;
 done:
     if(rc<0){
