@@ -1,0 +1,29 @@
+[tasks]
+bmc
+cover
+coherence
+
+[options]
+bmc: mode bmc
+bmc: depth 32
+cover: mode cover
+cover: depth 28
+coherence: mode bmc
+coherence: depth 52
+
+[engines]
+bmc: abc bmc3
+coherence: abc bmc3
+cover: smtbmc z3
+
+[script]
+coherence: read -formal -D COHERENCE gemma_tensor_axi.sv transport_formal.sv
+bmc: read -formal gemma_tensor_axi.sv transport_formal.sv
+cover: read -formal -D COVER_TRACE gemma_tensor_axi.sv transport_formal.sv
+bmc: prep -top transport_formal
+coherence: prep -top transport_formal
+cover: prep -flatten -top transport_formal
+
+[files]
+../../../gemma_tensor_move/rtl/gemma_tensor_axi.sv
+transport_formal.sv

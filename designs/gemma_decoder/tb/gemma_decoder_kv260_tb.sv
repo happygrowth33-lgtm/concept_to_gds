@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-module gemma_decoder_kv260_tb;
+module gemma_decoder_kv260_tb #(parameter READ_LINES=1);
     reg clk=0,resetn=0;
     reg [15:0] s_axi_awaddr=0;
     reg [2:0] s_axi_awprot=0;
@@ -46,13 +46,13 @@ module gemma_decoder_kv260_tb;
     reg [3:0] m_axi_bvalid=0;
     reg [7:0] m_axi_bresp=0;
     always #4 clk=!clk;
-    gemma_decoder_kv260 dut(.*);
+    gemma_decoder_kv260 #(.READ_LINES(READ_LINES)) dut(.*);
     reg saw_ar=0;
     integer writes=0;
     always @(posedge clk) if(resetn) begin
         if (|(m_axi_arvalid&m_axi_arready)) begin
-            if(saw_ar || m_axi_arvalid!==4'b0001 || m_axi_araddr[31:0]!==32'h10000550 ||
-               m_axi_arsize[2:0]!==4 || m_axi_arlen[7:0]!==0)
+            if(saw_ar || m_axi_arvalid!==4'b0001 || m_axi_araddr[31:0] !== (READ_LINES ? 32'h10000500 : 32'h10000550) ||
+               m_axi_arsize[2:0]!==4 || m_axi_arlen[7:0] !== (READ_LINES ? 15 : 0))
                 $fatal(1,"unexpected integrated memory command %b %h",m_axi_arvalid,m_axi_araddr);
             saw_ar<=1;
         end
@@ -105,7 +105,14 @@ module gemma_decoder_kv260_tb;
             check_cfg('h7c,0);
             check_cfg(8,1);
             write_cfg('h2c,32'h20001000,2);
-            @(negedge clk);m_axi_rvalid=1;m_axi_rlast=1;
+            if (READ_LINES) begin
+                // The embedding requests beat 5. Inject its RRESP error and drain.
+                for (integer n=1;n<15;n=n+1) begin
+                    @(negedge clk);m_axi_rvalid=1;m_axi_rresp=(n==5 ? 2 : 0);
+                    do @(posedge clk);while(!m_axi_rready[0]);
+                end
+            end
+            @(negedge clk);m_axi_rvalid=1;m_axi_rresp=0;m_axi_rlast=1;
             do @(posedge clk);while(!m_axi_rready[0]);
             @(negedge clk);m_axi_rvalid=0;
         end
