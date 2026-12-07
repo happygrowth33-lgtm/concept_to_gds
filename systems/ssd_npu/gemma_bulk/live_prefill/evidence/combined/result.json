@@ -1,0 +1,101 @@
+{
+  "exact_runs": 17,
+  "arms": {
+    "head": {
+      "rounds": [
+        {
+          "round": 1,
+          "tokens_per_s": 3.4248100090313107,
+          "decode_tokens_per_s": 4.791899716749419,
+          "ttft_s": {
+            "short": 0.780025445,
+            "storage": 2.302993481
+          },
+          "prefill_s": {
+            "short": 0.779347439,
+            "storage": 2.301768911
+          }
+        },
+        {
+          "round": 2,
+          "tokens_per_s": 3.4851192785999303,
+          "decode_tokens_per_s": 4.792392853096743,
+          "ttft_s": {
+            "short": 0.690986391,
+            "storage": 2.230987954
+          },
+          "prefill_s": {
+            "short": 0.690331024,
+            "storage": 2.229759282
+          }
+        },
+        {
+          "round": 3,
+          "tokens_per_s": 3.4163100223786533,
+          "decode_tokens_per_s": 4.7162413169532655,
+          "ttft_s": {
+            "short": 0.742948503,
+            "storage": 2.262885236
+          },
+          "prefill_s": {
+            "short": 0.742283736,
+            "storage": 2.261656684
+          }
+        }
+      ],
+      "median_tokens_s": 3.4248100090313107,
+      "median_decode_tokens_s": 4.791899716749419
+    },
+    "prefill": {
+      "rounds": [
+        {
+          "round": 1,
+          "tokens_per_s": 3.431379726111946,
+          "decode_tokens_per_s": 4.886005064537409,
+          "ttft_s": {
+            "short": 0.738894158,
+            "storage": 2.446815173
+          },
+          "prefill_s": {
+            "short": 0.738247913,
+            "storage": 2.445573423
+          }
+        },
+        {
+          "round": 2,
+          "tokens_per_s": 3.4805322247933335,
+          "decode_tokens_per_s": 4.832564374991947,
+          "ttft_s": {
+            "short": 0.722986944,
+            "storage": 2.263125048
+          },
+          "prefill_s": {
+            "short": 0.722336038,
+            "storage": 2.261905048
+          }
+        },
+        {
+          "round": 3,
+          "tokens_per_s": 3.4114254415285776,
+          "decode_tokens_per_s": 4.893711043001528,
+          "ttft_s": {
+            "short": 0.750941197,
+            "storage": 2.498984915
+          },
+          "prefill_s": {
+            "short": 0.750287971,
+            "storage": 2.497764074
+          }
+        }
+      ],
+      "median_tokens_s": 3.431379726111946,
+      "median_decode_tokens_s": 4.886005064537409
+    }
+  },
+  "matched_rate_improvements": [
+    0.001918271981018016,
+    -0.0013161827300325335,
+    -0.0014297826655306212
+  ],
+  "median_matched_improvement": -0.0013161827300325335
+}

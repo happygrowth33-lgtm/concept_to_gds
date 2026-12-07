@@ -1,0 +1,47 @@
+{
+  "scope": {
+    "membership": "0::/user.slice/user-1000.slice/session-30.scope",
+    "hierarchy": {
+      "/sys/fs/cgroup/user.slice/user-1000.slice/session-30.scope": {
+        "cpu.stat": "usage_usec 1070769768\nuser_usec 1062935530\nsystem_usec 7834238",
+        "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.32 total=108638786\nfull avg10=0.00 avg60=0.00 avg300=0.07 total=5309693"
+      },
+      "/sys/fs/cgroup/user.slice/user-1000.slice": {
+        "cpu.stat": "usage_usec 1931080636\nuser_usec 1904860288\nsystem_usec 26220347",
+        "cpu.pressure": "some avg10=0.80 avg60=7.32 avg300=5.75 total=163604346\nfull avg10=0.80 avg60=7.30 avg300=5.14 total=42374971"
+      },
+      "/sys/fs/cgroup/user.slice": {
+        "cpu.stat": "usage_usec 2865117831\nuser_usec 2809392243\nsystem_usec 55725588",
+        "cpu.pressure": "some avg10=0.77 avg60=7.26 avg300=5.74 total=277085210\nfull avg10=0.77 avg60=7.23 avg300=5.12 total=52942767"
+      },
+      "/sys/fs/cgroup": {
+        "cpu.stat": "usage_usec 5647324000\nuser_usec 4873432000\nsystem_usec 773892000\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0",
+        "cpu.pressure": "some avg10=1.08 avg60=9.05 avg300=6.81 total=252331889\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+        "cpuset.cpus.effective": "0-3"
+      }
+    }
+  },
+  "services": [
+    "COMMAND         STAT  NI %CPU",
+    "unattended-upgr Rl     0 98.1",
+    "polkitd         Ssl    0  1.1",
+    "snapd           Ssl    0  0.7",
+    "irq/56-fd4a0000 S      -  0.6",
+    "systemd         Ss     0  0.5",
+    "dbus-daemon     Ss     0  0.4",
+    "gnome-shell     Sl+    0  0.4"
+  ],
+  "pressure": "some avg10=1.08 avg60=9.05 avg300=6.81 total=252332055\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+  "CPUFreq": [
+    "1333333",
+    "1333333",
+    "1333333",
+    "1333333"
+  ],
+  "process_affinity": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

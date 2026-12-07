@@ -1,13 +1,15 @@
 from pathlib import Path
 import datetime,json,os,subprocess,sys,time
 out=Path(sys.argv[1]);out.mkdir()
+team=int(sys.argv[2]) if len(sys.argv)>2 else 4
+assert team in (3,4)
 base=Path.home()/'gemma-kv260';bulk=base/'bulk-v1'
 oracle=json.loads((bulk/'ollama.json').read_text())['prompts']
 oracle['holdout']=json.loads((bulk/'holdout.json').read_text())
 def invoke(arm,name,rnd,shadow,pinned=True):
     rt=bulk/'khh1'  # Equal shared objects in both arms. KHH_ENABLE selects hardware.
     env={k:v for k,v in os.environ.items() if not k.startswith(('LD_PRELOAD','GEMMA_','KHH_','PFL_','KV260_DOT'))}
-    env.update(LD_LIBRARY_PATH=str(rt),GEMMA_SAMPLER='neon',GEMMA_BATCH_THREADS='4',GEMMA_FLASH='auto',GEMMA_UBATCH='128')
+    env.update(LD_LIBRARY_PATH=str(rt),GEMMA_SAMPLER='neon',GEMMA_BATCH_THREADS=str(team),GEMMA_FLASH='auto',GEMMA_UBATCH='128')
     if arm=='head':env.update(KHH_ENABLE='1',KHH_VERIFY=str(int(shadow)),LD_PRELOAD=str(bulk/'libkhh_user.so'))
     ref=oracle[name]['response'];namebase=f'{rnd}-{arm}-{name}'
     exe=base/'live-ffn-v1/profiler/affinity_client' if pinned else rt/'client'
@@ -15,10 +17,10 @@ def invoke(arm,name,rnd,shadow,pinned=True):
     start=time.monotonic();begin=datetime.datetime.now(datetime.timezone.utc).isoformat()
     print('Starting',begin,namebase,flush=True)
     with (out/(namebase+'.stderr')).open('w') as err, (out/(namebase+'.json')).open('w') as result:
-        rc=subprocess.run([str(exe),str(base/'model.gguf'),'4',oracle[name]['request']['prompt'],'16'],env=env,stdout=result,stderr=err,timeout=100 if pinned else 30).returncode
+        rc=subprocess.run([str(exe),str(base/'model.gguf'),str(team),oracle[name]['request']['prompt'],'16'],env=env,stdout=result,stderr=err,timeout=100 if pinned else 30).returncode
     if rc:raise RuntimeError((namebase,rc))
     x=json.loads((out/(namebase+'.json')).read_text())
-    assert x['threads']==4 and x['prompt_ids'][0]==2 and len(x['output_ids'])==16 and not x['eog']
+    assert x['threads']==team and x['prompt_ids'][0]==2 and len(x['output_ids'])==16 and not x['eog']
     assert x['prompt_ids'][1:]+x['output_ids']==ref['context'] and x['delivered_hex']==ref['response'].encode().hex()
     assert 0<x['prefill_s']<=x['ttft_s']<x['elapsed_s']
     records={}
@@ -32,14 +34,15 @@ def invoke(arm,name,rnd,shadow,pinned=True):
             assert int(h[0]['calls'])==int(h[0]['certified'])==n and int(h[0]['fallback'])==int(h[0]['errors'])==0
             assert int(h[0]['checked'])==(n if shadow else 0)
         assert [int(r['token']) for r in records['KHH_DECISION'] if r['phase']!='warmup']==x['output_ids']
-    return dict(x,prompt=name,arm=arm,round=rnd,shadow=shadow,pinned=pinned,begin=begin,wall_s=time.monotonic()-start,exact=True,device=records)
+    return dict(x,prompt=name,arm=arm,round=rnd,shadow=shadow,pinned=pinned,batch_threads=team,begin=begin,wall_s=time.monotonic()-start,exact=True,device=records)
 with (out/'runs.jsonl').open('x') as f:
     # Preserve a separately identified original 4/4 attempt first. If it times
     # out, the paired campaign remains runnable under an isolated scheduler change.
-    try:
+    if team==4:
+      try:
         original=invoke('head','short',-2,False,pinned=False)
         (out/'original-default.json').write_text(json.dumps(original)+'\n')
-    except subprocess.TimeoutExpired:
+      except subprocess.TimeoutExpired:
         (out/'original-default.json').write_text(json.dumps(dict(pinned=False,timeout=30))+'\n')
     for rnd in [1,2,3]:
         for i,n in enumerate(('short','storage')):

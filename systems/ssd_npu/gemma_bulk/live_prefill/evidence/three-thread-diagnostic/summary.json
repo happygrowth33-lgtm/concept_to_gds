@@ -1,0 +1,92 @@
+[
+  {
+    "pool": "default-4",
+    "completed": false,
+    "process_s": 45.12451323000005,
+    "token_rate": null,
+    "app_s": null,
+    "prefill_s": null,
+    "cumulative_sampled_cpu_s": 125.418657622,
+    "cumulative_sampled_runnable_wait_s": 41.962951952,
+    "estimated_process_CPU_cores": 2.7793908154253093,
+    "scope": "0::/user.slice/user-1000.slice/session-30.scope",
+    "quotas": {
+      "/sys/fs/cgroup/user.slice/user-1000.slice/session-30.scope": null,
+      "/sys/fs/cgroup/user.slice/user-1000.slice": null,
+      "/sys/fs/cgroup/user.slice": null,
+      "/sys/fs/cgroup": null
+    }
+  },
+  {
+    "pool": "pinned-1",
+    "completed": true,
+    "process_s": 9.068275549999726,
+    "token_rate": 3.0715237345424486,
+    "app_s": 5.209140929,
+    "prefill_s": 0.814430569,
+    "cumulative_sampled_cpu_s": 8.801878209,
+    "cumulative_sampled_runnable_wait_s": 0.00613309,
+    "estimated_process_CPU_cores": 0.9706231532631655,
+    "scope": "0::/user.slice/user-1000.slice/session-30.scope",
+    "quotas": {
+      "/sys/fs/cgroup/user.slice/user-1000.slice/session-30.scope": null,
+      "/sys/fs/cgroup/user.slice/user-1000.slice": null,
+      "/sys/fs/cgroup/user.slice": null,
+      "/sys/fs/cgroup": null
+    }
+  },
+  {
+    "pool": "pinned-3",
+    "completed": true,
+    "process_s": 5.590333356999963,
+    "token_rate": 8.430744926552904,
+    "app_s": 1.89781569,
+    "prefill_s": 0.283246424,
+    "cumulative_sampled_cpu_s": 8.855076197,
+    "cumulative_sampled_runnable_wait_s": 0.024161487,
+    "estimated_process_CPU_cores": 1.583997881971041,
+    "scope": "0::/user.slice/user-1000.slice/session-30.scope",
+    "quotas": {
+      "/sys/fs/cgroup/user.slice/user-1000.slice/session-30.scope": null,
+      "/sys/fs/cgroup/user.slice/user-1000.slice": null,
+      "/sys/fs/cgroup/user.slice": null,
+      "/sys/fs/cgroup": null
+    }
+  },
+  {
+    "pool": "pinned-2",
+    "completed": true,
+    "process_s": 6.563994434000051,
+    "token_rate": 5.894154965853317,
+    "app_s": 2.714553671,
+    "prefill_s": 0.410436464,
+    "cumulative_sampled_cpu_s": 8.793097017,
+    "cumulative_sampled_runnable_wait_s": 0.005081634,
+    "estimated_process_CPU_cores": 1.3395954407660198,
+    "scope": "0::/user.slice/user-1000.slice/session-30.scope",
+    "quotas": {
+      "/sys/fs/cgroup/user.slice/user-1000.slice/session-30.scope": null,
+      "/sys/fs/cgroup/user.slice/user-1000.slice": null,
+      "/sys/fs/cgroup/user.slice": null,
+      "/sys/fs/cgroup": null
+    }
+  },
+  {
+    "pool": "pinned-4",
+    "completed": true,
+    "process_s": 8.3797434600001,
+    "token_rate": 3.6170418836336995,
+    "app_s": 4.42350421,
+    "prefill_s": 0.774636706,
+    "cumulative_sampled_cpu_s": 17.429371042,
+    "cumulative_sampled_runnable_wait_s": 3.646736574,
+    "estimated_process_CPU_cores": 2.0799408866390037,
+    "scope": "0::/user.slice/user-1000.slice/session-30.scope",
+    "quotas": {
+      "/sys/fs/cgroup/user.slice/user-1000.slice/session-30.scope": null,
+      "/sys/fs/cgroup/user.slice/user-1000.slice": null,
+      "/sys/fs/cgroup/user.slice": null,
+      "/sys/fs/cgroup": null
+    }
+  }
+]
