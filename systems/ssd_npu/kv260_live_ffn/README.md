@@ -13,3 +13,5 @@ Within a round, the primary rate is 32 delivered tokens divided by the sum of th
 The hardware operator supplied the [acquisition procedure and measurement settings](board-setup/acquisition.md). The [staged hashes](board-setup/staged-hashes.txt) identify transfer inputs. The [first attempt](board-setup/first-attempt.json) ended before image loading.
 
 A [CPU startup diagnostic](cpu/README.md) records exact outputs and a wide spread in throughput. The [CLI ledger](review/cli-usage.json) accounts for four identified engineering calls, including a denied first audit attempt. It reports 92,715 tokens with provider-specific cache conventions. The two Claude reviews have a combined list valuation of $0.3469508. Actual charges and Antigravity valuation are unknown.
+
+The [independent acceptance suite](review/acceptance/README.md) includes raw-record replayers and negative controls. On frozen captures of the two target projections, 139,264 of 139,264 values satisfy the declared native FP32 tolerance. This is a CPU-side check of the numerical model. Separate tests are required for the exact Q40 device results and their consumption by live inference.

@@ -1,0 +1,4 @@
+PFL1 success rows=3 tokens=8 bytes=7552 activation_beats=344 weight_beats=128 exact_Q40=24 cycles=719
+PFL1 success rows=3 tokens=8 bytes=7552 activation_beats=344 weight_beats=128 exact_Q40=24 cycles=723
+PASS PFL1 bad bounds, split/stalled Lite, fault drain (4 bursts outstanding), restart, AR stalls=116 R idle cycles=363
+build/kv260-gemma-live-ffn/tb-check/designs/kv260_live_prefill/tb/kv260_live_prefill_tb.sv:173: $finish called at 22704000 (1ps)

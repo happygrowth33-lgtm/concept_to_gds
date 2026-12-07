@@ -1,0 +1,35 @@
+{
+  "scope": "Evaluator test with synthetic PFL fields layered over archived head telemetry",
+  "control_qualification_cases": 3,
+  "control_timed_records": 14,
+  "rejected": [
+    {
+      "case": "wrong_final_tail",
+      "detected": "Unexpected hardware tile geometry"
+    },
+    {
+      "case": "native_plus_device",
+      "detected": "hardware-only consumers"
+    },
+    {
+      "case": "missing_mmio_word",
+      "detected": "Wrong AXI or MMIO counters"
+    },
+    {
+      "case": "altered_token",
+      "detected": "token IDs or delivered bytes"
+    },
+    {
+      "case": "false_head_certificate",
+      "detected": "Uncertified head choice"
+    },
+    {
+      "case": "wrong_combined_buffer",
+      "detected": "did not share one combined result"
+    }
+  ],
+  "packed_raw_trace_test": {
+    "trace_control_results": 24,
+    "trace_corruption_rejected": "Q40 mismatch at up[0], position 0: got -8, expected -7"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "weights_sha256": {
+    "gate": "72fe9f67497a751221e1d186fdc90d9b26ba6ee3ae6cc7fc05908e996871135b",
+    "up": "deb7f3178276dae4ffc1b33b9fe14e558295fd8185e4c2bd909a3c0173e9bf18"
+  },
+  "results": {
+    "short": {
+      "positions": 6,
+      "capture_sha256": "c12a89070bbcacf6588169fbe5ab3a5426828d8bf07df08609b3eaa085f83291",
+      "ids_sha256": "ecd65e9df9c25f0f5311dca4797cca5bd1bae47008d205e58584f03af0c5a179",
+      "activation_q8_sha256": "0506822109bc88bdc277a95582a57e46a92dd4f07101fa0ac73ae8a257b4af27",
+      "tensor_stats": {
+        "gate": {
+          "count": 12288,
+          "native_f32_sha256": "d37b95ad3d75f4e4d4bbc44c2c239fd81a2dbcdbcfc588c2b2c316e713cd27d3",
+          "converted_f32_sha256": "60aa316699ef5356780bc57bd5892e0441c848b66980182c7bdb50186a8c8bf1",
+          "bit_equal": 3421,
+          "outside_projection_tolerance": 0,
+          "max_abs_error": 9.5367431640625e-07,
+          "rms_abs_error": 1.1888049258228193e-07,
+          "worst_position": 0,
+          "worst_output_row": 715
+        },
+        "up": {
+          "count": 12288,
+          "native_f32_sha256": "6e78d4a9517d1a882acb14f3fe2e6151ecc4f36d18d14c13584c1da791d41c54",
+          "converted_f32_sha256": "fb4af17e8dd071e7026600f557e40d617a39f87dfc84982bd5993d6c12278168",
+          "bit_equal": 3253,
+          "outside_projection_tolerance": 0,
+          "max_abs_error": 1.9073486328125e-06,
+          "rms_abs_error": 9.259683973809841e-08,
+          "worst_position": 0,
+          "worst_output_row": 1405
+        }
+      },
+      "position_major_q40_sha256": "f9915923e68f5b0b9fc99d127871f8f03f08f9c182703cae36cb7cc95fed7817"
+    },
+    "storage": {
+      "positions": 28,
+      "capture_sha256": "0117f1d27d6d0b88914bfa26c904153acdd964c71216b9442d022f6a776219f2",
+      "ids_sha256": "06704ab9e9aba2290e2dd606cd20d3fc2f4df8891605dc2d58da47738d0850db",
+      "activation_q8_sha256": "01bab644abf1808188772ffe6ce6160c5c9f642e3e41693a26de7d3cce7c825a",
+      "tensor_stats": {
+        "gate": {
+          "count": 57344,
+          "native_f32_sha256": "74edb59b9b25f0f79d714d28cfa79f71807aee1a68c6f2567154112886c826a4",
+          "converted_f32_sha256": "ee5d27a64f6887d7c743f0cc1360ce94c875036893275d71fadf7d649bd3738d",
+          "bit_equal": 17023,
+          "outside_projection_tolerance": 0,
+          "max_abs_error": 9.5367431640625e-07,
+          "rms_abs_error": 1.1588919916434767e-07,
+          "worst_position": 0,
+          "worst_output_row": 715
+        },
+        "up": {
+          "count": 57344,
+          "native_f32_sha256": "de2e74812ec32cd6447b69ba3e9d919fd6717b0286d0fcf64ecb6bb40dce67c6",
+          "converted_f32_sha256": "7f981a2e70693dbbacf8b6fafe9763efdb2352ff0f02c6d7164058e04497e6be",
+          "bit_equal": 15596,
+          "outside_projection_tolerance": 0,
+          "max_abs_error": 1.9073486328125e-06,
+          "rms_abs_error": 9.010727945310193e-08,
+          "worst_position": 0,
+          "worst_output_row": 1405
+        }
+      },
+      "position_major_q40_sha256": "dac3616208e7baec2d4d2c6581b6d05b4375c8606961bc37c4d322915c266c23"
+    }
+  },
+  "scope": "Actual pinned layer-zero CPU captures on prior ARM host, integer Q40 and single binary32 rounding offline"
+}
