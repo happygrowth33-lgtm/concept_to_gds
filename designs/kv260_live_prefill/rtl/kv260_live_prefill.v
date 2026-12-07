@@ -273,20 +273,31 @@ module kv260_live_prefill #(
     wire read_request = s_axi_arvalid && s_axi_arready;
     wire read_ram = read_request && result_allowed;
     wire [63:0] bank_q [0:3];
-    localparam RESULT_MEMORY_STYLE = RESULTS_IN_URAM ? "ultra" : "block";
     genvar lane;
     generate for (lane=0; lane<4; lane=lane+1) begin : results
         if (lane < TOKEN_LANES) begin : active_bank
-            (* ram_style = RESULT_MEMORY_STYLE *) reg [63:0] ram [0:(1 << RESULT_ADDR_W)-1];
-            reg [63:0] q;
             wire [11:0] output_row = m_row_index[lane*32 +: 12];
             wire [12:0] write_addr = DECODE_ONLY != 0 ?
                 {1'b0,output_row} : {output_row,m_tok_index[lane*6+2]};
-            always @(posedge clk) begin
-                if (state == RUN && m_valid[lane])
-                    ram[write_addr[RESULT_ADDR_W-1:0]] <= m_value[lane*64 +: 64];
-                if (read_ram || wb_rd_en)
-                    q <= ram[bank_rd_addr[RESULT_ADDR_W-1:0]];
+            wire write_enable = state == RUN && m_valid[lane];
+            wire read_enable = read_ram || wb_rd_en;
+            reg [63:0] q;
+            if (RESULTS_IN_URAM != 0) begin : uram
+                (* ram_style = "ultra" *) reg [63:0] ram [0:(1 << RESULT_ADDR_W)-1];
+                always @(posedge clk) begin
+                    if (write_enable)
+                        ram[write_addr[RESULT_ADDR_W-1:0]] <= m_value[lane*64 +: 64];
+                    if (read_enable)
+                        q <= ram[bank_rd_addr[RESULT_ADDR_W-1:0]];
+                end
+            end else begin : bram
+                (* ram_style = "block" *) reg [63:0] ram [0:(1 << RESULT_ADDR_W)-1];
+                always @(posedge clk) begin
+                    if (write_enable)
+                        ram[write_addr[RESULT_ADDR_W-1:0]] <= m_value[lane*64 +: 64];
+                    if (read_enable)
+                        q <= ram[bank_rd_addr[RESULT_ADDR_W-1:0]];
+                end
             end
             assign bank_q[lane] = q;
         end else begin : unused_bank
