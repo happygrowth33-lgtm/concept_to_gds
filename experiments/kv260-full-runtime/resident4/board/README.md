@@ -5,13 +5,15 @@ Use the v2 product from the independently reviewed binding procedure in the pare
 Run the following on a staging machine with the Linux ARM inputs available. `PACKED` points to the original packed GGUF segment directory containing `projections.bin`, `vectors.bin` and `head.bin`. The four FFN ports address consecutive rows in the same projections file. `TABLES` contains the verified `gelu/target.bin` and `tables2048/rope-{local,global}.bin`. `PRIVATE` is a new directory. The module, client, baseline libraries, model and oracle paths refer to files accessible on the staging machine.
 
 ```sh
-python3 ../pack_arenas.py --segments "$PACKED" --board "$TABLES" --out "$PRIVATE"
+python3 ../pack_arenas.py "$PACKED" "$TABLES" "$PRIVATE"
 python3 package.py --product "$PRODUCT" --product-sha256 "$REVIEWED_PRODUCT_SHA" \
   --module "$MODULE" --module-sha256 "$REVIEWED_MODULE_SHA" \
   --arenas "$PRIVATE/arenas.json" --model "$BASE/model.gguf" \
   --client "$BASE/live-ffn-v1/profiler/affinity_client" --baseline-libs "$BASE/bulk-v1/khh1" \
   --oracles "$BASE/bulk-v1" --out "$STAGE"
 ```
+
+The packer records absolute source paths in the staging manifest. The assembler copies those files under `data/` and writes relative paths into the packaged `arenas.json`. The runtime opens each path relative to its process working directory. The launcher starts each physical child with the bundle root as its working directory.
 
 The assembler prints the digests of `SHA256SUMS` and `deploy.sh`. The board owner verifies both through the trusted channel. The complete tree includes the model, four arena binaries, both application/library stacks, oracle files, module, image, overlay, release receipts, and runner. Install it as root-owned regular files under a fresh `/var/lib/kv260-ffn4/<manifest-digest>/` with readable data and traversable directories. The deployment entry point checks every file, rejects extra files or writable paths, and rechecks the live firmware identity, compatible, clock binding, AFI and ABI. This root shell sequence installs the reviewed copy before invoking it. It assumes a trusted root-owned `/var/lib`.
 
