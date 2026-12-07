@@ -43,7 +43,7 @@ module kv260_live_prefill (
     output reg s_axi_rvalid,
     (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RREADY" *)
     input wire s_axi_rready,
-    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI ARADDR", X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M_AXI, PROTOCOL AXI4, DATA_WIDTH 128, ADDR_WIDTH 32, READ_WRITE_MODE READ_ONLY, ARUSER_WIDTH 1, MAX_BURST_LENGTH 16" *)
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI ARADDR", X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M_AXI, PROTOCOL AXI4, DATA_WIDTH 128, ADDR_WIDTH 32, READ_WRITE_MODE READ_WRITE, ARUSER_WIDTH 1, MAX_BURST_LENGTH 16" *)
     output wire [31:0] m_axi_araddr,
     (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI ARLEN" *)
     output wire [7:0] m_axi_arlen,
@@ -74,11 +74,47 @@ module kv260_live_prefill (
     (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI ARLOCK" *)
     output wire m_axi_arlock,
     (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI ARQOS" *)
-    output wire [3:0] m_axi_arqos
+    output wire [3:0] m_axi_arqos,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI AWADDR" *)
+    output wire [31:0] m_axi_awaddr,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI AWLEN" *)
+    output wire [7:0] m_axi_awlen,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI AWSIZE" *)
+    output wire [2:0] m_axi_awsize,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI AWBURST" *)
+    output wire [1:0] m_axi_awburst,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI AWVALID" *)
+    output wire m_axi_awvalid,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI AWREADY" *)
+    input wire m_axi_awready,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI AWPROT" *)
+    output wire [2:0] m_axi_awprot,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI AWCACHE" *)
+    output wire [3:0] m_axi_awcache,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI AWLOCK" *)
+    output wire m_axi_awlock,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI AWQOS" *)
+    output wire [3:0] m_axi_awqos,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI WDATA" *)
+    output wire [127:0] m_axi_wdata,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI WSTRB" *)
+    output wire [15:0] m_axi_wstrb,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI WLAST" *)
+    output wire m_axi_wlast,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI WVALID" *)
+    output wire m_axi_wvalid,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI WREADY" *)
+    input wire m_axi_wready,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI BVALID" *)
+    input wire m_axi_bvalid,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI BREADY" *)
+    output wire m_axi_bready,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI BRESP" *)
+    input wire [1:0] m_axi_bresp
 );
     localparam [1:0] OKAY = 2'b00, SLVERR = 2'b10;
-    localparam [1:0] IDLE = 0, CLEAR = 1, LAUNCH = 2, RUN = 3;
-    reg [1:0] state;
+    localparam [2:0] IDLE = 0, CLEAR = 1, LAUNCH = 2, RUN = 3, WRITEBACK = 4;
+    reg [2:0] state;
     wire busy = state != IDLE;
     reg done, error;
 
@@ -89,6 +125,9 @@ module kv260_live_prefill (
     reg [31:0] act_beats, weight_beats;
     reg [1:0] arithmetic_flags;
     reg [16:0] expected_results;
+    // WB-1/WB-3: START=3 additionally copies checked results to DDR.
+    reg [31:0] out_addr, out_length;
+    reg start_dma, job_dma, wb_start;
 
     // AXI4-Lite AW and W can arrive independently. Issue one B per pair.
     reg have_aw, have_w, validating;
@@ -112,9 +151,19 @@ module kv260_live_prefill (
     wire [12:0] activation_bytes = {9'd0,batch[3:0]} * 13'd688;
     reg [21:0] expected_length;
     reg [32:0] end_exclusive;
-    wire descriptor_ok = rows > 0 && rows <= 4096 && batch > 0 && batch <= 8 &&
-                         base_addr[3:0] == 0 && length == {10'd0,expected_length} &&
-                         end_exclusive <= 33'h080000000;
+    wire input_ok = rows > 0 && rows <= 4096 && batch > 0 && batch <= 8 &&
+                    base_addr[3:0] == 0 && length == {10'd0,expected_length} &&
+                    end_exclusive <= 33'h080000000;
+    // WB-1: the output length is 8*R*B; its span is rounded up to a whole
+    // 16-byte beat for the bound and overlap checks.
+    wire [16:0] result_count = {4'd0,rows[12:0]} * {13'd0,batch[3:0]};
+    wire [16:0] even_results = (result_count + 17'd1) & 17'h1fffe;
+    reg [19:0] expected_out_length;
+    reg [32:0] out_end_exclusive;
+    wire output_ok = out_addr[3:0] == 0 && out_length == {12'd0,expected_out_length} &&
+                     out_end_exclusive <= 33'h080000000 &&
+                     (out_end_exclusive <= {1'b0,base_addr} || {1'b0,out_addr} >= end_exclusive);
+    wire descriptor_ok = input_ok && (!start_dma || output_ok);
     wire accept_start = validating && descriptor_ok;
 
     wire dma_done, dma_fault, stream_valid, stream_ready;
@@ -167,6 +216,14 @@ module kv260_live_prefill (
     wire result_allowed = s_axi_araddr[18] && s_axi_araddr[1:0] == 0 &&
                           done && !error && !busy && !accept_start &&
                           {1'b0,rd_row} < job_rows && {1'b0,rd_token} < job_batch;
+    // The writer shares the banks' single read port. MMIO result reads are
+    // refused while busy, so the two users never overlap.
+    wire wb_active = state == WRITEBACK;
+    wire wb_rd_en, wb_done, wb_error;
+    wire [11:0] wb_row;
+    wire [2:0] wb_token;
+    wire [31:0] wb_bytes, wb_responses;
+    wire [12:0] bank_rd_addr = wb_active ? {wb_row, wb_token[2]} : rd_location;
     reg ram_pending;
     reg [1:0] selected_lane;
     reg selected_high;
@@ -182,12 +239,33 @@ module kv260_live_prefill (
         always @(posedge clk) begin
             if (state == RUN && m_valid[lane])
                 ram[write_addr] <= m_value[lane*64 +: 64];
-            if (read_ram)
-                q <= ram[rd_location];
+            if (read_ram || wb_rd_en)
+                q <= ram[bank_rd_addr];
         end
         assign bank_q[lane] = q;
     end endgenerate
     wire [63:0] result_word = bank_q[selected_lane];
+
+    assign m_axi_awsize = 3'b100;
+    assign m_axi_awburst = 2'b01;
+    assign m_axi_awprot = 3'b010;
+    assign m_axi_awcache = 4'b0011;
+    assign m_axi_awlock = 1'b0;
+    assign m_axi_awqos = 4'b0000;
+    pfl_result_dma writer (
+        .clk(clk), .resetn(resetn), .clear(accept_start), .start(wb_start),
+        .base_addr(out_addr), .total_results(expected_results[15:0]), .batch(job_batch),
+        .done(wb_done), .error(wb_error), .bytes_written(wb_bytes), .responses(wb_responses),
+        .rd_en(wb_rd_en), .rd_row(wb_row), .rd_token(wb_token), .rd_data(result_word),
+        .m_axi_awaddr(m_axi_awaddr), .m_axi_awlen(m_axi_awlen), .m_axi_awvalid(m_axi_awvalid),
+        .m_axi_awready(m_axi_awready), .m_axi_wdata(m_axi_wdata), .m_axi_wstrb(m_axi_wstrb),
+        .m_axi_wlast(m_axi_wlast), .m_axi_wvalid(m_axi_wvalid), .m_axi_wready(m_axi_wready),
+        .m_axi_bresp(m_axi_bresp), .m_axi_bvalid(m_axi_bvalid), .m_axi_bready(m_axi_bready)
+    );
+
+    wire compute_error = kernel_err_cfg || (|(arithmetic_flags | flags)) ||
+                         input_bytes != length || core_rows != rows ||
+                         core_outputs != {15'd0,expected_results};
 
     always @(posedge clk) begin
         if (!resetn) begin
@@ -198,6 +276,11 @@ module kv260_live_prefill (
             length <= 0;
             rows <= 0;
             batch <= 0;
+            out_addr <= 0;
+            out_length <= 0;
+            start_dma <= 0;
+            job_dma <= 0;
+            wb_start <= 0;
             job_rows <= 0;
             job_batch <= 0;
             have_aw <= 0;
@@ -219,6 +302,8 @@ module kv260_live_prefill (
             s_axi_rdata <= 0;
             ram_pending <= 0;
         end else begin
+            wb_start <= 0;
+            if (wb_rd_en) selected_lane <= wb_token[1:0];
             if (s_axi_bvalid && s_axi_bready) s_axi_bvalid <= 0;
             if (aw_fire) begin saved_addr <= s_axi_awaddr; have_aw <= 1; end
             if (w_fire) begin saved_data <= s_axi_wdata; saved_strb <= s_axi_wstrb; have_w <= 1; end
@@ -229,8 +314,11 @@ module kv260_live_prefill (
                 s_axi_bresp <= SLVERR;
                 if (!busy && wr_strb == 4'hf) begin
                     case (wr_addr)
-                        'h04: if (wr_data == 1) begin
+                        'h04: if (wr_data == 1 || wr_data == 3) begin
                             validating <= 1;
+                            start_dma <= wr_data[1];
+                            expected_out_length <= {result_count,3'd0};
+                            out_end_exclusive <= {1'b0,out_addr} + {13'd0,even_results,3'd0};
                             s_axi_bvalid <= 0;
                             expected_length <= padded_weight_bytes + {9'd0,activation_bytes};
                             end_exclusive <= {1'b0,base_addr} + {1'b0,length};
@@ -239,6 +327,8 @@ module kv260_live_prefill (
                         'h10: begin length <= wr_data;    s_axi_bresp <= OKAY; end
                         'h14: begin rows <= wr_data;      s_axi_bresp <= OKAY; end
                         'h18: begin batch <= wr_data;     s_axi_bresp <= OKAY; end
+                        'h3c: begin out_addr <= wr_data;   s_axi_bresp <= OKAY; end
+                        'h40: begin out_length <= wr_data; s_axi_bresp <= OKAY; end
                         default: s_axi_bresp <= SLVERR;
                     endcase
                 end
@@ -249,9 +339,10 @@ module kv260_live_prefill (
                 s_axi_bresp <= descriptor_ok ? OKAY : SLVERR;
                 if (descriptor_ok) begin
                     state <= CLEAR;
+                    job_dma <= start_dma;
                     job_rows <= rows[12:0];
                     job_batch <= batch[3:0];
-                    expected_results <= {4'd0,rows[12:0]} * {13'd0,batch[3:0]};
+                    expected_results <= result_count;
                     done <= 0;
                     error <= 0;
                     kernel_finished <= 0;
@@ -288,12 +379,20 @@ module kv260_live_prefill (
                     end else if (reader_finished && kernel_finished) begin
                         // Both terminal pulses were sampled on prior clocks,
                         // including the last output write and counter update.
-                        state <= IDLE;
-                        done <= 1;
-                        error <= kernel_err_cfg || (|(arithmetic_flags | flags)) ||
-                                 input_bytes != length || core_rows != rows ||
-                                 core_outputs != {15'd0,expected_results};
+                        if (job_dma && !compute_error) begin
+                            state <= WRITEBACK;
+                            wb_start <= 1;
+                        end else begin
+                            state <= IDLE;
+                            done <= 1;
+                            error <= compute_error;
+                        end
                     end
+                end
+                WRITEBACK: if (wb_done) begin
+                    state <= IDLE;
+                    done <= 1;
+                    error <= wb_error;
                 end
                 default: ;
             endcase
@@ -321,6 +420,12 @@ module kv260_live_prefill (
                         'h2c: s_axi_rdata <= {30'd0,arithmetic_flags};
                         'h30: s_axi_rdata <= act_beats;
                         'h34: s_axi_rdata <= weight_beats;
+                        'h38: s_axi_rdata <= 32'h444d4101;
+                        'h3c: s_axi_rdata <= out_addr;
+                        'h40: s_axi_rdata <= out_length;
+                        'h44: s_axi_rdata <= wb_bytes;
+                        'h48: s_axi_rdata <= wb_responses;
+                        'h4c: s_axi_rdata <= {31'd0,wb_error};
                         default: begin s_axi_rdata <= 0; s_axi_rresp <= SLVERR; end
                     endcase
                 end

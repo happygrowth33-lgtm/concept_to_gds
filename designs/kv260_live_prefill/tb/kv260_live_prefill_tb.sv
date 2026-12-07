@@ -21,7 +21,20 @@ module kv260_live_prefill_tb #(parameter ROWS=3);
     reg m_axi_arready=0,m_axi_rvalid=0,m_axi_rlast=0;
     reg [127:0] m_axi_rdata=0;
     reg [1:0] m_axi_rresp=0;
+    wire [31:0] m_axi_awaddr;
+    wire [7:0] m_axi_awlen;
+    wire [2:0] m_axi_awsize,m_axi_awprot;
+    wire [1:0] m_axi_awburst;
+    wire [3:0] m_axi_awcache,m_axi_awqos;
+    wire m_axi_awlock,m_axi_awvalid,m_axi_wvalid,m_axi_wlast,m_axi_bready;
+    wire [127:0] m_axi_wdata;
+    wire [15:0] m_axi_wstrb;
+    wire m_axi_awready=0, m_axi_wready=0, m_axi_bvalid=0;
+    wire [1:0] m_axi_bresp=0;
     kv260_live_prefill dut(.*);
+    always @(posedge clk)
+        if (resetn && (m_axi_awvalid || m_axi_wvalid))
+            $fatal(1,"MMIO-only command generated a DDR write");
 
     reg [127:0] memory[0:N-1];
     reg [63:0] oracle[0:ROWS*BATCH-1];
