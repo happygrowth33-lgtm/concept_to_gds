@@ -1,0 +1,55 @@
+[
+  {
+    "receipt": "native.ndjson",
+    "sha256": "a655e1b44f862d702ea291ef67ff78705037acb407d316dfad153861699386b7",
+    "model": "gemini-4-neon-low",
+    "duration_s": 7.978745,
+    "usage": {
+      "input_tokens": 11111,
+      "output_tokens": 367,
+      "thinking_tokens": 317,
+      "cache_read_tokens": 0,
+      "total_tokens": 11478
+    },
+    "has_output": false,
+    "denied_actions": [
+      {
+        "action": "command",
+        "display_name": "Bash"
+      }
+    ],
+    "provider_reported_usd": null
+  },
+  {
+    "receipt": "implementation.ndjson",
+    "sha256": "ffb6282d68c8599147ba30a741262dff1bee7ebe6b31d0ccb39bb78a2e17f087",
+    "model": "gemini-4-neon-low",
+    "duration_s": 89.831157,
+    "usage": {
+      "input_tokens": 12966,
+      "output_tokens": 11126,
+      "thinking_tokens": 3160,
+      "cache_read_tokens": 0,
+      "total_tokens": 24092
+    },
+    "has_output": true,
+    "denied_actions": [],
+    "provider_reported_usd": null
+  },
+  {
+    "receipt": "timeout.ndjson",
+    "sha256": "fa4213659cc0f7b9b7b1ed653c158e9072c9df2d82ff5dfeb42ceae6eeb4a3fc",
+    "model": "gemini-4-neon-low",
+    "duration_s": 35.309854,
+    "usage": {
+      "input_tokens": 15335,
+      "output_tokens": 3320,
+      "thinking_tokens": 2725,
+      "cache_read_tokens": 0,
+      "total_tokens": 18655
+    },
+    "has_output": true,
+    "denied_actions": [],
+    "provider_reported_usd": null
+  }
+]

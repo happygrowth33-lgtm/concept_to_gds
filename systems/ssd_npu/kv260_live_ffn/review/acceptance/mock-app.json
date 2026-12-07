@@ -1,0 +1,51 @@
+{
+  "scope": "Apple ARM Gemma application replay; no physical device",
+  "cases": {
+    "short": {
+      "checked": {
+        "exact_ollama_output_tokens": 16,
+        "exact_delivered_bytes": true,
+        "positions": 6
+      },
+      "control": {
+        "exact_ollama_output_tokens": 16,
+        "exact_delivered_bytes": true,
+        "positions": 6
+      }
+    },
+    "storage": {
+      "checked": {
+        "exact_ollama_output_tokens": 16,
+        "exact_delivered_bytes": true,
+        "positions": 28
+      },
+      "control": {
+        "exact_ollama_output_tokens": 16,
+        "exact_delivered_bytes": true,
+        "positions": 28
+      }
+    },
+    "corruption_failure": {
+      "classified": "q40_mismatch",
+      "native_dispatch": 0,
+      "hardware_apply": 0
+    },
+    "transport_failure": {
+      "classified": "submit",
+      "native_dispatch": 0,
+      "hardware_apply": 0
+    }
+  },
+  "artifacts_sha256": {
+    "short-checked.json": "a548356e68f0635cd36a452801efa3f639523134cb3ff86a50bbc3ac4052f948",
+    "storage-checked.json": "d87ab2ce595f35204ad4a474342e9d01111282a9d3d847da12669a9c81ae55c1",
+    "short-control.json": "c294e11e332955305314bc5f70f66b3ae76bc60bb967d30fd70df581e92d9338",
+    "storage-control.json": "dad767031645a598a0188d494b5996d1b4e5e11fa2417950c4c797ceac03f479",
+    "short-checked.log": "74f7473449ce8d08953a26c531d38f5135a1337590f9df0e1b2fca5c996a029b",
+    "storage-checked.log": "b086d183a7e1b19f97dbf644652c240b6a0facba445aa3bad388a6690f471dae",
+    "short-control.log": "3f6d6aeb3fceaa2804e7e8d9b9311f3851ff9d4dca7fa771ae24601a4ee292ac",
+    "storage-control.log": "e2ff926894cb37f66053c1ff2a06a25b48c10e268768bedbe168aa500fda6c0d",
+    "short-corruption-failure.log": "186e189626a6a2fc140d566b96a703d451ff12f2f42faaff96652468f6dd9e66",
+    "short-transport-failure.log": "ebbff90ae0e085ee6373e3c2ff47f12367fa3f2e29e520fb0fa89ee51905f4df"
+  }
+}

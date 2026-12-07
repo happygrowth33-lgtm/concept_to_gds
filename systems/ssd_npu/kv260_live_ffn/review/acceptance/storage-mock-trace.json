@@ -1,0 +1,14 @@
+{
+  "scope": "Apple ARM mock transport with actual Gemma inputs and graph; no FPGA activity",
+  "positions": 28,
+  "tile_batches": [
+    8,
+    8,
+    8,
+    4
+  ],
+  "checked_results": 114688,
+  "activation_q8_sha256": "01bab644abf1808188772ffe6ce6160c5c9f642e3e41693a26de7d3cce7c825a",
+  "row_major_tile_outputs_sha256": "2e66b5da062a5efb26a2495e3c79e8560bbccf7a996182d3f558925a55d3c1ce",
+  "archive_sha256": "d44e50dc7f840498edf1467831f5ad921d753debde39a59104139d9418cccd54"
+}

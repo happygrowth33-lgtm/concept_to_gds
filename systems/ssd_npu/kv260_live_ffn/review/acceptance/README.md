@@ -17,6 +17,15 @@ CPU captures. The live qualification separately checks FP32 model outputs
 through the token oracle and raw Q40 words through the independent integer
 oracle.
 
+The Apple ARM run used the full Gemma graph with a software transport.
+Independent raw checks recomputed 24,576 short and 114,688 storage values
+against the pinned model and verified both packed activation digests.
+Both mocked and native dispatch matched all 16 reference IDs and delivery
+bytes per prompt. Separate intentional transport and data errors aborted
+before either original projection consumed a result. See
+`short-mock-trace.json`, `storage-mock-trace.json` and `mock-app.json`.
+These are software integration checks.
+
 | Frozen prompt | Positions per command | Total AXI input | Total result PIO bytes | Total 32-bit PIO reads |
 | --- | --- | ---: | ---: | ---: |
 | Short | 6 | 2,789,408 | 196,608 | 49,152 |
