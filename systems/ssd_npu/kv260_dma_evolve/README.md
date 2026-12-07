@@ -9,6 +9,7 @@ The physical objective is delivered Gemma 3 270M output tokens/s. Use 3 pinned w
 | CPU-only poll=50 vs 0 | [Physical sibling](host-candidates/poll.json) | −0.219% median paired. Keep poll=0. |
 | MMIO spin vs sleep | [Physical sibling](host-candidates/sleep.json) | Sleep −1.532% median paired. Keep spin. |
 | Gen1, hardware row-result DMA | [Independent RTL and driver evidence](verification/release.sha256) | Awaiting complete physical three-arm replay. |
+| Four-port KHH2 head, 200 MHz | [Physical cohort and preregistered calibration](roofline/README.md) | 10.37569 delivered tok/s vs same-cohort CPU 6.91446. 11.99560 GB/s of observed fabric traffic for this head. |
 | Vocabulary-head search | [Four automatic mutations, full model-weight replays](search/history/complete.json) | Selected a 16-row refinement group for its lower modeled AXI cost. It has no board result. |
 
 On the old four-worker evidence the longest median host interval occurred outside the kernel inside the ioctl. The new three-worker measurement shifted the largest exclusive stage to MMIO result reads, 67.131 ms per short/storage pair. The [metered preliminary analysis](continuation/) is retained alongside the new evidence, so the shift is visible. The qualified board verdict controls physical inheritance. The offline head lineage has its own parent.

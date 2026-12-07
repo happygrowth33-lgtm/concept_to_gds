@@ -1,0 +1,95 @@
+{
+  "fit_partition": "round 1, short and storage, warmup excluded",
+  "clock_hz": 199999998.0,
+  "fit_observations": [
+    {
+      "bytes": 2852170752,
+      "cycles": 46965038,
+      "calls": 16,
+      "ioctl_ns": 235575950,
+      "driver_ns": 235211798
+    },
+    {
+      "bytes": 2852170752,
+      "cycles": 47937855,
+      "calls": 16,
+      "ioctl_ns": 240581403,
+      "driver_ns": 240098990
+    }
+  ],
+  "fit_bytes_per_cycle": 60.10714029550184,
+  "fit_effective_fabric_GBps": 12.021427938886088,
+  "fit_ioctl_GBps": 11.97995046818063,
+  "prior_hypothetical_GBps": 11.8,
+  "prior_ideal_weight_scan_ms": 15.106603389830509,
+  "projected_weight_scan_recalibrated_ms": 14.828348254984213,
+  "crosscheck": [
+    {
+      "round": 2,
+      "prompt": "short",
+      "bytes": 2852170752,
+      "cycles": 49118570,
+      "calls": 16,
+      "ioctl_ns": 246335833,
+      "driver_ns": 245978852,
+      "predicted_cycles": 47451446.5,
+      "cycle_error_pct": -3.394079876511058,
+      "predicted_ioctl_ns": 238078676.5,
+      "ioctl_error_pct": -3.351991628436779
+    },
+    {
+      "round": 2,
+      "prompt": "storage",
+      "bytes": 2852170752,
+      "cycles": 46720522,
+      "calls": 16,
+      "ioctl_ns": 234303823,
+      "driver_ns": 233958891,
+      "predicted_cycles": 47451446.5,
+      "cycle_error_pct": 1.5644613302907784,
+      "predicted_ioctl_ns": 238078676.5,
+      "ioctl_error_pct": 1.611093430600996
+    },
+    {
+      "round": 3,
+      "prompt": "short",
+      "bytes": 2852170752,
+      "cycles": 47916893,
+      "calls": 16,
+      "ioctl_ns": 240273211,
+      "driver_ns": 239974430,
+      "predicted_cycles": 47451446.5,
+      "cycle_error_pct": -0.9713620204882645,
+      "predicted_ioctl_ns": 238078676.5,
+      "ioctl_error_pct": -0.9133496368015859
+    },
+    {
+      "round": 3,
+      "prompt": "storage",
+      "bytes": 2852170752,
+      "cycles": 46662828,
+      "calls": 16,
+      "ioctl_ns": 234041382,
+      "driver_ns": 233721739,
+      "predicted_cycles": 47451446.5,
+      "cycle_error_pct": 1.6900358032307938,
+      "predicted_ioctl_ns": 238078676.5,
+      "ioctl_error_pct": 1.7250344642042892
+    },
+    {
+      "round": 0,
+      "prompt": "holdout",
+      "bytes": 2852170752,
+      "cycles": 47157724,
+      "calls": 16,
+      "ioctl_ns": 236511875,
+      "driver_ns": 236169414,
+      "predicted_cycles": 47451446.5,
+      "cycle_error_pct": 0.6228513063946783,
+      "predicted_ioctl_ns": 238078676.5,
+      "ioctl_error_pct": 0.6624620856775065
+    }
+  ],
+  "worst_abs_held_back_cycles_error_pct": 3.394079876511058,
+  "worst_abs_held_back_ioctl_error_pct": 3.351991628436779
+}

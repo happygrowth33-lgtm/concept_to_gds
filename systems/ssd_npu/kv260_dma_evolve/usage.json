@@ -49,6 +49,14 @@
       "billed_usd": null
     },
     {
+      "job": "claude-fused.json",
+      "model": "claude-sonnet-5-5",
+      "cache_inclusive_total_tokens": 9971,
+      "seconds": 52.051,
+      "provider_list_usd": 0.088204,
+      "billed_usd": null
+    },
+    {
       "job": "claude-host.json",
       "model": "claude-sonnet-5-5",
       "cache_inclusive_total_tokens": 18540,
@@ -95,11 +103,19 @@
       "seconds": 31.758413,
       "provider_list_usd": null,
       "billed_usd": null
+    },
+    {
+      "job": "agy-roofline-calibration",
+      "model": "gemini-4-neon-low",
+      "cache_inclusive_total_tokens": 5026,
+      "seconds": 14.364625,
+      "provider_list_usd": null,
+      "billed_usd": null
     }
   ],
-  "known_tokens": 520486,
-  "total_per_call_seconds_known": 289.905141,
-  "known_claude_list_usd": 0.8849233,
+  "known_tokens": 535483,
+  "total_per_call_seconds_known": 356.320766,
+  "known_claude_list_usd": 0.9731273,
   "billed_usd": null,
-  "scope": "Only listed receipts; repeated cache input counted once per call, thinking included in output. One timed-out call has no receipt. Codex coordinator, board operator, integration, EDA and any unreported calls are unpriced. Overlapping provider times are not campaign duration."
+  "scope": "Only listed receipts; Claude totals include cache reads and writes. AGY totals use native total_tokens, with cache_read_tokens separately reported in the native receipt (do not add them), thinking included in output. One timed-out call has no receipt. Codex coordinator, board operator, integration, EDA and any unreported calls are unpriced. Overlapping provider times are not campaign duration."
 }

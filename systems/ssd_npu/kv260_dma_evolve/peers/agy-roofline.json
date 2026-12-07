@@ -1,0 +1,13 @@
+{
+  "model": "gemini-4-neon-low",
+  "elapsed_s": 14.364625,
+  "usage": {
+    "input_tokens": 3455,
+    "output_tokens": 1571,
+    "thinking_tokens": 1409,
+    "cache_read_tokens": 8192,
+    "total_tokens": 5026
+  },
+  "sha256_of_native_stream": "b030ca9515466b2330a55e71c18c0485b39bccc3e5716837f24375df4747bf48",
+  "provider_billed_usd": null
+}
