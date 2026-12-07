@@ -1,0 +1,83 @@
+{
+  "per_call": {
+    "commands": 252,
+    "python_integer_checks": 756,
+    "all_q40_sha256": "21c27e4838936411f8cbe08bedb0fae39634c37bed9add92f084945ba38fa91d",
+    "physical": false,
+    "ports": 1008,
+    "stage": {
+      "mode": "per_call",
+      "gguf_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+      "slots": "0",
+      "host_weight_bytes": "0",
+      "epoch": "0",
+      "hash_ns": "406381000",
+      "open_ns": "25000",
+      "stage_ns": "0",
+      "cold_ns": "406406000",
+      "spin_us": "0"
+    },
+    "command_weight_user_bytes": 213073920,
+    "command_activation_user_bytes": 239904,
+    "per_leaf_weight_reads": 213073920
+  },
+  "resident": {
+    "commands": 252,
+    "python_integer_checks": 756,
+    "all_q40_sha256": "21c27e4838936411f8cbe08bedb0fae39634c37bed9add92f084945ba38fa91d",
+    "physical": false,
+    "ports": 1008,
+    "stage": {
+      "mode": "resident",
+      "gguf_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+      "slots": "126",
+      "host_weight_bytes": "106536960",
+      "epoch": "701",
+      "hash_ns": "421187000",
+      "open_ns": "3000",
+      "stage_ns": "63728000",
+      "cold_ns": "484918000",
+      "spin_us": "0"
+    },
+    "command_weight_user_bytes": 0,
+    "command_activation_user_bytes": 239904,
+    "per_leaf_weight_reads": 213073920
+  },
+  "negative": [
+    {
+      "case": "name",
+      "pass_": true,
+      "physical": false
+    },
+    {
+      "case": "bad_weight",
+      "pass_": true,
+      "physical": false
+    },
+    {
+      "case": "1",
+      "pass_": true,
+      "physical": false
+    },
+    {
+      "case": "2",
+      "pass_": true,
+      "physical": false
+    },
+    {
+      "case": "3",
+      "pass_": true,
+      "physical": false
+    },
+    {
+      "case": "4",
+      "pass_": true,
+      "physical": false
+    },
+    {
+      "case": "5",
+      "pass_": true,
+      "physical": false
+    }
+  ]
+}

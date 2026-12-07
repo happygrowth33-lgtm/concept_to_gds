@@ -1,0 +1,7 @@
+FC_PRJ4_STAGE mode=per_call gguf_sha256=e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881 slots=0 host_weight_bytes=0 epoch=0 hash_ns=11026856357 open_ns=198798 stage_ns=42 cold_ns=11027055197 spin_us=0
+FC_BODY4_CHILD seq=1 port=0 start=0 rows=256 cycles=512 input_bytes=174768 act_read=688 weight_read=174080 output_bytes=2048 b_responses=8
+FC_BODY4_CHILD seq=1 port=1 start=256 rows=256 cycles=512 input_bytes=174768 act_read=688 weight_read=174080 output_bytes=2048 b_responses=8
+FC_BODY4_CHILD seq=1 port=2 start=512 rows=256 cycles=512 input_bytes=174768 act_read=688 weight_read=174080 output_bytes=2048 b_responses=8
+FC_BODY4_CHILD seq=1 port=3 start=768 rows=256 cycles=512 input_bytes=174768 act_read=688 weight_read=174080 output_bytes=2048 b_responses=8
+FC_BODY4 seq=1 tensor=blk.0.attn_q.weight blocks=20 rows=1024 mask=15 act_read=2752 weight_read=696320 input_stage_bytes=697000 output_bytes=8192 stage_ns=10 command_ns=42 read_ns=73953 mode=per_call slot=2 epoch=0 host_weight_bytes=696320 host_activation_bytes=680 warm_weight_user_bytes=0 resident_runs=0
+{"test": "linux_readonly_file_mapping", "tensor": "blk.0.attn_q.weight", "rows": 1024, "first_q40": 7857136601904, "physical": false}
