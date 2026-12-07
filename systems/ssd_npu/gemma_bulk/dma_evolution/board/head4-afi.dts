@@ -1,0 +1,23 @@
+/dts-v1/;
+/plugin/;
+/ {
+    fragment@0 {
+        target = <&fpga_full>;
+        __overlay__ { firmware-name = "kv260-head4.bit.bin"; };
+    };
+    fragment@1 {
+        target = <&amba>;
+        __overlay__ {
+            #address-cells = <2>;
+            #size-cells = <2>;
+            afi-head4 { compatible = "xlnx,afi-fpga"; config-afi = <4 0>, <6 0>, <8 0>, <10 0>; };
+            hp-bench@a0020000 {
+                compatible = "nexus,kv260-hp-bench-1.0";
+                reg = <0 0xa0020000 0 0x1000>;
+                clocks = <&zynqmp_clk 71>;
+                clock-names = "pl0_ref";
+                status = "okay";
+            };
+        };
+    };
+};
