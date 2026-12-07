@@ -201,7 +201,9 @@ def audit(args):
         n = len(x["prompt_ids"])
         expected_n = {"short": 6, "storage": 28}.get(prompt, n)
         expected = captured[prompt]["response"]
-        require(n == expected_n and x["prompt_ids"][0] == 2 and
+        require(n == expected_n == expected["prompt_eval_count"] and
+                expected["eval_count"] == 16 and expected["done_reason"] == "length" and
+                x["prompt_ids"][0] == 2 and
                 x["prompt_ids"][1:] + x["output_ids"] == expected["context"] and
                 bytes.fromhex(x["delivered_hex"]) == expected["response"].encode(),
                 f"Output token IDs or delivered bytes disagree with pinned oracle: {tag}")
@@ -231,8 +233,16 @@ def audit(args):
         paired = {k: statistics.median(x[k] for x in rows) for k in rows[0] if k.startswith("paired")}
         arm_medians = {name: statistics.median(x[name]["application_tokens_per_second"] for x in rows)
                        for name in ("head", "head_plus_prefill")}
-        cohorts.append({"set": label, "rounds": rows, "median_rates_tokens_per_s": arm_medians,
-                        "median_paired": paired})
+        control_rates = [x["head"]["application_tokens_per_second"] for x in rows]
+        report = {"set": label, "rounds": rows, "median_rates_tokens_per_s": arm_medians,
+                  "median_paired": paired}
+        if label == "search":
+            gains = [x["paired_application_gain"] for x in rows]
+            report["head_rate_range_fraction_of_median"] = ((max(control_rates) - min(control_rates)) /
+                                                            arm_medians["head"])
+            report["paired_application_gain_range"] = [min(gains), max(gains)]
+            report["meets_prior_rate_criterion"] = min(gains) > 0 and statistics.median(gains) >= 0.03
+        cohorts.append(report)
     return {"scope": "Matched board logs for one combined image and one fixed layer-zero FFN projection pair",
             "firmware_sha256": manifest["firmware_sha256"], "model_sha256": MODEL_SHA,
             "qualification_cases": sum(key[3] for key in keys), "timed_runs": sum(not key[3] for key in keys),
