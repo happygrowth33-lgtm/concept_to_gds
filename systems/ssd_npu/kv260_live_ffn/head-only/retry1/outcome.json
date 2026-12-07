@@ -1,0 +1,6 @@
+{
+  "first_privileged_attempt": {"image": "KHH1 at 213 1/3 MHz", "device_fixtures": "pass", "model_qualification": "timed out at 90 s", "restored": "starter image", "wrapper_exit": 1},
+  "first_pinned_attempt": {"original_default_pool_short": "timed out at 30 s", "pinned_head_short_oracle": "16/16 exact", "pinned_head_short_elapsed_s": 3.782918297, "first_cpu_pinned": "client shared-library entry llama_khh_token unavailable", "first_cpu_exit": 127, "restored": "starter image", "wrapper_exit": 1},
+  "source": "Physical board operator's deployment outcomes and the adjacent first head-only record",
+  "eligible_paired_rounds": 0
+}
