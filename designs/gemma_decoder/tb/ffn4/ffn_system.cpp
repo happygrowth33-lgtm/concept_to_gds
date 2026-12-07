@@ -116,6 +116,7 @@ class Campaign {
     std::optional<Active> active;
     Lanes before{};
     U64 cycle=0,limit;
+    std::optional<uint32_t> submitted_token;
     unsigned warmup_last=0,gather_last=0,retired=0,watches=0,ffn_commands=0;
     static constexpr uint32_t MATRIX=1392640;
     // ledger[stream][port]: gate, up, down, then activation and anything else.
@@ -158,6 +159,9 @@ class Campaign {
             const Command event={dut.cmd_position,dut.cmd_index,dut.cmd_op,dut.cmd_layer,dut.cmd_head,dut.cmd_width,
                 dut.cmd_rows,dut.cmd_src0,dut.cmd_src1,dut.cmd_src2,dut.cmd_dst,dut.cmd_read_bytes,dut.cmd_write_bytes,
                 dut.cmd_first_key,dut.cmd_visible_keys};
+            if(dut.cmd_index!=0)
+                require(submitted_token && *submitted_token==dut.cmd_token_id,
+                        "Issued descriptor token differs from submitted hardware feedback or prompt");
             const auto &want=plan.at({dut.cmd_position,dut.cmd_index});
             if(event!=want){
                 for(unsigned i=0;i<event.size();++i)
@@ -187,13 +191,19 @@ class Campaign {
         if(it!=watched.end()){memory.check(it->second.address,it->second.bits);++watches;}
         const unsigned p=active->position,idx=active->index,op=active->op;
         if(idx==gather_last){
-            require(dut.cmd_write_bytes==4&&p+1>=prompt.size()&&p<prompt.size()+1,"Unexpected gather store");
-            const unsigned id=expected.at(p+1-prompt.size());
-            const std::vector<uint8_t> packed={uint8_t(id),uint8_t(id>>8),uint8_t(id>>16),uint8_t(id>>24)};
-            memory.check(dut.cmd_dst,packed);
+            require(dut.cmd_write_bytes==4 && p+1>=prompt.size() && p+1<prompt.size()+expected.size(),
+                    "Unexpected gather store");
+            auto &region=memory.region(dut.cmd_dst,4);
+            const auto offset=dut.cmd_dst-region.base;
+            require(!region.rom && std::all_of(region.born.begin()+offset,region.born.begin()+offset+4,
+                    [](uint8_t written){return written!=0;}),"Gather result missing from DDR");
+            unsigned id=0;
+            for(unsigned i=0;i<4;++i) id|=uint32_t(region.ram[offset+i])<<(8*i);
             std::cout<<"retire,"<<p<<","<<idx<<","<<op<<","<<dut.cmd_read_bytes<<","<<dut.cmd_write_bytes<<","<<total[0]
                         <<","<<total[1]<<","<<total[2]<<","<<total[3]<<","<<cycle-active->start_cycle<<"\n";
-            std::cout<<"ddr_token,"<<p<<","<<id<<"\n";
+            std::cout<<"ddr_token,"<<p<<","<<id<<std::endl;
+            const auto want=expected.at(p+1-prompt.size());
+            require(id==want,"Gather DDR token mismatch: observed "+std::to_string(id)+", expected "+std::to_string(want));
         } else {
             std::cout<<"retire,"<<p<<","<<idx<<","<<op<<","<<dut.cmd_read_bytes<<","<<dut.cmd_write_bytes<<","<<total[0]
                         <<","<<total[1]<<","<<total[2]<<","<<total[3]<<","<<cycle-active->start_cycle<<"\n";
@@ -268,6 +278,8 @@ class Campaign {
         return gather?read(0x40):0;
     }
     unsigned token(unsigned p,unsigned id,bool gather) {
+        submitted_token=id;
+        if(expected.size()!=2) std::cout<<"submit,"<<p<<","<<id<<","<<gather<<std::endl;
         write(0x10,id);write(0x14,p);write(0x18,gather);write(4,2);
         return result(false,gather);
     }
@@ -300,7 +312,7 @@ public:
             while(line>>n)dest->push_back(n);
         }
         require(bool(request>>warmup_last>>gather_last)&&warmup_last==542&&gather_last==545&&
-                prompt.size()==6&&expected.size()==2,"Wrong full-device profile");
+                !prompt.empty()&&(expected.size()==2||expected.size()==16)&&prompt.size()+expected.size()-1<=2048,"Wrong full-device profile");
     }
     void run() {
         dut.s_axi_awprot=dut.s_axi_arprot=dut.s_axi_awvalid=dut.s_axi_wvalid=dut.s_axi_arvalid=0;
@@ -315,13 +327,15 @@ public:
         write(4,1);result(true,false);
         unsigned output=0;
         for(unsigned i=0;i<prompt.size();++i)output=token(i,prompt[i],i+1==prompt.size());
-        require(output==expected[0],"First prefill MMIO token differs from A53");
-        std::cout<<"token,0,"<<output<<"\n";
-        output=token(prompt.size(),output,true);
-        require(output==expected[1],"Next decode MMIO token differs from A53");
-        std::cout<<"token,1,"<<output<<"\n";
-        require(retired==1+(prompt.size()-1)*warmup_last+2*gather_last,"Missing actual retirement");
-        require(ffn_commands==18*(prompt.size()+1),"Missing native FFN command");
+        for(unsigned step=0;step<expected.size();++step){
+            // Each decode submission consumes the preceding MMIO result register read.
+            if(step) output=token(prompt.size()+step-1,output,true);
+            std::cout<<"token,"<<step<<","<<output<<std::endl;
+            require(output==expected[step],"MMIO token mismatch at output "+std::to_string(step)+
+                    ": observed "+std::to_string(output)+", expected "+std::to_string(expected[step]));
+        }
+        require(retired==1+(prompt.size()-1)*warmup_last+expected.size()*gather_last,"Missing actual retirement");
+        require(ffn_commands==18*(prompt.size()+expected.size()-1),"Missing native FFN command");
         std::cout<<"summary,"<<retired<<","<<watches<<","<<cycle<<"\n";
         for(const auto &[op,v]:engines)
             std::cout<<"engine,"<<op<<","<<v[0]<<","<<v[1]<<","<<v[2]<<","<<v[3]<<","<<v[4]<<"\n";
@@ -334,7 +348,7 @@ int main(int argc,char **argv) try {
     require(routing=="fused"||routing=="striped","Unexpected FFN routing expectation");
     const std::string mode=argv[2];
     require(mode=="normal"||mode=="stalls","Unexpected mode");
-    std::cout<<std::unitbuf;
+
     Campaign app(argv[1],mode=="stalls",std::stoull(argv[3]),routing=="striped",argv[5]);
     app.run();
     return 0;

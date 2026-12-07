@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build one revision's linked gemma_decoder_kv260 and replay the frozen seven-position request.
+# Build one revision's linked gemma_decoder_kv260 and replay a frozen request with two or sixteen outputs.
 # usage: ffn_system.sh REVISION TENSOR_MANIFEST FIXTURE NEW_OUTPUT normal|stalls CYCLE_LIMIT fused|striped
 set -euo pipefail
 [[ $# == 7 ]] || { sed -n 2,3p "$0" >&2; exit 2; }

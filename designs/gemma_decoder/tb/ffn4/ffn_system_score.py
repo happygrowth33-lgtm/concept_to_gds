@@ -21,7 +21,7 @@ def sha(data):
 
 def load(run):
     assert (run/"full.code").read_text().strip() == "0", f"{run} did not complete"
-    rows = {"ffn": [], "token": [], "summary": [], "engine": [], "port": [], "retire": []}
+    rows = {"ffn": [], "ddr_token": [], "token": [], "summary": [], "engine": [], "port": [], "retire": []}
     with (run/"full.csv").open() as reader:
         for kind, *fields in csv.reader(reader):
             rows[kind].append(list(map(int, fields)))
