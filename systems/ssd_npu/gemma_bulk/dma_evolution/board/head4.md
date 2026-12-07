@@ -19,4 +19,4 @@ A separate run on the same board loaded the original two-port 200 MHz head immed
 | Two DDR ports | 9.082929 | 13.326079 | 6.367006 | 28.01473 |
 | Four DDR ports | 10.375691 | 16.417601 | 11.995599 | 14.88484 |
 
-Four ports improved application throughput by 14.23% across the two sessions. The CPU-only controls measured 6.954545 and 6.914461 tokens/s respectively. Fabric bandwidth measures the weights and input bytes read by the active accelerator command. See `evidence/khh1adj-200` and `evidence/khh2` for source data and deployment receipts.
+Four ports improved application throughput by 14.23% across the two sessions. The CPU-only controls measured 6.954545 and 6.914461 tokens/s respectively. Fabric bandwidth measures the weights and input bytes read by the active accelerator command. See `evidence/khh1adj-200` and `evidence/khh2-200` for source data and deployment receipts.
