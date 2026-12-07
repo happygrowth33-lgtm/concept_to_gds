@@ -138,3 +138,47 @@ dispatches op17 elsewhere, allocates a fused arena, or changes a frozen numeric
 source. `tb/ffn4/ffn_system.sh` replays the frozen seven-position request
 through `gemma_decoder_kv260` and fails unless every FFN command reads each of
 its three matrices in equal quarters on HP0 to HP3.
+
+## KV260 release package
+
+`fpga/kv260` turns one commit into a relocatable Vivado 2022.2 input. The
+commit must contain the four-port top (`d2d2de6`), its fault and restart
+test (`a8a9bfa`) and the fused RoPE product (`3f98cc6`).
+
+* PKG-1. `freeze.py` reads RTL and packaging from Git objects of the named
+  commit and refuses a working tree whose packaging differs from it. The
+  vector engine must be byte-identical to the RoPE fix commit.
+* PKG-2. The command ROM and the two compact GELU ROMs are pinned by SHA-256.
+  The compact pair must expand to the board library's 65,536-entry binary16
+  GELU table at all 37,378 addresses the bridge can reach. RoPE angles are a
+  DDR arena written by the host; the PL holds no RoPE table.
+* PKG-3. Sources are flattened to `rtl/NNN_name`, headers to `include/` and
+  ROM images to `memory/`. Every include and ROM image resolves by bare name,
+  module names are unique, no local path appears in any file, and
+  `source-manifest.json` maps each compiled file back to its repository path.
+* PKG-4. The block design holds only the PS, one MMCM, one reset block and
+  five SmartConnects, and exports `csr`, `hp0`..`hp3`, the 125 MHz clock and
+  its reset. `gemma_resident_top.v` joins the generated wrapper to the real
+  `gemma_decoder_kv260`. The wrapper's 153 declarations are checked in Tcl
+  before synthesis because the Vivado container has no Python.
+* PKG-5. `decoder_resetn` is the active-low `proc_sys_reset` peripheral reset
+  on the decoder clock, released after MMCM lock. The script checks its driver
+  and polarity after validation.
+* PKG-6. The build sets `general.maxThreads` and `synth.maxThreads` to 1 and
+  stops if Vivado does not read them back. It stops after synthesis on any
+  `$readmemh` diagnostic, and requires positive setup and hold slack, complete
+  routing and a clean DRC before writing the bitstream.
+
+```sh
+python3 designs/gemma_decoder/fpga/kv260/freeze.py /absolute/new/stage
+python3 designs/gemma_decoder/fpga/kv260/smoke.py /absolute/new/stage /absolute/new/smoke
+bash designs/gemma_decoder/fpga/kv260/run-lima.sh /absolute/new/stage /absolute/new/output
+```
+
+`smoke.py` needs Yosys, Verilator, Tcl and dtc. It checks the real top's 46
+ports, the Tcl port check and three wrong wrappers, that each `.v` file parses
+as plain Verilog, a Yosys elaboration of the real top from the staged files,
+the lane slices, the reset wiring and the device-tree overlay. Its PS wrapper
+is a port-only model written to the smoke output; the package has no stub.
+`run-lima.sh` waits until the shared guest runs no other Vivado process,
+samples guest memory during the build and collects kernel OOM records.
