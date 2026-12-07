@@ -101,6 +101,28 @@ int main(int argc,char **argv) try {
         d.m_axi_arlen=d.m_axi_awlen=cross?1:0;p.drive(d,memory,0,0,false);
         rejected([&](){p.update(d,memory,0,0);},cross?"Malformed":"Out-of-image");
     }
+    {
+        Port p;reset_pins();
+        const uint32_t line=ram+8192,demand=line+16*7;
+        Beat expected{};expected[0]=0xf1;
+        memory.write(demand,expected,0xffff);
+        d.m_axi_araddr[0]=line;d.m_axi_arlen=15;
+        for(unsigned t=0;t<=16;++t){
+            d.m_axi_arvalid=t==0;
+            p.drive(d,memory,0,t,false);
+            if(t>0) {
+                require((d.m_axi_rvalid&1) && bool(d.m_axi_rlast&1)==(t==16),"Speculative fill cadence");
+                if(t==8)require(!std::memcmp(expected.data(),&d.m_axi_rdata[0],16),"Wrong demand beat");
+            }
+            p.update(d,memory,0,t,demand);
+        }
+        require(p.idle() && p.stats.r==16 && p.stats.ar==1,"Incomplete speculative burst");
+        rejected([&](){memory.read(line);},"unwritten");
+        rejected([&](){memory.read(line+240);},"unwritten");
+        reset_pins();d.m_axi_arvalid=1;d.m_axi_araddr[0]=line;d.m_axi_arlen=15;
+        p.drive(d,memory,0,20,false);
+        rejected([&](){p.update(d,memory,0,20,demand+256);},"cover its demand");
+    }
     for(auto s:{"0","-1","2x","4294967296"})
         rejected([&](){latency(s);}, *s=='-' || std::string(s)=="2x"?"positive integer":"out of range");
     rejected([&](){memory.read(ram+8192);},"unwritten");
