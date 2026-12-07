@@ -1,0 +1,8 @@
+# Fixed Gemma 3 270M Q8_0 tensor image and full forward execution
+
+Source GGUF e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881. The pinned llama.cpp graph defines embeddings, 18 transformer blocks, final normalization, tied vocabulary weights and greedy selection. Source, phase, bounds, shape, logical offsets and tensor/command IDs must be explicit. Generation and qualification use small, immutable known prompts independently of withheld acceptance inputs.
+
+- FR-01 — verify checkpoint SHA, all tensor names, dimensions, Q8/F32 byte sizes, unique ownership and aliases. Write 16-byte-aligned binary segments with private buffer ownership. Use logical offsets for device placement. Validate every segment and original tensor payload digest. Never commit checkpoint or tensor payloads.
+- FR-02 — record actual executed graph nodes on prefill and decode including named sources, dimensions, strides, intermediate activations, phase and position. Numeric outputs must remain bound to the model, native graph build and original tokens. Decode uses persistent KV. Final block gathers requested outputs before the post-attention stages.
+- FR-03 — use only implemented device capabilities. Physical prefill/decode and software transport replays are separate evidence. Mark CPU-executed operators explicitly. Whole-NPU mode fails closed if any required graph path falls back.
+- FR-04 — validate exact dot outputs with independent golden data, Q8 block shape, intermediate numerical differences and final greedy token IDs and delivered bytes. Record workload cost, copied bytes and bounded buffer sizes. The software model does not establish physical speed.
