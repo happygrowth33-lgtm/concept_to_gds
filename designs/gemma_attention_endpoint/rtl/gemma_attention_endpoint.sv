@@ -101,7 +101,12 @@ module gemma_attention_endpoint(
                         if({1'b0,core_index}!=produced || produced>=1024 || fetched!=target_beats || reader!=R_IDLE)
                             state<=ABORT;
                         else begin
-                            mem_wdata[32*produced[1:0]+:32]<=core_data; produced<=produced+1'b1;
+`ifdef GQA_LEGACY_MEM_MUX
+                            mem_wdata[32*produced[1:0]+:32]<=core_data;
+`else
+                            mem_wdata<={core_data,mem_wdata[127:32]};
+`endif
+                            produced<=produced+1'b1;
                             if(produced[1:0]==3) state<=WRITE;
                         end
                     end
