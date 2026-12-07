@@ -19,13 +19,16 @@ SOURCE='HEAD'
 BASELINE=('d2d2de6206ab0c80317859ce0086b3d8084c4f0b','a8a9bfab36047e2c869926feef321abc327a198f',
     '3f98cc6782ba7468b1ee9bbbc9ef5c0137dcf06e','361f3f673f42620a0be78776921d2fc57393ff0e',
     '45165b397e5f185daa53e842737ba80e8979da01')
+M4='29b79f25c8cfccabf56875ad9622e35e278cac34'
+PHYSICAL_BASE='2cf813b7e2a0ae2dcc7f9c56e6829942937b95b7'
+BASELINE += (M4, PHYSICAL_BASE)
 ROPE_FIX=BASELINE[2]
 MATRIX=1392640
 SHARD=MATRIX//4
 ARENAS=[106536960,223744,178257920,90112,108527616,4194304,16]
 GATE='designs/gemma_decoder/tb/ffn4/ffn_source_gate.py'
 PACKAGING='designs/gemma_decoder/fpga/kv260'
-STAGED=('build.sh','build.tcl','bd.tcl','ports.tcl','package.sh','resident.dts','verify_wrapper.py','resource.py','run-lima.sh')
+STAGED=('build.sh','build.tcl','bd.tcl','ports.tcl','package.sh','resident.dts','verify_wrapper.py','resource.py','run-lima.sh','origin-sha256.sh','queue-m4.sh')
 # sha256 of the 65,536-entry binary16 GELU table read from the board libggml-cpu (A53 ROM receipt).
 BOARD_GELU='2c59cff819adb2a2d0caeba2eae534dd0b47ee1e3dc2511916671901b3c72ac1'
 PINNED={'deck.hex':'c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4',
@@ -126,6 +129,23 @@ def prepare(out,source):
         work=Path(tmp).resolve()
         files=['designs/'+d+'/rtl' for d in DIRECTORIES]+['designs/gemma_decoder/'+n for n in
             ('prepare_system.py','prepare_gqa.py','compile_program.py')]+[GATE]
+        # Pin every transitive RTL tree, memory generator, deck compiler and source gate.
+        # Includes namespaced HardFloat inputs, pre-generated tables and all four M4 edits.
+        pinned_inputs={}
+        for path in files:
+            object_id=git('rev-parse',f'{M4}:{path}').decode().strip()
+            if git('rev-parse',f'{checked}:{path}').decode().strip()!=object_id:
+                raise ValueError(f'{path} differs from the frozen M4 hardware')
+            pinned_inputs[path]=object_id
+        # The board adapter, BD, clock/routing gates, ABI and package format stay tied
+        # to the reviewed physical implementation. The host collector and freeze may evolve.
+        constraints={}
+        for name in ('board_ports.py','verify_wrapper.py','ports.tcl','bd.tcl','build.tcl','build.sh','resident.dts','package.sh'):
+            path=f'{PACKAGING}/{name}'
+            approved=git('show',f'{PHYSICAL_BASE}:{path}')
+            if git('show',f'{checked}:{path}')!=approved:
+                raise ValueError(f'{path} differs from the approved physical baseline')
+            constraints[name]=hashlib.sha256(approved).hexdigest()
         with zipfile.ZipFile(io.BytesIO(git('archive','--format=zip',checked,*files))) as archive:
             archive.extractall(work)
         m=work/'model-manifest.json';m.write_bytes(git('show',DATA))
@@ -169,6 +189,10 @@ def prepare(out,source):
         for name,digest in PINNED.items():
             if sha(out/'memory'/name)!=digest:raise ValueError('ROM differs from the pinned image: '+name)
         receipt={'source_commit':checked,'baseline_commits':list(BASELINE),
+            'm4':{'hardware_commit':M4,'hardware_input_objects':pinned_inputs,'lanes':4,
+                'counter_mem':1,'defines':j['defines']},
+            'physical':{'base_commit':PHYSICAL_BASE,'pinned_files_sha256':constraints,
+                'board_top':'gemma_resident_top','decoder_clock_hz':125000000,'pl0_hz':100000000},
             'bitstream_qualified':False,'release_binding':'none; post-route digest binding is a separate owner',
             'native_inputs':{'routing':j['routing'],'ffn_weight_arena':j['ffn_weight_arena'],
                 'duplicated_ffn_arena_bytes':0,'ffn_descriptors':descriptors,'matrix_bytes':MATRIX,

@@ -7,7 +7,7 @@ set -euo pipefail
 [[ $2 = /* && ! -e $2 && -d $1/rtl && -f $1.tar ]] || { echo "need a frozen stage with its tar and a new absolute output" >&2; exit 2; }
 stage=$(cd "$1" && pwd)
 archive=$stage.tar
-mkdir -p "$2"
+mkdir "$2"
 dest=$(cd "$2" && pwd)
 name=$(basename "$dest")
 remote=/opt/vivado-installer/$name
@@ -24,7 +24,7 @@ date -u '+QUEUED %FT%TZ' >"$dest/job.log"
 quiet=0
 while [[ $quiet -lt 3 ]]; do
     # Three consecutive idle samples, so a job between two Vivado stages is not mistaken for a free guest.
-    if [[ -n $(busy) ]]; then quiet=0; else quiet=$((quiet+1)); fi
+    if ! existing=$(busy) || [[ -n $existing ]]; then quiet=0; else quiet=$((quiet+1)); fi
     [[ $quiet -lt 3 ]] && sleep "${QUEUE_POLL_SECONDS:-60}"
 done
 "${tools[@]}" "$box" mkdir "$remote"
@@ -55,6 +55,17 @@ date -u "+FINISH %FT%TZ rc=$rc" >>"$dest/job.log"
 mkdir "$dest/out"
 "${tools[@]}" -w "$remote" "$box" sh -c 'cd out 2>/dev/null && tar -cf - $(ls source-verified.log stdout.log vivado.log bd-port-check.log generated_wrapper.v *.rpt bootgen.log payload.sha256 image.bit image.bit.bin synthesized.dcp 2>/dev/null)' | tar -xf - -C "$dest/out" || true
 [[ $rc == 0 ]] || { echo "build failed rc=$rc; see $dest/out and $dest/oom.log" >&2; exit "$rc"; }
+# Request a second digest receipt from the original container, independently of the bulk transfer.
+origin=$(mktemp "$dest/origin.XXXXXXXX")
+"${tools[@]}" -i -w "$remote" "$box" sh -s <"$stage/origin-sha256.sh" >"$origin"
+(
+    cd "$dest"
+    awk '$2 ~ /^out\//' "$origin" | shasum -a 256 -c -
+)
+expected_stage=$(shasum -a 256 "$stage/SHA256SUMS" | cut -d' ' -f1)
+grep -Fx "$expected_stage  stage/SHA256SUMS" "$origin" >/dev/null
+ln "$origin" "$dest/origin.sha256"
+rm "$origin"
 bash "$stage/package.sh" "$dest/out"
 (cd "$dest/out/package" && shasum -a 256 -c SHA256SUMS)
 # Routed and packaged only. Permission to load it comes from the separate release binding.

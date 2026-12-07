@@ -10,6 +10,8 @@ from verify_wrapper import verify
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('stage',type=Path);p.add_argument('out',type=Path);arg=p.parse_args()
+    if not __debug__:
+        raise RuntimeError('smoke requires Python assertions enabled')
     stage=arg.stage.resolve();out=arg.out.resolve();out.mkdir(parents=True,exist_ok=False)
     def run(argv,**kwargs):return subprocess.run(argv,check=True,text=True,**kwargs)
     for row in (stage/'SHA256SUMS').read_text().splitlines():
@@ -43,8 +45,13 @@ def main():
     files=' '.join(f'"{p}"' for p in sorted((stage/'rtl').iterdir()) if p.name!='gemma_resident_top.v')
     with (out/'elaborate.log').open('w') as f:
         run(['yosys','-Q','-p','read_verilog -defer -sv -DGQA_FOLDED_EXP -DGQA_OUTPUT_LOOKAHEAD -I../include '+files+
-            '; hierarchy -check -top gemma_decoder_kv260; tee -o "'+str(out/'modules.txt')+'" ls'],
+            '; hierarchy -check -top gemma_decoder_kv260; select -assert-count 4 gemma_gqa_attention/c:lanes*.lane'+
+            '; select gemma_gqa_attention; write_rtlil -selected "'+str(out/'attention.il')+'"; select -clear; tee -o "'+str(out/'modules.txt')+'" ls'],
             cwd=stage/'memory',stdout=f,stderr=subprocess.STDOUT)
+    attention=(out/'attention.il').read_text()
+    for name,value in (('LANES',4),('COUNTER_MEM',1)):
+        if not re.search(r'^  parameter \\'+name+r' '+str(value)+r'$',attention,re.M):
+            raise ValueError('elaborated M4 parameter '+name)
     elaborated=(out/'elaborate.log').read_text()
     for name in ('deck.hex','gelu_groups.hex','gelu_shapes.hex'):
         assert (stage/'memory'/name).is_file()
@@ -98,7 +105,8 @@ def main():
             sig=n[6:];w=width//4
             assert f'.{n}(lane_{sig})' in v
             for lane in range(4):assert f'.hp{lane}_{sig}(lane_{sig}[{lane*w} +: {w}])' in v
-    info={'decoder_commit':manifest['source_commit'],'tcl_port_check_and_3_mutants':'pass',
+    info={'decoder_commit':manifest['source_commit'],'m4_hardware_commit':manifest['m4']['hardware_commit'],
+        'elaborated_attention':{'LANES':4,'COUNTER_MEM':1,'lane_cells':4},'tcl_port_check_and_3_mutants':'pass',
         'verilog_suffix_files_parse_as_verilog':len(list((stage/'rtl').glob('*.v'))),
         'yosys_elaboration_of_real_top':'pass','unresolved_or_duplicate_modules':0,
         'linked_shared_engine':'head, body writer, FFN pairs, four lanes and readers; no HP2 FFN engine',
