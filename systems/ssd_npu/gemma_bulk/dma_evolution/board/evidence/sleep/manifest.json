@@ -1,0 +1,23 @@
+{
+  "begin": "2026-12-07T19:23:27.107913+00:00",
+  "firmware_sha256": "3d36ca6e0d4d78013b3a5eee3b2548a3786541210d7ef5604be30dbc434454b6",
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "cpu_khz": "1333333",
+  "software": {
+    "live-ffn-v1/profiler/affinity_client": "0a0e6fbe4c6392491b3c685a2ee746e34ef88f0bea3e5a28a19d73dc58387772",
+    "dma-evolve-v1/sleep-runtime/client": "46dc5eb791350ed83d7fa1ef1d62f3b452aced03d80a08811170e909a20720e8",
+    "dma-evolve-v1/sleep-runtime/libggml-base.so": "fb052f040b8576ab2b48dc71d804416041a0d366918baf6f073ebfcbb4f6ea1f",
+    "dma-evolve-v1/sleep-runtime/libggml-cpu.so": "d29f7b95453690da9037bd4f7a119163dc031390d35f6d21772755fcb550d139",
+    "dma-evolve-v1/sleep-runtime/libggml.so": "0758b3beb6eb627fafd8c0c188c54d3e14b268355480f4c7b36e057e7cb27130",
+    "dma-evolve-v1/sleep-runtime/libllama.so": "2f22ba3f70c9c662201d7600ed77b8a79c587d0254b9c53eabe0fcef71a3f9dc",
+    "dma-evolve-v1/sleep-runtime/libpfl_project.so": "8b02c77fb6c761bcec4318f3c3b2307cb69a8d6e3cbf2642527111dba57c0422",
+    "live-ffn-v1/libpfl_project.so": "8b02c77fb6c761bcec4318f3c3b2307cb69a8d6e3cbf2642527111dba57c0422",
+    "bulk-v1/libkhh_user.so": "04bbe9a4ca1841b6e24dba07bfcd3a6ff2760a33a18cad0f98bb99653507ad3c",
+    "live-ffn-v1/pfl1_driver/pfl1.ko": "a89992bd7b8022bf1de2601fd70e0315de49bdd2c50d4120321763b05f318fd2",
+    "bulk-v1/fullhead/driver/khh.ko": "269ccb2192f2d1bebca1cde446bacfe26301bb642b84f2fb010671ddd7190567",
+    "bulk-v1/ollama.json": "7b613736c5a13d3abbb8983e87661b55bb9f404a45558d3c5c19fea908593957",
+    "bulk-v1/holdout.json": "9d7d80868ab35f613b1b18cc8c60abf6de61f40c37f6ca6ed209fe8ac6992ecd",
+    "dma-evolve-v1/sleep_trial.py": "71f5cbf22df49952743b5b45fd6fcf4eefe202364ff9b64206aa971dc0f7d7c0"
+  },
+  "end": "2026-12-07T19:25:15.608364+00:00"
+}

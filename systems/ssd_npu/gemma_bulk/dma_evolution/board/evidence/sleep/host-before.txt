@@ -1,0 +1,27 @@
+Mon Dec  7 19:23:25 UTC 2026
+5079.97 11470.12
+1.68 2.07 1.90 1/394 18987
+some avg10=0.12 avg60=0.53 avg300=0.64 total=275200137
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+0::/user.slice/user-1000.slice/session-52.scope
+pid 18984's current affinity list: 0-3
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq 1333333
+/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq 1333333
+/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq 1333333
+/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq 1333333
+/sys/class/hwmon/hwmon0/temp1_input 34303
+/sys/class/hwmon/hwmon0/temp2_input 35500
+/sys/class/hwmon/hwmon0/temp3_input 33813
+COMMAND         STAT  NI PSR %CPU
+unattended-upgr Dl     0   2 78.4
+systemd         Ss     0   3  4.2
+.kv260-combo-wr S+     0   1  3.0
+snapd-desktop-i Ss     0   1  2.8
+polkitd         Ssl    0   0  2.5
+systemd-udevd   S      0   2  2.0
+systemd-udevd   S      0   3  1.0
+systemd-udevd   S      0   1  1.0
+runuser         S      0   0  1.0
+bash            S      0   0  1.0
+systemd         Ss     0   2  0.8
+pulseaudio      Ssl    0   1  0.8

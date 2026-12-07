@@ -1,0 +1,27 @@
+Mon Dec  7 19:25:15 UTC 2026
+5190.15 11601.28
+3.10 2.52 2.09 2/394 19896
+some avg10=1.06 avg60=0.96 avg300=0.76 total=276842925
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+0::/user.slice/user-1000.slice/session-52.scope
+pid 18984's current affinity list: 0-3
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq 1333333
+/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq 1333333
+/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq 1333333
+/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq 1333333
+/sys/class/hwmon/hwmon0/temp1_input 35438
+/sys/class/hwmon/hwmon0/temp2_input 33945
+/sys/class/hwmon/hwmon0/temp3_input 32873
+COMMAND         STAT  NI PSR %CPU
+unattended-upgr Sl     0   0 76.8
+apt-check       RN    19   3 68.0
+unattended-upgr S      0   3  6.9
+polkitd         Ssl    0   0  2.0
+systemd         Ss     0   3  1.0
+systemd         Ss     0   1  0.8
+snapd-desktop-i Ss     0   1  0.6
+dbus-daemon     Ss     0   1  0.4
+snapd           Ssl    0   2  0.4
+irq/56-fd4a0000 S      -   0  0.3
+gnome-shell     Sl+    0   0  0.3
+fwupd           Ssl    0   2  0.3

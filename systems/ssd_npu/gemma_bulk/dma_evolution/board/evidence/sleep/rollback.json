@@ -1,0 +1,10 @@
+[
+  "[combo] Starting rollback after workload/deployment exit 0",
+  "[combo] Checking exclusive khh open, PL clock, and DMA idle",
+  "{\"status\":2,\"pending\":0,\"quiescent\":1,\"pl0_ref_hz\":99999999}",
+  "[combo] Checking exclusive pfl1 open, PL clock, and DMA idle",
+  "{\"device_id\":1346784305,\"pl0_ref_hz\":99999999,\"buffer_bytes\":67108864,\"status\":2,\"pending\":0,\"quiescent\":1}",
+  "remove from slot 0 returns: 0 (Ok)",
+  "k26-starter-kits: loaded to slot 0",
+  "[combo] Restored k26-starter-kits.bit.bin, benchmark/deployment exit=0"
+]

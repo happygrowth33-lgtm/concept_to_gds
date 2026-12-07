@@ -1,0 +1,27 @@
+Mon Dec  7 19:15:11 UTC 2026
+4585.78 10449.49
+1.80 1.67 1.61 2/407 15197
+some avg10=2.15 avg60=1.18 avg300=0.64 total=269788845
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+0::/user.slice/user-1000.slice/session-42.scope
+pid 15194's current affinity list: 0-3
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq 1333333
+/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq 1333333
+/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq 1333333
+/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq 1333333
+/sys/class/hwmon/hwmon0/temp1_input 35438
+/sys/class/hwmon/hwmon0/temp2_input 34521
+/sys/class/hwmon/hwmon0/temp3_input 33308
+COMMAND         STAT  NI PSR %CPU
+unattended-upgr Sl     0   2 86.1
+needrestart     S      0   2 21.3
+unattended-upgr S      0   3 15.0
+systemd         Ss     0   2 12.6
+snapd-desktop-i Ss     0   3  9.2
+.kv260-combo-wr S+     0   3  3.0
+sudo            Ss+    0   2  2.8
+pulseaudio      Ssl    0   2  2.6
+fwupd           Ssl    0   2  1.4
+systemd-udevd   S      0   2  1.0
+systemd-udevd   S      0   1  1.0
+systemd-udevd   S      0   2  1.0
