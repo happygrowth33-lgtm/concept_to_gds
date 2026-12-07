@@ -1,0 +1,3 @@
+#!/bin/bash
+set -eu
+sudo /bin/bash -ceu 'umask 077; wrapper=$(mktemp /root/.kv260-khh-wrapper.XXXXXXXX); install -m 0700 /home/ubuntu/gemma-kv260/live-ffn-v1/deploy213three.sh "$wrapper"; printf "%s  %s\n" b7ea76fabe0261ba6589e593f54630cd271b91516d964d88bfb639a700a1deb9 "$wrapper" | sha256sum -c -; exec "$wrapper" fa270649d544626eed8df360c90759aba8f40e0bb8af0dc23b93cd2b6c788aa6 911c1e205b4cf7838e203e514abcd1eea3459cf1a649039affd99c1602fb1a93 870c32038d56a0b9ed3bba84c4ce3e458327304568a08d37be7343a78cb1944b 269ccb2192f2d1bebca1cde446bacfe26301bb642b84f2fb010671ddd7190567 cb01d2d08ab8d97f94e0a71812fa34eca971317a37a9cc65038ea3e23c58d7ad'
