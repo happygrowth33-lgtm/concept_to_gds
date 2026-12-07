@@ -1,5 +1,5 @@
 {
-  "scope": "Five directly attributable native CLI receipts. Codex coordinator and other workers have no usage receipts here.",
+  "scope": "Six directly attributable native CLI receipts. Codex coordinator and other workers have no usage receipts here.",
   "counts": "Claude counts input, cache creation, cache read, and output once each. Antigravity uses the native reported total. Thinking is a subset of output. Summed durations do not account for overlap.",
   "jobs": [
     {
@@ -85,9 +85,27 @@
       "paid_usd": null,
       "receipt_file": "agy-audit/timeout.ndjson",
       "receipt_sha256": "fa4213659cc0f7b9b7b1ed653c158e9072c9df2d82ff5dfeb42ceae6eeb4a3fc"
+    },
+    {
+      "job": "head-runtime-diagnosis",
+      "provider": "Claude Code",
+      "model": "claude-sonnet-5-5",
+      "reported_scope": "source and timing comparison on the two historical cohorts",
+      "duration_s": 29.084,
+      "input_excluding_cache": 2,
+      "cache_write": 15476,
+      "cache_read": 0,
+      "output_including_thinking": 3612,
+      "thinking_in_output": 2505,
+      "counted_tokens": 19090,
+      "list_usd": 0.098028,
+      "paid_usd": null,
+      "CLI": null,
+      "receipt_file": "claude-audit/runtime-provider-receipt.json",
+      "receipt_sha256": "ac9f6ed698be0f0da69f9020d832b596c065c3150245d9d0717ca9c1d45bb1d7"
     }
   ],
-  "counted_tokens": 111370,
-  "claude_list_usd": 0.3469508,
+  "counted_tokens": 130460,
+  "claude_list_usd": 0.4449788,
   "total_paid_usd": null
 }

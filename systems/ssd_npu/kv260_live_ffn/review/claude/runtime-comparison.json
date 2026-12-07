@@ -1,0 +1,28 @@
+{
+  "historical_head": {
+    "request_s": 2.8112197429999997,
+    "rate": 11.38295932919535,
+    "apparent_decode_ms": 61.59248866666666,
+    "head_ioctl_ms": 26.435819666666667,
+    "head_cycles_per_token": 5631060.633333334,
+    "outside_ioctl_ms": 35.106438366666666
+  },
+  "replay_head": {
+    "request_s": 9.209932085,
+    "rate": 3.474509877452587,
+    "apparent_decode_ms": 207.5985627,
+    "head_ioctl_ms": 28.0352638,
+    "head_cycles_per_token": 5639843.933333334,
+    "outside_ioctl_ms": 180.14198983333333
+  },
+  "historical_same_lib_cpu": {
+    "request_s": 3.4597953109999997,
+    "rate": 9.249102077877232,
+    "apparent_decode_ms": 81.92324036666668
+  },
+  "replay_same_lib_cpu": {
+    "request_s": 10.219334679,
+    "rate": 3.131319308463173,
+    "apparent_decode_ms": 236.81407653333332
+  }
+}
