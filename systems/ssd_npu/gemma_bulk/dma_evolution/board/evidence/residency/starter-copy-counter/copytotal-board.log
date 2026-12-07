@@ -1,0 +1,18 @@
+/home/ubuntu/gemma-kv260/dma-evolve-v1/seal-copytotal.eA07Wx71
+driver.sha256: OK
+prj4.c: OK
+prj4.h: OK
+prj4_resident.h: OK
+resident.inc: OK
+resident_ioctl.inc: OK
+command.inc: OK
+transfer.inc: OK
+copy_weight.inc: OK
+catalog.inc: OK
+Makefile: OK
+5.15.0-1070-xilinx-zynqmp SMP mod_unload modversions aarch64
+7c6becbfcf28ec43f2b2ecdd4d264f80c2716f1facb317b47f6a09f43e998419  prj4.ko
+{"memory_only":true,"verified_slices":504,"loaded_bytes":106536960,"hardware_submits":0}
+127 receipts/epoch-fixture.jsonl
+4c54e891f6e514bd99cdb84f20ffc4b98aa2f1f6920ae7da98151ad3f1fbee6b  receipts/epoch-fixture.jsonl
+k26-starter-kits.bit.bin
