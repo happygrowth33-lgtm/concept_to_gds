@@ -5,9 +5,24 @@ if {[llength $argv] < 2 || [llength $argv] > 4} {
 lassign $argv board_repo out prefill_dir head_dir
 set here [file dirname [file normalize [info script]]]
 if {$prefill_dir eq ""} {set prefill_dir [file join $here .. rtl]}
-if {$head_dir eq ""} {set head_dir [file join $here .. .. kv260_hp_head rtl]}
+if {$head_dir eq ""} {
+    # Deployment may stage the immutable KHH1 and new PFL1 in a single directory.
+    if {[file isfile [file join $prefill_dir kv260_hp_bench.v]]} {
+        set head_dir $prefill_dir
+    } else {
+        set head_dir [file join $here .. .. kv260_hp_head rtl]
+    }
+}
 if {![file isdirectory $board_repo] || [file exists $out]} {error "expected board repo and fresh project path"}
-set rtl [concat [glob [file join $head_dir *.v]] [glob [file join $prefill_dir *.v]]]
+set rtl [glob [file join $prefill_dir *.v]]
+if {[file normalize $head_dir] ne [file normalize $prefill_dir]} {
+    foreach file [glob [file join $head_dir *.v]] {
+        if {[file exists [file join $prefill_dir [file tail $file]]]} {
+            error "duplicate RTL basename [file tail $file]; pass the combined RTL directory alone"
+        }
+        lappend rtl $file
+    }
+}
 set_param board.repoPaths [list [file normalize $board_repo]]
 set part xck26-sfvc784-2LV-c
 set board [get_board_parts -quiet xilinx.com:kv260_som:part0:* -latest_file_version]
