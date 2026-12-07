@@ -17,3 +17,16 @@ The pinned [acquisition code](acquire.py) ran one short qualification before 12 
 The source-bound independent checker reproduces the [complete cohort](independent.json) on the filtered archive. It enforces identical pinned worker settings, native output JSON equality and zero output-head fallback. The held-out prompt provided 19 positions and another [77,824 exact hardware results](../review/acceptance/physical-holdout-trace.json), for a total of 217,088 across all three raw captures. The four directed device fixtures and five rejected malformed descriptors have [separate evidence](../review/acceptance/physical-fixture.json).
 
 The [runtime files](runtime/SHA256SUMS) contain the source release and ARM binaries. All six library/client members of the runtime archive match the physical run manifest. The actual affinity client in `runtime/affinity.tgz` matches its own manifest digest. The [PFL driver source](runtime/driver/README.md) builds the required module for the board kernel; the loaded module SHA is pinned in the [run manifest](model/manifest.json). The earlier KHH kernel userspace component and loadable module are pinned there as well.
+
+From a checkout of this evidence branch, reproduce the complete independent cohort report with
+
+```sh
+cd systems/ssd_npu/kv260_live_ffn
+python3 review/acceptance/check_run.py combined/model ../gemma_board/evidence/ollama.json ../kv260_max_campaign/evidence/replay/holdout.json \
+  --firmware-sha 3d36ca6e0d4d78013b3a5eee3b2548a3786541210d7ef5604be30dbc434454b6 \
+  --pfl-reference-hz 99999999 > /tmp/kv260-combined-replay.json
+cmp combined/independent.json /tmp/kv260-combined-replay.json
+(cd hardware/img02/package && shasum -a 256 -c SHA256SUMS)
+```
+
+The optional same-image [operator replay](https://github.com/happygrowth33-lgtm/concept_to_gds/tree/9e4d69e5f9516830e830002941e50f6f270a0aef/systems/ssd_npu/gemma_bulk/live_prefill) records the deployment scripts and hashes on the native board.
