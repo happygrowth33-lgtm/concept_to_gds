@@ -119,6 +119,9 @@ module kv260_live_prefill (
     reg done, error;
 
     reg [31:0] base_addr, length, rows, batch, config_blocks;
+    reg [31:0] weight_base_addr;
+    reg config_split;
+    reg reading_weights, launch_weights;
     reg [11:0] config_row_bytes;
     reg [7:0] config_act_row_beats;
     reg [12:0] job_rows;
@@ -156,20 +159,28 @@ module kv260_live_prefill (
     reg [11:0] expected_act_beats;
     reg [19:0] expected_weight_beats;
     reg [23:0] expected_length;
-    reg [32:0] end_exclusive;
+    reg [32:0] end_exclusive, activation_end, weight_end;
+    wire split_input_ok = weight_base_addr[3:0] == 0 &&
+                          activation_end <= 33'h080000000 && weight_end <= 33'h080000000 &&
+                          (activation_end <= {1'b0,weight_base_addr} || weight_end <= {1'b0,base_addr});
     wire input_ok = rows > 0 && rows <= 4096 && batch > 0 && batch <= 8 &&
                     config_blocks > 0 && config_blocks <= 64 &&
                     base_addr[3:0] == 0 && length == {8'd0,expected_length} &&
-                    end_exclusive <= 33'h080000000;
+                    (config_split ? split_input_ok : end_exclusive <= 33'h080000000);
     // WB-1: the output length is 8*R*B; its span is rounded up to a whole
     // 16-byte beat for the bound and overlap checks.
     wire [16:0] result_count = {4'd0,rows[12:0]} * {13'd0,batch[3:0]};
     wire [16:0] even_results = (result_count + 17'd1) & 17'h1fffe;
     reg [19:0] expected_out_length;
     reg [32:0] out_end_exclusive;
+    wire [32:0] first_input_end = config_split ? activation_end : end_exclusive;
+    wire disjoint_first = out_end_exclusive <= {1'b0,base_addr} ||
+                          {1'b0,out_addr} >= first_input_end;
+    wire disjoint_weight = out_end_exclusive <= {1'b0,weight_base_addr} ||
+                           {1'b0,out_addr} >= weight_end;
     wire output_ok = out_addr[3:0] == 0 && out_length == {12'd0,expected_out_length} &&
                      out_end_exclusive <= 33'h080000000 &&
-                     (out_end_exclusive <= {1'b0,base_addr} || {1'b0,out_addr} >= end_exclusive);
+                     disjoint_first && (!config_split || disjoint_weight);
     wire descriptor_ok = input_ok && (!start_dma || output_ok);
     wire accept_start = validating && descriptor_ok;
 
@@ -181,8 +192,12 @@ module kv260_live_prefill (
     assign m_axi_aruser = 1'b0;
     assign m_axi_arlock = 1'b0;
     assign m_axi_arqos = 4'b0000;
+    wire [31:0] reader_base = reading_weights ? weight_base_addr : base_addr;
+    wire [31:0] reader_length = !config_split ? length : reading_weights ?
+        {8'd0,expected_weight_beats,4'd0} : {16'd0,expected_act_beats,4'd0};
     kv_hp_reader reader (
-        .clk(clk), .resetn(resetn), .start(launch), .base_addr(base_addr), .length_bytes(length),
+        .clk(clk), .resetn(resetn), .start(launch || launch_weights),
+        .base_addr(reader_base), .length_bytes(reader_length),
         .busy(), .done(dma_done), .fault(dma_fault),
         .stream_valid(stream_valid), .stream_ready(stream_ready), .stream_data(stream_data),
         .m_axi_araddr(m_axi_araddr), .m_axi_arlen(m_axi_arlen), .m_axi_arsize(m_axi_arsize),
@@ -288,6 +303,10 @@ module kv260_live_prefill (
             rows <= 0;
             batch <= 0;
             config_blocks <= 32'd20;
+            weight_base_addr <= 0;
+            config_split <= 0;
+            reading_weights <= 0;
+            launch_weights <= 0;
             config_row_bytes <= 12'd680;
             config_act_row_beats <= 8'd43;
             out_addr <= 0;
@@ -318,6 +337,7 @@ module kv260_live_prefill (
             ram_pending <= 0;
         end else begin
             wb_start <= 0;
+            launch_weights <= 0;
             if (wb_rd_en) selected_lane <= wb_token[1:0];
             if (s_axi_bvalid && s_axi_bready) s_axi_bvalid <= 0;
             if (aw_fire) begin saved_addr <= s_axi_awaddr; have_aw <= 1; end
@@ -351,6 +371,8 @@ module kv260_live_prefill (
                             config_act_row_beats <= next_act_slot[11:4];
                             s_axi_bresp <= OKAY;
                         end
+                        'h64: begin weight_base_addr <= wr_data; s_axi_bresp <= OKAY; end
+                        'h68: if (wr_data <= 1) begin config_split <= wr_data[0]; s_axi_bresp <= OKAY; end
                         default: s_axi_bresp <= SLVERR;
                     endcase
                 end
@@ -360,6 +382,8 @@ module kv260_live_prefill (
                 validating <= 1;
                 expected_length <= padded_weight_bytes + {8'd0,expected_act_beats,4'd0};
                 expected_weight_beats <= padded_weight_bytes[23:4];
+                activation_end <= {1'b0,base_addr} + {17'd0,expected_act_beats,4'd0};
+                weight_end <= {1'b0,weight_base_addr} + {9'd0,padded_weight_bytes};
             end
             if (validating) begin
                 validating <= 0;
@@ -375,6 +399,7 @@ module kv260_live_prefill (
                     error <= 0;
                     kernel_finished <= 0;
                     reader_finished <= 0;
+                    reading_weights <= 0;
                     cycles <= 0;
                     input_bytes <= 0;
                     observed_rows <= 0;
@@ -396,7 +421,14 @@ module kv260_live_prefill (
                     weight_beats <= core_weight_beats;
                     arithmetic_flags <= arithmetic_flags | flags;
                     if (kernel_done) kernel_finished <= 1;
-                    if (dma_done) reader_finished <= 1;
+                    if (dma_done && !dma_fault) begin
+                        if (config_split && !reading_weights) begin
+                            reading_weights <= 1;
+                            launch_weights <= 1;
+                        end else begin
+                            reader_finished <= 1;
+                        end
+                    end
                     // The AXI reader reports a fault only after all read
                     // requests have drained. The kernel can be starved then:
                     // its remaining operands will never arrive.
@@ -456,6 +488,9 @@ module kv260_live_prefill (
                         'h4c: s_axi_rdata <= {31'd0,wb_error};
                         'h50: s_axi_rdata <= 32'h50524701;
                         'h54: s_axi_rdata <= config_blocks;
+                        'h60: s_axi_rdata <= 32'h53504e01;
+                        'h64: s_axi_rdata <= weight_base_addr;
+                        'h68: s_axi_rdata <= {31'd0,config_split};
                         default: begin s_axi_rdata <= 0; s_axi_rresp <= SLVERR; end
                     endcase
                 end

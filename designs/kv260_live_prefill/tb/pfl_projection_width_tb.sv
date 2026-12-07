@@ -5,6 +5,9 @@ module pfl_projection_width_tb;
     localparam [31:0] DEST=32'h01008ff0; // Independent 4KiB boundary after first beat.
     localparam [7:0] CANARY=8'hd7;
     localparam [31:0] BASE=32'h1ff0;
+    reg [31:0] weight_source=0;
+    wire split_span = weight_source != 0;
+    integer act_span_beats;
     reg clk=0, resetn=0;
     always #4 clk=!clk;
     reg [18:0] s_axi_awaddr=0, s_axi_araddr=0;
@@ -30,15 +33,24 @@ module pfl_projection_width_tb;
     // Independent, in-order AXI slave with a queue of accepted burst lengths.
     integer ar_q[0:MAX_N], pushed=0, popped=0, beat=0, ar_beats=0, returned=0;
     integer cycles=0, total_ar_stalls=0, total_r_idle=0;
-    reg feed=0,inject_read_fault=0;
+    reg feed=0;
+    integer read_fault_beat=-1;
+    wire in_weight_span = split_span && ar_beats >= act_span_beats;
+    wire [31:0] expected_ar_addr = in_weight_span ?
+        weight_source + 16 * (ar_beats-act_span_beats) : BASE + 16 * ar_beats;
     always @(posedge clk) begin
         cycles=cycles+1;
         if(resetn && m_axi_arvalid && !m_axi_arready) total_ar_stalls=total_ar_stalls+1;
         if(resetn && feed && popped<pushed && !m_axi_rvalid) total_r_idle=total_r_idle+1;
         if(resetn && m_axi_arvalid && m_axi_arready) begin
-            if(m_axi_arsize!==4 || m_axi_arburst!==1 || m_axi_araddr!==BASE+16*ar_beats ||
+            if(m_axi_arsize!==4 || m_axi_arburst!==1 || m_axi_araddr!==expected_ar_addr ||
                m_axi_araddr[11:0]+(m_axi_arlen+1)*16 > 4096 || ar_beats+m_axi_arlen+1>N)
-                $fatal(1,"bad DDR AR address %x len %d",m_axi_araddr,m_axi_arlen);
+                $fatal(1,"bad DDR AR address %x expected %x len %d",m_axi_araddr,expected_ar_addr,m_axi_arlen);
+            if (split_span && !in_weight_span && ar_beats+m_axi_arlen+1>act_span_beats)
+                $fatal(1,"activation DMA crossed into weights");
+            if (in_weight_span && ar_beats==act_span_beats &&
+                (returned!=act_span_beats || popped!=pushed))
+                $fatal(1,"weight DMA issued before final activation response drained");
             ar_q[pushed]=m_axi_arlen+1; pushed=pushed+1; ar_beats=ar_beats+m_axi_arlen+1;
         end
         if(resetn && m_axi_rvalid && m_axi_rready) begin
@@ -56,7 +68,7 @@ module pfl_projection_width_tb;
         if(!m_axi_rvalid && feed && popped<pushed && cycles%4!=1) begin
             m_axi_rvalid=1; m_axi_rdata=memory[returned];
             m_axi_rlast=(beat+1==ar_q[popped]);
-            m_axi_rresp=(inject_read_fault && returned==3) ? 2'b10 : 2'b00;
+            m_axi_rresp=(returned==read_fault_beat) ? 2'b10 : 2'b00;
         end
     end
 
@@ -204,7 +216,7 @@ module pfl_projection_width_tb;
         begin
             @(negedge clk);
             if (n_aw != n_b || pushed != popped) $fatal(1,"new descriptor before previous drained");
-            feed=0; b_fault=bad; allow_final_b=0; inject_read_fault=0; first_b_fault=0;
+            feed=0; b_fault=bad; allow_final_b=0; read_fault_beat=-1; first_b_fault=0;
             n_aw=0;n_w=0;n_b=0;prev_b=0;n_committed=0;declared_beats=0;
             committed_beats=0;accepted_bytes=0;
             pushed=0;popped=0;beat=0;ar_beats=0;returned=0;seen_returned=0;
@@ -227,6 +239,12 @@ module pfl_projection_width_tb;
             rd('h3c,DEST);
             wr('h54,64,2);
             rd('h54,BLOCKS);
+            if (split_span) begin
+                wr('h64,weight_source+16,2);
+                wr('h68,0,2);
+                rd('h64,weight_source);
+                rd('h68,1);
+            end
             @(negedge clk); allow_final_b=1;
             status=1;
             while(status==1) read_word(8,0,status);
@@ -245,8 +263,8 @@ module pfl_projection_width_tb;
                         $fatal(1,"Q40 mismatch row=%0d token=%0d byte=%0d got=%x",idx/(8*BATCH),(idx/8)%BATCH,idx%8,dest_bytes[16+idx]);
                 end
                 read_word('h1c,0,ticks);
-                $display("PASS DMA job=%0d blocks=%0d rows=%0d batch=%0d packed_q40=%0d strobed_bytes=%0d AW/B=%0d fabric_cycles=%0d",
-                          case_id,BLOCKS,ROWS,BATCH,WORDS,accepted_bytes,n_b,ticks);
+                $display("PASS DMA job=%0d weight_source=%x blocks=%0d rows=%0d batch=%0d packed_q40=%0d strobed_bytes=%0d AW/B=%0d fabric_cycles=%0d",
+                          case_id,weight_source,BLOCKS,ROWS,BATCH,WORDS,accepted_bytes,n_b,ticks);
             end else begin
                 $display("PASS final BRESP SLVERR after drain, status=%x B=%0d",status,n_b);
             end
@@ -274,18 +292,20 @@ module pfl_projection_width_tb;
         end
     endtask
 
-    task automatic run_failed_read;
+    task automatic run_failed_read(input integer failing_beat);
         reg [31:0] status;
         begin
-            reset_job(0); wait_partner=0; inject_read_fault=1; feed=1;
+            reset_job(0); wait_partner=0; read_fault_beat=failing_beat; feed=1;
             wr(4,3,0);
             status=1;
             while(status==1) read_word(8,0,status);
             if(status!==6 || pushed!=popped || n_aw || n_w || n_b)
                 $fatal(1,"input error did not drain or erroneously wrote result");
+            if (split_span && failing_beat < act_span_beats && ar_beats>act_span_beats)
+                $fatal(1,"activation fault allowed weight reads");
             rd('h44,0);rd('h48,0);rd('h4c,0);
             @(negedge clk); feed=0;
-            $display("PASS failed input response with zero result writes");
+            $display("PASS failed input response beat=%0d with zero result writes", failing_beat);
         end
     endtask
 
@@ -321,11 +341,13 @@ module pfl_projection_width_tb;
         repeat(5) @(negedge clk); resetn=1;
         rd(0,32'h50464c31); rd(8,0); rd('h38,32'h444d4101);
         rd('h50,32'h50524701); rd('h54,20);
+        rd('h60,32'h53504e01); rd('h68,0);
         case_id=0;
-        parsed=$fscanf(jobs,"%d %d %d",BLOCKS,ROWS,BATCH);
-        while(parsed==3) begin
+        parsed=$fscanf(jobs,"%d %d %d %h",BLOCKS,ROWS,BATCH,weight_source);
+        while(parsed==4) begin
             ACT=(34*BLOCKS+15)/16;
-            N=ACT*BATCH+(34*BLOCKS*ROWS+15)/16;
+            act_span_beats=ACT*BATCH;
+            N=act_span_beats+(34*BLOCKS*ROWS+15)/16;
             LENGTH=N*16; WORDS=ROWS*BATCH; BYTES=WORDS*8; WB=(WORDS+1)/2;
             if(ROWS<1 || ROWS>4096 || BLOCKS<1 || BLOCKS>64 || BATCH<1 || BATCH>8)
                 $fatal(1,"bad fixture geometry job %0d",case_id);
@@ -333,6 +355,7 @@ module pfl_projection_width_tb;
             $readmemh($sformatf("%s/%0d.q40.hex",vector_dir,case_id),oracle,0,WORDS-1);
             wr('h0c,BASE,0);wr('h10,LENGTH,0);wr('h14,ROWS,0);wr('h18,BATCH,0);
             wr('h3c,DEST,0);wr('h40,BYTES,0);
+            wr('h64,weight_source,0);wr('h68,split_span,0);
             if(case_id==0) begin
                 wr('h54,0,0);wr(4,3,2);
                 wr('h54,65,0);wr(4,3,2);
@@ -340,6 +363,16 @@ module pfl_projection_width_tb;
                 wr('h54,BLOCKS,0);wr('h10,LENGTH+16,0);wr(4,3,2);
                 wr('h10,LENGTH,0);wr('h3c,BASE,0);wr(4,3,2);
                 wr('h3c,DEST,0);rd(8,0);
+                if (split_span) begin
+                    wr('h68,2,2);
+                    wr('h64,BASE,0);wr(4,3,2);
+                    wr('h64,32'h7ffffff0,0);wr(4,3,2);
+                    wr('h64,weight_source+1,0);wr(4,3,2);
+                    wr('h64,weight_source,0);
+                    wr('h3c,weight_source,0);wr(4,3,2);
+                    wr('h3c,weight_source-16,0);wr(4,3,2);
+                    wr('h3c,DEST,0);
+                end
                 if(n_aw || n_w || ar_beats || m_axi_arvalid) $fatal(1,"invalid descriptors issued DMA");
             end
             wr('h54,BLOCKS,0);
@@ -347,11 +380,13 @@ module pfl_projection_width_tb;
             if(case_id==0) begin
                 run_job(1,0);
                 run_first_write_fault();
-                run_failed_read();
+                run_failed_read(3);
+                if(split_span) run_failed_read(act_span_beats+3);
+                run_job(0,0);
                 run_mmio();
             end
             case_id=case_id+1;
-            parsed=$fscanf(jobs,"%d %d %d",BLOCKS,ROWS,BATCH);
+            parsed=$fscanf(jobs,"%d %d %d %h",BLOCKS,ROWS,BATCH,weight_source);
         end
         if(case_id==0 || parsed>0 || aw_stalls==0 || w_stalls==0 ||
            total_ar_stalls==0 || total_r_idle==0 || b_hold_cycles==0)
