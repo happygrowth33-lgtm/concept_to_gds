@@ -1,4 +1,4 @@
-e133d8082b57a907a7516d1604750ddb8a9637429ef320a6ef3f9f6137b285b2  ./README.md
+653f868f104a968d52bd9522e7216ab1a9c2f0803a275841c14ae45dbac76e37  ./README.md
 660f6f0b1b70e601731bb7a927c4e701d84387fe6469a75463acfd1502d03fab  ./attention-exact/README.md
 4da8354c67f556701fa31f28069ff8bc5bd8368c83ab7a8922eb30b403c8fef9  ./attention-exact/attention_exact.h
 6fe80fea7f9890992a9678c55cabbdafa0f86d9dfc80a8ad578cf9aac8146d27  ./attention-exact/dump.cpp
@@ -35,3 +35,8 @@ f9421f1339910c0dfd7eb63c9d111e4c787cd04a6a4c8e2a1ae555a34e050993  ./target/gelu/
 a9e754d37e7bb26cfe500181686e399bf107bd8be2736cd674e708e95293f001  ./target/rope/board.log
 646b598da618737f8accc1ad24aad8b33943f5ae7aa10a031193635e6fd06ea7  ./target/rope/make_rope_table.c
 4fd511d0400a24bfb2b949fce7bc976c0a07d65a758c582ac2586e99212b9875  ./target/rope/rope_table.h
+700edc6a971c14392a4a8764ae46b033aa2f63dfac608e029e645e713cdcc218  ./target/tables2048/board.log
+c28a2e9cccefe2670e63bc1b6938fea978f4f774801a4f1b69bf1a27490e8628  ./target/tables2048/board_tables.c
+9c50925996aae84a58d08fbbc96d1acecdb773e2d300c559c3a6e64822c489f3  ./target/tables2048/comparison.json
+307e995d844184af596d37079e0b0bba12ce6b7a3131582c6abb46b72ecfe18d  ./target/tables2048/tables.h
+587595a0e2dcefb75f8283dfa5a598662a745e65d17e2d27d3371a1d893fa4da  ./target/tables2048/validate.py

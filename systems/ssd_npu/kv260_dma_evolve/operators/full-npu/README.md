@@ -10,3 +10,5 @@ The source and scalar summaries below preserve earlier engineering hypotheses. T
 | [First GQA RTL error summary](../gqa-first.json) | Bit equality of the combined attention RTL against production A53 auto Flash remains open. Agreement of the CPU model or individual functions cannot qualify top-level RTL or delivered tokens. |
 
 Local fixture binaries, model weights, native executables and full build logs are excluded. Source, acquisition commands, fixture input checksums and aggregate output provide reproduction with independently supplied model inputs.
+
+The [2,048-position target table comparison](target/tables2048/comparison.json) records generated versus actually initialized GGML bytes and compares full-length RoPE against the Mac reference. The generator's GELU table differs on 2,045 entries, including one non-NaN input. The integrated runtime must identify the initialized library table by its own SHA. Matching the first 256 RoPE positions alone cannot qualify the full range.

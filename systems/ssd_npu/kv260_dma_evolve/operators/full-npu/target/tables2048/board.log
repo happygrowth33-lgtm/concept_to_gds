@@ -1,0 +1,25 @@
+/home/ubuntu/gemma-kv260/dma-evolve-v1/tables.hSQNhBAS
+cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+glibc 2.35
+Linux kria 5.15.0-1070-xilinx-zynqmp #74-Ubuntu SMP Thu Apr 30 07:43:29 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+	linux-vdso.so.1 (0x0000ffffb0c3f000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffffb0b40000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffffb0990000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ffffb0c06000)
+                 U cosf@GLIBC_2.17
+                 U powf@GLIBC_2.27
+                 U sinf@GLIBC_2.17
+                 U tanhf@GLIBC_2.17
+da16c05948839c9bec6fff06e18c3f87da4d0060040091f258cf60f586ac636c  board_tables
+c28a2e9cccefe2670e63bc1b6938fea978f4f774801a4f1b69bf1a27490e8628  board_tables.c
+307e995d844184af596d37079e0b0bba12ce6b7a3131582c6abb46b72ecfe18d  tables.h
+bef4f59cfd4875e401d732ac93fc9bc17c6ddeeca1edb1247f8b82d91ac49bd6  /lib/aarch64-linux-gnu/libm.so.6
+{"gelu_entries":65536,"rope_positions":2048,"rope_values_per_position":256}
+elapsed_s=0.08 user_s=0.05 sys_s=0.03
+d9fa12bab29b3a1b8b5c44530332003cb04c291b39f39abca60d7fb2d641bf55  gelu.bin
+06d5143c93bc136c45b721679aaef0fce91bad2d611e7126d5bdfba5524007c9  rope-global.bin
+22b4bface73d75a46aff3e12b36ee59d017397a082a9ae9f1071717b69fa548e  rope-local.bin
+ 131072 gelu.bin
+2097152 rope-global.bin
+2097152 rope-local.bin
+4325376 total

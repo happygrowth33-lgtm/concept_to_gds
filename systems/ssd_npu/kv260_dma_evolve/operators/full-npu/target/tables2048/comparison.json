@@ -1,0 +1,39 @@
+{
+  "target_sha256": {
+    "gelu.bin": "d9fa12bab29b3a1b8b5c44530332003cb04c291b39f39abca60d7fb2d641bf55",
+    "rope-local.bin": "22b4bface73d75a46aff3e12b36ee59d017397a082a9ae9f1071717b69fa548e",
+    "rope-global.bin": "06d5143c93bc136c45b721679aaef0fce91bad2d611e7126d5bdfba5524007c9"
+  },
+  "exact_bytes": {
+    "gelu.bin": 131072,
+    "rope-local.bin": 2097152,
+    "rope-global.bin": 2097152
+  },
+  "target_library_gelu_sha256": "b3975a17289009855950c7c44d48f1ac60111f2db173b8d575e4fdc93adec828",
+  "target_generator_vs_initialized_library": {
+    "all": 2045,
+    "nan_inputs": 2044,
+    "non_nan_inputs": 1,
+    "reachable_inputs": 1
+  },
+  "target_vs_mac_gelu_generator": {
+    "all": 0,
+    "nan_inputs": 0,
+    "non_nan_inputs": 0,
+    "reachable_inputs": 0
+  },
+  "loader_gelu_sha256": "b3975a17289009855950c7c44d48f1ac60111f2db173b8d575e4fdc93adec828",
+  "order": "RoPE little-endian fp32 [position][128 pairs][cos,sin], previous 256p local half then global half",
+  "rope-local.bin": {
+    "first256_target_diff_words": 0,
+    "target_vs_mac_2048_diff_words": 18457,
+    "loader_sha256": "22b4bface73d75a46aff3e12b36ee59d017397a082a9ae9f1071717b69fa548e",
+    "target_vs_mac_2048_total_words": 524288
+  },
+  "rope-global.bin": {
+    "first256_target_diff_words": 0,
+    "target_vs_mac_2048_diff_words": 12451,
+    "loader_sha256": "06d5143c93bc136c45b721679aaef0fce91bad2d611e7126d5bdfba5524007c9",
+    "target_vs_mac_2048_total_words": 524288
+  }
+}
