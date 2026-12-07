@@ -23,7 +23,7 @@ module gemma_pfl_endpoint (
     input wire [31:0] cfg_rdata, input wire [1:0] cfg_rresp,
     input wire cfg_rvalid, output wire cfg_rready
 );
-    localparam [7:0] LEGACY_LINEAR=6, FUSED_FFN=13, EXACT_LINEAR=16;
+    localparam [7:0] LEGACY_LINEAR=6, FUSED_FFN=13, EXACT_LINEAR=16, EXACT_FFN=17;
     localparam [2:0] IDLE=0, READ=1, READ_REPLY=2, WRITE=3, WRITE_REPLY=4, COMPLETE=5;
     reg [2:0] state;
     reg [3:0] read_step, write_step;
@@ -53,7 +53,7 @@ module gemma_pfl_endpoint (
             4: begin cfg_awaddr='h3c; cfg_wdata=dest; end
             5: begin cfg_awaddr='h40; cfg_wdata=output_bytes; end
             6: begin cfg_awaddr='h54; cfg_wdata={25'd0,blocks}; end
-            7: begin cfg_awaddr='h5c; cfg_wdata=op==FUSED_FFN ? 1 : op==EXACT_LINEAR ? 2 : 0; end
+            7: begin cfg_awaddr='h5c; cfg_wdata=op==FUSED_FFN ? 1 : op==EXACT_LINEAR ? 2 : op==EXACT_FFN ? 3 : 0; end
             8: begin cfg_awaddr='h64; cfg_wdata=src1; end
             9: begin cfg_awaddr='h68; cfg_wdata=1; end
             default: begin cfg_awaddr='h04; cfg_wdata=3; end
@@ -61,7 +61,7 @@ module gemma_pfl_endpoint (
         case (read_step)
             0: cfg_araddr='h50;
             1: cfg_araddr='h60;
-            2: cfg_araddr=op==FUSED_FFN ? 19'h58 : 19'h70;
+            2: cfg_araddr=op==FUSED_FFN ? 19'h58 : op==EXACT_FFN ? 19'h80 : 19'h70;
             3,4: cfg_araddr='h08;
             5: cfg_araddr='h20;
             6: cfg_araddr='h24;
@@ -90,7 +90,7 @@ module gemma_pfl_endpoint (
                     retire_index<=cmd_index; retire_epoch<=cmd_epoch; retire_position<=cmd_position;
                     retire_fault<=0; retire_read_bytes<=0; retire_write_bytes<=0;
                     read_step<=0; write_step<=0; sent_aw<=0; sent_w<=0;
-                    if ((cmd_op!=LEGACY_LINEAR && cmd_op!=FUSED_FFN && cmd_op!=EXACT_LINEAR) ||
+                    if ((cmd_op!=LEGACY_LINEAR && cmd_op!=FUSED_FFN && cmd_op!=EXACT_LINEAR && cmd_op!=EXACT_FFN) ||
                         (cmd_width!=640 && cmd_width!=1024 && cmd_width!=2048) ||
                         cmd_rows==0 || cmd_rows>4096 || cmd_read_bytes[3:0]!=0 ||
                         cmd_src0[3:0]!=0 || cmd_src1[3:0]!=0 || cmd_dst[3:0]!=0) begin
@@ -110,7 +110,7 @@ module gemma_pfl_endpoint (
                                else begin read_step<=1; state<=READ; end
                             1: if (cfg_rdata!=32'h53504e01) begin retire_fault<=1; state<=COMPLETE; end
                                else begin read_step<=op==LEGACY_LINEAR ? 3 : 2; state<=READ; end
-                            2: if (cfg_rdata!=(op==FUSED_FFN ? 32'h46555301 : 32'h45585001)) begin
+                            2: if (cfg_rdata!=(op==FUSED_FFN ? 32'h46555301 : op==EXACT_FFN ? 32'h46455801 : 32'h45585001)) begin
                                    retire_fault<=1; state<=COMPLETE;
                                end else begin read_step<=3; state<=READ; end
                             3: if (!cfg_rdata[0]) state<=WRITE;

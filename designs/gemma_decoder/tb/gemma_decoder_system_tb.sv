@@ -12,6 +12,7 @@ module gemma_decoder_system_tb;
     reg [15:0] begin_epoch=0, token_epoch=0, token_position=0;
     reg [31:0] token_id=0;
 
+    wire local_memory_idle;
     wire cmd_valid;
     reg cmd_ready=0;
     wire [15:0] cmd_epoch,cmd_position;

@@ -3,7 +3,9 @@
 module kv260_live_prefill #(
     parameter integer ENABLE_FUSED_FFN = 0,
     parameter integer RESULTS_IN_URAM = 0,
-    parameter integer DECODE_ONLY = 0
+    parameter integer DECODE_ONLY = 0,
+    parameter integer ENABLE_EXACT_Q8 = 0,
+    parameter integer ENABLE_EXACT_FFN = 0
 ) (
     (* X_INTERFACE_INFO="xilinx.com:signal:clock:1.0 clk CLK", X_INTERFACE_PARAMETER="XIL_INTERFACENAME clk, ASSOCIATED_BUSIF S_AXI:M_AXI, ASSOCIATED_RESET resetn" *)
     input wire clk,
@@ -129,7 +131,13 @@ module kv260_live_prefill #(
 
     reg [31:0] base_addr, length, rows, batch, config_blocks;
     reg [31:0] weight_base_addr;
-    reg config_split, config_fused;
+    reg config_split, job_exact;
+    reg [1:0] operation;
+    wire config_fused = operation == 2'd1;
+    wire config_exact_row = operation == 2'd2;
+    wire config_exact_ffn = operation == 2'd3;
+    wire config_exact = config_exact_row || config_exact_ffn;
+    wire config_q40 = operation == 2'd0;
     localparam [23:0] FFN_WEIGHT_BYTES = 24'd4177920;
     reg reading_weights, launch_weights;
     reg [11:0] config_row_bytes;
@@ -181,6 +189,7 @@ module kv260_live_prefill #(
     // 16-byte beat for the bound and overlap checks.
     wire [16:0] result_count = {4'd0,rows[12:0]} * {13'd0,batch[3:0]};
     wire [16:0] even_results = (result_count + 17'd1) & 17'h1fffe;
+    wire [16:0] quad_results = (result_count + 17'd3) & 17'h1fffc;
     reg [19:0] expected_out_length;
     reg [32:0] out_end_exclusive;
     wire [32:0] first_input_end = config_split ? activation_end : end_exclusive;
@@ -191,9 +200,11 @@ module kv260_live_prefill #(
     wire output_ok = out_addr[3:0] == 0 && out_length == {12'd0,expected_out_length} &&
                      out_end_exclusive <= 33'h080000000 &&
                      disjoint_first && (!config_split || disjoint_weight);
-    wire fused_shape_ok = !config_fused ||
+    wire fused_shape_ok = !(config_fused || config_exact_ffn) ||
                           (start_dma && config_blocks == 20 && rows == 640 && batch == 1);
-    wire descriptor_ok = input_ok && fused_shape_ok && (!start_dma || output_ok);
+    wire exact_shape_ok = !config_exact_row || (start_dma && batch == 1 &&
+                          (config_blocks == 20 || config_blocks == 32 || config_blocks == 64));
+    wire descriptor_ok = input_ok && fused_shape_ok && exact_shape_ok && (!start_dma || output_ok);
     wire accept_start = validating && descriptor_ok;
 
     wire dma_done, dma_fault, stream_valid, stream_ready;
@@ -233,18 +244,23 @@ module kv260_live_prefill #(
     reg [31:0] fused_rows;
     reg fused_order_fault;
     wire kernel_resetn = resetn && state != CLEAR;
-    wire kernel_done = config_fused ? fused_done : proj_done;
-    wire kernel_ready = config_fused ? fused_ready : proj_ready;
-    wire kernel_err_cfg = !config_fused && proj_err_cfg;
-    wire [3:0] m_valid = config_fused ? {3'd0,fused_valid} : proj_valid;
-    wire [127:0] m_row_index = config_fused ? {118'd0,fused_row} : proj_row;
-    wire [23:0] m_tok_index = config_fused ? 24'd0 : proj_token;
-    wire [255:0] m_value = config_fused ? {192'd0,fused_value} : proj_value;
-    wire [1:0] flags = config_fused ? {fused_order_fault,fused_fault} : proj_flags;
-    wire [31:0] core_rows = config_fused ? fused_rows : proj_rows;
-    wire [31:0] core_outputs = config_fused ? fused_rows : proj_outputs;
-    wire [31:0] core_act_beats = config_fused ? fused_act_beats : proj_act_beats;
-    wire [31:0] core_weight_beats = config_fused ? fused_weight_beats : proj_weight_beats;
+    wire exact_valid, exact_done;
+    wire [1:0] exact_flags;
+    wire [11:0] exact_pair_row;
+    wire [63:0] exact_pair;
+    wire [12:0] exact_rows;
+    wire kernel_done = config_exact ? exact_done : config_fused ? fused_done : proj_done;
+    wire kernel_ready = !config_q40 ? fused_ready : proj_ready;
+    wire kernel_err_cfg = config_q40 && proj_err_cfg;
+    wire [3:0] m_valid = config_exact ? {3'd0,exact_valid} : config_fused ? {3'd0,fused_valid} : proj_valid;
+    wire [127:0] m_row_index = config_exact ? {116'd0,exact_pair_row} : config_fused ? {118'd0,fused_row} : proj_row;
+    wire [23:0] m_tok_index = config_exact ? 24'd0 : config_fused ? 24'd0 : proj_token;
+    wire [255:0] m_value = config_exact ? {192'd0,exact_pair} : config_fused ? {192'd0,fused_value} : proj_value;
+    wire [1:0] flags = config_exact ? exact_flags : config_fused ? {fused_order_fault,fused_fault} : proj_flags;
+    wire [31:0] core_rows = config_exact ? {19'd0,exact_rows} : config_fused ? fused_rows : proj_rows;
+    wire [31:0] core_outputs = config_exact ? {19'd0,exact_rows} : config_fused ? fused_rows : proj_outputs;
+    wire [31:0] core_act_beats = !config_q40 ? fused_act_beats : proj_act_beats;
+    wire [31:0] core_weight_beats = !config_q40 ? fused_weight_beats : proj_weight_beats;
 
     reg kernel_finished, reader_finished;
     // An unexpectedly early kernel termination still allows the reader to
@@ -253,11 +269,11 @@ module kv260_live_prefill #(
     assign stream_ready = feed ? kernel_ready : 1'b1;
     wire delivered = feed && stream_valid && kernel_ready;
     prefill_ws_proj #(.MAX_BATCH(MAX_JOB_BATCH),.TOK_LANES(TOKEN_LANES)) projection (
-        .clk(clk), .resetn(kernel_resetn), .start(launch && !config_fused),
+        .clk(clk), .resetn(kernel_resetn), .start(launch && config_q40),
         .batch_len({2'b00,job_batch}), .rows({19'd0,job_rows}), .row_base(32'd0),
         .blocks(config_blocks[6:0]), .activation_row_beats(config_act_row_beats),
         .total_weight_beats(expected_weight_beats),
-        .s_valid(feed && !config_fused && stream_valid), .s_ready(proj_ready), .s_data(stream_data),
+        .s_valid(feed && config_q40 && stream_valid), .s_ready(proj_ready), .s_data(stream_data),
         .busy(), .done(proj_done), .err_cfg(proj_err_cfg),
         .m_valid(proj_valid[TOKEN_LANES-1:0]), .m_row_index(proj_row[TOKEN_LANES*32-1:0]),
         .m_tok_index(proj_token[TOKEN_LANES*6-1:0]),
@@ -273,32 +289,88 @@ module kv260_live_prefill #(
         assign proj_value[255:64] = 0;
     end endgenerate
 
-    generate if (ENABLE_FUSED_FFN != 0) begin : ffn
-        wire block_valid, block_ready;
-        wire [271:0] block_data;
-        wire fused_start = launch && config_fused;
+    wire block_valid, fused_block_ready, exact_block_ready;
+    wire [271:0] block_data;
+    generate if (ENABLE_FUSED_FFN != 0 || ENABLE_EXACT_Q8 != 0 || ENABLE_EXACT_FFN != 0) begin : q8_unpacker
         pfl_fused_input gearbox(
-            .clk(clk), .resetn(kernel_resetn), .start(fused_start),
-            .beat_valid(feed && config_fused && stream_valid), .beat_ready(fused_ready),
-            .beat_data(stream_data), .block_valid(block_valid), .block_ready(block_ready),
+            .clk(clk), .resetn(kernel_resetn), .start(launch && !config_q40),
+            .blocks_per_activation(config_blocks[6:0]), .beats_per_activation(config_act_row_beats),
+            .beat_valid(feed && !config_q40 && stream_valid), .beat_ready(fused_ready),
+            .beat_data(stream_data), .block_valid(block_valid),
+            .block_ready(config_exact ? exact_block_ready : fused_block_ready),
             .block_data(block_data), .activation_beats(fused_act_beats), .weight_beats(fused_weight_beats)
         );
+    end else begin
+        assign block_valid = 0;
+        assign block_data = 0;
+        assign fused_ready = 0;
+        assign fused_act_beats = 0;
+        assign fused_weight_beats = 0;
+    end endgenerate
+
+    generate if (ENABLE_EXACT_FFN != 0) begin : native_ffn
+        // One row engine and activation store serve both optional native opcodes.
+        wire valid, fault;
+        wire [11:0] row;
+        wire [31:0] value;
+        reg [31:0] low;
+        reg [12:0] count;
+        reg order_fault;
+        gemma_exact_ffn #(.ENABLE_PROJECTION(ENABLE_EXACT_Q8)) engine(
+            .clk(clk),.resetn(kernel_resetn),.start(launch && config_exact),
+            .projection_only(config_exact_row),.projection_blocks(config_blocks[6:0]),.projection_rows(job_rows),
+            .s_valid(block_valid && config_exact),.s_ready(exact_block_ready),.s_block(block_data),
+            .busy(),.done(exact_done),.fault(fault),.m_valid(valid),.m_ready(1'b1),
+            .m_row(row),.m_f32(value),.bridge_valid(),.bridge_block()
+        );
+        assign exact_valid=valid && (row[0] || {1'b0,row}+13'd1==job_rows);
+        assign exact_pair_row={1'b0,row[11:1]};
+        assign exact_pair=row[0] ? {value,low} : {32'd0,value};
+        assign exact_rows=count;
+        assign exact_flags={order_fault,fault};
+        always @(posedge clk) begin
+            if (!kernel_resetn || launch) begin count<=0; order_fault<=0; end
+            else if (valid) begin
+                count<=count+1'b1;
+                if ({1'b0,row}!=count) order_fault<=1;
+                if (!row[0]) low<=value;
+            end
+        end
+    end else if (ENABLE_EXACT_Q8 != 0) begin : exact
+        assign exact_flags=0;
+        pfl_exact_rows engine(
+            .clk(clk),.resetn(kernel_resetn),.start(launch && config_exact),
+            .blocks(config_blocks[6:0]),.rows(job_rows),
+            .block_valid(block_valid && config_exact),.block_ready(exact_block_ready),.block_data(block_data),
+            .packed_valid(exact_valid),.packed_row(exact_pair_row),.packed_bits(exact_pair),
+            .completed_rows(exact_rows),.done(exact_done)
+        );
+    end else begin
+        assign exact_flags=0;
+        assign exact_valid=0;
+        assign exact_done=0;
+        assign exact_block_ready=0;
+        assign exact_rows=0;
+        assign exact_pair_row=0;
+        assign exact_pair=0;
+    end endgenerate
+
+    generate if (ENABLE_FUSED_FFN != 0) begin : ffn
+        wire fused_start = launch && config_fused;
         gemma_fused_ffn #(.COMPACT_ROM(1)) engine(
             .clk(clk), .resetn(kernel_resetn), .start(fused_start),
-            .s_valid(block_valid), .s_ready(block_ready), .s_block(block_data),
+            .s_valid(block_valid && config_fused), .s_ready(fused_block_ready), .s_block(block_data),
             .busy(), .done(fused_done), .fault(fused_fault),
             .m_valid(fused_valid), .m_row(fused_row), .m_q40(fused_value),
             .bridge_valid(), .bridge_block()
         );
     end else begin : no_ffn
         assign fused_done = 0;
-        assign fused_ready = 0;
+        assign fused_block_ready = 0;
         assign fused_valid = 0;
         assign fused_fault = 0;
         assign fused_row = 0;
         assign fused_value = 0;
-        assign fused_act_beats = 0;
-        assign fused_weight_beats = 0;
     end endgenerate
 
     always @(posedge clk) begin
@@ -317,7 +389,7 @@ module kv260_live_prefill #(
     wire [2:0] rd_token = s_axi_araddr[5:3];
     wire [12:0] rd_location = {rd_row, rd_token[2]};
     wire result_allowed = s_axi_araddr[18] && s_axi_araddr[1:0] == 0 &&
-                          done && !error && !busy && !accept_start &&
+                          done && !job_exact && !error && !busy && !accept_start &&
                           {1'b0,rd_row} < job_rows && {1'b0,rd_token} < job_batch;
     // The writer shares the banks' single read port. MMIO result reads are
     // refused while busy, so the two users never overlap.
@@ -365,9 +437,11 @@ module kv260_live_prefill #(
     assign m_axi_awcache = 4'b0011;
     assign m_axi_awlock = 1'b0;
     assign m_axi_awqos = 4'b0000;
+    wire [16:0] pair_count = (expected_results + 1'b1) >> 1;
     pfl_result_dma writer (
         .clk(clk), .resetn(resetn), .clear(accept_start), .start(wb_start),
-        .base_addr(out_addr), .total_results(expected_results[15:0]), .batch(job_batch),
+        .base_addr(out_addr), .total_results(job_exact ? pair_count[15:0] : expected_results[15:0]),
+        .last_word_4bytes(job_exact && expected_results[0]), .batch(job_batch),
         .done(wb_done), .error(wb_error), .bytes_written(wb_bytes), .responses(wb_responses),
         .rd_en(wb_rd_en), .rd_row(wb_row), .rd_token(wb_token), .rd_data(result_word),
         .m_axi_awaddr(m_axi_awaddr), .m_axi_awlen(m_axi_awlen), .m_axi_awvalid(m_axi_awvalid),
@@ -394,7 +468,8 @@ module kv260_live_prefill #(
             config_blocks <= 32'd20;
             weight_base_addr <= 0;
             config_split <= 0;
-            config_fused <= 0;
+            operation <= 0;
+            job_exact <= 0;
             reading_weights <= 0;
             launch_weights <= 0;
             config_row_bytes <= 12'd680;
@@ -442,10 +517,10 @@ module kv260_live_prefill #(
                         'h04: if (wr_data == 1 || wr_data == 3) begin
                             sizing <= 1;
                             start_dma <= wr_data[1];
-                            expected_out_length <= {result_count,3'd0};
-                            out_end_exclusive <= {1'b0,out_addr} + {13'd0,even_results,3'd0};
+                            expected_out_length <= config_exact ? {1'b0,result_count,2'd0} : {result_count,3'd0};
+                            out_end_exclusive <= {1'b0,out_addr} + (config_exact ? {14'd0,quad_results,2'd0} : {13'd0,even_results,3'd0});
                             s_axi_bvalid <= 0;
-                            unaligned_weight_bytes <= config_fused ? FFN_WEIGHT_BYTES : weight_bytes;
+                            unaligned_weight_bytes <= (config_fused || config_exact_ffn) ? FFN_WEIGHT_BYTES : weight_bytes;
                             expected_act_beats <= {8'd0,batch[3:0]} * {4'd0,config_act_row_beats};
                             end_exclusive <= {1'b0,base_addr} + {1'b0,length};
                         end
@@ -461,8 +536,10 @@ module kv260_live_prefill #(
                             config_act_row_beats <= next_act_slot[11:4];
                             s_axi_bresp <= OKAY;
                         end
-                        'h5c: if (wr_data == 0 || (ENABLE_FUSED_FFN != 0 && wr_data == 1)) begin
-                            config_fused <= wr_data[0];
+                        'h5c: if (wr_data == 0 || (ENABLE_FUSED_FFN != 0 && wr_data == 1) ||
+                                  (ENABLE_EXACT_Q8 != 0 && wr_data == 2) ||
+                                  (ENABLE_EXACT_FFN != 0 && wr_data == 3)) begin
+                            operation <= wr_data[1:0];
                             s_axi_bresp <= OKAY;
                         end
                         'h64: begin weight_base_addr <= wr_data; s_axi_bresp <= OKAY; end
@@ -486,6 +563,7 @@ module kv260_live_prefill #(
                 if (descriptor_ok) begin
                     state <= CLEAR;
                     job_dma <= start_dma;
+                    job_exact <= config_exact;
                     job_rows <= rows[12:0];
                     job_batch <= batch[3:0];
                     expected_results <= result_count;
@@ -546,7 +624,7 @@ module kv260_live_prefill #(
                 WRITEBACK: if (wb_done) begin
                     state <= IDLE;
                     done <= 1;
-                    error <= wb_error;
+                    error <= wb_error || wb_bytes != out_length;
                 end
                 default: ;
             endcase
@@ -583,11 +661,13 @@ module kv260_live_prefill #(
                         'h50: s_axi_rdata <= 32'h50524701;
                         'h54: s_axi_rdata <= config_blocks;
                         'h58: s_axi_rdata <= ENABLE_FUSED_FFN != 0 ? 32'h46555301 : 32'd0;
-                        'h5c: s_axi_rdata <= {31'd0,config_fused};
+                        'h5c: s_axi_rdata <= {30'd0,operation};
                         'h60: s_axi_rdata <= 32'h53504e01;
                         'h64: s_axi_rdata <= weight_base_addr;
                         'h68: s_axi_rdata <= {31'd0,config_split};
                         'h6c: s_axi_rdata <= WORKER_LIMITS;
+                        'h80: s_axi_rdata <= ENABLE_EXACT_FFN != 0 ? 32'h46455801 : 32'd0;
+                        'h70: s_axi_rdata <= ENABLE_EXACT_Q8 != 0 ? 32'h45585001 : 32'd0;
                         default: begin s_axi_rdata <= 0; s_axi_rresp <= SLVERR; end
                     endcase
                 end

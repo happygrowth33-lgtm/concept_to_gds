@@ -14,6 +14,7 @@ module pfl_result_dma (
     input  wire         start,         // one-clock pulse
     input  wire [31:0]  base_addr,     // 16-byte aligned
     input  wire [15:0]  total_results, // rows * batch, 1..32768
+    input  wire         last_word_4bytes, // high four bytes of final 64-bit container are padding
     input  wire [3:0]   batch,         // 1..8
     output reg          done,          // one-clock pulse after the final B
     output reg          error,         // sticky until clear
@@ -100,7 +101,8 @@ module pfl_result_dma (
             if (awvalid_q && m_axi_awready) awvalid_q <= 0;
             if (w_fire) begin
                 wvalid_q <= 0;
-                bytes_written <= bytes_written + (m_axi_wstrb[8] ? 32'd16 : 32'd8);
+                bytes_written <= bytes_written + (m_axi_wstrb[12] ? 32'd16 : m_axi_wstrb[8] ? 32'd12 :
+                                      m_axi_wstrb[4] ? 32'd8 : 32'd4);
             end
             if (rd_en) begin
                 if ({1'b0,rd_token} + 4'd1 == batch) begin
@@ -138,7 +140,8 @@ module pfl_result_dma (
                         // On an odd tail rd_data still holds the low word;
                         // zero the disabled upper lanes.
                         m_axi_wdata <= single ? {64'd0,low_word} : {rd_data,low_word};
-                        m_axi_wstrb <= single ? 16'h00ff : 16'hffff;
+                        m_axi_wstrb <= single ? (last_word_4bytes ? 16'h000f : 16'h00ff) :
+                                     (last_word_4bytes && results_left == 2 ? 16'h0fff : 16'hffff);
                         m_axi_wlast <= beats_left == 5'd1;
                         wvalid_q <= 1;
                         results_left <= results_left - (single ? 16'd1 : 16'd2);

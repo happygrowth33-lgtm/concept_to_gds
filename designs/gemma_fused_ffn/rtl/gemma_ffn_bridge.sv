@@ -9,6 +9,23 @@ module gemma_ffn_bridge #(parameter ROM_FILE="gelu.hex", parameter COMPACT_ROM=0
     output reg fault
 );
     `include "ffn_numeric.svh"
+    gemma_ffn_fp32_bridge #(.ROM_FILE(ROM_FILE),.COMPACT_ROM(COMPACT_ROM),
+        .GROUPS_FILE(GROUPS_FILE),.SHAPES_FILE(SHAPES_FILE)) datapath
+        (.clk(clk),.resetn(resetn),.pair_valid(pair_valid),.pair_ready(pair_ready),
+         .gate_f32(q40_fp(gate_q40)),.up_f32(q40_fp(up_q40)),
+         .block_valid(block_valid),.block_ready(block_ready),.block_data(block_data),.fault(fault));
+endmodule
+
+// One token, channel-ordered pairs -> one native Q8_0 block per 32 pairs.
+module gemma_ffn_fp32_bridge #(parameter ROM_FILE="gelu.hex", parameter COMPACT_ROM=0,
+    parameter GROUPS_FILE="gelu_groups.hex", parameter SHAPES_FILE="gelu_shapes.hex") (
+    input wire clk, resetn,
+    input wire pair_valid, output wire pair_ready,
+    input wire [31:0] gate_f32, up_f32,
+    output wire block_valid, input wire block_ready, output wire [271:0] block_data,
+    output reg fault
+);
+    `include "ffn_numeric.svh"
     localparam PAIR=0, LOOKUP=1, PRODUCT=2, STORE=3, SCALE=4, SCALE_WAIT=5,
                INVERSE=6, INVERSE_WAIT=7, CODE_READ=8, CODE_MUL=9, CODE_STORE=10, SEND=11, READ_SHAPE=12;
     reg [3:0] state;
@@ -18,7 +35,7 @@ module gemma_ffn_bridge #(parameter ROM_FILE="gelu.hex", parameter COMPACT_ROM=0
     reg [15:0] scale_half;
     reg [255:0] codes;
     wire [15:0] lookup;
-    wire [31:0] gate_float=q40_fp(gate_q40);
+    wire [31:0] gate_float=gate_f32;
     wire [15:0] half_addr=fp_half(gate_float);
     generate if (COMPACT_ROM) begin : compact_memory
         ffn_gelu_compact #(.GROUPS_FILE(GROUPS_FILE),.SHAPES_FILE(SHAPES_FILE)) mem
@@ -45,7 +62,7 @@ module gemma_ffn_bridge #(parameter ROM_FILE="gelu.hex", parameter COMPACT_ROM=0
         if (!resetn) begin
             state<=PAIR; index<=0; maximum<=0; fault<=0;
         end else case (state)
-            PAIR: if (pair_valid) begin gate<=gate_float; up<=q40_fp(up_q40); state<=COMPACT_ROM ? READ_SHAPE : LOOKUP; end
+            PAIR: if (pair_valid) begin gate<=gate_float; up<=up_f32; state<=COMPACT_ROM ? READ_SHAPE : LOOKUP; end
             READ_SHAPE: state<=LOOKUP;
             LOOKUP: begin
                 if (gate[30:0]>=31'h41200000) gelu<=gate[31] ? 32'd0 : gate;

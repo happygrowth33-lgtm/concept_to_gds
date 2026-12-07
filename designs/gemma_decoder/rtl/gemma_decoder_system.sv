@@ -13,6 +13,7 @@ module gemma_decoder_system #(parameter DECK_FILE = "deck.hex") (
     input wire [31:0] token_id,
     input wire token_gather,
 
+    output wire local_memory_idle,
     output wire cmd_valid,
     input wire cmd_ready,
     output wire [15:0] cmd_epoch, cmd_position,
@@ -130,6 +131,7 @@ module gemma_decoder_system #(parameter DECK_FILE = "deck.hex") (
         .mem_write(local_mem_write[3]), .mem_addr(local_mem_addr[3]), .mem_wdata(local_mem_wdata[3]),
         .rsp_valid(rsp_valid && local_select[3]), .rsp_ready(local_rsp_ready[3]), .*
     );
+    assign local_memory_idle=mem_ready;
     gemma_tensor_axi transport(.reset(!resetn), .*);
 endmodule
 `default_nettype wire

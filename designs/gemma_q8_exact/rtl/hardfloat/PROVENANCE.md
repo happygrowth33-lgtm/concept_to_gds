@@ -1,0 +1,1 @@
+Berkeley HardFloat Release 1. Archive SHA-256 6b3757c9fbfa2230c6a2b84605e39372cb589dd7500e979c4f0b8ecc8a03b14b. Standard modules and RISC-V specialization are unmodified. These same modules are used by the vector and expf experiments. Compile a single copy of each module in an integrated design. See COPYING.txt.

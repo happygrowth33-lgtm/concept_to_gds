@@ -13,7 +13,7 @@ FFN_BYTES_PER_LAYER = 4177920
 OP = {
     "cache_begin": 1, "embed": 2, "embed_scale": 3, "rms": 4, "quantize": 5,
     "linear": 6, "from_q40": 7, "rope": 8, "qscale": 9, "cache_append": 10,
-    "attention": 11, "add": 12, "fused_ffn": 13, "head": 14, "gather": 15, "native_linear": 16,
+    "attention": 11, "add": 12, "fused_ffn": 13, "head": 14, "gather": 15, "native_linear": 16, "native_ffn": 17,
 }
 
 # Region indices are encoded in the high address nibble. Region zero is absent.
@@ -44,7 +44,7 @@ def commit_regs(command):
     return "".join(f"{word:08x}" for word in reversed(command["words"])) + "\n"
 
 
-def compile_model(index, context, exact_body, exact_head):
+def compile_model(index, context, exact_body, exact_head, exact_ffn):
     if index["model_sha256"] != MODEL or index["alignment"] != 16:
         raise ValueError("unsupported model lineage")
     tensors = {item["name"]: item for item in index["tensors"]}
@@ -138,10 +138,15 @@ def compile_model(index, context, exact_body, exact_head):
         quant("ffn_quantize", layer, 640, scratch("norm"))
         for item, dims in (("gate", [640, 2048]), ("up", [640, 2048]), ("down", [2048, 640])):
             weight(f"blk.{layer}.ffn_{item}.weight", dims, "Q8_0")
-        emit("gate_up_geglu_down", "fused_ffn", layer, 640, 640, scratch("q8"),
-             addr(FUSED, layer*FFN_BYTES_PER_LAYER), dst=scratch("q40"),
-             rd=688+FFN_BYTES_PER_LAYER, wr=5120)
-        emit("ffn_fp32", "from_q40", layer, 640, 1, scratch("q40"), dst=scratch("ffn"), rd=5120, wr=2560)
+        if exact_ffn:
+            emit("native_gate_up_geglu_down", "native_ffn", layer, 640, 640, scratch("q8"),
+                 addr(FUSED, layer*FFN_BYTES_PER_LAYER), dst=scratch("ffn"),
+                 rd=688+FFN_BYTES_PER_LAYER, wr=2560)
+        else:
+            emit("gate_up_geglu_down", "fused_ffn", layer, 640, 640, scratch("q8"),
+                 addr(FUSED, layer*FFN_BYTES_PER_LAYER), dst=scratch("q40"),
+                 rd=688+FFN_BYTES_PER_LAYER, wr=5120)
+            emit("ffn_fp32", "from_q40", layer, 640, 1, scratch("q40"), dst=scratch("ffn"), rd=5120, wr=2560)
         normal("ffn_post_rms", layer, 640, scratch("ffn"), "post_ffw_norm.weight", scratch("post"))
         emit("ffn_residual", "add", layer, 640, 1, scratch("res_b"), scratch("post"),
              dst=scratch("res_a"), rd=5120, wr=2560)
@@ -161,7 +166,7 @@ def compile_model(index, context, exact_body, exact_head):
         "arena_bytes": [segments["projections"], segments["vectors"], segments["head"],
                         SCRATCH_BYTES, CACHE_BYTES, context * 2 * 1024, LAYERS * FFN_BYTES_PER_LAYER],
         "rope_positions": context,
-        "profile_id": (1 << 24) | (context << 8) | int(exact_body) | (int(exact_head) << 1),
+        "profile_id": (1 << 24) | (context << 8) | int(exact_body) | (int(exact_head) << 1) | (int(exact_ffn) << 2),
         "warmup_last_command": tail - 1,
         "last_command": len(commands) - 1,
         "ops": commands,
@@ -175,9 +180,10 @@ def main():
     parser.add_argument("--context", type=int, default=256, choices=(256, 2048))
     parser.add_argument("--exact-body", action="store_true")
     parser.add_argument("--exact-head", action="store_true")
+    parser.add_argument("--exact-ffn", action="store_true")
     args = parser.parse_args()
     source = args.tensor_directory.read_bytes()
-    plan = compile_model(json.loads(source), args.context, args.exact_body, args.exact_head)
+    plan = compile_model(json.loads(source), args.context, args.exact_body, args.exact_head, args.exact_ffn)
     plan["tensor_directory_sha256"] = hashlib.sha256(source).hexdigest()
     args.out.mkdir()
     selector = "\n".join(f"    localparam [31:0] ARENA_{i}_BYTES = 32'd{size};"

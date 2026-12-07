@@ -65,3 +65,32 @@ BUILD=/absolute/path/to/new/decoder LONG_CONTEXT=1 \
   designs/gemma_decoder/check.sh /path/to/tensor-manifest.json /path/to/model.gguf \
   --context 2048 --exact-body --exact-head
 ```
+
+## Fully linked RTL target
+
+`gemma_decoder_kv260` connects GDE1 AXI-Lite, the local mover/vector/format/GQA
+clients, the exact HP2 projection and FFN sector, and the native four-port
+vocabulary head. The runtime-visible opcode bitmap is `0x00035ffe`. Native
+execution uses op16 for standalone projections, op17 for FFN and op14 for
+head plus greedy gather. The exact profile includes 546 descriptors
+including cache BEGIN, with 542 commands per warm-up position and 545 per
+gathered position. No host math backend exists in this top.
+
+The four exposed AXI buses carry 128-bit beats. Port 2 serves the exact
+projection/FFN endpoint. The head reads all four ports; port 0 serves its
+final store and local operator traffic. Commands are serialized and the
+ROM opcode stays stable until the selected endpoint retires after the last
+response. The shared bus phase is therefore stable across all outstanding
+traffic. A source manifest and lint pass are elaboration evidence. Independent
+end-to-end replay, synthesis and board timing remain separate acceptance gates.
+
+```sh
+python3 designs/gemma_decoder/prepare_system.py \
+  /path/to/tensor-manifest.json /absolute/path/to/new/rtl-release
+verilator --lint-only --top-module gemma_decoder_kv260 -Wno-fatal \
+  -f /absolute/path/to/new/rtl-release/sources.f
+```
+
+The source list uses Verilator-style `+incdir+` and `+define+` lines. Use
+`deck.vh`, `deck.hex`, `gelu_groups.hex` and `gelu_shapes.hex` from the
+same release. The package's source manifest pins their byte hashes.
