@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 `default_nettype none
 // All four HP ports share one command clock in this implementation.
-module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex", parameter READ_LINES=0) (
+module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex", parameter READ_LINES=1) (
     input wire clk, resetn,
     input wire [15:0] s_axi_awaddr, input wire [2:0] s_axi_awprot,
     input wire s_axi_awvalid, output wire s_axi_awready,
