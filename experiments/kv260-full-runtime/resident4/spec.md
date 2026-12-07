@@ -1,6 +1,6 @@
 # Runtime port for the four-port in-place FFN decoder (`gde1-ffn4`)
 
-Scope: the manifest, command ROM, Linux driver, user runtime and arena packer for hardware source `361f3f673f42620a0be78776921d2fc57393ff0e` (`experiment/kv260-resident-ffn-4hp`). The application contract is unchanged from `../resident/spec.md` (RES-1 to RES-4). This document adds what the new geometry requires.
+Version 2 covers merged hardware source `45165b397e5f185daa53e842737ba80e8979da01` and frozen physical source `2cf813b7e2a0ae2dcc7f9c56e6829942937b95b7`. The original version-1 runtime and its archived results were built at runtime commit `81d350e37b4363ee1f0a84d7c6053922d21d1590` for RTL `361f3f6`. The application contract is unchanged from `../resident/spec.md` (RES-1 to RES-4). This document adds what the new geometry requires.
 
 Status: **software package complete and verified offline. Nothing is promoted.** No four-port bitstream exists, the release allowlist is empty, and no physical token has been delivered.
 
@@ -23,7 +23,17 @@ Status: **software package complete and verified offline. Nothing is promoted.**
 | R4-7 | Arena seven is kernel-owned, zeroed, one page, and unloadable. The read-only arenas are 1, 2, 3 and 6 (mask `0x4e`). Arenas are reserved largest first. |
 | R4-8 | The contiguous-memory requirement is derived from the exact arena sizes and page rounding, and compared with board measurements without extrapolation. |
 
-## Measured
+## R15 release verification
+
+| ID | Evidence and acceptance rule |
+| --- | --- |
+| R15-1 | The SHA-256 of the whole source tar must equal `49aef61d1f06221c705bef0f5b9ad36872a47e2d623a20f37a0d6f19b584e7f4`. The controller and remote source checks must cover the exact frozen file list. Every directly compiled design source must equal the merged Git blob. |
+| R15-2 | Successful route, clean DRC, positive setup/hold/pulse widths, complete generated ports and 125 MHz clock, native ROM reads, exact Bootgen word swap and a separately obtained origin digest set are mandatory. Reports and the programmable image must reproduce the independently reviewed receipt. |
+| R15-3 | The generated DTBO and kernel must share the reviewed programming hash, the command ROM and the version-2 geometry. A synthetic run must emit zero programming images and an empty table. |
+
+`evidence/r15-binding.json` covers the exact frozen archive and fixture negatives. `evidence/rom-source-r15.json` records the regenerated ROM and four pinned merged sources. `evidence/native-r15.log` records actual register-double testing of the merged-profile driver. The production source table remains empty. No target measurements are attributed to this release.
+
+## Version-1 measurements
 
 Every item below is offline: host tests, RTL simulation of control logic, or AArch64 compilation in the Linux guest. None is a board result.
 

@@ -105,7 +105,7 @@ class Delivery(unittest.TestCase):
 
 class Admission(unittest.TestCase):
     def test_pinned_identity(self):
-        self.assertEqual(GEOMETRY, '6b2e86f054120c85dc7f04e8c508eebe3802088d8853476832a671c04327da9e')
+        self.assertEqual(GEOMETRY, 'bb13291aa503f69fe24be08556505ad81cd58f9a994e279ba963606ed8cb65e0')
         self.assertEqual((sum(ARENA_BYTES), IMMUTABLE_MASK, ARENA_BYTES[6]), (397830672, 0x4e, 16))
         self.assertEqual(sum(a['bytes'] for a in PROFILE['arenas'] if a['access'] == 'read_only'), 289212928)
         self.assertEqual(struct.calcsize(INFO_FORMAT), 160)
@@ -361,7 +361,8 @@ class Release(unittest.TestCase):
         def load(releases):
             with patch.object(Path, 'read_text', return_value=json.dumps({**doc, 'releases': releases})):
                 return generate.releases()
-        self.assertEqual(len(load([entry])), 1)
+        with self.assertRaisesRegex(ValueError, 'reviewed archive|content addressed'):
+            load([entry])
         bad = [{**entry, 'verified_by': 'hardware owner'}, {**entry, 'verified_by': ''},
                {**entry, 'rom_sha256': PROFILE['refused_legacy']['rom_sha256'][0]},
                {**entry, 'geometry_sha256': 'c'*64}, {**entry, 'hardware_source_commit': 'd2d2de6206ab0c80317859ce0086b3d8084c4f0b'},

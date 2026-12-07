@@ -48,6 +48,9 @@ inputs['libresident.so'] = a.library.read_bytes()
 with tarfile.open(a.companions) as comp:
     for n in COMPANIONS:
         inputs[n] = comp.extractfile(n).read()
+pinned = json.loads((HERE/'release/library-pins.json').read_bytes())
+for name, want in pinned.items():
+    require(hashlib.sha256(inputs[name]).hexdigest() == want, f'{name} differs from verified AArch64 input')
 for name, data in inputs.items():
     if name.endswith('.so') and (data[:6] != b'\x7fELF\x02\x01' or int.from_bytes(data[18:20], 'little') != 183):
         raise ValueError(f'{name} is not an AArch64 ELF')
@@ -60,7 +63,6 @@ receipt = {'package': PROFILE['package'], 'package_version': PROFILE['package_ve
            'kernel_source': {'name': a.driver_out.name, 'sha256': bundle(a.driver_out, driver),
                              'members': {n: hashlib.sha256(d).hexdigest() for n, d in driver.items()},
                              'build': 'nice -n 19 make -j1 -C /lib/modules/$(uname -r)/build M="$PWD" W=1 modules'},
-           'scope': 'AArch64 userspace bundle (Python 3.10+) and kernel module source. No bitstream is released, '
-                    'so LOAD, BEGIN and TOKEN are refused on every board; physical execution is unqualified.'}
+           'scope': 'AArch64 userspace and driver source; physical commands require a reviewed image in the kernel table.'}
 a.receipt.write_text(json.dumps(receipt, indent=2)+'\n')
 print(json.dumps(receipt, indent=2))

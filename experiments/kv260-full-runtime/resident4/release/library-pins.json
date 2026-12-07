@@ -1,0 +1,7 @@
+{
+  "libggml-base.so": "fb052f040b8576ab2b48dc71d804416041a0d366918baf6f073ebfcbb4f6ea1f",
+  "libggml-cpu.so": "5a78e79c08c675cd5db9966eba3f8e546a5d96746cef5c2da85ad9370a44f2f6",
+  "libggml.so": "0758b3beb6eb627fafd8c0c188c54d3e14b268355480f4c7b36e057e7cb27130",
+  "libllama.so": "2f22ba3f70c9c662201d7600ed77b8a79c587d0254b9c53eabe0fcef71a3f9dc",
+  "libresident.so": "f0d2087c4a1efe6e425faadb243a2c14d542cdbf3072109973d8e5ea919c3bbc"
+}

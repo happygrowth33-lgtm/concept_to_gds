@@ -1,14 +1,15 @@
 {
   "package": "gde1-ffn4",
-  "package_version": 1,
+  "package_version": 2,
   "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
   "hardware": {
-    "source_commit": "361f3f673f42620a0be78776921d2fc57393ff0e",
-    "source_branch": "experiment/kv260-resident-ffn-4hp",
+    "source_commit": "45165b397e5f185daa53e842737ba80e8979da01",
+    "source_branch": "integration/kv260-ffn4-rope-fusion",
     "source_sha256": {
       "designs/gemma_decoder/compile_program.py": "173d898039449f146458527e01abd0ae6c58b3a9ea435b8d2a2c3604d345e06e",
       "designs/gemma_decoder/rtl/gemma_decoder_control.v": "d66873161dfe2092fa3afa1e5ba9140108739db93d18c8d9d56b0e169d38df33",
-      "designs/gemma_decoder/rtl/gemma_decoder_kv260.sv": "5069a11036362e0f2ab5ad5b05b8bdf58befcfa752895d9c2f37069aea20a647"
+      "designs/gemma_decoder/rtl/gemma_decoder_kv260.sv": "5069a11036362e0f2ab5ad5b05b8bdf58befcfa752895d9c2f37069aea20a647",
+      "designs/gemma_vector_ops/rtl/gemma_vector_ops.sv": "0f14c7dd1910338d733c7ff97a9ac86d4d80729ba512d8f75553b81ecaffb451"
     },
     "device_id": 1195656449,
     "profile_id": 17301511,
@@ -27,7 +28,10 @@
       "ports": 4,
       "shard_bytes": 348160,
       "read_bytes_per_command": 4178608
-    }
+    },
+    "physical_source_commit": "2cf813b7e2a0ae2dcc7f9c56e6829942937b95b7",
+    "stage_archive_sha256": "49aef61d1f06221c705bef0f5b9ad36872a47e2d623a20f37a0d6f19b584e7f4",
+    "rope_fix_commit": "3f98cc6782ba7468b1ee9bbbc9ef5c0137dcf06e"
   },
   "rom": {
     "sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",

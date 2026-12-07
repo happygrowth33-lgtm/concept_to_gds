@@ -5,8 +5,10 @@
 A release entry is admitted only with the evidence fields listed in REQUIRED.
 """
 import json
+import os
 import re
 import sys
+from release.binding import check_qualification
 from pathlib import Path
 from runtime import ARENAS, GEOMETRY, HW, IMMUTABLE_MASK, LINUX, PROFILE, ROM, require
 
@@ -30,6 +32,9 @@ def releases():
         require(entry['built_by'] and entry['verified_by'] and entry['built_by'] != entry['verified_by'],
                 'the bitstream must be verified by someone other than its builder')
         require(entry['bitstream_sha256'] not in seen, 'duplicate release')
+        require('GD4_STAGE_ARCHIVE' in os.environ and 'GD4_PHYSICAL_RUN' in os.environ,
+                'a nonempty allowlist requires the reviewed archive and physical run')
+        check_qualification(entry, Path(os.environ['GD4_STAGE_ARCHIVE']), Path(os.environ['GD4_PHYSICAL_RUN']))
         seen.add(entry['bitstream_sha256'])
     return doc['releases']
 

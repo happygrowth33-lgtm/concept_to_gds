@@ -1,6 +1,6 @@
 # Resident Gemma runtime, four-port in-place FFN package (`gde1-ffn4`)
 
-This package drives the resident decoder whose feed-forward command reads gate, up and down directly from the projection arena over the four shared HP ports. It is pinned to hardware source `361f3f673f42620a0be78776921d2fc57393ff0e`, command ROM `c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4` and geometry digest `6b2e86f054120c85dc7f04e8c508eebe3802088d8853476832a671c04327da9e`. `profile.json` is the single source for all three.
+This package drives the resident decoder whose feed-forward command reads gate, up and down directly from the projection arena over the four shared HP ports. It is pinned to hardware source `45165b397e5f185daa53e842737ba80e8979da01`, command ROM `c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4` and geometry digest `bb13291aa503f69fe24be08556505ad81cd58f9a994e279ba963606ed8cb65e0`. `profile.json` is the single source for all three.
 
 **No bitstream is released. `release-allowlist.json` is empty, so the driver refuses LOAD, BEGIN and TOKEN on every board.** Nothing in this package has executed on an FPGA.
 
@@ -51,19 +51,55 @@ python3 resident4/pack_arenas.py SEGMENT_DIR BOARD_TABLE_DIR PRIVATE_DIR
 
 It binds `projections.bin`, `vectors.bin`, `head.bin` and a generated `rope.bin` to the pinned digests and writes `PRIVATE_DIR/arenas.json`. It builds no fused copy and refuses a directory that contains one. Lengths and digests are fixed; the JSON holds local paths, so regenerate it on the target.
 
-## Binding a bitstream
+## R15 physical release
 
-Do this only for a real, complete image of the pinned hardware source.
+Version 2 binds the merged FFN4 and RoPE RTL, the physical build commit and the complete frozen input archive into the geometry digest. The source archive includes the Vivado Tcl, board wrapper, generated GQA sources, compact GELU ROMs and the 546-word command deck. The release bridge also checks the directly compiled RTL against Git. PC 0 executes cache-begin opcode 1. The scheduled mask is `0x35f3e`, the connected CSR mask is `0x35ffe`, and the immutable arena mask is `0x4e`.
 
-1. Someone other than the builder verifies the actual bitstream file: its SHA-256 and size, that it was built from `361f3f6…` with ROM `c5d443cf…`, and its timing and routing reports.
-2. Add one entry to `release-allowlist.json` with every field `generate.py` requires, including the verification evidence path and digest. `generate.py` rejects an entry whose verifier equals its builder, or whose ROM, source commit or geometry differs from `profile.json`.
-3. Run `python3 generate.py`, rebuild the module, and ship an overlay that carries the three digests.
+Run the commands below in `experiments/kv260-full-runtime/resident4` of this integration checkout. The physical owner controls the existing one-job Vivado queue. Execute the origin capture after its job log ends with `FINISH ... rc=0` and `PACKAGED-UNQUALIFIED`. The origin helper reads the resident build container's immutable staging and output paths and pins both bitstream formats and all consumed reports independently of the controller's bulk copy.
 
-A changed ROM, arena table or hardware commit is a new package version with a new geometry digest, not a new allowlist entry.
+```sh
+CAMPAIGN=$(cd ../../../.. && pwd)
+PATHS=$CAMPAIGN/physical/resident-ffn4-rope-img01.paths.json
+export GD4_STAGE_ARCHIVE=$CAMPAIGN/physical/resident-ffn4-rope-img01-stage.tar
+export GD4_PHYSICAL_RUN=$CAMPAIGN/physical/resident-ffn4-rope-img01
+# Physical owner collects once into a fresh file. An interrupted capture is unusable.
+limactl shell vivado-kv260 -- nerdctl exec -i vivado-kv260-tools sh -s \
+    <release/origin-sha256.sh >"$GD4_PHYSICAL_RUN/origin.sha256"
+python3 bind_image.py inspect --paths "$PATHS" --out "$GD4_PHYSICAL_RUN/review.json"
+```
 
-## Open gaps
+An independent reviewer compares the originating job, binary and report hashes with this receipt. Approval is an explicit maintained source change. Save the exact reviewed bytes as `release/qualified/<receipt SHA-256>.json`. Add one entry to `release-allowlist.json` with `built_by`, `verified_by`, `verification_evidence` (that relative path), `verification_evidence_sha256`, `hardware_source_commit` (merged RTL), `rom_sha256`, `geometry_sha256`, and the programmed `bitstream_sha256` and `bitstream_bytes` from `payload.bitstream_bin_*`. Both generation and packaging repeat the full production gate and compare the resulting receipt byte for byte. This checkout ships zero approved entries.
 
-- No four-port bitstream exists. Physical MMIO, DMA, timing and inference are untested.
-- The CSRs expose nothing that separates this image from the HP2 one. A geometry or ROM digest register in the control block would turn the overlay claim into a measured check. That is a hardware change and needs a new ROM pin.
-- The overlay and loader for the `-ffn4-1.0` compatible string do not exist yet.
-- Contiguous memory for the exact seven-arena plan has not been measured on the board. See `evidence/cma.json` and `cma_plan_probe.c`.
+```sh
+python3 generate.py && python3 generate.py --check
+PKG=$CAMPAIGN/ffn4-r15-reviewed
+ARM_BASE=$CAMPAIGN/ffn4-runtime-data/package/gde1-ffn4-arm-runtime.tgz
+mkdir -p "$CAMPAIGN/ffn4-r15-inputs"
+tar -xOf "$ARM_BASE" libresident.so >"$CAMPAIGN/ffn4-r15-inputs/libresident.so"
+python3 bind_image.py package --paths "$PATHS" --out "$PKG" \
+    --library "$CAMPAIGN/ffn4-r15-inputs/libresident.so" --companions "$ARM_BASE"
+(cd "$PKG" && sha256sum -c SHA256SUMS)
+```
+
+The production application directory is `kv260-gemma-resident-ffn4/`. Its DTBO names the matching firmware file and the three identity properties. `runtime.tgz`, `driver-source.tgz`, `runtime-receipt.json` and `physical-receipt.json` sit beside it. The board owner receives these files and the independently transferred digest of `SHA256SUMS`. The target kernel module build uses its own kernel headers.
+
+```sh
+# On the target in the reviewed package, before programming.
+printf '%s  SHA256SUMS\n' "$REVIEWED_PACKAGE_SHA" | sha256sum -c -
+sha256sum -c SHA256SUMS
+mkdir driver runtime
+tar -xf driver-source.tgz -C driver
+tar -xf runtime.tgz -C runtime
+nice -n 19 make -j1 -C "/lib/modules/$(uname -r)/build" M="$PWD/driver" W=1 modules
+(cd runtime && sha256sum -c SHA256SUMS)
+```
+
+The board-owner deployment wrapper owns image installation, the exclusive board lock, module loading, quiescence and rollback. It uses `xmutil loadapp kv260-gemma-resident-ffn4` and the reviewed `gde1_ffn4.ko`. After admission, run the physical request shown above from the extracted runtime using a freshly generated version-2 arena manifest. Per-request trace, output tokens and measured board timing remain pending until that independent trial.
+
+For a local integration test with the frozen inputs and synthetic physical outputs, run:
+
+```sh
+python3 test_binding.py --archive "$GD4_STAGE_ARCHIVE" --input-bundle "$ARM_BASE" --out "$CAMPAIGN/ffn4-fixture-new"
+```
+
+Fixture output has a disabled decoder overlay, an empty driver release table and zero programming images. The regression swaps a complete internally consistent pair of bitstreams, alters raw reports, mutates source lineage and substitutes the RoPE RTL. Each mutation must fail. The source-run and release decisions assume the physical owner controls the build host and an independent reviewer controls the tracked allowlist.
