@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 /* Discovery-only AXI-Lite fixture for the separate owner's actual CSR source.
  * No data engines or model inference are present. */
-module discovery_tb #(parameter integer MASK = 0);
+module discovery_tb #(parameter integer MASK = 0, PROFILE = 0, WARM = 0, GATHERED = 0);
     reg clk=0, resetn=0, arvalid=0;
     reg [15:0] addr=0;
     wire arready,rvalid,begin_valid,token_valid;
@@ -30,10 +30,10 @@ module discovery_tb #(parameter integer MASK = 0);
     initial begin
         repeat(3) @(negedge clk);resetn=1;
         check(0,32'h47444501);check(8,0);check('h58,2048);check('h5c,90112);
-        check('h60,108527616);check('h64,4194304);check('h68,'h01080000);
-        check('h6c,632);check('h70,636);check('h74,MASK);check('h78,0);
+        check('h60,108527616);check('h64,4194304);check('h68,PROFILE);
+        check('h6c,WARM);check('h70,GATHERED);check('h74,MASK);check('h78,0);
         check('h7c,1);check('h44,0);check('h48,0);
-        $display("PASS GDE1 CSR RTL AXI-Lite discovery: connected-mask parameter %08x, idle=1, published=0, counters=0, doorbells=0",MASK);
+        $display("PASS GDE1 CSR RTL AXI-Lite discovery: profile %08x, mask %08x, warm=%0d, gather=%0d, idle=1, published=0, counters=0, doorbells=0",PROFILE,MASK,WARM,GATHERED);
         $finish;
     end
 endmodule

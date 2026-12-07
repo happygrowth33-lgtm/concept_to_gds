@@ -1,0 +1,13 @@
+{
+  "name": "gde1-target-source.tgz",
+  "sha256": "cde10d802b8388b6e93e9c5966ff2fcfaf70e8d3175c5ff1b5afa77782a7c364",
+  "members": {
+    "Makefile": "b5bd386c27ba5f3ae2eff30cba8080ecb1c9555d392b6f53dd94d52b98d48fd4",
+    "gde1.h": "627dbd6ea7c40909c88bf7c2e9484ea7ecea906386325ef3070c6f476018623d",
+    "gde1.c": "cfe39aa4bdde8285b8fd68d764ab737cc068cfac3e1eefabccd85da33b3aa3f5",
+    "geometry.h": "d850849ee8ad7ed993cf1865d5ace9550f80dfa87320d1384d8f4525235ef265",
+    "command.inc": "abfa0aad541af8ae1001677bd2425753182fbcc6d0a5dbe8653e1f7913c0be39",
+    "staging.inc": "9abd60f39df3ae33dc2a3f437548f76f7c33974a64bcf33a83e9ca158b2cae4e"
+  },
+  "purpose": "Build-only on matching target kernel by board owner"
+}

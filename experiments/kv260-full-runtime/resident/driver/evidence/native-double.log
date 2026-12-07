@@ -1,3 +1,3 @@
 PASS 5 pinned immutable arenas, 364415488 bytes, 349 successful LOAD chunks; CSR double only.
 PASS partial 0x171e and unreleased full masks exposed via INFO; zero allocations, zero doorbells on refusal.
-PASS 15 missing ops, fallback, context/layout/profile, retired/work counters, feedback/EOG, epoch, copy fault, digest rejection, stale publication and quarantine.
+PASS 32 single-bit mask changes, offline Q40 refusal, partial native refusal, fallback, context/layout/profile, retired/work counters, feedback/EOG, epoch, copy fault, digest rejection, stale publication and quarantine.

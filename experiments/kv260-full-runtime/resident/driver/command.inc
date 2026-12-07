@@ -23,16 +23,16 @@ static void get_info(struct gde_dev *d, struct gde_info *i)
     i->rope_bytes = rd(d, ROPE_BYTES);
     i->warmup_retire = rd(d, WARM_COUNT);
     i->gather_retire = rd(d, GATHER_COUNT);
-    i->required_ops = i->profile == Q40_2048 ? GDE_Q40_OPS : 0;
+    i->required_ops = i->profile == NATIVE_2048 ? NATIVE_OPS : 0;
     i->immutable_mask = IMMUTABLE_MASK;
     i->loaded_mask = d->loaded;
     i->load_max = GDE_LOAD_MAX;
     memcpy(i->arena_bytes, arena_size, sizeof(arena_size));
-    i->executable = d->approved && i->id == GDE_ID && i->profile == Q40_2048 &&
+    i->executable = d->approved && i->id == GDE_ID && i->profile == NATIVE_2048 &&
         i->context == 2048 && i->scratch_bytes == arena_size[3] &&
         i->cache_bytes == arena_size[4] && i->rope_bytes == arena_size[5] &&
-        (i->op_mask & i->required_ops) == i->required_ops && !i->stub_mask &&
-        i->warmup_retire == 632 && i->gather_retire == 636;
+        i->op_mask == NATIVE_OPS && !i->stub_mask &&
+        i->warmup_retire == NATIVE_WARMUP && i->gather_retire == NATIVE_GATHER;
 }
 
 static void quiet(struct gde_dev *d, struct gde_quiet *q)

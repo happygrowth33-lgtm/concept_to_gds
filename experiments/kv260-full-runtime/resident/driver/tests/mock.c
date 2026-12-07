@@ -69,7 +69,7 @@ enum {GOOD,NO_PROGRESS,BAD_COUNTER,STALE_FAULT,ERROR_CODE,BAD_ID,BAD_PC,BAD_CONF
 static u32 launched;
 static void complete(void)
 {
-    u32 count=launched==1?1:R(GATHER)?636:632;
+    u32 count=launched==1?1:R(GATHER)?545:542;
     R(STATUS)=DONE|(launched==1?BEGIN_RESPONSE:R(GATHER)?HAS_TOKEN:0);
     R(FENCE)=DRAINED|PUBLISHED;
     R(ISSUED)+=count;
@@ -99,8 +99,8 @@ static void wr(struct gde_dev *d,u32 reg,u32 val)
 static void reset_regs(void)
 {
     memset(mmio,0,sizeof(mmio));
-    R(ID)=GDE_ID;R(CONTEXT)=2048;R(PROFILE)=Q40_2048;
-    R(OPS)=GDE_Q40_OPS;R(WARM_COUNT)=632;R(GATHER_COUNT)=636;
+    R(ID)=GDE_ID;R(CONTEXT)=2048;R(PROFILE)=NATIVE_2048;
+    R(OPS)=0x00035ffe;R(WARM_COUNT)=542;R(GATHER_COUNT)=545;
     R(SCRATCH_BYTES)=arena_size[3];R(CACHE_BYTES)=arena_size[4];R(ROPE_BYTES)=arena_size[5];
     R(FENCE)=DRAINED;
     inject=GOOD;
@@ -117,7 +117,7 @@ int main(int argc,char **argv)
     uint8_t *chunk=malloc(GDE_LOAD_MAX);assert(chunk);
     struct gde_load l={.arena=1,.bytes=16,.src=(uintptr_t)chunk};
     reset_regs();
-    get_info(&d,&info);assert(!info.executable && info.op_mask==GDE_Q40_OPS);
+    get_info(&d,&info);assert(!info.executable && info.op_mask==0x00035ffe && info.required_ops==NATIVE_OPS);
     quiet(&d,&q);assert(q.quiescent);
     assert(load_chunk(&d,&l)==-EOPNOTSUPP);
     assert(command(&d,true,1,0,0,0,&r)==-EOPNOTSUPP);
@@ -127,16 +127,21 @@ int main(int argc,char **argv)
     get_info(&d,&info);assert(!info.executable && info.op_mask==0x171e);
     assert(command(&d,false,1,2,0,1,&r)==-EOPNOTSUPP);
     assert(load_chunk(&d,&l)==-EOPNOTSUPP && !doors && !allocs);
-    for(unsigned i=1;i<=15;i++){
-        R(OPS)=GDE_Q40_OPS&~BIT(i);get_info(&d,&info);assert(!info.executable);
+    for(unsigned i=0;i<32;i++){
+        R(OPS)=0x00035ffe ^ BIT(i);get_info(&d,&info);assert(!info.executable);
     }
     reset_regs();
     unsigned changed[]={ID,STUBS,CONTEXT,SCRATCH_BYTES,CACHE_BYTES,ROPE_BYTES,PROFILE,WARM_COUNT,GATHER_COUNT};
     for(unsigned i=0;i<sizeof(changed)/sizeof(*changed);i++){
         R(changed[i])^=1;get_info(&d,&info);assert(!info.executable);reset_regs();
     }
-    R(PROFILE)=EXACT_2048;R(WARM_COUNT)=560;R(GATHER_COUNT)=563;
+    R(PROFILE)=0x01080003;R(WARM_COUNT)=560;R(GATHER_COUNT)=563;
     get_info(&d,&info);assert(!info.executable);reset_regs();
+    R(PROFILE)=0x01080000;R(OPS)=0xfffe;R(WARM_COUNT)=632;R(GATHER_COUNT)=636;
+    get_info(&d,&info);
+    assert(!info.executable && !info.required_ops && info.warmup_retire==632 && info.gather_retire==636);
+    assert(command(&d,true,1,0,0,0,&r)==-EOPNOTSUPP && load_chunk(&d,&l)==-EOPNOTSUPP);
+    assert(!doors && !allocs);reset_regs();
     l.arena=4;assert(load_chunk(&d,&l)==-EINVAL);
     l.arena=5;assert(load_chunk(&d,&l)==-EINVAL);
     l.arena=1;l.offset=1;assert(load_chunk(&d,&l)==-EINVAL);
@@ -166,8 +171,8 @@ int main(int argc,char **argv)
     assert(command(&d,false,1,2,0,0,&r)==-EINVAL);
     assert(command(&d,false,2,262144,0,0,&r)==-EINVAL);
     assert(command(&d,false,2,2,1,0,&r)==-EINVAL);
-    assert(!command(&d,false,2,2,0,0,&r) && r.retired_delta==632 && !r.has_token);
-    assert(!command(&d,false,2,13,1,1,&r) && r.token_id==123 && r.retired_delta==636);
+    assert(!command(&d,false,2,2,0,0,&r) && r.retired_delta==542 && !r.has_token);
+    assert(!command(&d,false,2,13,1,1,&r) && r.token_id==123 && r.retired_delta==545);
     assert(command(&d,false,2,5,2,1,&r)==-EINVAL);
     assert(command(&d,false,2,123,2,0,&r)==-EINVAL);
     selected_id=106;
@@ -188,6 +193,8 @@ int main(int argc,char **argv)
     quiet(&d,&q);assert(!q.quiescent && q.pending);
     R(ISSUED)++;R(STATUS)=DONE;R(FENCE)=PUBLISHED;
     quiet(&d,&q);assert(!q.quiescent && q.pending);
+    R(FENCE)=DRAINED;
+    quiet(&d,&q);assert(!q.quiescent && q.pending);
     R(FENCE)=DRAINED|PUBLISHED;
     quiet(&d,&q);assert(q.quiescent && !q.pending && d.poison);
     for(unsigned i=0;i<7;i++)free(d.mem[i].cpu);
@@ -195,5 +202,5 @@ int main(int argc,char **argv)
     printf("PASS 5 pinned immutable arenas, %llu bytes, %u successful LOAD chunks; CSR double only.\n",
            (unsigned long long)total,chunks);
     puts("PASS partial 0x171e and unreleased full masks exposed via INFO; zero allocations, zero doorbells on refusal.");
-    puts("PASS 15 missing ops, fallback, context/layout/profile, retired/work counters, feedback/EOG, epoch, copy fault, digest rejection, stale publication and quarantine.");
+    puts("PASS 32 single-bit mask changes, offline Q40 refusal, partial native refusal, fallback, context/layout/profile, retired/work counters, feedback/EOG, epoch, copy fault, digest rejection, stale publication and quarantine.");
 }
