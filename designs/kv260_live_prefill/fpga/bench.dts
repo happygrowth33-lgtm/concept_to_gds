@@ -11,12 +11,13 @@
             #address-cells = <2>;
             #size-cells = <2>;
             /*
-             * 128-bit data width (value 0): AFIFM2..5_RDCTRL (IDs 4 6 8 10) for
-             * HP0..HP3 reads, and AFIFM4_WRCTRL (ID 9) for HP2 body writes.
+             * 128-bit data width (value 0) for HP0..HP3: AFIFM2..5_RDCTRL
+             * (IDs 4 6 8 10) and AFIFM2..5_WRCTRL (IDs 5 7 9 11).
              */
             afi-prefill {
                 compatible = "xlnx,afi-fpga";
-                config-afi = <4 0>, <6 0>, <8 0>, <9 0>, <10 0>;
+                config-afi = <4 0>, <5 0>, <6 0>, <7 0>,
+                             <8 0>, <9 0>, <10 0>, <11 0>;
             };
             hp-bench@a0020000 {
                 compatible = "nexus,kv260-hp-bench-1.0";
@@ -25,9 +26,13 @@
                 clock-names = "pl0_ref";
                 status = "okay";
             };
-            prefill@a0100000 {
-                compatible = "nexus,kv260-prefill-1.0";
-                reg = <0 0xa0100000 0 0x80000>;
+            projection4@a0100000 {
+                compatible = "nexus,kv260-projection4-1.0";
+                reg = <0 0xa0100000 0 0x80000>,
+                      <0 0xa0180000 0 0x80000>,
+                      <0 0xa0200000 0 0x80000>,
+                      <0 0xa0280000 0 0x80000>;
+                reg-names = "worker0", "worker1", "worker2", "worker3";
                 clocks = <&zynqmp_clk 71>;
                 clock-names = "pl0_ref";
                 status = "okay";

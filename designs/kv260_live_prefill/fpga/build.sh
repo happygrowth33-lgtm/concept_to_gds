@@ -13,7 +13,7 @@ cd "$out"
 vivado -mode batch -nojournal -log vivado.log -source "$source_dir/build.tcl" -tclargs "$board_dir" project >stdout.log 2>&1
 echo 'all: { [destination_device = pl] image.bit }' >firmware.bif
 bootgen -arch zynqmp -image firmware.bif -process_bitstream bin >bootgen.log
-app=kv260-head4-projection
+app=kv260-head4-body4
 mkdir package
 cp image.bit.bin "package/$app.bit.bin"
 sed "s/APPNAME/$app/" "$source_dir/bench.dts" | dtc -@ -I dts -O dtb -o "package/$app.dtbo" -

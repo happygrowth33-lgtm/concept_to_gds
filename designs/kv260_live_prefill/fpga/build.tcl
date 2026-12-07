@@ -44,7 +44,19 @@ set_property -dict {
     CONFIG.PSU__FPGA_PL0_ENABLE 1 CONFIG.PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ 100
 } [get_bd_cells ps]
 create_bd_cell -type module -reference kv260_hp_bench probe
-create_bd_cell -type module -reference kv260_live_prefill prefill
+# B4-1/B4-2: four independent single-token decode engines. An absent or ignored
+# DECODE_ONLY parameter must stop the build rather than yield 8-token engines.
+set bodies {body0 body1 body2 body3}
+proc require_decode_only {cell} {
+    set actual [get_property CONFIG.DECODE_ONLY [get_bd_cells $cell]]
+    if {$actual ne "1"} {error "$cell CONFIG.DECODE_ONLY '$actual', expected 1"}
+    puts "PARAMETER $cell DECODE_ONLY $actual"
+}
+foreach body $bodies {
+    create_bd_cell -type module -reference kv260_live_prefill $body
+    set_property CONFIG.DECODE_ONLY 1 [get_bd_cells $body]
+    require_decode_only $body
+}
 proc interface {cell name} {
     foreach pin [get_bd_intf_pins -of_objects [get_bd_cells $cell]] {
         if {[string equal -nocase [file tail $pin] $name]} {return $pin}
@@ -52,10 +64,11 @@ proc interface {cell name} {
     error "$cell has no inferred $name"
 }
 create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 control
-set_property -dict {CONFIG.NUM_SI 1 CONFIG.NUM_MI 2 CONFIG.NUM_CLKS 2} [get_bd_cells control]
+set_property -dict {CONFIG.NUM_SI 1 CONFIG.NUM_MI 5 CONFIG.NUM_CLKS 2} [get_bd_cells control]
 connect_bd_intf_net [get_bd_intf_pins ps/M_AXI_HPM0_FPD] [get_bd_intf_pins control/S00_AXI]
-connect_bd_intf_net [get_bd_intf_pins control/M00_AXI] [interface probe S_AXI]
-connect_bd_intf_net [get_bd_intf_pins control/M01_AXI] [interface prefill S_AXI]
+foreach cell [concat probe $bodies] port {M00_AXI M01_AXI M02_AXI M03_AXI M04_AXI} {
+    connect_bd_intf_net [get_bd_intf_pins control/$port] [interface $cell S_AXI]
+}
 create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wiz:6.0 fabric_clock
 set ps_hz [get_property CONFIG.FREQ_HZ [get_bd_pins ps/pl_clk0]]
 set ps_mhz [expr {$ps_hz / 1000000.0}]
@@ -73,30 +86,39 @@ foreach {rst clock} [list rst $head_clk rst_prefill $prefill_clk] {
     connect_bd_net [get_bd_pins fabric_clock/locked] [get_bd_pins $rst/dcm_locked]
 }
 connect_bd_net $head_clk [get_bd_pins ps/maxihpm0_fpd_aclk] [get_bd_pins control/aclk] [get_bd_pins probe/clk]
-connect_bd_net $prefill_clk [get_bd_pins control/aclk1] [get_bd_pins prefill/clk]
+connect_bd_net $prefill_clk [get_bd_pins control/aclk1]
 connect_bd_net [get_bd_pins rst/interconnect_aresetn] [get_bd_pins control/aresetn]
 connect_bd_net [get_bd_pins rst/peripheral_aresetn] [get_bd_pins probe/resetn]
-connect_bd_net [get_bd_pins rst_prefill/peripheral_aresetn] [get_bd_pins prefill/resetn]
-foreach {cell offset span} {probe 0xA0020000 4K prefill 0xA0100000 512K} {
+foreach body $bodies {
+    connect_bd_net $prefill_clk [get_bd_pins $body/clk]
+    connect_bd_net [get_bd_pins rst_prefill/peripheral_aresetn] [get_bd_pins $body/resetn]
+}
+set control_map {
+    probe 0xA0020000 4K
+    body0 0xA0100000 512K
+    body1 0xA0180000 512K
+    body2 0xA0200000 512K
+    body3 0xA0280000 512K
+}
+foreach {cell offset span} $control_map {
     set seg [get_bd_addr_segs -of_objects [interface $cell S_AXI]]
     if {[llength $seg] != 1} {error "missing $cell CSR segment"}
     assign_bd_address -target_address_space [get_bd_addr_spaces ps/Data] -offset $offset -range $span $seg
 }
-# K4-2: head Mn uses HPn at 200 MHz. HP2 also carries the 125 MHz body
-# reader/writer; its SmartConnect owns arbitration, CDC and response routing.
+# B4-1: HPi carries head Mi at 200 MHz and body i's reader/writer at 125 MHz;
+# each SmartConnect owns arbitration, CDC and response routing.
+set dma_masters {}
 foreach i {0 1 2 3} {
-    set shared [expr {$i == 2}]
     create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 dma$i
-    set_property -dict [list CONFIG.NUM_SI [expr {1 + $shared}] CONFIG.NUM_MI 1 \
-        CONFIG.NUM_CLKS [expr {1 + $shared}]] [get_bd_cells dma$i]
+    set_property -dict {CONFIG.NUM_SI 2 CONFIG.NUM_MI 1 CONFIG.NUM_CLKS 2} [get_bd_cells dma$i]
     connect_bd_intf_net [interface probe M${i}_AXI] [get_bd_intf_pins dma$i/S00_AXI]
+    connect_bd_intf_net [interface body$i M_AXI] [get_bd_intf_pins dma$i/S01_AXI]
     connect_bd_intf_net [get_bd_intf_pins dma$i/M00_AXI] [get_bd_intf_pins ps/S_AXI_HP${i}_FPD]
     connect_bd_net $head_clk [get_bd_pins ps/saxihp${i}_fpd_aclk] [get_bd_pins dma$i/aclk]
+    connect_bd_net $prefill_clk [get_bd_pins dma$i/aclk1]
     connect_bd_net [get_bd_pins rst/interconnect_aresetn] [get_bd_pins dma$i/aresetn]
+    lappend dma_masters probe M${i}_AXI $i body$i M_AXI $i
 }
-connect_bd_intf_net [interface prefill M_AXI] [get_bd_intf_pins dma2/S01_AXI]
-connect_bd_net $prefill_clk [get_bd_pins dma2/aclk1]
-set dma_masters {probe M0_AXI 0 probe M1_AXI 1 probe M2_AXI 2 probe M3_AXI 3 prefill M_AXI 2}
 foreach {cell bus i} $dma_masters {
     set gp [expr {$i + 2}]
     assign_bd_address -target_address_space [get_bd_addr_spaces -of_objects [interface $cell $bus]] \
@@ -112,11 +134,19 @@ proc require_hz {pin expected} {
     }
     puts "CLOCK $pin $actual Hz"
 }
+# Normalize 0x hex (optionally with _ separators) or decimal with an optional
+# binary K/M/G suffix. Leading zeroes are never octal; anything else is fatal.
 proc bytes {value} {
-    if {[regexp {^([0-9]+)([KMG])$} $value -> n unit]} {
-        return [expr {wide($n) << [dict get {K 10 M 20 G 30} $unit]}]
+    set text [string map {_ ""} [string trim $value]]
+    if {[regexp {^0[xX]([0-9a-fA-F]+)$} $text -> digits]} {
+        scan $digits %llx n
+        return $n
     }
-    return [expr {wide($value)}]
+    if {[regexp {^([0-9]+)([KMGkmg]?)$} $text -> digits unit]} {
+        scan $digits %lld n
+        return [expr {$n << [dict get {"" 0 K 10 M 20 G 30} [string toupper $unit]]}]
+    }
+    error "unrecognized address value '$value'"
 }
 set head_hz [expr {2.0 * $ps_hz}]
 set body_hz [expr {1.25 * $ps_hz}]
@@ -124,22 +154,30 @@ foreach {cell bus i} $dma_masters {
     set master [interface $cell $bus]
     require_hz $master [expr {$cell eq "probe" ? $head_hz : $body_hz}]
     require_hz [get_bd_intf_pins ps/S_AXI_HP${i}_FPD] $head_hz
-    set mapped {}
-    foreach seg [get_bd_addr_segs -of_objects [get_bd_addr_spaces -of_objects $master]] {
-        if {[string match SEG_*HP${i}_DDR_LOW [file tail $seg]]} {lappend mapped $seg}
-    }
-    if {[llength $mapped] != 1 || [bytes [get_property OFFSET $mapped]] != 0 ||
+    # B4-1: the low DDR window must be the only aperture this master can reach.
+    set mapped [get_bd_addr_segs -of_objects [get_bd_addr_spaces -of_objects $master]]
+    if {[llength $mapped] != 1 || ![string match SEG_*HP${i}_DDR_LOW [file tail $mapped]] ||
+        [bytes [get_property OFFSET $mapped]] != 0 ||
         [bytes [get_property RANGE $mapped]] != 0x80000000} {
         error "$cell/$bus lacks the 2 GiB HP${i}_DDR_LOW aperture at 0: '$mapped'"
     }
 }
-set apertures {}
-foreach seg [get_bd_addr_segs -of_objects [get_bd_addr_spaces ps/Data]] {
-    lappend apertures [list [bytes [get_property OFFSET $seg]] [bytes [get_property RANGE $seg]]]
+foreach body $bodies {require_decode_only $body}
+# Check each aperture's owner too: swapped worker windows must not pass.
+set control_segs [get_bd_addr_segs -of_objects [get_bd_addr_spaces ps/Data]]
+if {[llength $control_segs] != [llength $control_map] / 3} {
+    error "unexpected control apertures: $control_segs"
 }
-set expected_apertures [list [list [bytes 0xA0020000] [bytes 4K]] [list [bytes 0xA0100000] [bytes 512K]]]
-if {[lsort -integer -index 0 $apertures] ne $expected_apertures} {
-    error "unexpected control apertures: $apertures"
+foreach {cell offset span} $control_map {
+    set mapped {}
+    foreach seg $control_segs {
+        if {[string match SEG_${cell}_* [file tail $seg]]} {lappend mapped $seg}
+    }
+    if {[llength $mapped] != 1 || [bytes [get_property OFFSET $mapped]] != [bytes $offset] ||
+        [bytes [get_property RANGE $mapped]] != [bytes $span]} {
+        error "$cell lacks its $span control aperture at $offset: '$mapped' in $control_segs"
+    }
+    puts "CONTROL $mapped [get_property OFFSET $mapped] [get_property RANGE $mapped]"
 }
 save_bd_design
 set bd [get_files hp_bench.bd]
