@@ -1,0 +1,39 @@
+# Bounded checks for pfl_result_dma. Assumptions: see pfl_result_dma_fv.sv.
+# Scope: total_results 1..5 (1..3 beats), so the 16-beat cap is NOT exercised.
+# AWSIZE/AWBURST are wrapper constants and are not in this DUT.
+#
+# SBY (smtbmc z3), from the hw/ root. NOT yet executed: the installed sby
+# could not import the Python module 'click'.
+#   sby -f --prefix /tmp/pfl_gen1_formal/run designs/kv260_live_prefill/formal/pfl_result_dma.sby
+#
+# Executed equivalent (Yosys built-in SAT), from the hw/ root with
+# /tmp/pfl_gen1_formal present. PREP stands for:
+#   read -formal designs/kv260_live_prefill/rtl/pfl_result_dma.v
+#     designs/kv260_live_prefill/formal/pfl_result_dma_fv.sv;
+#   prep -top pfl_result_dma_fv; flatten; memory_map; async2sync;
+#   chformal -lower; chformal -early; chformal -cover -remove;
+# BMC:   yosys -p "PREP dffunmap; opt -full; sat -tempinduct
+#          -tempinduct-baseonly -maxsteps 24 -prove-asserts -set-assumes
+#          -verify -timeout 120"
+# Cover: yosys -p "PREP chformal -assert -remove; dffunmap; opt -full;
+#          sat -seq 24 -set-assumes -set-at 24 <flag> 1"
+#        for each seen_* flag; each must report "model found".
+[tasks]
+bmc
+cover
+
+[options]
+bmc: mode bmc
+cover: mode cover
+depth 24
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal pfl_result_dma.v pfl_result_dma_fv.sv
+prep -top pfl_result_dma_fv
+
+[files]
+designs/kv260_live_prefill/rtl/pfl_result_dma.v
+designs/kv260_live_prefill/formal/pfl_result_dma_fv.sv
