@@ -1,0 +1,81 @@
+{
+  "scope": "Offline RTL candidate simulations scored on the same previously frozen native Cortex-A53 Flash panel",
+  "native_panel_sha256": "647a6f0812649dd41db3509b7929955376b17c2de447dc44b675cbcb372fe4f5",
+  "versions": {
+    "folded": {
+      "executable_sha256": "e590fa3d479d2bcab3f1d408884b244f506d8190fd55a8494151ce12c44225c2",
+      "simulations": [
+        {
+          "mode": "normal",
+          "matched_cases": 42,
+          "exact_f32_words": 43008,
+          "visible_key_rows": 7614,
+          "accepted_cache_words": 1949184,
+          "cycles_across_panel": 4770414,
+          "raw_sha256": "2a764ebf03a83e67a2557c8cfd8f507afac8972fa903495b66fc97a6bc2b1356",
+          "numeric_audit_sha256": "cf1e042ed82d553912d38fbd73ae84727b52b22373511bd0e39e3457673f8822"
+        },
+        {
+          "mode": "stalls",
+          "matched_cases": 42,
+          "exact_f32_words": 43008,
+          "visible_key_rows": 7614,
+          "accepted_cache_words": 1949184,
+          "cycles_across_panel": 5200798,
+          "raw_sha256": "176fa3646bcadea90a43cf77e5da7fc795c986a43028e73e609f21bdbead124f",
+          "numeric_audit_sha256": "a18908d1bde7633fa8018f1d66fa845ae613a3fa279564f5a2675255ca9877d8"
+        }
+      ]
+    },
+    "folded_stream": {
+      "executable_sha256": "e082aec4868b717b9afd14e94d41509816857123bfe7526567de408f521ac318",
+      "simulations": [
+        {
+          "mode": "normal",
+          "matched_cases": 42,
+          "exact_f32_words": 43008,
+          "visible_key_rows": 7614,
+          "accepted_cache_words": 1949184,
+          "cycles_across_panel": 4727448,
+          "raw_sha256": "9b40b92f7e30ab3a7a453b29741855a8c86466a4aa6678e1b55f677842f96936",
+          "numeric_audit_sha256": "cf1e042ed82d553912d38fbd73ae84727b52b22373511bd0e39e3457673f8822"
+        },
+        {
+          "mode": "stalls",
+          "matched_cases": 42,
+          "exact_f32_words": 43008,
+          "visible_key_rows": 7614,
+          "accepted_cache_words": 1949184,
+          "cycles_across_panel": 5156882,
+          "raw_sha256": "1cc1d92aec8ce2485bc4d868dfb48abda7368d354b9755b9416dae7b09fe95e9",
+          "numeric_audit_sha256": "a18908d1bde7633fa8018f1d66fa845ae613a3fa279564f5a2675255ca9877d8"
+        }
+      ]
+    },
+    "finite": {
+      "executable_sha256": "65e8fee8e24525ac4946a35138ca551c9b442bcdfb391879d961476899258396",
+      "simulations": [
+        {
+          "mode": "normal",
+          "matched_cases": 42,
+          "exact_f32_words": 43008,
+          "visible_key_rows": 7614,
+          "accepted_cache_words": 1949184,
+          "cycles_across_panel": 4727448,
+          "raw_sha256": "9b40b92f7e30ab3a7a453b29741855a8c86466a4aa6678e1b55f677842f96936",
+          "numeric_audit_sha256": "cf1e042ed82d553912d38fbd73ae84727b52b22373511bd0e39e3457673f8822"
+        },
+        {
+          "mode": "stalls",
+          "matched_cases": 42,
+          "exact_f32_words": 43008,
+          "visible_key_rows": 7614,
+          "accepted_cache_words": 1949184,
+          "cycles_across_panel": 5156882,
+          "raw_sha256": "1cc1d92aec8ce2485bc4d868dfb48abda7368d354b9755b9416dae7b09fe95e9",
+          "numeric_audit_sha256": "a18908d1bde7633fa8018f1d66fa845ae613a3fa279564f5a2675255ca9877d8"
+        }
+      ]
+    }
+  }
+}

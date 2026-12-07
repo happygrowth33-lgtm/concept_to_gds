@@ -1,0 +1,19 @@
+{
+  "owner_released_trees": "fused-ffn-run, fused-ffn-verify, fused-ffn-a53-verify, fused-ffn-board-replay, exact-ffn-run, exact-ffn-check; layer-*/weights.hex only",
+  "files_reviewed": 108,
+  "retained_originals": 18,
+  "clones": 90,
+  "verified_logical_bytes": 763084800,
+  "observed_free_delta_bytes_by_batch": [
+    622403584,
+    152117248
+  ],
+  "prior_immutable_local_audit": "build/kv260-gemma-dma-evolve/space/apfs-initial.jsonl",
+  "prior_audit_sha256": "1aca2d3ce176326cc3497bb6a4d48e9705d5222c649eefcfcf7664f09a5b0ce7",
+  "this_local_audit": "build/kv260-gemma-dma-evolve/space/ffn-released-audit.jsonl",
+  "sha256": "2f5d12b3dd58b85c49d7851d3a7062e452c661c646523deba44fa9252bf88fa9",
+  "time_utc": "2026-12-07T20:42:40.111416+00:00",
+  "df_before_KiB": 13719772,
+  "df_after_KiB": 14226536,
+  "protected": "full-acceptance/build and active data were excluded; no VM access. Guest owner observed 15 GiB available at 20:40 UTC."
+}

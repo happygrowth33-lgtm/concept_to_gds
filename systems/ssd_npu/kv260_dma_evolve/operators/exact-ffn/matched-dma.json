@@ -1,0 +1,31 @@
+{
+  "layer": 10,
+  "phase": "decode",
+  "transport_input_hex_sha256": "83a85e14792d24a0425a37aa1542ad3caab67bd381d687ad5295ccc0136614c8",
+  "results": [
+    {
+      "mode": 1,
+      "seed": 51269,
+      "fabric_cycles": 369164,
+      "bytes": 5120
+    },
+    {
+      "mode": 1,
+      "seed": 29761,
+      "fabric_cycles": 369132,
+      "bytes": 5120
+    },
+    {
+      "mode": 3,
+      "seed": 51269,
+      "fabric_cycles": 348897,
+      "bytes": 2560
+    },
+    {
+      "mode": 3,
+      "seed": 29761,
+      "fabric_cycles": 348889,
+      "bytes": 2560
+    }
+  ]
+}

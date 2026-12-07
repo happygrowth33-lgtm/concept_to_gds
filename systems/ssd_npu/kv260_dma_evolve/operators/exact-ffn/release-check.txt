@@ -1,0 +1,7 @@
+make DESIGN=gemma_exact_ffn PLATFORM=kv260 check: PASS (fresh build, return code 0)
+Exact-native CPU bits at all three stages: PASS across 121 layer positions
+One-bit source-gate mutations: gate, hidden, down detected
+ABC/Yosys control induction: PASS
+Both DMA stall seeds: PASS
+Optional endpoint disabled: cap zero and mode 3 writes rejected in both seed suites
+Tcl feature selections: PASS for both native-enable states and absent/0/1 optional omission flag

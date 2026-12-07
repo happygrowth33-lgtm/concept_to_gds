@@ -1,0 +1,1 @@
+Yosys SAT temporal induction: reset, done/idle exclusion and observable output validity. Both arithmetic operators abstracted, with memory cut points. Induction step proven: SUCCESS!
