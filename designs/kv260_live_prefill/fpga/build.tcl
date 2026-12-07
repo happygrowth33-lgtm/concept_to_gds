@@ -106,12 +106,23 @@ update_compile_order -fileset sources_1
 synth_design -top $top -part $part
 write_checkpoint synthesized.dcp
 opt_design
+set incremental_loaded 0
+if {[info exists ::env(KV260_INCREMENTAL_DCP)]} {
+    set reference [file normalize $::env(KV260_INCREMENTAL_DCP)]
+    if {[catch {read_checkpoint -incremental $reference} detail]} {
+        puts "Incremental reference rejected, continuing with normal placement: $detail"
+    } else {
+        set incremental_loaded 1
+        puts "Incremental reference accepted: $reference"
+    }
+}
 place_design
 phys_opt_design
 write_checkpoint placed.dcp
 report_timing_summary -file placed-timing.rpt
 route_design
 write_checkpoint routed.dcp
+if {$incremental_loaded} {report_incremental_reuse -file incremental-reuse.rpt}
 report_route_status -file route.rpt
 report_timing_summary -file timing.rpt
 report_clock_interaction -file clock-interaction.rpt
