@@ -57,4 +57,5 @@ mkdir "$dest/out"
 [[ $rc == 0 ]] || { echo "build failed rc=$rc; see $dest/out and $dest/oom.log" >&2; exit "$rc"; }
 bash "$stage/package.sh" "$dest/out"
 (cd "$dest/out/package" && shasum -a 256 -c SHA256SUMS)
-echo "RELEASED $dest/out/package" >>"$dest/job.log"
+# Routed and packaged only. Permission to load it comes from the separate release binding.
+echo "PACKAGED-UNQUALIFIED $dest/out/package" >>"$dest/job.log"

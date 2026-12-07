@@ -49,6 +49,11 @@ def main():
     for name in ('deck.hex','gelu_groups.hex','gelu_shapes.hex'):
         assert (stage/'memory'/name).is_file()
     assert 'gelu.hex' not in elaborated and 'mulAddRecFN' in elaborated
+    # Yosys stops on an unknown or doubly defined module, so reaching here means none exist.
+    linked=(out/'modules.txt').read_text()
+    for name in ('gemma_resident_head','gemma_body_writer','gemma_ffn_pairs','gemma_head_lane','kv_hp_reader'):
+        assert name in linked,name
+    assert 'gemma_exact_ffn' not in linked
     bd=(stage/'bd.tcl').read_text();top=(stage/'rtl/gemma_resident_top.v').read_text()
     assert 'connect_bd_net [get_bd_pins rst/peripheral_aresetn] $fabric_rst_port' in bd
     assert 'connect_bd_net [get_bd_pins fabric_clock/locked] [get_bd_pins rst/dcm_locked]' in bd
@@ -56,6 +61,14 @@ def main():
     assert '.decoder_resetn(resetn)' in top and '.resetn(resetn)' in top and '.clk(clk)' in top
     assert not re.search(r'create_bd_cell[^\n]*-type\s+module|module_ref',bd)
     manifest=json.loads((stage/'source-manifest.json').read_text())
+    assert manifest['reserved_arena7_bytes']==16 and manifest['arena_bytes'][6]==16
+    assert manifest['native_inputs']['routing']=={'native_projection':'shared-head-four-ports','native_ffn':'shared-head-four-ports'}
+    assert manifest['native_inputs']['read_bytes_per_port_per_matrix']==348160
+    assert manifest['four_hp_paths']['ps_ports']==[f'S_AXI_HP{lane}_FPD' for lane in range(4)]
+    assert manifest['definitions']['duplicate_modules']==0 and manifest['bitstream_qualified'] is False
+    assert 'board A53' in manifest['rope']['rounding']
+    deck=json.loads((stage/'deck.json').read_text())
+    assert deck['arena_bytes']==manifest['arena_bytes'] and deck['rom_sha256']==manifest['rom_files']['deck.hex']
     for name,digest in manifest['rom_files'].items():
         assert hashlib.sha256((stage/'memory'/name).read_bytes()).hexdigest()==digest
     with (out/'real-rtl-lint.log').open('w') as f:
@@ -87,7 +100,9 @@ def main():
             for lane in range(4):assert f'.hp{lane}_{sig}(lane_{sig}[{lane*w} +: {w}])' in v
     info={'decoder_commit':manifest['source_commit'],'tcl_port_check_and_3_mutants':'pass',
         'verilog_suffix_files_parse_as_verilog':len(list((stage/'rtl').glob('*.v'))),
-        'yosys_elaboration_of_real_top':'pass','rom_sha256':manifest['rom_files'],
+        'yosys_elaboration_of_real_top':'pass','unresolved_or_duplicate_modules':0,
+        'linked_shared_engine':'head, body writer, FFN pairs, four lanes and readers; no HP2 FFN engine',
+        'reserved_arena7_bytes':16,'rom_sha256':manifest['rom_files'],
         'reset':'active-low proc_sys_reset peripheral reset after MMCM lock',
         'processor_ports':len(actual),'expected_ps_bd_ports':len(ps),'real_processor_hierarchy_verilator':'pass',
         'all_4_hp_lane_bit_slices':'pass','dtb_driver_abi_and_afi':'pass','board_edge_model':'simulation only',

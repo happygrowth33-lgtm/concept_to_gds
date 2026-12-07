@@ -143,7 +143,8 @@ its three matrices in equal quarters on HP0 to HP3.
 
 `fpga/kv260` turns one commit into a relocatable Vivado 2022.2 input. The
 commit must contain the four-port top (`d2d2de6`), its fault and restart
-test (`a8a9bfa`) and the fused RoPE product (`3f98cc6`).
+test (`a8a9bfa`), the fused RoPE product (`3f98cc6`), the four-port in-place
+FFN (`361f3f6`) and their merge (`45165b3`).
 
 * PKG-1. `freeze.py` reads RTL and packaging from Git objects of the named
   commit and refuses a working tree whose packaging differs from it. The
@@ -164,6 +165,15 @@ test (`a8a9bfa`) and the fused RoPE product (`3f98cc6`).
 * PKG-5. `decoder_resetn` is the active-low `proc_sys_reset` peripheral reset
   on the decoder clock, released after MMCM lock. The script checks its driver
   and polarity after validation.
+* PKG-7. The package is the native in-place profile. `freeze.py` runs
+  `tb/ffn4/ffn_source_gate.py` on the frozen sources and also requires the
+  arena table `[106536960, 223744, 178257920, 90112, 108527616, 4194304, 16]`,
+  18 op17 descriptors of 4,178,608 read bytes with gate, up and down inside
+  the projection arena, no descriptor in region seven, ops 14, 16 and 17 on
+  the shared head with four readers, four lanes, one body writer and one FFN
+  pair store, and no `gemma_exact_ffn`. `source-manifest.json` records these
+  with `bitstream_qualified: false`. Loading a built image needs the separate
+  post-route release binding.
 * PKG-6. The build sets `general.maxThreads` and `synth.maxThreads` to 1 and
   stops if Vivado does not read them back. It stops after synthesis on any
   `$readmemh` diagnostic, and requires positive setup and hold slack, complete
@@ -182,3 +192,8 @@ the lane slices, the reset wiring and the device-tree overlay. Its PS wrapper
 is a port-only model written to the smoke output; the package has no stub.
 `run-lima.sh` waits until the shared guest runs no other Vivado process,
 samples guest memory during the build and collects kernel OOM records.
+
+`resource.py STAGE NEW_OUTPUT --max-mib N` maps the decoder with Yosys in one
+process under a sampled RSS ceiling. `resource.json` holds the raw totals and
+`breakdown.json` the inclusive counts per module. Yosys counts are a pre-check
+for area changes. Fit and timing come from Vivado reports.

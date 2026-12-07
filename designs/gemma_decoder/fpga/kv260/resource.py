@@ -7,6 +7,31 @@ import signal
 import subprocess
 import time
 
+def breakdown(stat,top):
+    """Inclusive primitive counts of every module definition and its instance count below the top."""
+    modules=stat['modules'];names={n.lstrip('\\'):n for n in modules};done={}
+    def total(name):
+        if name not in done:
+            sums={'lut':0,'ff':0,'dsp':0,'bram':0}
+            for kind,count in modules[name].get('num_cells_by_type',{}).items():
+                child=names.get(kind.lstrip('\\'))
+                if child:
+                    for k,v in total(child).items():sums[k]+=count*v
+                elif kind[:3]=='LUT' and kind[3:].isdigit():sums['lut']+=count
+                elif kind.startswith('FD'):sums['ff']+=count
+                elif kind=='DSP48E2':sums['dsp']+=count
+                elif kind.startswith('RAMB'):sums['bram']+=count
+            done[name]=sums
+        return done[name]
+    instances={}
+    def walk(name,times):
+        instances[name]=instances.get(name,0)+times
+        for kind,count in modules[name].get('num_cells_by_type',{}).items():
+            child=names.get(kind.lstrip('\\'))
+            if child:walk(child,times*count)
+    walk(names[top],1)
+    rows=[{'module':n.lstrip('\\'),'instances':k,'each':total(n),'all_instances_lut':k*total(n)['lut']} for n,k in instances.items()]
+    return sorted(rows,key=lambda r:-r['all_instances_lut'])
 def main():
     a=argparse.ArgumentParser();a.add_argument('stage',type=Path);a.add_argument('out',type=Path)
     a.add_argument('--max-mib',type=int,default=1792);args=a.parse_args()
@@ -38,7 +63,11 @@ def main():
         'rc':code,'sampled_peak_mib':round(peak/1024,2),'limit_mib':args.max_mib,
         'wall_seconds':round(time.monotonic()-t,2),'scope':'all real decoder RTL, PS and SmartConnect excluded'}
     if code==0:
-        cells=json.loads((out/'mapped.json').read_text())['design']['num_cells_by_type']
+        stat=json.loads((out/'mapped.json').read_text());cells=stat['design']['num_cells_by_type']
+        rows=breakdown(stat,'gemma_decoder_kv260')
+        # Nested modules are counted inside their parents too, so rows do not add up to the total.
+        if rows[0]['each']['lut']!=sum(cells.get('LUT'+str(i),0) for i in range(1,7)):raise ValueError('hierarchy totals differ')
+        (out/'breakdown.json').write_text(json.dumps(rows,indent=1)+'\n')
         lut=sum(cells.get('LUT'+str(i),0) for i in range(1,7))
         ff=sum(v for k,v in cells.items() if k.startswith('FD'))
         report.update(raw_lut1_6=lut,flipflops=ff,block_ram36=cells.get('RAMB36E2',0),
