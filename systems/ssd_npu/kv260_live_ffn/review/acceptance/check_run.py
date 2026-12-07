@@ -18,6 +18,8 @@ PROMPTS = ("short", "storage", "holdout")
 ARMS = ("head", "prefill")
 HEAD_CALLS = {"warmup": 1, "prefill": 1, "decode": 15}
 MARKS = ("PFL_LAUNCH", "PFL_APPLY", "PFL_NATIVE", "KHH_DMA", "KHH_HOOK")
+ACQUISITION_PINNED = "43d497de96897eb1d6f00c08bb5a6c69b2aa215c30063713dfb59475d945739b"
+ACQUISITION_SCRIPT = "live-ffn-v1/combo_trial.py"
 HEX = re.compile("[0-9a-f]{64}")
 INT = re.compile("-?[0-9]+")
 
@@ -135,11 +137,21 @@ def check_head(raw, decisions, result):
     return {k: hook[k]["fallback"] for k in HEAD_CALLS}
 
 
-def benchmark_plan():
+def head_reports_equal(record, decisions, raw):
+    dma = {row["phase"]: row for row in raw["KHH_DMA"]}
+    hooks = {row["phase"]: row for row in raw["KHH_HOOK"]}
+    return (record["head_token_decisions"] == decisions and record["head_dma"] == dma
+            and record["head_decision"] == hooks)
+
+
+def benchmark_plan(acquisition_sha=None):
     qual = [(0, p, "prefill", True) for p in PROMPTS]
     primary = [(r, p, arm, False) for r in (1, 2, 3) for i, p in enumerate(PROMPTS[:2])
                for arm in (ARMS if (r + i) % 2 else ARMS[::-1])]
-    return qual + primary + [(0, "holdout", arm, False) for arm in ARMS]
+    # The new acquisition records short qualification immediately before
+    # search and the other two just before holdout, without moving any A/B pair.
+    before, after = (qual[:1], qual[1:]) if acquisition_sha == ACQUISITION_PINNED else (qual, [])
+    return before + primary + after + [(0, "holdout", arm, False) for arm in ARMS]
 
 
 def scope_stats(runs, prompts, arm, rounds):
@@ -181,9 +193,11 @@ def audit(args):
     for suffix, path in (("ollama.json", args.ollama), ("holdout.json", args.holdout)):
         digests = [digest for name, digest in manifest["software"].items() if name.endswith("/" + suffix)]
         require(digests == [hashlib.sha256(path.read_bytes()).hexdigest()], "Wrong frozen oracle digest")
+    acquisition_sha = manifest["software"].get(ACQUISITION_SCRIPT)
+    revised = acquisition_sha == ACQUISITION_PINNED
     have = json_lines(args.model_evidence / "runs.jsonl")
     keys = [(x["round"], x["prompt"], x["arm"], x["verified"]) for x in have]
-    require(keys == benchmark_plan(), "Incomplete, duplicate, or unrotated benchmark cohort")
+    require(keys == benchmark_plan(acquisition_sha), "Incomplete, duplicate, or unrotated benchmark cohort")
     prev = parse_time(manifest["begin"])
     finish = parse_time(manifest["end"])
     records, fallback = {}, {}
@@ -193,6 +207,12 @@ def audit(args):
         prev = end
         tag = f"{r}-{prompt}-{arm}" + ("-qualify" if verify else "")
         path = args.model_evidence / (tag + ".stderr")
+        if revised:
+            require(x["pool"] == "pinned" and x["poll"] == 0, f"CPU affinity or poll policy drift: {tag}")
+            native = read_json(path.with_suffix(".json"))
+            required = {"threads", "prompt_ids", "output_ids", "delivered_hex", "eog", "prefill_s", "ttft_s", "elapsed_s"}
+            require(required <= native.keys() and all(x[key] == value for key, value in native.items()),
+                    f"Raw application output disagrees with normalized trial: {tag}")
         raw, sequence, decisions = audit_lines(path)
         timers = [x["prefill_s"], x["ttft_s"], x["elapsed_s"]]
         require(all(map(math.isfinite, timers)) and 0 < timers[0] <= timers[1] < timers[2] and
@@ -210,6 +230,11 @@ def audit(args):
         try:
             check_pfl(raw, sequence, n, arm == "prefill", verify, args.pfl_reference_hz)
             fallback[(r, prompt, arm, verify)] = check_head(raw, decisions, x)
+            if revised:
+                expected_phases = [name for name, count in HEAD_CALLS.items() for _ in range(count)]
+                require([d["phase"] for d in decisions] == expected_phases and
+                        all(d["token"] >= 0 for d in decisions) and head_reports_equal(x, decisions, raw),
+                        f"Unmatched or fallback KHH1 decisions: {tag}")
             for short, mark in zip(("launch", "apply", "native"), MARKS[:3], strict=True):
                 require(x["pfl_" + short] == raw[mark], "Normalized PFL logs and raw file disagree")
         except (KeyError, ValueError) as exc:
@@ -245,6 +270,8 @@ def audit(args):
         cohorts.append(report)
     return {"scope": "Matched board logs for one combined image and one fixed layer-zero FFN projection pair",
             "firmware_sha256": manifest["firmware_sha256"], "model_sha256": MODEL_SHA,
+            "acquisition_sha256": acquisition_sha,
+            "qualification_schedule": "interleaved_before_search_and_holdout" if revised else "before_search",
             "qualification_cases": sum(key[3] for key in keys), "timed_runs": sum(not key[3] for key in keys),
             "head_total_fallback_calls": sum(sum(x.values()) for x in fallback.values()),
             "pfl_clock_check_reference_hz": args.pfl_reference_hz,

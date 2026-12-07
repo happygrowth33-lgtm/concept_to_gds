@@ -122,6 +122,13 @@ def main():
         out = Path(tmp)
         args = shadow(p.old_head_evidence, p.ollama, p.holdout, out)
         control = judge.audit(args)
+        old_plan = judge.benchmark_plan()
+        new_plan = judge.benchmark_plan(judge.ACQUISITION_PINNED)
+        assert old_plan[0] == new_plan[0] == (0, "short", "prefill", True)
+        assert old_plan[3:15] == new_plan[1:13]
+        assert new_plan[13:15] == [(0, "storage", "prefill", True), (0, "holdout", "prefill", True)]
+        assert judge.benchmark_plan("f"*64) == old_plan
+        assert new_plan[-2:] == old_plan[-2:]
         check = out / "2-storage-prefill.stderr"
         lines = check.read_text().splitlines()
         indexes = [i for i, line in enumerate(lines) if line.startswith("PFL_LAUNCH ")]
@@ -156,6 +163,7 @@ def main():
         print(json.dumps({"scope": "Evaluator test with synthetic PFL fields layered over archived head telemetry",
                           "control_qualification_cases": control["qualification_cases"],
                           "control_timed_records": control["timed_runs"],
+                          "preregistered_schedule_digest_gate": True,
                           "rejected": result, "packed_raw_trace_test": trace_self_test(out)}, indent=2))
 
 

@@ -102,3 +102,33 @@ performance. The external Claude review independently challenged the
 arithmetic, CPU bypass and matched-image experiment. Its suggestions
 about separate projection launches were specific to its assumed design.
 This design uses one combined gate/up result per tile.
+
+## Physical acceptance
+
+The source manifest binds the acquisition runner to SHA256
+`43d497de96897eb1d6f00c08bb5a6c69b2aa215c30063713dfb59475d945739b`.
+The revised acquisition interleaves short qualification before search,
+then storage and holdout qualification before the held-out pair. The 12
+search trial positions and 2 held-out trial positions relative to their
+own partners are unchanged. The independent replay recognizes this order
+only for that exact runner digest.
+
+The physical replay checked 17 application outputs and 289 KHH1 head
+decisions, with zero fallback. Independent arithmetic matched all
+217,088 Q40 values from the three raw physical qualification captures.
+The held-out prompt has 19 positions, in 8, 8, and 3 position tiles.
+Four device-ioctl fixture commands also returned 61 exact Q40 values.
+Linux rejected all five invalid fixture descriptors.
+
+The search paired median change in end-to-end rate was **−0.13%**,
+with effects from −0.14% to +0.19% across its three rounds. The
+individual-arm medians were 3.4248 and 3.4314 tokens/s. The median
+paired prefill time increased by 3.33%. The held-out rate changed
+from 3.2007 to 3.0587 tokens/s, a 4.43% regression. The candidate
+does not meet the historical all-pairs-positive and +3% paired
+median performance criterion.
+
+The deterministic result JSONs report full board performance,
+validation and qualified trace counts separately. Keep raw byte
+dumps in the local evidence archive. The release manifest includes
+their independent digest-based results.

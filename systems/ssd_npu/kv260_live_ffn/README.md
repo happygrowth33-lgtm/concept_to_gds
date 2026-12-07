@@ -5,7 +5,7 @@ The KV260 executed Gemma 3 270M Q8_0 with a real layer-zero prefill FFN and outp
 | Scope | Existing reference | Current campaign |
 |---|---|---|
 | Full model with output-head acceleration | Earlier two-HP KV260 measurement, 11.383 delivered output tokens/s | [15 exact cases, 3.475 delivered output tokens/s vs matched CPU 3.131](head-only/pinned/independent.json). Paired gain 10.52%. |
-| Layer-0 FFN gate/up, B8/L4 | [Standalone RTL and physical route](../kv260_ffn_fixes/README.md) | 139,264 actual Q40 readback words were independently recalculated on the two search prompts. |
+| Layer-0 FFN gate/up, B8/L4 | [Standalone RTL and physical route](../kv260_ffn_fixes/README.md) | 217,088 actual Q40 readback words were independently recalculated including the held-out prompt. |
 | Full model with FFN acceleration | Independently checked prefill scores and cycle counts from the earlier experiment | 17 exact requests on the combined image, 6 scored accelerated requests, both native projections bypassed during prefill. |
 
 Within a round, the primary rate is 32 delivered tokens divided by the sum of the elapsed times for the short and storage prompts. Compare the control and candidate within each round. Prefill time, time to first token, post-first-token rate and raw FFN kernel measurements each have their own denominator.

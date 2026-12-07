@@ -1,0 +1,209 @@
+{
+  "scope": "Matched board logs for one combined image and one fixed layer-zero FFN projection pair",
+  "firmware_sha256": "3d36ca6e0d4d78013b3a5eee3b2548a3786541210d7ef5604be30dbc434454b6",
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "acquisition_sha256": "43d497de96897eb1d6f00c08bb5a6c69b2aa215c30063713dfb59475d945739b",
+  "qualification_schedule": "interleaved_before_search_and_holdout",
+  "qualification_cases": 3,
+  "timed_runs": 14,
+  "head_total_fallback_calls": 0,
+  "pfl_clock_check_reference_hz": 99999999,
+  "scope_notes": [
+    "Warm application inference produces 16 tokens, includes prefill and excludes image/load time.",
+    "Output data, route/clock identities, restoration and evidence hashes have separate checks."
+  ],
+  "cohorts": [
+    {
+      "set": "search",
+      "rounds": [
+        {
+          "round": 1,
+          "head": {
+            "application_tokens_per_second": 3.4248100090313107,
+            "after_first_token_per_second": 4.791899716749419,
+            "elapsed_s": 9.343583999,
+            "prefill_s": 3.08111635,
+            "ttft_s": 3.0830189260000003,
+            "PFL_commands": 0,
+            "PFL_axi_input_bytes": 0,
+            "PFL_mmio_result_bytes": 0,
+            "PFL_mmio_read_words": 0,
+            "PFL_clock_cycles": 0,
+            "PFL_command_ms": 0.0,
+            "PFL_result_readback_ms": 0.0,
+            "PFL_ioctl_total_ms": 0.0,
+            "PFL_total_submit_ms": 0.0
+          },
+          "head_plus_prefill": {
+            "application_tokens_per_second": 3.431379726111946,
+            "after_first_token_per_second": 4.886005064537409,
+            "elapsed_s": 9.32569478,
+            "prefill_s": 3.183821336,
+            "ttft_s": 3.185709331,
+            "PFL_commands": 5,
+            "PFL_axi_input_bytes": 13949792,
+            "PFL_mmio_result_bytes": 1114112,
+            "PFL_mmio_read_words": 278528,
+            "PFL_clock_cycles": 872328,
+            "PFL_command_ms": 68.955196,
+            "PFL_result_readback_ms": 67.032548,
+            "PFL_ioctl_total_ms": 281.721608,
+            "PFL_total_submit_ms": 287.204537
+          },
+          "paired_application_gain": 0.001918271981018016,
+          "paired_prefill_reduction": -0.03333369283506604,
+          "paired_ttft_reduction": -0.033308392671216325,
+          "paired_decode_rate_gain": 0.019638421784800242
+        },
+        {
+          "round": 2,
+          "head": {
+            "application_tokens_per_second": 3.4851192785999303,
+            "after_first_token_per_second": 4.792392853096743,
+            "elapsed_s": 9.181895207,
+            "prefill_s": 2.9200903059999996,
+            "ttft_s": 2.921974345,
+            "PFL_commands": 0,
+            "PFL_axi_input_bytes": 0,
+            "PFL_mmio_result_bytes": 0,
+            "PFL_mmio_read_words": 0,
+            "PFL_clock_cycles": 0,
+            "PFL_command_ms": 0.0,
+            "PFL_result_readback_ms": 0.0,
+            "PFL_ioctl_total_ms": 0.0,
+            "PFL_total_submit_ms": 0.0
+          },
+          "head_plus_prefill": {
+            "application_tokens_per_second": 3.4805322247933335,
+            "after_first_token_per_second": 4.832564374991947,
+            "elapsed_s": 9.193996186,
+            "prefill_s": 2.984241086,
+            "ttft_s": 2.986111992,
+            "PFL_commands": 5,
+            "PFL_axi_input_bytes": 13949792,
+            "PFL_mmio_result_bytes": 1114112,
+            "PFL_mmio_read_words": 278528,
+            "PFL_clock_cycles": 872328,
+            "PFL_command_ms": 7.04398,
+            "PFL_result_readback_ms": 67.044556,
+            "PFL_ioctl_total_ms": 75.288822,
+            "PFL_total_submit_ms": 80.753275
+          },
+          "paired_application_gain": -0.0013161827300326445,
+          "paired_prefill_reduction": -0.02196876578377993,
+          "paired_ttft_reduction": -0.021950106136198855,
+          "paired_decode_rate_gain": 0.008382351599002691
+        },
+        {
+          "round": 3,
+          "head": {
+            "application_tokens_per_second": 3.4163100223786533,
+            "after_first_token_per_second": 4.7162413169532655,
+            "elapsed_s": 9.366831402999999,
+            "prefill_s": 3.00394042,
+            "ttft_s": 3.005833739,
+            "PFL_commands": 0,
+            "PFL_axi_input_bytes": 0,
+            "PFL_mmio_result_bytes": 0,
+            "PFL_mmio_read_words": 0,
+            "PFL_clock_cycles": 0,
+            "PFL_command_ms": 0.0,
+            "PFL_result_readback_ms": 0.0,
+            "PFL_ioctl_total_ms": 0.0,
+            "PFL_total_submit_ms": 0.0
+          },
+          "head_plus_prefill": {
+            "application_tokens_per_second": 3.4114254415285776,
+            "after_first_token_per_second": 4.893711043001528,
+            "elapsed_s": 9.380243112,
+            "prefill_s": 3.248052045,
+            "ttft_s": 3.249926112,
+            "PFL_commands": 5,
+            "PFL_axi_input_bytes": 13949792,
+            "PFL_mmio_result_bytes": 1114112,
+            "PFL_mmio_read_words": 278528,
+            "PFL_clock_cycles": 872351,
+            "PFL_command_ms": 85.675693,
+            "PFL_result_readback_ms": 66.98979,
+            "PFL_ioctl_total_ms": 326.669956,
+            "PFL_total_submit_ms": 332.147494
+          },
+          "paired_application_gain": -0.0014297826655307322,
+          "paired_prefill_reduction": -0.08126380382737408,
+          "paired_ttft_reduction": -0.08120621238392456,
+          "paired_decode_rate_gain": 0.03762948376079067
+        }
+      ],
+      "median_rates_tokens_per_s": {
+        "head": 3.4248100090313107,
+        "head_plus_prefill": 3.431379726111946
+      },
+      "median_paired": {
+        "paired_application_gain": -0.0013161827300326445,
+        "paired_prefill_reduction": -0.03333369283506604,
+        "paired_ttft_reduction": -0.033308392671216325,
+        "paired_decode_rate_gain": 0.019638421784800242
+      },
+      "head_rate_range_fraction_of_median": 0.020091408294131714,
+      "paired_application_gain_range": [
+        -0.0014297826655307322,
+        0.001918271981018016
+      ],
+      "meets_prior_rate_criterion": false
+    },
+    {
+      "set": "holdout",
+      "rounds": [
+        {
+          "round": 0,
+          "head": {
+            "application_tokens_per_second": 3.200650170473679,
+            "after_first_token_per_second": 4.857536968917391,
+            "elapsed_s": 4.998984315,
+            "prefill_s": 1.910013143,
+            "ttft_s": 1.910999582,
+            "PFL_commands": 0,
+            "PFL_axi_input_bytes": 0,
+            "PFL_mmio_result_bytes": 0,
+            "PFL_mmio_read_words": 0,
+            "PFL_clock_cycles": 0,
+            "PFL_command_ms": 0.0,
+            "PFL_result_readback_ms": 0.0,
+            "PFL_ioctl_total_ms": 0.0,
+            "PFL_total_submit_ms": 0.0
+          },
+          "head_plus_prefill": {
+            "application_tokens_per_second": 3.0587260497917335,
+            "after_first_token_per_second": 4.728937053797951,
+            "elapsed_s": 5.230935932,
+            "prefill_s": 2.057993669,
+            "ttft_s": 2.058975758,
+            "PFL_commands": 3,
+            "PFL_axi_input_bytes": 8368912,
+            "PFL_mmio_result_bytes": 622592,
+            "PFL_mmio_read_words": 155648,
+            "PFL_clock_cycles": 523328,
+            "PFL_command_ms": 53.420506,
+            "PFL_result_readback_ms": 37.459794,
+            "PFL_ioctl_total_ms": 221.99155,
+            "PFL_total_submit_ms": 224.696073
+          },
+          "paired_application_gain": -0.04434227832557591,
+          "paired_prefill_reduction": -0.07747618205787399,
+          "paired_ttft_reduction": -0.07743391332672722,
+          "paired_decode_rate_gain": -0.02647430497026182
+        }
+      ],
+      "median_rates_tokens_per_s": {
+        "head": 3.200650170473679,
+        "head_plus_prefill": 3.0587260497917335
+      },
+      "median_paired": {
+        "paired_application_gain": -0.04434227832557591,
+        "paired_prefill_reduction": -0.07747618205787399,
+        "paired_ttft_reduction": -0.07743391332672722,
+        "paired_decode_rate_gain": -0.02647430497026182
+      }
+    }
+  ]
+}

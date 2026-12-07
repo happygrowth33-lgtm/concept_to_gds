@@ -2,6 +2,7 @@
   "scope": "Evaluator test with synthetic PFL fields layered over archived head telemetry",
   "control_qualification_cases": 3,
   "control_timed_records": 14,
+  "preregistered_schedule_digest_gate": true,
   "rejected": [
     {
       "case": "wrong_final_tail",

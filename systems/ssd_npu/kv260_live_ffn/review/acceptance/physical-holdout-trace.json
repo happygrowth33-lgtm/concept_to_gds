@@ -1,0 +1,12 @@
+{
+  "positions": 19,
+  "tile_batches": [
+    8,
+    8,
+    3
+  ],
+  "checked_results": 77824,
+  "activation_q8_sha256": "f16a47b310cf64a30ded70bfd68de7b2d00f3239c0597f2c7a33e78c22b9112a",
+  "row_major_tile_outputs_sha256": "cdd72b2aa736dc5d202177f8381eed19772cfb1a709434be3c011889c5ef3b76",
+  "archive_sha256": "0aab746488f3c38984a91fe7e9f51f4b37e7cad0cac7c8f07cb9941544a9ee4b"
+}
