@@ -201,6 +201,22 @@ set_property top $top [current_fileset]
 update_compile_order -fileset sources_1
 synth_design -top $top -part $part
 write_checkpoint synthesized.dcp
+# P5-3: bind the memory style to post-synthesis physical primitives in the
+# full batch engine. Per-primitive names remain in the archived report.
+report_utilization -hierarchical -file synthesized-hierarchy.rpt
+set urams [get_cells -quiet -hierarchical -filter {REF_NAME =~ URAM288*}]
+set b8_urams {}
+set memory_report [open b8-memory.rpt w]
+foreach cell $urams {
+    set path [get_property NAME $cell]
+    puts $memory_report "[get_property REF_NAME $cell] $path"
+    if {[string match */prefill/* $path]} { lappend b8_urams $cell }
+}
+puts $memory_report "B8 URAM count [llength $b8_urams]; full-design URAM count [llength $urams]"
+close $memory_report
+if {[llength $b8_urams] != 8} {
+    error "Expected 8 URAM288 primitives in the four B8 result banks. Found [llength $b8_urams]. Inspect b8-memory.rpt and synthesized-hierarchy.rpt."
+}
 opt_design
 set incremental_loaded 0
 if {[info exists ::env(KV260_INCREMENTAL_DCP)]} {
