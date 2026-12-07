@@ -1,0 +1,5 @@
+{"test": "unmodified_prior_board", "runner_head_predicate": true, "agy_errors": [], "raw_errors": [], "fallback": {"warmup": [0, 1], "prefill": [0, 1], "decode": [0, 15]}}
+{"test": "synthetic_wrong_hook_call_count", "runner_head_predicate": true, "agy_errors": ["KHH_HOOK[decode] calls=0 != 15"], "raw_errors": ["hook/DMA calls decode"], "fallback": {"warmup": [0, 1], "prefill": [0, 1], "decode": [0, 15]}}
+{"test": "synthetic_extra_failing_duplicate", "runner_head_predicate": true, "agy_errors": ["duplicate KHH_HOOK phase='decode'", "KHH_HOOK record count 4 != 3 (duplicate or missing phases)"], "raw_errors": ["duplicate phase decode"], "fallback": {"warmup": [0, 1], "prefill": [0, 1], "decode": [0, 15]}}
+{"test": "synthetic_wrong_winner_with_exact_client_output", "runner_head_predicate": true, "agy_errors": [], "raw_errors": ["invalid winner certificate prefill 0"], "fallback": {"warmup": [0, 1], "prefill": [0, 1], "decode": [0, 15]}}
+{"test": "synthetic_decode_full_fallback_with_stale_certificates", "runner_head_predicate": true, "agy_errors": [], "raw_errors": ["certified traces"], "fallback": {"warmup": [0, 1], "prefill": [0, 1], "decode": [15, 15]}}

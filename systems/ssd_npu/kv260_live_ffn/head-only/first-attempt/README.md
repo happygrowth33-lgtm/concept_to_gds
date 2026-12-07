@@ -1,0 +1,1 @@
+The first privileged deployment of the previously built KHH1 two-port head image reached the device. Both signed Q40 fixture cases passed and both returned the expected top-four identifiers. The initial quiescence receipt identifies a 99,999,999 Hz reference. Fabric clock is derived using the routed MMCM ratio. No application throughput can be obtained from these fixtures.

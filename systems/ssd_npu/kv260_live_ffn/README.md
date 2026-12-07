@@ -4,7 +4,7 @@ The intended measurement is warm, complete Gemma 3 270M Q8_0 inference with an F
 
 | Scope | Existing reference | Current campaign |
 |---|---|---|
-| Full model with output-head acceleration | Earlier two-HP KV260 measurement, 11.383 delivered output tokens/s | First attempt stopped before the deploy wrapper; no board state change |
+| Full model with output-head acceleration | Earlier two-HP KV260 measurement, 11.383 delivered output tokens/s | 213⅓ MHz image reached physical fixtures after an initial setup failure. Application timing is pending. |
 | Layer-0 FFN gate/up, B8/L4 | [Standalone RTL and physical route](../kv260_ffn_fixes/README.md) | Awaiting board qualification |
 | Full model with FFN acceleration | Independently checked prefill scores and cycle counts from the earlier experiment | Awaiting timed execution, hardware counters and evidence of consumption |
 
@@ -12,6 +12,6 @@ Within a round, the primary rate is 32 delivered tokens divided by the sum of th
 
 The hardware operator supplied the [acquisition procedure and measurement settings](board-setup/acquisition.md). The [staged hashes](board-setup/staged-hashes.txt) identify transfer inputs. The [first attempt](board-setup/first-attempt.json) ended before image loading.
 
-A [CPU startup diagnostic](cpu/README.md) records exact outputs and a wide spread in throughput. The [CLI ledger](review/cli-usage.json) accounts for four identified engineering calls, including a denied first audit attempt. It reports 92,715 tokens with provider-specific cache conventions. The two Claude reviews have a combined list valuation of $0.3469508. Actual charges and Antigravity valuation are unknown.
+A [CPU startup diagnostic](cpu/README.md) records exact outputs and a wide spread in throughput. The [CLI ledger](review/cli-usage.json) accounts for five identified engineering calls, including a denied first audit attempt. It reports 111,370 tokens with provider-specific cache conventions. The two Claude reviews have a combined list valuation of $0.3469508. Actual charges and Antigravity valuation are unknown.
 
 The [independent acceptance suite](review/acceptance/README.md) includes raw-record replayers and negative controls. On frozen captures of the two target projections, 139,264 of 139,264 values satisfy the declared native FP32 tolerance. This is a CPU-side check of the numerical model. Separate tests are required for the exact Q40 device results and their consumption by live inference.

@@ -1,0 +1,128 @@
+[
+  {
+    "prompt": "short",
+    "arm": "pl",
+    "round": 1,
+    "verified": false,
+    "positions": 6,
+    "commands": 0,
+    "head_certified": [
+      1,
+      1,
+      15
+    ],
+    "head_fallback": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "storage",
+    "arm": "pl",
+    "round": 1,
+    "verified": false,
+    "positions": 28,
+    "commands": 0,
+    "head_certified": [
+      1,
+      1,
+      15
+    ],
+    "head_fallback": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "short",
+    "arm": "pl",
+    "round": 2,
+    "verified": false,
+    "positions": 6,
+    "commands": 0,
+    "head_certified": [
+      1,
+      1,
+      15
+    ],
+    "head_fallback": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "storage",
+    "arm": "pl",
+    "round": 2,
+    "verified": false,
+    "positions": 28,
+    "commands": 0,
+    "head_certified": [
+      1,
+      1,
+      15
+    ],
+    "head_fallback": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "short",
+    "arm": "pl",
+    "round": 3,
+    "verified": false,
+    "positions": 6,
+    "commands": 0,
+    "head_certified": [
+      1,
+      1,
+      15
+    ],
+    "head_fallback": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "storage",
+    "arm": "pl",
+    "round": 3,
+    "verified": false,
+    "positions": 28,
+    "commands": 0,
+    "head_certified": [
+      1,
+      1,
+      15
+    ],
+    "head_fallback": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "holdout",
+    "arm": "pl",
+    "round": 0,
+    "verified": false,
+    "positions": 19,
+    "commands": 0,
+    "head_certified": [
+      1,
+      1,
+      15
+    ],
+    "head_fallback": [
+      0,
+      0,
+      0
+    ]
+  }
+]
