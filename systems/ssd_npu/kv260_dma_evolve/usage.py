@@ -16,8 +16,9 @@ for path in sorted((P/'peers').glob('claude-*.json')):
 for n,d in enumerate(read(P/'peers/agy-sw.json')):
     u=d['reported_tokens'];row('agy-transport-'+str(n+1)+'-'+d['status'],d['model'],u['total_tokens'] if u else None,d.get('elapsed_s'),None)
 d=read(P/'decode/provider.json');row('agy-head-review',d['model'],d['usage']['total_tokens'],d['duration_s'],None)
-d=read(P/'peers/agy-roofline.json')
-row('agy-roofline-calibration',d['model'],d['usage']['total_tokens'],float(str(d['elapsed_s']).rstrip('s')),None)
+for name in ('roofline', 'gqa'):
+    d = read(P / 'peers' / ('agy-' + name + '.json'))
+    row('agy-' + name, d['model'], d['usage']['total_tokens'], d['elapsed_s'], None)
 print(json.dumps(dict(jobs=jobs,known_tokens=sum(x['cache_inclusive_total_tokens'] for x in jobs if x['cache_inclusive_total_tokens'] is not None),
     total_per_call_seconds_known=sum(x['seconds'] for x in jobs if x['seconds'] is not None),
     known_claude_list_usd=sum(x['provider_list_usd'] for x in jobs if x['provider_list_usd'] is not None),
