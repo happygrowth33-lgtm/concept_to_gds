@@ -1,0 +1,64 @@
+{
+  "ports": 2,
+  "raw_sha256": "7cc4cc4ce703a6cd28919ea1c033db576502a316253cb42921e5cb8c7368ec6d",
+  "exact_requests": 15,
+  "timed_requests": 12,
+  "arms": {
+    "cpu": {
+      "rounds": [
+        {
+          "round": 1,
+          "in_process_tok_s": 6.954544590828555,
+          "fresh_process_wall_tok_s": 2.4419063728141577,
+          "after_first_tok_s": 9.251635126668077
+        },
+        {
+          "round": 2,
+          "in_process_tok_s": 6.950476279834079,
+          "fresh_process_wall_tok_s": 2.7123598209100237,
+          "after_first_tok_s": 9.18011970828363
+        },
+        {
+          "round": 3,
+          "in_process_tok_s": 7.01681790674686,
+          "fresh_process_wall_tok_s": 2.7165280415177375,
+          "after_first_tok_s": 9.303573670948659
+        }
+      ],
+      "medians": {
+        "in_process_tok_s": 6.954544590828555,
+        "fresh_process_wall_tok_s": 2.7123598209100237,
+        "after_first_tok_s": 9.251635126668077
+      }
+    },
+    "head": {
+      "rounds": [
+        {
+          "round": 1,
+          "in_process_tok_s": 8.971144266527162,
+          "fresh_process_wall_tok_s": 2.7520201803989073,
+          "after_first_tok_s": 13.135517018199177
+        },
+        {
+          "round": 2,
+          "in_process_tok_s": 9.222042590985822,
+          "fresh_process_wall_tok_s": 2.8209838951214694,
+          "after_first_tok_s": 13.642770113775068
+        },
+        {
+          "round": 3,
+          "in_process_tok_s": 9.082929108075515,
+          "fresh_process_wall_tok_s": 2.7966751372103262,
+          "after_first_tok_s": 13.326078923947627
+        }
+      ],
+      "medians": {
+        "in_process_tok_s": 9.082929108075515,
+        "fresh_process_wall_tok_s": 2.7966751372103262,
+        "after_first_tok_s": 13.326078923947627
+      }
+    }
+  },
+  "elapsed_boundary": "client inference timer; 16 delivered outputs per request",
+  "process_boundary": "new process including load, setup, warmup, inference and teardown; page cache unspecified"
+}

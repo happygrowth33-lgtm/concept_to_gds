@@ -1,0 +1,30 @@
+{
+  "two-port": {
+    "in_process_tok_s": 9.082929108075515,
+    "fresh_process_wall_tok_s": 2.7966751372103262,
+    "after_first_tok_s": 13.326078923947627,
+    "active_fabric_GBps": 6.367006039454139,
+    "ioctl_GBps": 6.358097924256124,
+    "average_fabric_ms_per_head": 27.997349915390167,
+    "cpu_in_process_tok_s": 6.954544590828555
+  },
+  "four-port": {
+    "in_process_tok_s": 10.375691359227215,
+    "fresh_process_wall_tok_s": 2.8224902240765073,
+    "after_first_tok_s": 16.417601069095795,
+    "active_fabric_GBps": 11.995599339974335,
+    "ioctl_GBps": 11.957854641164456,
+    "average_fabric_ms_per_head": 14.860505669438389,
+    "cpu_in_process_tok_s": 6.9144609065867195
+  },
+  "four_over_two_pct": {
+    "in_process_tok_s": 14.232878356413913,
+    "fresh_process_wall_tok_s": 0.9230634807277482,
+    "after_first_tok_s": 23.19903823766607,
+    "active_fabric_GBps": 88.40251235261513,
+    "ioctl_GBps": 88.07282906960707,
+    "average_fabric_ms_per_head": -46.92174182789509,
+    "cpu_in_process_tok_s": -0.5763667730982247
+  },
+  "scope": "Three-round medians of successive firmware sessions. Compare within-arm controls for each session. Cross-session differences do not isolate port count; runtime images and outside load can differ."
+}

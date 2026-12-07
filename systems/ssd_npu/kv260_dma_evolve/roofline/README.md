@@ -19,3 +19,19 @@ Round 1 alone fit 60.10714 B/cycle, equivalent to 12.02143 GB/s. It predicts a 1
 Reproduce from this directory with `python3 calibrate.py four-port/model/runs.jsonl --clock-hz 199999998`.
 
 Measuring the same tokens from process launch through exit, including weight staging, warmup and teardown, yields **2.82249 tokens/s with the four-port head and 2.67591 on CPU**. These fresh processes share an uncontrolled Linux page cache. Durations measured by the in-process application timer and after-first-token intervals are listed separately above. [Independent oracle and timing replay](head_cohort.py) · [All per-round boundaries](four-port/host-boundaries.json).
+
+## Adjacent physical two-port and four-port sessions
+
+The same 3-worker image test at 200 MHz ran sequentially on the four-port firmware and then the two-port firmware. Complete inference time, time after the first token, and full process lifetime show different gains. The CPU controls indicate host variation between sessions. Each firmware used its own Linux runtime. Within-session CPU comparisons were interleaved. A cross-session change is descriptive.
+
+| Quantity | Two ports | Four ports |
+|---|---:|---:|
+| Fabric bandwidth, GB/s | 6.36701 | 11.99560 |
+| Userspace ioctl bandwidth, GB/s | 6.35810 | 11.95785 |
+| Mean fabric time per head, ms | 27.99735 | 14.86051 |
+| In-process delivered tokens/s | 9.08293 | 10.37569 |
+| After-first tokens/s | 13.32608 | 16.41760 |
+| Fresh-process tokens/s | 2.79668 | 2.82249 |
+| CPU control, in-process tokens/s | 6.95454 | 6.91446 |
+
+Both cohorts independently reproduced all 15 expected outputs and 16 device-certified token decisions per FPGA request, including the held-out prompt. [Two-port acquisition](two-port/model/runs.jsonl) · [Two-port time boundaries](two-port/host-boundaries.json) · [Cross-session deltas](head-comparison.json).
