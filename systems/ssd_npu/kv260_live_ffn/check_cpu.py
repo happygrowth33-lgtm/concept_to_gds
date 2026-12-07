@@ -12,7 +12,7 @@ def check(condition, message):
     if not condition:
         raise ValueError(message)
 
-def profile(path, positions):
+def profile(path, positions, decode_steps=15):
     counts = Counter()
     wall = Counter()
     targeted = Counter()
@@ -37,8 +37,8 @@ def profile(path, positions):
             wall[phase] += ns
             if layer==0 and op in ('gate','up'):
                 targeted[phase] += ns
-    expected = {(phase,layer,op):num for phase,num in [('warmup',1),('prefill',1),('decode',15)]
-                for layer in range(18) for op in ('gate','up','down')}
+    expected = {(phase,layer,op):num for phase,num in [('warmup',1),('prefill',1),('decode',decode_steps)]
+                for layer in range(18) for op in ('gate','up','down') if num}
     check(counts==expected, 'incomplete operator coverage')
     return {'events':sum(counts.values()),'sum_op_envelopes_ns':dict(wall),
             'layer0_gate_plus_up_envelope_ns':dict(targeted)}
