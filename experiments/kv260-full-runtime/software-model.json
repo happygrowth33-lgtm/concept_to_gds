@@ -1,0 +1,58 @@
+[
+  {
+    "prompt": "short",
+    "source": "full_model_software_q40_projection_native_other_ops",
+    "prompt_tokens": 6,
+    "decode_forwards": 15,
+    "projection_calls": 2032,
+    "candidate_commands": 3040,
+    "ids": [
+      9079,
+      236761,
+      1030,
+      563,
+      506,
+      1346,
+      13896,
+      3207,
+      528,
+      506,
+      1902,
+      236761,
+      1030,
+      563,
+      506,
+      1346
+    ],
+    "delivered_sha256": "22e52e9bd74db9b16cbffd7d27d48612e79d94dda34a96705ca089fc8e4d4519",
+    "all_ids_and_delivered_bytes_match": true
+  },
+  {
+    "prompt": "storage",
+    "source": "full_model_software_q40_projection_native_other_ops",
+    "prompt_tokens": 28,
+    "decode_forwards": 15,
+    "projection_calls": 2032,
+    "candidate_commands": 3409,
+    "ids": [
+      577,
+      2735,
+      531,
+      1676,
+      506,
+      18441,
+      699,
+      6571,
+      532,
+      16333,
+      506,
+      5700,
+      236761,
+      108,
+      818,
+      54534
+    ],
+    "delivered_sha256": "9c9f570d94b3ea70bd8dfc27e5f95c93ad94a399e99fae542e289bf62a2de664",
+    "all_ids_and_delivered_bytes_match": true
+  }
+]

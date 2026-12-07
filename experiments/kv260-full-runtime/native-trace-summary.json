@@ -1,0 +1,39 @@
+{
+  "graphs": 2,
+  "nodes": 1458,
+  "projections": 254,
+  "per_phase": {
+    "0": {
+      "GET_ROWS": 3,
+      "SCALE": 19,
+      "RMS_NORM": 109,
+      "MUL": 109,
+      "MUL_MAT": 127,
+      "RESHAPE": 72,
+      "ROPE": 36,
+      "VIEW": 90,
+      "SET_ROWS": 36,
+      "PERMUTE": 54,
+      "CPY": 2,
+      "FLASH_ATTN_EXT": 18,
+      "ADD": 36,
+      "GLU": 18
+    },
+    "1": {
+      "GET_ROWS": 3,
+      "SCALE": 19,
+      "RMS_NORM": 109,
+      "MUL": 109,
+      "MUL_MAT": 127,
+      "RESHAPE": 72,
+      "ROPE": 36,
+      "VIEW": 90,
+      "SET_ROWS": 36,
+      "PERMUTE": 54,
+      "CPY": 2,
+      "FLASH_ATTN_EXT": 18,
+      "ADD": 36,
+      "GLU": 18
+    }
+  }
+}

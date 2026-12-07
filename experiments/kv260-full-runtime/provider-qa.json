@@ -1,0 +1,10 @@
+{
+  "backend": "ARM64 Linux software ioctl",
+  "actual_provider_calls": 252,
+  "Q40_values": 847232,
+  "original_native_F32_max_abs_error": 3.0517578125e-05,
+  "original_native_F32_rmse": 2.12593175215497e-07,
+  "validates_activation_padding_and_GGUF_row_bytes": true,
+  "timeout_rejected": true,
+  "wrong_row_counter_rejected": true
+}
