@@ -1,0 +1,74 @@
+{
+  "short-prefill": {
+    "queries": 108,
+    "rows": 378,
+    "serial_cycles": 1146960,
+    "parallel_cycles": 463086,
+    "kv_state_clocks": 97902,
+    "pv_state_clocks": 98658,
+    "cache_beats": 96768,
+    "cycle_ratio": 2.4767753721770904,
+    "modeled_ms_at_125MHz": 3.704688,
+    "dma_bytes": 1271808
+  },
+  "short-decode": {
+    "queries": 18,
+    "rows": 126,
+    "serial_cycles": 337824,
+    "parallel_cycles": 115560,
+    "kv_state_clocks": 32634,
+    "pv_state_clocks": 32886,
+    "cache_beats": 32256,
+    "cycle_ratio": 2.9233644859813084,
+    "modeled_ms_at_125MHz": 0.92448,
+    "dma_bytes": 276480
+  },
+  "storage-prefill": {
+    "queries": 504,
+    "rows": 7308,
+    "serial_cycles": 18258912,
+    "parallel_cycles": 5537628,
+    "kv_state_clocks": 1892772,
+    "pv_state_clocks": 1907388,
+    "cache_beats": 1870848,
+    "cycle_ratio": 3.297244235257406,
+    "modeled_ms_at_125MHz": 44.301024,
+    "dma_bytes": 11612160
+  },
+  "storage-decode": {
+    "queries": 18,
+    "rows": 522,
+    "serial_cycles": 1259712,
+    "parallel_cycles": 356724,
+    "kv_state_clocks": 135198,
+    "pv_state_clocks": 136242,
+    "cache_beats": 133632,
+    "cycle_ratio": 3.5313351498637604,
+    "modeled_ms_at_125MHz": 2.853792,
+    "dma_bytes": 681984
+  },
+  "holdout-prefill": {
+    "queries": 342,
+    "rows": 3420,
+    "serial_cycles": 8807184,
+    "parallel_cycles": 2820402,
+    "kv_state_clocks": 885780,
+    "pv_state_clocks": 892620,
+    "cache_beats": 875520,
+    "cycle_ratio": 3.122669747078608,
+    "modeled_ms_at_125MHz": 22.563216,
+    "dma_bytes": 6303744
+  },
+  "holdout-decode": {
+    "queries": 18,
+    "rows": 360,
+    "serial_cycles": 882576,
+    "parallel_cycles": 258066,
+    "kv_state_clocks": 93240,
+    "pv_state_clocks": 93960,
+    "cache_beats": 92160,
+    "cycle_ratio": 3.4199623352165727,
+    "modeled_ms_at_125MHz": 2.064528,
+    "dma_bytes": 516096
+  }
+}

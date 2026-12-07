@@ -103,6 +103,24 @@
       "receipt": "search/history/g04/usage.json"
     },
     {
+      "job": "claude-exact-ffn",
+      "provider": "Claude",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "input_tokens": 3735,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 3733,
+        "output_tokens": 2402,
+        "reasoning_tokens_in_output": 1762,
+        "accounted_tokens": 6137
+      },
+      "seconds": 21.297,
+      "provider_list_usd": 0.038956000000000005,
+      "billed_usd": null,
+      "receipt": "peers/claude-exact-ffn.json",
+      "external_elapsed_s": null
+    },
+    {
       "job": "claude-formal",
       "provider": "Claude",
       "model": "claude-sonnet-5-5",
@@ -335,22 +353,22 @@
       "billed_usd": null
     },
     "Claude": {
-      "calls": 13,
-      "calls_with_token_receipt": 13,
-      "known_tokens": 2368621,
-      "total_per_call_seconds_known": 547.85,
-      "calls_with_list_cost": 13,
-      "known_list_usd": 2.4903662,
+      "calls": 14,
+      "calls_with_token_receipt": 14,
+      "known_tokens": 2374758,
+      "total_per_call_seconds_known": 569.147,
+      "calls_with_list_cost": 14,
+      "known_list_usd": 2.5293222,
       "billed_usd": null
     }
   },
-  "calls": 19,
-  "calls_with_token_receipt": 18,
-  "known_tokens": 2433692,
-  "total_per_call_seconds_known": 667.531012,
-  "calls_with_list_cost": 13,
-  "known_list_usd": 2.4903662,
+  "calls": 20,
+  "calls_with_token_receipt": 19,
+  "known_tokens": 2439829,
+  "total_per_call_seconds_known": 688.828012,
+  "calls_with_list_cost": 14,
+  "known_list_usd": 2.5293222,
   "billed_usd": null,
-  "known_claude_list_usd": 2.4903662,
+  "known_claude_list_usd": 2.5293222,
   "scope": "Only scoped native receipts. Claude input totals include cache reads/writes. Antigravity input and total follow its native report; cache reads are shown separately. Reasoning is included in output where exposed. The timeout has no receipt. Codex coordinator, board operation, EDA and any other unmetered work remain unpriced. Summed concurrent session durations exceed elapsed campaign time when they overlap."
 }

@@ -19,3 +19,7 @@ Revision `c4f058e4e7defbfeb67e0eff13d2fe8f6a7a046e` changes the GQA RTL. Both re
 The R4 Yosys mapping reports 63,852 LUT1–6 primitive cells, 41,497 estimated logic cells, 88 DSP48E2s, 9 RAMB18E2s and 21,473 MUXF7s. This excludes top-level place, route and loading. [Native mapping report](gqa-r4/r4-mapping.json).
 
 The fused FFN at source `5e780899` and grouped-Q/K/V runtime at `79dc6ee281f89c487ef0adc9a15e386f4e838de1` also have fresh independent component evidence. [A53 FFN layer coverage](a53-all-layers.json) · [Four ARM ELF graph runs](linux-arm-graph.json).
+
+### Folded exponent and streamed GQA output
+
+Source `c0f9da477099c20f8344a81d12524698144f6406` folds the exponent datapath, streams the output and rejects nonfinite input at its terminal gate. Yosys maps 52,512 LUT1–6 primitive cells, 34,937 estimated logic cells, 24 DSPs and 9 RAMB18s. For the studied 18-layer 7-key/29-key cases, simulation consumed 115,560/356,724 cycles. Clock-dependent time is a projection until the integrated design routes and runs. R4 and R7 have separate result sets. [Mapping](gqa-r7/r7-mapping.json) · [C-model replay](gqa-r7/r7-physicalcases.json) · [Bounded proof](gqa-r7/formal-r7.log) · [Cycle accounting](gqa-r7/look-cycles.json).
