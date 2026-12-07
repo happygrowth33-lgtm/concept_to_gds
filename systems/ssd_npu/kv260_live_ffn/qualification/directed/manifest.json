@@ -1,0 +1,21 @@
+{
+  "batch": 1,
+  "rows": 3,
+  "offset": 0,
+  "input_order": "688-byte activation slots then contiguous 680-byte weight rows then zero fill to 16 bytes",
+  "output_order": "little-endian signed int64 Q40, index=row*batch+token",
+  "oracle": "Exact binary16 dyadic scales via Python Fraction, int dot32, floor per block, sum 20 terms",
+  "sources": {
+    "type": "synthetic signed rounding and extrema"
+  },
+  "files": {
+    "input.bin": {
+      "sha256": "d62e0307b2249dc6ba340515040d92902ab5958baeacaa713c1de0ac09346e36",
+      "bytes": 2736
+    },
+    "expected.bin": {
+      "sha256": "1e0c22693a00460eeb1798b40e790ead5456a289284f403582a28a32bf863a38",
+      "bytes": 24
+    }
+  }
+}

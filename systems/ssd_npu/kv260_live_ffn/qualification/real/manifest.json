@@ -1,0 +1,59 @@
+{
+  "batch": 8,
+  "rows": 3,
+  "offset": 0,
+  "input_order": "688-byte activation slots then contiguous 680-byte weight rows then zero fill to 16 bytes",
+  "output_order": "little-endian signed int64 Q40, index=row*batch+token",
+  "oracle": "Exact binary16 dyadic scales via Python Fraction, int dot32, floor per block, sum 20 terms",
+  "sources": {
+    "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+    "llama_cpp_commit": "5f7e166cbf7b9ca928c7fad990098ef32358ac75",
+    "native_capture_sha256": "0117f1d27d6d0b88914bfa26c904153acdd964c71216b9442d022f6a776219f2",
+    "prompt_ids_source_sha256": "06704ab9e9aba2290e2dd606cd20d3fc2f4df8891605dc2d58da47738d0850db",
+    "graph": 0,
+    "phase": "prefill",
+    "gguf_weight_tensor_file_offsets": {
+      "blk.0.ffn_gate.weight": 187923648,
+      "blk.0.ffn_up.weight": 189318848
+    },
+    "upstream_fixture_manifest_sha256": "3bb038cb8e87fa38cc21e18aea1bb3b731b67114588210373b8634a558686144",
+    "source_token_positions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "source_token_ids": [
+      2,
+      2267,
+      47801,
+      13372,
+      20838,
+      496,
+      3104,
+      529
+    ],
+    "source_weight_rows": [
+      0,
+      2048,
+      2049
+    ],
+    "packed_act_match": true,
+    "direct_gguf_match": true,
+    "frozen_oracle_match": true
+  },
+  "files": {
+    "input.bin": {
+      "sha256": "ff81c6ce2e0b06ae45e24a54cb7139f19363766b6000e1949c3658e0d3c6adec",
+      "bytes": 7552
+    },
+    "expected.bin": {
+      "sha256": "43ba43e43bfe3e506ac300defe9aeba229a8c2c32442f16db9c3021bb257f970",
+      "bytes": 192
+    }
+  }
+}
