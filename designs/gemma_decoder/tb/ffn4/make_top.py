@@ -23,6 +23,19 @@ if full:
     for width, leaves in groups.items():
         observe_commands+=f",\n    output wire [{width-1}:0] "+", ".join(leaves.split())
         assign_commands+="".join(f"    assign {leaf}=dut.{leaf};\n" for leaf in leaves.split())
+    taps = {
+        "local_route": (1,"local_route"),
+        "local_request": (1,"mem_valid && dut.system.mem_ready"),
+        "local_write": (1,"mem_write"),
+        "local_address": (32,"mem_addr"),
+        "local_wdata": (128,"mem_wdata"),
+        "local_response": (1,"rsp_valid && dut.system.rsp_ready"),
+        "local_error": (1,"rsp_error"),
+        "local_rdata": (128,"rsp_data"),
+    }
+    for name_out,(width,signal) in taps.items():
+        observe_commands+=f",\n    output wire [{width-1}:0] {name_out}"
+        assign_commands+=f"    assign {name_out}=dut.system.{signal};\n"
 extra=""",
     output wire observed_issue, observed_retire, observed_fault, observed_quiescent,
     output wire [15:0] observed_epoch, observed_position,
