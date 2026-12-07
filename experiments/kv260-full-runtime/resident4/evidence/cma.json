@@ -1,0 +1,134 @@
+{
+  "package": "gde1-ffn4",
+  "geometry_sha256": "6b2e86f054120c85dc7f04e8c508eebe3802088d8853476832a671c04327da9e",
+  "derived_requirement": {
+    "page_bytes": 4096,
+    "arenas": [
+      {
+        "id": 1,
+        "name": "projections",
+        "bytes": 106536960,
+        "page_rounded": 106536960,
+        "pages": 26010,
+        "slack": 0
+      },
+      {
+        "id": 2,
+        "name": "vectors",
+        "bytes": 223744,
+        "page_rounded": 225280,
+        "pages": 55,
+        "slack": 1536
+      },
+      {
+        "id": 3,
+        "name": "head",
+        "bytes": 178257920,
+        "page_rounded": 178257920,
+        "pages": 43520,
+        "slack": 0
+      },
+      {
+        "id": 4,
+        "name": "scratch",
+        "bytes": 90112,
+        "page_rounded": 90112,
+        "pages": 22,
+        "slack": 0
+      },
+      {
+        "id": 5,
+        "name": "cache",
+        "bytes": 108527616,
+        "page_rounded": 108527616,
+        "pages": 26496,
+        "slack": 0
+      },
+      {
+        "id": 6,
+        "name": "rope",
+        "bytes": 4194304,
+        "page_rounded": 4194304,
+        "pages": 1024,
+        "slack": 0
+      },
+      {
+        "id": 7,
+        "name": "reserved",
+        "bytes": 16,
+        "page_rounded": 4096,
+        "pages": 1,
+        "slack": 4080
+      }
+    ],
+    "logical_bytes": 397830672,
+    "page_rounded_bytes": 397836288,
+    "page_rounded_mib": 379.406,
+    "largest_contiguous": {
+      "arena": "head",
+      "bytes": 178257920,
+      "mib": 170.0
+    },
+    "contiguous_runs_over_100_mib": [
+      "head",
+      "cache",
+      "projections"
+    ],
+    "reserve_order": [
+      "head",
+      "cache",
+      "projections",
+      "rope",
+      "vectors",
+      "scratch",
+      "reserved"
+    ],
+    "hp2_package_page_rounded_bytes": 473034752,
+    "saved_against_hp2_package": 75198464
+  },
+  "measured_on_board": {
+    "source": "7f903849:systems/ssd_npu/gemma_bulk/dma_evolution/board/evidence/residency/",
+    "files_sha256": {
+      "preflight.txt": "0597cb428eb1258f446cc33b5bf59ac8ed7739b0607422989fbac7e52b23eeeb",
+      "physical.log": "418337fc5f2ea4382c7af7f0f32916647189954a8ff8ef94d40eb9a4dacfffb1",
+      "cma72-receipt.txt": "0a6de387d5f4d1146713e9703ab8e85cf6285f456808b0ac31e98bc73873a634"
+    },
+    "kernel": "5.15.0-1070-xilinx-zynqmp",
+    "image": "k26-starter-kits.bit.bin",
+    "method": "userspace DMA_HEAP_IOCTL_ALLOC on /dev/dma_heap/reserved, every page touched, all held at once",
+    "cma_total_bytes": 1048576000,
+    "cma_free_at_preflight_bytes": 223084544,
+    "cma_free_before_probe_bytes": 294653952,
+    "cma_free_all_held_bytes": 180359168,
+    "cma_free_after_release_bytes": 547557376,
+    "concurrent_bytes_held": 367628288,
+    "probes": [
+      {
+        "regions": 13,
+        "concurrent_bytes": 367415296
+      },
+      {
+        "regions": 81,
+        "concurrent_bytes": 367628288
+      }
+    ],
+    "largest_contiguous_bytes": 184549376,
+    "second_largest_contiguous_bytes": 67108864,
+    "physical_addresses_recorded": false,
+    "allocated_through_the_device_dma_mask": false
+  },
+  "assessment": {
+    "checks": {
+      "pool_size_admits_total": true,
+      "largest_run_was_demonstrated": true,
+      "total_concurrent_was_demonstrated": false,
+      "three_runs_over_100_mib_were_demonstrated": false,
+      "addresses_below_2_gib_were_demonstrated": false,
+      "kernel_dma_alloc_coherent_path_was_demonstrated": false
+    },
+    "existing_physical_evidence_suffices": false,
+    "shortfall_against_demonstrated_concurrent_bytes": 30208000,
+    "share_of_cma_pool": 0.3794,
+    "needed_next": "run cma_plan_probe on the board (coordinator, root): the exact seven runs, largest first, all held, with physical frame numbers checked below 2 GiB; then the driver itself on a released image, which is the only test of the 31-bit dma_alloc_coherent path"
+  }
+}

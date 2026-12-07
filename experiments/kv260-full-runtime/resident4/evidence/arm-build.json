@@ -1,0 +1,60 @@
+{
+  "package": "gde1-ffn4",
+  "host": "Lima guest vivado-kv260, Ubuntu 22.04 AArch64, gcc 11.4.0, no root, nice 19, one job",
+  "kernel_module": {
+    "file": "gde1_ffn4.ko",
+    "sha256": "3ae0be6bcc56362c43ac1861294c0b80dcf1414f6d3345992f145bc0925d0fa6",
+    "source_bundle_sha256": "fd2a1a7276f951ed6ec67a5b76558ef65039785de8446c2203a738f3bdc200eb",
+    "headers": "linux-headers-5.15.0-198-generic (guest), not the board kernel",
+    "command": "nice -n 19 make -j1 -C /lib/modules/$(uname -r)/build M=\"$PWD\" W=1 modules",
+    "warnings": 0,
+    "vermagic": "5.15.0-198-generic SMP mod_unload modversions aarch64",
+    "alias": "of:N*T*Cnexus,kv260-gemma-decoder-ffn4-1.0",
+    "module_parameters": 0,
+    "log": "evidence/arm-module-build.log",
+    "inserted": false,
+    "target_build": "not done: the board headers (5.15.0-1070-xilinx-zynqmp) exist only on the KV260; the board owner builds the source bundle there"
+  },
+  "shard_oracle": {
+    "sha256": "817478f59466b3f9032194f73f637037375b4bd1b7319e04bdd4ba4450ddf94f",
+    "source_sha256": "280d628d323952a0abee92501423adf422aadb714eda1da9bcc57d50335c4ceb",
+    "command": "gcc -std=gnu11 -O2 -ffp-contract=off -Wall -Wextra -Werror shard_oracle.c -o shard_oracle",
+    "fused_multiply_add_instructions": 0,
+    "run": {
+      "plan_rows": 576,
+      "shard_bytes_read": 213073920,
+      "scores_compared": 847232,
+      "score_mismatches": 0,
+      "note": "all FFN shards and all attention projections, prefill and decode, against the A53 capture; checkpoint comparison not repeated in the guest"
+    }
+  },
+  "cma_plan_probe": {
+    "sha256": "3666f83044801f12fa53648d6d89e42d3cb654e26b61b52c07f19cd46f2048f4",
+    "source_sha256": "f3629a18e44453f663ce38e7a0b6c2bdf6ff27a6f9ced5810660590ed04a9a37",
+    "plan_sha256": "03b83ff4ade57903fd08a93f255084837e9b785a5cf94c64d0fcda6692f4d41d",
+    "command": "gcc -std=gnu11 -O2 -Wall -Wextra -Werror cma_plan_probe.c -o cma_plan_probe",
+    "run_on_board": false,
+    "guest_run": "exit 2, reserved heap not accessible; the guest is not the board"
+  },
+  "userspace_bundle": {
+    "sha256": "cbad3ae36bc91ceb99d1da240dd34623bf15da929744855d1ddb2a8df0359a58",
+    "sha256sum_check": "10 of 10 OK",
+    "libresident.so": "f0d2087c4a1efe6e425faadb243a2c14d542cdbf3072109973d8e5ea919c3bbc, the HP2 package binary reused unchanged (same reference.cpp); not rebuilt here",
+    "vocabulary_smoke": {
+      "arch": "AArch64 Linux guest",
+      "vocab_only": true,
+      "prompt_ids": [
+        2,
+        818,
+        5279,
+        529,
+        7001,
+        563
+      ],
+      "first_oracle_token_piece": "205061726973",
+      "cpu_math_rejected": true,
+      "physical_device": false
+    },
+    "physical_mode": "exit 1, one failed record, no result object (evidence/physical-negative.json)"
+  }
+}

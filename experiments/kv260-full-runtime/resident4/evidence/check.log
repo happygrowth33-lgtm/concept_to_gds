@@ -1,0 +1,23 @@
+{"geometry_sha256": "6b2e86f054120c85dc7f04e8c508eebe3802088d8853476832a671c04327da9e", "rom_sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4", "releases": 0}
+----------------------------------------------------------------------
+Ran 21 tests in 0.250s
+
+OK
+PASS production release table is empty: no overlay content yields approval.
+PASS 4 pinned read-only arenas, 289212928 bytes, 277 successful LOAD chunks, 397836288 page-rounded bytes reserved largest-first; arena seven is 16 zero bytes and unloadable; CSR double only.
+PASS partial 0x171e and unreleased full masks exposed via INFO; zero allocations, zero doorbells on refusal.
+PASS 32 single-bit mask changes, offline Q40 refusal, partial native refusal, fallback, context/layout/profile, retired/work counters, feedback/EOG, epoch, copy fault, digest rejection, stale publication and quarantine.
+PASS synthetic release: approval needs image, ROM and geometry digests together; an image-only overlay, the HP2 ROM digest, another geometry or profile is refused.
+PASS 4 pinned read-only arenas, 289212928 bytes, 277 successful LOAD chunks, 397836288 page-rounded bytes reserved largest-first; arena seven is 16 zero bytes and unloadable; CSR double only.
+PASS partial 0x171e and unreleased full masks exposed via INFO; zero allocations, zero doorbells on refusal.
+PASS 32 single-bit mask changes, offline Q40 refusal, partial native refusal, fallback, context/layout/profile, retired/work counters, feedback/EOG, epoch, copy fault, digest rejection, stale publication and quarantine.
+four-port rom_entries 546 scheduled_mask 0x35f3e deck_sha256 c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4 arena7_bytes 16
+PASS GDE1 CSR RTL AXI-Lite discovery: profile 01080007, mask 00035ffe, warm=542, gather=545, idle=1, published=0, counters=0, doorbells=0
+NOTE these CSR values equal the HP2 fused-FFN image; identity rests on the released bitstream digest and overlay.
+PASS shards: 847232 native A53 scores, 0 mismatches; 106536960 arena bytes scored; 12 bit flips and 3 wrong addressings detected
+CMA: need 397836288 bytes, largest run 178257920 ; existing physical evidence suffices: False
+----------------------------------------------------------------------
+Ran 6 tests in 0.012s
+
+OK
+PASS gde1-ffn4 offline checks; release allowlist is empty

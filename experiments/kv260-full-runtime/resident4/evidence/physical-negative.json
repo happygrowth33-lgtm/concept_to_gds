@@ -1,0 +1,31 @@
+{
+  "package": "gde1-ffn4",
+  "runs": [
+    {
+      "host": "development Mac",
+      "command": "runtime.py --backend physical (real CLI, real checkpoint)",
+      "device_present": false,
+      "exit_code": 1,
+      "events": [
+        "failed"
+      ],
+      "error": "[Errno 2] No such file or directory: '/dev/kv260-gemma-decoder-ffn4'",
+      "result_object_printed": false,
+      "physical_tokens_delivered": 0,
+      "native_fallback": false
+    },
+    {
+      "host": "AArch64 Linux guest 5.15.0-198-generic, unpacked bundle",
+      "command": "runtime.py --backend physical (real CLI, real checkpoint)",
+      "device_present": false,
+      "exit_code": 1,
+      "events": [
+        "failed"
+      ],
+      "error": "[Errno 2] No such file or directory: '/dev/kv260-gemma-decoder-ffn4'",
+      "result_object_printed": false,
+      "physical_tokens_delivered": 0,
+      "native_fallback": false
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+# Runtime port for the four-port in-place FFN decoder (`gde1-ffn4`)
+
+Scope: the manifest, command ROM, Linux driver, user runtime and arena packer for hardware source `361f3f673f42620a0be78776921d2fc57393ff0e` (`experiment/kv260-resident-ffn-4hp`). The application contract is unchanged from `../resident/spec.md` (RES-1 to RES-4). This document adds what the new geometry requires.
+
+Status: **software package complete and verified offline. Nothing is promoted.** No four-port bitstream exists, the release allowlist is empty, and no physical token has been delivered.
+
+## What changed in the hardware contract
+
+- Op17 reads gate and up from `src1` (adjacent in the projection arena) and down from `src2`. Each matrix is read as four equal consecutive row shards of 348,160 bytes, one per HP port.
+- Region seven shrinks from 75,202,560 bytes to 16 reserved bytes that no command addresses.
+- The ROM changes (18 descriptors). Device ID, profile ID `0x01080007`, operation mask `0x00035ffe`, the 542/545 retirement counts and the control RTL do not.
+
+## Requirements
+
+| ID | Requirement |
+| --- | --- |
+| R4-1 | One immutable manifest (`profile.json`) pins the hardware commit, ROM digest, tensor directory, arena table and Linux interface. One geometry digest covers all of them. The driver header, the CMA plan and the runtime derive from it and are checked against it. |
+| R4-2 | The ROM is the byte-identical output of the hardware owner's compiler at the pinned commit. An audit that shares no code with that compiler confirms that no descriptor addresses region seven, that every weight descriptor addresses the tensor its layer and shape require, and that the projection arena is read exactly once in place. |
+| R4-3 | The packed projection arena, at the ROM's addresses and cut into the four per-port shards, reproduces native Cortex-A53 scores bit for bit. A flipped weight bit in any port's shard and each plausible mis-addressing is detected. |
+| R4-4 | Neither package accepts the other's ROM, arena manifest, device report or kernel interface, although they share the profile ID. The HP2 package's files are unchanged. |
+| R4-5 | The driver approves an image only when the overlay names a released bitstream digest and this package's ROM and geometry digests. The released list is generated from `release-allowlist.json`, which is empty. An entry needs a verifier other than the builder and evidence bound to this ROM, commit and geometry. There is no module parameter or userspace override. |
+| R4-6 | Physical mode fails closed. An absent, unapproved or mismatched device is refused before any arena is staged. A mid-request fault ends the request with no result object. No CPU arithmetic is available in physical mode. |
+| R4-7 | Arena seven is kernel-owned, zeroed, one page, and unloadable. The read-only arenas are 1, 2, 3 and 6 (mask `0x4e`). Arenas are reserved largest first. |
+| R4-8 | The contiguous-memory requirement is derived from the exact arena sizes and page rounding, and compared with board measurements without extrapolation. |
+
+## Measured
+
+Every item below is offline: host tests, RTL simulation of control logic, or AArch64 compilation in the Linux guest. None is a board result.
+
+| Evidence | Result | Requirement |
+| --- | --- | --- |
+| `evidence/rom-source.json` | Recompiling at `361f3f6` gives byte-identical `deck.hex` and `deck.vh`; three hardware sources match their pinned digests. | R4-1, R4-2 |
+| `evidence/rom-audit.json` | 546 entries, scheduled mask `0x35f3e`, 0 region-seven references, 126 projection tensors covering 106,536,960 bytes exactly once, 18 FFN descriptors, 163 coefficient descriptors. | R4-2 |
+| `evidence/shards.json` | 432 shard reads equal the checkpoint bytes. 573,056 FFN row scores (18 layers, 121 captured positions, three matrices, four ports) and 274,176 attention-projection scores match the A53 capture with 0 mismatches. All 106,536,960 arena bytes are scored. 12 of 12 single-bit flips detected. Swapped gate/up, rotated ports and HP2 fused offsets each fail. The 54 matrices of the HP2 fused copy equal the in-place bytes. | R4-3 |
+| `evidence/arm-build.json` | The same oracle built for AArch64 (no fused multiply-add emitted) gives 847,232 scores, 0 mismatches. | R4-3 |
+| `test_runtime.py` (21 tests) | Cross-loading refused in both directions; every INFO field binding, including `approved`, geometry digest and ROM digest; HP2 files match their receipts; ioctl numbers, node and compatible string disjoint; allowlist empty and generated headers current; binding rules. | R4-1, R4-4, R4-5, R4-6 |
+| `evidence/native-double.log` | Production command, staging and approval code under ASan/UBSan with a register double: empty table approves nothing; with a synthetic one-entry table, approval needs image, ROM and geometry digests together; 4 arenas, 289,212,928 bytes in 277 chunks; arena seven unloadable and zero; 397,836,288 page-rounded bytes reserved largest first; all legacy protocol negatives. | R4-5, R4-6, R4-7 |
+| `evidence/csr-discovery.log` | Control RTL at `361f3f6` reports profile `01080007`, mask `00035ffe`, 542/545, idle. These equal the HP2 image's values. | R4-4 |
+| `evidence/descriptor-replay.json` | Both frozen prompts walk the four-port ROM to the 16 reference token IDs and bytes (CPU numerics). The scheduler RTL at `361f3f6` issues and retires 11,431 and 23,355 commands with 0 stale. | R4-2 |
+| `evidence/physical-negative.json` | Real CLI in physical mode on the Mac and on AArch64 Linux: exit 1, one `failed` record, 0 tokens, no result object. | R4-6 |
+| `evidence/arm-build.json`, `evidence/arm-module-build.log` | `gde1_ffn4.ko` builds with `W=1` and no warnings against the guest's 5.15.0-198 AArch64 headers; no module parameters. The bundle unpacks and verifies on AArch64 Linux; the vocabulary-only library tokenizes the reference prompt and rejects CPU math. | R4-5, R4-6 |
+| `evidence/cma.json` | See below. | R4-8 |
+| `evidence/legacy-regression.log` | The HP2 package's unit tests, driver double and CSR discovery still pass. | R4-4 |
+
+## Contiguous memory
+
+Derived from the arena table with 4 KiB pages, one `dma_alloc_coherent` per arena, all held at once:
+
+| Arena | Bytes | Page-rounded |
+| --- | ---: | ---: |
+| 3 head | 178,257,920 | 178,257,920 |
+| 5 cache | 108,527,616 | 108,527,616 |
+| 1 projections | 106,536,960 | 106,536,960 |
+| 6 rope | 4,194,304 | 4,194,304 |
+| 2 vectors | 223,744 | 225,280 |
+| 4 scratch | 90,112 | 90,112 |
+| 7 reserved | 16 | 4,096 |
+| **Total** | **397,830,672** | **397,836,288** (379.4 MiB) |
+
+The largest contiguous allocation is the head: 178,257,920 bytes (170 MiB). Three runs exceed 100 MiB. The HP2 package needs 473,034,752 bytes, so this package saves 75,198,464.
+
+Board measurements (commit `7f90384`, starter image, kernel 5.15.0-1070-xilinx-zynqmp, userspace allocation from `/dev/dma_heap/reserved`): `CmaTotal` 1,048,576,000 bytes; 367,628,288 bytes held at once at most; largest single run 184,549,376 bytes; second largest 67,108,864 bytes.
+
+**The existing physical evidence does not suffice.** It covers the pool size (the plan is 37.9% of it) and a single run larger than the head. It does not cover the total, which exceeds the largest demonstrated hold by 30,208,000 bytes; three runs over 100 MiB together; physical addresses below 2 GiB; or the driver's own 31-bit `dma_alloc_coherent` path. `cma_plan_probe.c` measures the first three on the board. Only the driver on a released image measures the fourth.
+
+## Not promoted, and open gaps
+
+1. **No bitstream.** Synthesis, timing, routing, MMIO, DMA and inference on the four-port image are all outstanding. End-to-end board inference is reserved for the coordinator.
+2. **Identity is not measurable through the CSRs.** The two images report identical values. Approval therefore rests on the overlay and a trusted loader. Recommended to the hardware owner: expose arena seven's size or a ROM digest in the control block. That changes the control RTL and needs a new pin here.
+3. **Board-side integration is unwritten**: the overlay with the `-ffn4-1.0` compatible string and three digest properties, and the loader that guarantees the programmed image is the one named.
+4. **Target-kernel build not done.** The module compiled against guest headers only. The board owner builds `gde1-ffn4-target-source.tgz` on the KV260 as for the HP2 driver. The module has never been inserted.
+5. **CMA plan unmeasured** (above).
+6. **Oracle coverage.** The A53 capture has one six-token prefill and one decode step. GEGLU, RMS, RoPE, attention and the head are the hardware owner's verification scope and are not re-checked here. The down matrix is scored with the captured hidden activation.
+7. **`libresident.so` was not rebuilt.** The bundle reuses the HP2 package's AArch64 binary (`f0d2087c…`), which comes from the same `reference.cpp`.
+8. **Later hardware revisions.** `integration/kv260-ffn4-rope-fusion` exists. If it changes the ROM, the arena table or these sources, it needs a new package version; this one will refuse it.
+9. "Bank packing" was taken to mean the packed arena files the device reads. If it names a different per-port weight layout, that layout is not in `361f3f6` and is not covered.
+
+## Reproduce
+
+From `experiments/kv260-full-runtime/resident4`, with `DATA` the private data directory:
+
+```sh
+python3 pack_arenas.py SEGMENT_DIR BOARD_TABLE_DIR DATA/private
+./check.sh DATA/private/arenas.json MODEL.gguf A53/short.index.json A53/short.proj.bin [HP2/fused.bin]
+python3 qualify.py --model MODEL.gguf --library LIBRESIDENT --prompts ../../../systems/ssd_npu/gemma_board/prompts.json \
+    --output NEW_DIR --receipt evidence/descriptor-replay.json
+python3 package_arm.py --library libresident-arm.so --companions gde1-native-arm-runtime.tgz \
+    --out DATA/package/gde1-ffn4-arm-runtime.tgz --driver-out DATA/package/gde1-ffn4-target-source.tgz --receipt evidence/package.json
+# AArch64 Linux, unprivileged:
+nice -n 19 make -j1 -C /lib/modules/$(uname -r)/build M="$PWD" W=1 modules
+gcc -std=gnu11 -O2 -ffp-contract=off -Wall -Wextra -Werror shard_oracle.c -o shard_oracle
+gcc -std=gnu11 -O2 -Wall -Wextra -Werror cma_plan_probe.c -o cma_plan_probe   # run on the board by its owner, as root
+```

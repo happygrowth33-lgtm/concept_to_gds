@@ -1,0 +1,8 @@
+make: Entering directory '/usr/src/linux-headers-5.15.0-198-generic'
+  CC [M]  /var/tmp/gde1-ffn4.1lsmfGT3/drv/gde1_ffn4.o
+  MODPOST /var/tmp/gde1-ffn4.1lsmfGT3/drv/Module.symvers
+  CC [M]  /var/tmp/gde1-ffn4.1lsmfGT3/drv/gde1_ffn4.mod.o
+  LD [M]  /var/tmp/gde1-ffn4.1lsmfGT3/drv/gde1_ffn4.ko
+  BTF [M] /var/tmp/gde1-ffn4.1lsmfGT3/drv/gde1_ffn4.ko
+Skipping BTF generation for /var/tmp/gde1-ffn4.1lsmfGT3/drv/gde1_ffn4.ko due to unavailability of vmlinux
+make: Leaving directory '/usr/src/linux-headers-5.15.0-198-generic'

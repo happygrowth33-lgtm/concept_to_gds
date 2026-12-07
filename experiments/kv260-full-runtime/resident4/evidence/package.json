@@ -1,0 +1,40 @@
+{
+  "package": "gde1-ffn4",
+  "package_version": 1,
+  "geometry_sha256": "6b2e86f054120c85dc7f04e8c508eebe3802088d8853476832a671c04327da9e",
+  "rom_sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "releases": 0,
+  "userspace": {
+    "name": "gde1-ffn4-arm-runtime.tgz",
+    "sha256": "cbad3ae36bc91ceb99d1da240dd34623bf15da929744855d1ddb2a8df0359a58",
+    "files": {
+      "README.md": "38d2fb6f6bc0eb593b5964fbfa2ddce7b97f6dd832751611f23293e8cbc19176",
+      "deck.json": "919e1c6bf45c72dbad73514b1980de39240792b9797bc6465cc06ff4b70bd6b4",
+      "libggml-base.so": "fb052f040b8576ab2b48dc71d804416041a0d366918baf6f073ebfcbb4f6ea1f",
+      "libggml-cpu.so": "5a78e79c08c675cd5db9966eba3f8e546a5d96746cef5c2da85ad9370a44f2f6",
+      "libggml.so": "0758b3beb6eb627fafd8c0c188c54d3e14b268355480f4c7b36e057e7cb27130",
+      "libllama.so": "2f22ba3f70c9c662201d7600ed77b8a79c587d0254b9c53eabe0fcef71a3f9dc",
+      "libresident.so": "f0d2087c4a1efe6e425faadb243a2c14d542cdbf3072109973d8e5ea919c3bbc",
+      "profile.json": "f7097f5dca68f0db99613956a8b3f3cc49cd00df4e414838fbe8eabed331651a",
+      "release-allowlist.json": "1ec1805300c1701ba89ccafa4bd17b44fe6f1b502f930460c5798ef0fccf06f3",
+      "runtime.py": "8e16cb5324911731dd18f56a869816e7e5d46fbd6e74d025c37ed53533f750a6"
+    }
+  },
+  "kernel_source": {
+    "name": "gde1-ffn4-target-source.tgz",
+    "sha256": "fd2a1a7276f951ed6ec67a5b76558ef65039785de8446c2203a738f3bdc200eb",
+    "members": {
+      "Makefile": "96a79f6d1ae03c18b029b432c109eb10a76a440bd36331e9aa5404d9d524e29e",
+      "gde1_ffn4.c": "bd0fb302178ceaf401bf6cb8daf6003a20804df0e99106662c94db57be022bd7",
+      "gde1_ffn4.h": "9464e4b471c89c74bd7aeb24073270754c57f88bf33fae56fa625a4fa88d5f56",
+      "geometry.h": "c88d1689b77874420db9c30daea74f6e3afc2f4d31640557ff8dc6bf1c3a162d",
+      "release.h": "1edad69b364f36e9744b2cc27ed6cbca418f49a7f9f2ca79a79c77587318738a",
+      "approval.inc": "8b38b056107844d0d28140c175e536cbe7d994a16250f019a797e93fe94d9f6a",
+      "command.inc": "ad7a30dd0b10b2d9f45da8e4367c4b0b53ddffe5971b149a191f4d5b6be58c4e",
+      "staging.inc": "9880046bf6060403b95cc378d4703244a8a8cbaf3563e592f92b4378685b68e0"
+    },
+    "build": "nice -n 19 make -j1 -C /lib/modules/$(uname -r)/build M=\"$PWD\" W=1 modules"
+  },
+  "scope": "AArch64 userspace bundle (Python 3.10+) and kernel module source. No bitstream is released, so LOAD, BEGIN and TOKEN are refused on every board; physical execution is unqualified."
+}

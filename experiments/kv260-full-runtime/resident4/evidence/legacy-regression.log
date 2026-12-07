@@ -1,0 +1,11 @@
+Ran 6 tests in 0.023s
+
+OK
+PASS 5 pinned immutable arenas, 364415488 bytes, 349 successful LOAD chunks; CSR double only.
+PASS partial 0x171e and unreleased full masks exposed via INFO; zero allocations, zero doorbells on refusal.
+PASS 32 single-bit mask changes, offline Q40 refusal, partial native refusal, fallback, context/layout/profile, retired/work counters, feedback/EOG, epoch, copy fault, digest rejection, stale publication and quarantine.
+native rom_entries 546 scheduled_mask 0x35f3e deck_sha256 c71d25822c35f940976d87d25ef349f394ca938bb8b294bbbe7fcd4b412dbdf9
+PASS GDE1 CSR RTL AXI-Lite discovery: profile 01080007, mask 00035ffe, warm=542, gather=545, idle=1, published=0, counters=0, doorbells=0
+offline-q40 rom_entries 637 scheduled_mask 0xfffe deck_sha256 a7bb6e424bcb7de9326faf38167a1b84664a66a9310c79f08b95c5b900f0fe78
+PASS GDE1 CSR RTL AXI-Lite discovery: profile 01080000, mask 00000000, warm=632, gather=636, idle=1, published=0, counters=0, doorbells=0
+PASS GDE1 CSR RTL AXI-Lite discovery: profile 01080000, mask 0000171e, warm=632, gather=636, idle=1, published=0, counters=0, doorbells=0
