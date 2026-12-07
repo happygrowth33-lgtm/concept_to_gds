@@ -3,7 +3,7 @@
 # it waits until no other Vivado process is alive in the guest, then runs build.sh on
 # the frozen package and collects the evidence. It never touches the board.
 set -euo pipefail
-[[ $# == 2 ]] || { echo "usage: run-lima.sh FROZEN_STAGE NEW_ABSOLUTE_OUTPUT" >&2; exit 2; }
+[[ $# == 3 && $3 =~ ^[a-f0-9]{64}$ ]] || { echo "usage: run-lima.sh FROZEN_STAGE NEW_ABSOLUTE_OUTPUT PINNED_ARCHIVE_SHA256" >&2; exit 2; }
 [[ $2 = /* && ! -e $2 && -d $1/rtl && -f $1.tar ]] || { echo "need a frozen stage with its tar and a new absolute output" >&2; exit 2; }
 stage=$(cd "$1" && pwd)
 archive=$stage.tar
@@ -15,9 +15,18 @@ board=${KV260_BOARD_REPO:-/opt/vivado-installer/kv260-pulse-counter.lWUTNfNe/boa
 guest=(limactl shell vivado-kv260 --)
 tools=("${guest[@]}" nerdctl exec)
 box=vivado-kv260-tools
-busy() { "${guest[@]}" sh -c 'ps -eo stat=,args= | grep -E "lnx64.o/(vivado|parallel_synth_helper)|bin/bootgen" | grep -v grep | grep -v "^Z" || true'; }
+busy() {
+    local listing
+    listing=$("${guest[@]}" ps -eo stat=,comm=) || return 1
+    [[ -n $listing ]] || return 1
+    # Exclude zombies and identify actual tool processes, including the worker and reaper.
+    # Inspect process names; a monitoring shell can contain the same tool names in its arguments.
+    awk '$1 !~ /^Z/ && $2 ~ /^(vivado|parallel_synth|task_worker|bootgen)/ {print}' <<<"$listing"
+}
 
 (cd "$stage" && shasum -a 256 -c SHA256SUMS >"$dest/source-verified.log")
+actual=$(shasum -a 256 "$archive" | cut -d' ' -f1)
+[[ $actual == "$3" ]] || { echo 'wrong archive checksum' >&2; exit 2; }
 shasum -a 256 "$archive" | sed "s#$archive#source.tar#" >"$dest/source-archive.sha256"
 cp "$stage/source-manifest.json" "$dest/source-manifest.json"
 date -u '+QUEUED %FT%TZ' >"$dest/job.log"
@@ -29,7 +38,9 @@ while [[ $quiet -lt 3 ]]; do
 done
 "${tools[@]}" "$box" mkdir "$remote"
 "${tools[@]}" "$box" mkdir "$remote/stage"
-"${tools[@]}" -i "$box" tar -xf - -C "$remote/stage" <"$archive"
+"${tools[@]}" -i -w "$remote" "$box" sh -c 'cat > source.tar' <"$archive"
+printf '%s  source.tar\n' "$3" | "${tools[@]}" -i -w "$remote" "$box" sha256sum -c - >"$dest/remote-archive-verified.log"
+"${tools[@]}" -w "$remote" "$box" tar -xf source.tar -C stage
 "${tools[@]}" -w "$remote/stage" "$box" sha256sum -c SHA256SUMS >"$dest/remote-source-verified.log"
 "${guest[@]}" sh -c 'free -m; cat /proc/pressure/memory 2>/dev/null; uptime' >"$dest/guest-before.txt"
 start=$("${guest[@]}" sh -c 'cut -d" " -f1 /proc/uptime')
