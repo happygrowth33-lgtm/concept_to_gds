@@ -1,0 +1,58 @@
+{
+  "package": "gde1-ffn4",
+  "geometry_sha256": "bb13291aa503f69fe24be08556505ad81cd58f9a994e279ba963606ed8cb65e0",
+  "rom_sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+  "projection_arena_sha256": "f32668d690a946517d499483e16e8ce6fab60181ab737def5b4a87342bdc09d1",
+  "oracle": {
+    "source": "native llama.cpp Q8_0 scores captured on the KV260 Cortex-A53",
+    "index": "db18abc5b35430e7fa8eaa7bfc738dd688c10bc97e185fee459a11179ad8b350",
+    "capture": "395c176eb9babe053033d25f0d8b4b06e6f092937ead32eda273d683a66bf1f2"
+  },
+  "model": "shard_oracle.c, coded independently of the RTL and its test bench",
+  "model_sha256": "280d628d323952a0abee92501423adf422aadb714eda1da9bcc57d50335c4ceb",
+  "ffn_descriptors": 18,
+  "captured_ffn_positions": 121,
+  "shards": {
+    "per_matrix": 4,
+    "bytes": 348160,
+    "rows": {
+      "gate": 512,
+      "up": 512,
+      "down": 160
+    },
+    "decode_bytes_per_port": [
+      18800640,
+      18800640,
+      18800640,
+      18800640
+    ]
+  },
+  "plan_rows": 432,
+  "shard_bytes_read": 150405120,
+  "shards_equal_to_checkpoint": 432,
+  "scores_compared": 573056,
+  "score_mismatches": 0,
+  "shards_with_mismatch": 0,
+  "negatives": {
+    "single_bit_flips_detected": 12,
+    "swap-gate-up": {
+      "shards_with_mismatch": 288,
+      "of": 432
+    },
+    "rotate-ports": {
+      "shards_with_mismatch": 432,
+      "of": 432
+    },
+    "legacy-fused-offsets": {
+      "shards_with_mismatch": 432,
+      "of": 432
+    }
+  },
+  "attention_projections": {
+    "tensors": 72,
+    "bytes_read": 31334400,
+    "scores_compared": 274176,
+    "score_mismatches": 0
+  },
+  "projection_arena_bytes_scored": 106536960
+}

@@ -1,0 +1,15 @@
+{
+  "status": "mapped",
+  "rc": 0,
+  "sampled_peak_mib": 513.89,
+  "limit_mib": 2560,
+  "wall_seconds": 603.67,
+  "scope": "all real decoder RTL, PS and SmartConnect excluded",
+  "raw_lut1_6": 129025,
+  "flipflops": 28745,
+  "block_ram36": 29,
+  "block_ram18": 31,
+  "uram": 0,
+  "dsp": 250,
+  "minimum_slices_from_lut_ff": 16129
+}

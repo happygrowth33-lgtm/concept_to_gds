@@ -1,0 +1,22 @@
+{
+  "decoder_commit": "2cf813b7e2a0ae2dcc7f9c56e6829942937b95b7",
+  "tcl_port_check_and_3_mutants": "pass",
+  "verilog_suffix_files_parse_as_verilog": 40,
+  "yosys_elaboration_of_real_top": "pass",
+  "unresolved_or_duplicate_modules": 0,
+  "linked_shared_engine": "head, body writer, FFN pairs, four lanes and readers; no HP2 FFN engine",
+  "reserved_arena7_bytes": 16,
+  "rom_sha256": {
+    "gelu_shapes.hex": "ae95bcb3e59c2718f22af421c40f529ef506b4992ffac3bc751dd20e4929a4d0",
+    "gelu_groups.hex": "c90dc242db4e559bb159e45ea4c39f273cb52ff9401ad13903e841484804c79e",
+    "deck.hex": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4"
+  },
+  "reset": "active-low proc_sys_reset peripheral reset after MMCM lock",
+  "processor_ports": 46,
+  "expected_ps_bd_ports": 153,
+  "real_processor_hierarchy_verilator": "pass",
+  "all_4_hp_lane_bit_slices": "pass",
+  "dtb_driver_abi_and_afi": "pass",
+  "board_edge_model": "simulation only",
+  "vivado_execution": "physical-owner evidence is separate"
+}

@@ -1,0 +1,1 @@
+{"cycles": {"normal": 29590016, "stalls": 35732678}, "receipt_sha256": "79b6618f28160f59cd4455b0b494225456993f7f0c2dbdf148f8b1e753ffd2e1", "result": "PASS", "scope": "Public trace-only replay of retirement, DMA, token delivery, reported watcher count and cycle records. Native/model/watcher payloads and source/binary provenance require the full private validator."}

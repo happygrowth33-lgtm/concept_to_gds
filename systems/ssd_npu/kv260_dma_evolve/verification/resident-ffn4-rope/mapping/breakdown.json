@@ -1,0 +1,2059 @@
+[
+ {
+  "module": "gemma_decoder_kv260",
+  "instances": 1,
+  "each": {
+   "lut": 129025,
+   "ff": 28745,
+   "dsp": 250,
+   "bram": 60
+  },
+  "all_instances_lut": 129025
+ },
+ {
+  "module": "$paramod$4047407535ee67724ec7ac3f08db9855e674ce21\\gemma_decoder_system",
+  "instances": 1,
+  "each": {
+   "lut": 75436,
+   "ff": 12113,
+   "dsp": 37,
+   "bram": 20
+  },
+  "all_instances_lut": 75436
+ },
+ {
+  "module": "gemma_attention_endpoint",
+  "instances": 1,
+  "each": {
+   "lut": 52318,
+   "ff": 6665,
+   "dsp": 24,
+   "bram": 11
+  },
+  "all_instances_lut": 52318
+ },
+ {
+  "module": "gemma_gqa_attention",
+  "instances": 1,
+  "each": {
+   "lut": 50951,
+   "ff": 6164,
+   "dsp": 24,
+   "bram": 9
+  },
+  "all_instances_lut": 50951
+ },
+ {
+  "module": "gemma_resident_head",
+  "instances": 1,
+  "each": {
+   "lut": 44645,
+   "ff": 11205,
+   "dsp": 173,
+   "bram": 32
+  },
+  "all_instances_lut": 44645
+ },
+ {
+  "module": "gemma_head_lane",
+  "instances": 4,
+  "each": {
+   "lut": 9654,
+   "ff": 2213,
+   "dsp": 42,
+   "bram": 0
+  },
+  "all_instances_lut": 38616
+ },
+ {
+  "module": "gemma_q8_exact",
+  "instances": 4,
+  "each": {
+   "lut": 7557,
+   "ff": 1510,
+   "dsp": 42,
+   "bram": 0
+  },
+  "all_instances_lut": 30228
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\addRecFN",
+  "instances": 17,
+  "each": {
+   "lut": 838,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 14246
+ },
+ {
+  "module": "gemma_vector_endpoint",
+  "instances": 1,
+  "each": {
+   "lut": 11628,
+   "ff": 1468,
+   "dsp": 4,
+   "bram": 2
+  },
+  "all_instances_lut": 11628
+ },
+ {
+  "module": "$paramod\\gqa_lane\\HEAD=s32'00000000000000000000000000000001",
+  "instances": 1,
+  "each": {
+   "lut": 11093,
+   "ff": 875,
+   "dsp": 4,
+   "bram": 2
+  },
+  "all_instances_lut": 11093
+ },
+ {
+  "module": "$paramod\\gqa_lane\\HEAD=s32'00000000000000000000000000000010",
+  "instances": 1,
+  "each": {
+   "lut": 11093,
+   "ff": 875,
+   "dsp": 4,
+   "bram": 2
+  },
+  "all_instances_lut": 11093
+ },
+ {
+  "module": "$paramod\\gqa_lane\\HEAD=s32'00000000000000000000000000000000",
+  "instances": 1,
+  "each": {
+   "lut": 10560,
+   "ff": 875,
+   "dsp": 4,
+   "bram": 2
+  },
+  "all_instances_lut": 10560
+ },
+ {
+  "module": "$paramod\\gqa_lane\\HEAD=s32'00000000000000000000000000000011",
+  "instances": 1,
+  "each": {
+   "lut": 10560,
+   "ff": 875,
+   "dsp": 4,
+   "bram": 2
+  },
+  "all_instances_lut": 10560
+ },
+ {
+  "module": "gemma_vector_ops",
+  "instances": 1,
+  "each": {
+   "lut": 10371,
+   "ff": 716,
+   "dsp": 4,
+   "bram": 2
+  },
+  "all_instances_lut": 10371
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\addRecFNToRaw",
+  "instances": 17,
+  "each": {
+   "lut": 609,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 10353
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\mulRecFN",
+  "instances": 21,
+  "each": {
+   "lut": 402,
+   "ff": 0,
+   "dsp": 2,
+   "bram": 0
+  },
+  "all_instances_lut": 8442
+ },
+ {
+  "module": "$paramod$10b906cfb631ba98ec96a81a9ca2d9665055aefe\\roundRawFNToRecFN",
+  "instances": 23,
+  "each": {
+   "lut": 332,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 7636
+ },
+ {
+  "module": "$paramod$1445219e3b54d1d940e705453590a0843e228cde\\roundAnyRawFNToRecFN",
+  "instances": 23,
+  "each": {
+   "lut": 332,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 7636
+ },
+ {
+  "module": "gqa_fma_pipe",
+  "instances": 4,
+  "each": {
+   "lut": 1854,
+   "ff": 281,
+   "dsp": 2,
+   "bram": 0
+  },
+  "all_instances_lut": 7416
+ },
+ {
+  "module": "pfl_fused_input",
+  "instances": 4,
+  "each": {
+   "lut": 1662,
+   "ff": 590,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 6648
+ },
+ {
+  "module": "$paramod$72c1ff0ae61044126e36246c5dbeb9bc9ac7abc6\\kv260_live_prefill",
+  "instances": 1,
+  "each": {
+   "lut": 6591,
+   "ff": 4635,
+   "dsp": 39,
+   "bram": 8
+  },
+  "all_instances_lut": 6591
+ },
+ {
+  "module": "kv_exp_neg_f32_folded",
+  "instances": 1,
+  "each": {
+   "lut": 5417,
+   "ff": 2345,
+   "dsp": 8,
+   "bram": 0
+  },
+  "all_instances_lut": 5417
+ },
+ {
+  "module": "gemma_format_endpoint",
+  "instances": 1,
+  "each": {
+   "lut": 5224,
+   "ff": 1419,
+   "dsp": 2,
+   "bram": 0
+  },
+  "all_instances_lut": 5224
+ },
+ {
+  "module": "$paramod$5d094a32ea0289d3e0f39bd4ac7cc94aa505c4dd\\prefill_ws_proj",
+  "instances": 1,
+  "each": {
+   "lut": 4504,
+   "ff": 3254,
+   "dsp": 35,
+   "bram": 4
+  },
+  "all_instances_lut": 4504
+ },
+ {
+  "module": "gemma_move_endpoint",
+  "instances": 1,
+  "each": {
+   "lut": 4198,
+   "ff": 1656,
+   "dsp": 7,
+   "bram": 0
+  },
+  "all_instances_lut": 4198
+ },
+ {
+  "module": "$paramod$1d85a8c022ab69f25f02a87c615e2cef4001a681\\roundRawFNToRecFN",
+  "instances": 17,
+  "each": {
+   "lut": 229,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 3893
+ },
+ {
+  "module": "$paramod$40c1012e17709f3d5254e0178293c83b9a6a7c56\\roundAnyRawFNToRecFN",
+  "instances": 17,
+  "each": {
+   "lut": 229,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 3893
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\gqa_hf_mulAddRecFNToRaw_postMul",
+  "instances": 4,
+  "each": {
+   "lut": 926,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 3704
+ },
+ {
+  "module": "$paramod$10b906cfb631ba98ec96a81a9ca2d9665055aefe\\gqa_hf_roundRawFNToRecFN",
+  "instances": 9,
+  "each": {
+   "lut": 379,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 3411
+ },
+ {
+  "module": "$paramod$1445219e3b54d1d940e705453590a0843e228cde\\gqa_hf_roundAnyRawFNToRecFN",
+  "instances": 9,
+  "each": {
+   "lut": 379,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 3411
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\gqa_hf_addRecFN",
+  "instances": 4,
+  "each": {
+   "lut": 760,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 3040
+ },
+ {
+  "module": "gemma_tensor_move",
+  "instances": 1,
+  "each": {
+   "lut": 2934,
+   "ff": 1010,
+   "dsp": 7,
+   "bram": 0
+  },
+  "all_instances_lut": 2934
+ },
+ {
+  "module": "gemma_ffn_pairs",
+  "instances": 1,
+  "each": {
+   "lut": 2914,
+   "ff": 724,
+   "dsp": 2,
+   "bram": 16
+  },
+  "all_instances_lut": 2914
+ },
+ {
+  "module": "$paramod$489ae0ef1b00ba9a4f34ba39f9a4f678a57624c3\\iNToRecFN",
+  "instances": 16,
+  "each": {
+   "lut": 176,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 2816
+ },
+ {
+  "module": "$paramod$97c196e073fa5b01fac683518b43681d07c5c2d5\\gemma_ffn_fp32_bridge",
+  "instances": 1,
+  "each": {
+   "lut": 2777,
+   "ff": 689,
+   "dsp": 2,
+   "bram": 8
+  },
+  "all_instances_lut": 2777
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\gqa_hf_addRecFNToRaw",
+  "instances": 4,
+  "each": {
+   "lut": 647,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 2588
+ },
+ {
+  "module": "$paramod\\iNToRawFN\\intWidth=s32'00000000000000000000000000010011",
+  "instances": 16,
+  "each": {
+   "lut": 154,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 2464
+ },
+ {
+  "module": "gemma_tensor_pack",
+  "instances": 1,
+  "each": {
+   "lut": 2332,
+   "ff": 564,
+   "dsp": 2,
+   "bram": 0
+  },
+  "all_instances_lut": 2332
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\gqa_hf_mulRecFN",
+  "instances": 4,
+  "each": {
+   "lut": 498,
+   "ff": 0,
+   "dsp": 2,
+   "bram": 0
+  },
+  "all_instances_lut": 1992
+ },
+ {
+  "module": "$paramod$f56575e101c4ba5410127357d5dca74da04b7206\\gqa_hf_fNToRecFN",
+  "instances": 6,
+  "each": {
+   "lut": 328,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 1968
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\gqa_hf_recFNToFN",
+  "instances": 17,
+  "each": {
+   "lut": 114,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 1938
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\gqa_hf_mulAddRecFNToRaw_preMul",
+  "instances": 4,
+  "each": {
+   "lut": 470,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 1880
+ },
+ {
+  "module": "gqa_narrow",
+  "instances": 9,
+  "each": {
+   "lut": 201,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 1809
+ },
+ {
+  "module": "$paramod$f56575e101c4ba5410127357d5dca74da04b7206\\addRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 1755,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 1755
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\mulAddRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 1744,
+   "ff": 0,
+   "dsp": 2,
+   "bram": 0
+  },
+  "all_instances_lut": 1744
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\fNToRecFN",
+  "instances": 9,
+  "each": {
+   "lut": 192,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 1728
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\gqa_hf_fNToRecFN",
+  "instances": 8,
+  "each": {
+   "lut": 192,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 1536
+ },
+ {
+  "module": "kv_hp_reader",
+  "instances": 5,
+  "each": {
+   "lut": 298,
+   "ff": 160,
+   "dsp": 0,
+   "bram": 2
+  },
+  "all_instances_lut": 1490
+ },
+ {
+  "module": "$paramod$7ed4598c394b86b389681d0584fb7c486fa56ee3\\lowMaskLoHi",
+  "instances": 24,
+  "each": {
+   "lut": 62,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 1488
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\mulRecFNToRaw",
+  "instances": 21,
+  "each": {
+   "lut": 70,
+   "ff": 0,
+   "dsp": 2,
+   "bram": 0
+  },
+  "all_instances_lut": 1470
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\mulAddRecFNToRaw",
+  "instances": 1,
+  "each": {
+   "lut": 1412,
+   "ff": 0,
+   "dsp": 2,
+   "bram": 0
+  },
+  "all_instances_lut": 1412
+ },
+ {
+  "module": "$paramod$580b8fcff5fb43e1f53206b0a6756fe3c0454960\\gqa_hf_recFNToRecFN",
+  "instances": 9,
+  "each": {
+   "lut": 156,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 1404
+ },
+ {
+  "module": "$paramod$444ced44c33ce96a0320964c1e962784e0fb0997\\divSqrtRecFN_small",
+  "instances": 1,
+  "each": {
+   "lut": 1404,
+   "ff": 191,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 1404
+ },
+ {
+  "module": "$paramod$6d3dcff4ee9df89b20b885e494d229643390592b\\gqa_hf_roundAnyRawFNToRecFN",
+  "instances": 9,
+  "each": {
+   "lut": 151,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 1359
+ },
+ {
+  "module": "$paramod$f56575e101c4ba5410127357d5dca74da04b7206\\addRecFNToRaw",
+  "instances": 1,
+  "each": {
+   "lut": 1291,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 1291
+ },
+ {
+  "module": "$paramod$4047407535ee67724ec7ac3f08db9855e674ce21\\gemma_decoder",
+  "instances": 1,
+  "each": {
+   "lut": 1283,
+   "ff": 576,
+   "dsp": 0,
+   "bram": 7
+  },
+  "all_instances_lut": 1283
+ },
+ {
+  "module": "prefill_ws_q40_lane",
+  "instances": 1,
+  "each": {
+   "lut": 1205,
+   "ff": 1322,
+   "dsp": 35,
+   "bram": 0
+  },
+  "all_instances_lut": 1205
+ },
+ {
+  "module": "gemma_q8_to_dma",
+  "instances": 1,
+  "each": {
+   "lut": 1189,
+   "ff": 391,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 1189
+ },
+ {
+  "module": "gemma_q40_to_float",
+  "instances": 2,
+  "each": {
+   "lut": 592,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 1184
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\recFNToFN",
+  "instances": 9,
+  "each": {
+   "lut": 114,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 1026
+ },
+ {
+  "module": "exp_folded_add",
+  "instances": 1,
+  "each": {
+   "lut": 938,
+   "ff": 619,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 938
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\mulAddRecFNToRaw_postMul",
+  "instances": 1,
+  "each": {
+   "lut": 903,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 903
+ },
+ {
+  "module": "gqa_widen",
+  "instances": 14,
+  "each": {
+   "lut": 62,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 868
+ },
+ {
+  "module": "$paramod$444ced44c33ce96a0320964c1e962784e0fb0997\\divSqrtRecFNToRaw_small",
+  "instances": 1,
+  "each": {
+   "lut": 859,
+   "ff": 191,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 859
+ },
+ {
+  "module": "$paramod$10b906cfb631ba98ec96a81a9ca2d9665055aefe\\gqa_hf_divSqrtRecFN_small",
+  "instances": 1,
+  "each": {
+   "lut": 822,
+   "ff": 100,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 822
+ },
+ {
+  "module": "exp_folded_mul",
+  "instances": 1,
+  "each": {
+   "lut": 811,
+   "ff": 1049,
+   "dsp": 8,
+   "bram": 0
+  },
+  "all_instances_lut": 811
+ },
+ {
+  "module": "$paramod$10b906cfb631ba98ec96a81a9ca2d9665055aefe\\divSqrtRecFN_small",
+  "instances": 1,
+  "each": {
+   "lut": 730,
+   "ff": 100,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 730
+ },
+ {
+  "module": "$paramod$7ed4598c394b86b389681d0584fb7c486fa56ee3\\gqa_hf_lowMaskLoHi",
+  "instances": 10,
+  "each": {
+   "lut": 62,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 620
+ },
+ {
+  "module": "$paramod$9e98c8b57b69a62ae23148e1bd6c526f9a7e6d2f\\gqa_hf_fNToRecFN",
+  "instances": 14,
+  "each": {
+   "lut": 44,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 616
+ },
+ {
+  "module": "pfl_q8_block",
+  "instances": 1,
+  "each": {
+   "lut": 577,
+   "ff": 863,
+   "dsp": 32,
+   "bram": 0
+  },
+  "all_instances_lut": 577
+ },
+ {
+  "module": "$paramod$c03b763c9b1641fba94843daae4a126c0bdf0752\\countLeadingZeros",
+  "instances": 16,
+  "each": {
+   "lut": 36,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 576
+ },
+ {
+  "module": "$paramod$444ced44c33ce96a0320964c1e962784e0fb0997\\roundRawFNToRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 545,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 545
+ },
+ {
+  "module": "$paramod$fe05efabaf62768d8ad1d505eb4c49245a7e5c01\\roundAnyRawFNToRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 545,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 545
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\gqa_hf_mulRecFNToRaw",
+  "instances": 4,
+  "each": {
+   "lut": 119,
+   "ff": 0,
+   "dsp": 2,
+   "bram": 0
+  },
+  "all_instances_lut": 476
+ },
+ {
+  "module": "$paramod$84ab161fb2aff8fca548897f9e41db247c8c3cfc\\gqa_hf_recFNToRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 472,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 472
+ },
+ {
+  "module": "$paramod$d0d76151bfeeafb60f510db4b9cb01a79864d686\\gqa_hf_roundAnyRawFNToRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 467,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 467
+ },
+ {
+  "module": "$paramod$2afd51b83c0bff2158db058d175eb2869c27a670\\roundRawFNToRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 464,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 464
+ },
+ {
+  "module": "$paramod$19086ce65e24d8540378cb58af641996b3df670a\\roundAnyRawFNToRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 464,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 464
+ },
+ {
+  "module": "$paramod$8b08fc1f1e3ce0e674358b53db357266a55d7b2c\\gqa_hf_countLeadingZeros",
+  "instances": 6,
+  "each": {
+   "lut": 76,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 456
+ },
+ {
+  "module": "$paramod$6c18764e0ef3d34c7a18768cd46e0a89b1bcdf1b\\gemma_decoder_control",
+  "instances": 1,
+  "each": {
+   "lut": 453,
+   "ff": 451,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 453
+ },
+ {
+  "module": "$paramod$1d85a8c022ab69f25f02a87c615e2cef4001a681\\gqa_hf_roundRawFNToRecFN",
+  "instances": 4,
+  "each": {
+   "lut": 113,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 452
+ },
+ {
+  "module": "$paramod$40c1012e17709f3d5254e0178293c83b9a6a7c56\\gqa_hf_roundAnyRawFNToRecFN",
+  "instances": 4,
+  "each": {
+   "lut": 113,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 452
+ },
+ {
+  "module": "$paramod$10b906cfb631ba98ec96a81a9ca2d9665055aefe\\gqa_hf_divSqrtRecFNToRaw_small",
+  "instances": 1,
+  "each": {
+   "lut": 443,
+   "ff": 100,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 443
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\mulAddRecFNToRaw_preMul",
+  "instances": 1,
+  "each": {
+   "lut": 430,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 430
+ },
+ {
+  "module": "$paramod$9e98c8b57b69a62ae23148e1bd6c526f9a7e6d2f\\gqa_hf_recFNToFN",
+  "instances": 9,
+  "each": {
+   "lut": 45,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 405
+ },
+ {
+  "module": "ffn_div",
+  "instances": 2,
+  "each": {
+   "lut": 201,
+   "ff": 118,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 402
+ },
+ {
+  "module": "$paramod$10b906cfb631ba98ec96a81a9ca2d9665055aefe\\divSqrtRecFNToRaw_small",
+  "instances": 1,
+  "each": {
+   "lut": 398,
+   "ff": 100,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 398
+ },
+ {
+  "module": "gemma_pfl_endpoint",
+  "instances": 1,
+  "each": {
+   "lut": 392,
+   "ff": 340,
+   "dsp": 1,
+   "bram": 0
+  },
+  "all_instances_lut": 392
+ },
+ {
+  "module": "$paramod$84ab161fb2aff8fca548897f9e41db247c8c3cfc\\recFNToRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 379,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 379
+ },
+ {
+  "module": "$paramod$d0d76151bfeeafb60f510db4b9cb01a79864d686\\roundAnyRawFNToRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 374,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 374
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\recFNToRawFN",
+  "instances": 91,
+  "each": {
+   "lut": 4,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 364
+ },
+ {
+  "module": "$paramod$376e5a6499cfb12d368e140c6ff3aea5feacd364\\roundAnyRawFNToRecFN",
+  "instances": 16,
+  "each": {
+   "lut": 22,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 352
+ },
+ {
+  "module": "$paramod$9e98c8b57b69a62ae23148e1bd6c526f9a7e6d2f\\fNToRecFN",
+  "instances": 8,
+  "each": {
+   "lut": 44,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 352
+ },
+ {
+  "module": "$paramod$f56575e101c4ba5410127357d5dca74da04b7206\\fNToRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 328,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 328
+ },
+ {
+  "module": "pfl_result_dma",
+  "instances": 1,
+  "each": {
+   "lut": 316,
+   "ff": 378,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 316
+ },
+ {
+  "module": "$paramod\\gemma_body_writer\\PORTS=s32'00000000000000000000000000000100",
+  "instances": 1,
+  "each": {
+   "lut": 276,
+   "ff": 630,
+   "dsp": 0,
+   "bram": 8
+  },
+  "all_instances_lut": 276
+ },
+ {
+  "module": "$paramod$bfe0c0018438b2323c27cdd2afec9aa1365ffb27\\gqa_hf_recFNToRecFN",
+  "instances": 14,
+  "each": {
+   "lut": 18,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 252
+ },
+ {
+  "module": "$paramod$50876a98a49e16c6e076f55fb6db45b1ece1792f\\countLeadingZeros",
+  "instances": 9,
+  "each": {
+   "lut": 27,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 243
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\gqa_hf_recFNToRawFN",
+  "instances": 57,
+  "each": {
+   "lut": 4,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 228
+ },
+ {
+  "module": "$paramod$d05376f836b329f6904d9244a6b0ad14289846c8\\countLeadingZeros",
+  "instances": 17,
+  "each": {
+   "lut": 13,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 221
+ },
+ {
+  "module": "$paramod\\compressBy2\\inWidth=s32'00000000000000000000000000011010",
+  "instances": 17,
+  "each": {
+   "lut": 13,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 221
+ },
+ {
+  "module": "$paramod$50876a98a49e16c6e076f55fb6db45b1ece1792f\\gqa_hf_countLeadingZeros",
+  "instances": 8,
+  "each": {
+   "lut": 27,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 216
+ },
+ {
+  "module": "$paramod$7b6bb2f6ac5508beff8296592daba8f1e6527a8f\\gqa_hf_roundAnyRawFNToRecFN",
+  "instances": 14,
+  "each": {
+   "lut": 13,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 182
+ },
+ {
+  "module": "$paramod$c7f66c7600d4ad20f1ba5b881ea52bea8938ef31\\gqa_hf_recFNToIN",
+  "instances": 1,
+  "each": {
+   "lut": 166,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 166
+ },
+ {
+  "module": "gemma_tensor_axi",
+  "instances": 1,
+  "each": {
+   "lut": 157,
+   "ff": 329,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 157
+ },
+ {
+  "module": "$paramod$bfe0c0018438b2323c27cdd2afec9aa1365ffb27\\recFNToRecFN",
+  "instances": 8,
+  "each": {
+   "lut": 19,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 152
+ },
+ {
+  "module": "$paramod$2a1f131e11d1b2199ecce1cc3c4396a32c4d7a6f\\gqa_hf_countLeadingZeros",
+  "instances": 14,
+  "each": {
+   "lut": 9,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 126
+ },
+ {
+  "module": "$paramod\\compressBy4\\inWidth=s32'00000000000000000000000000011010",
+  "instances": 17,
+  "each": {
+   "lut": 7,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 119
+ },
+ {
+  "module": "$paramod$cb166f263936c00daad157a81751b7de55067091\\gqa_hf_countLeadingZeros",
+  "instances": 4,
+  "each": {
+   "lut": 28,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 112
+ },
+ {
+  "module": "$paramod$7b6bb2f6ac5508beff8296592daba8f1e6527a8f\\roundAnyRawFNToRecFN",
+  "instances": 8,
+  "each": {
+   "lut": 14,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 112
+ },
+ {
+  "module": "$paramod$fc97040a075f1bb0895b6fcb1ce557f05e390f73\\ffn_gelu_compact",
+  "instances": 1,
+  "each": {
+   "lut": 110,
+   "ff": 25,
+   "dsp": 0,
+   "bram": 8
+  },
+  "all_instances_lut": 110
+ },
+ {
+  "module": "$paramod$58b046f54e61829dca3c5db6f25fbe2ee0959d19\\gqa_hf_lowMaskLoHi",
+  "instances": 9,
+  "each": {
+   "lut": 12,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 108
+ },
+ {
+  "module": "$paramod\\gqa_hf_propagateFloatNaN_mulAdd\\sigWidth=s32'00000000000000000000000000011000",
+  "instances": 4,
+  "each": {
+   "lut": 26,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 104
+ },
+ {
+  "module": "$paramod$1612e09fa5da37262f49f2a313e1257cc6e9ff0e\\gqa_hf_iNToRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 102,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 102
+ },
+ {
+  "module": "$paramod$d9f287cbe40e2dc18b93a105bf3ec5303aec92fe\\lowMaskHiLo",
+  "instances": 17,
+  "each": {
+   "lut": 6,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 102
+ },
+ {
+  "module": "$paramod\\gqa_hf_compressBy2\\inWidth=s32'00000000000000000000000000110011",
+  "instances": 4,
+  "each": {
+   "lut": 25,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 100
+ },
+ {
+  "module": "$paramod\\gqa_hf_propagateFloatNaN_add\\sigWidth=s32'00000000000000000000000000011000",
+  "instances": 4,
+  "each": {
+   "lut": 23,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 92
+ },
+ {
+  "module": "$paramod\\gqa_hf_propagateFloatNaN_mul\\sigWidth=s32'00000000000000000000000000011000",
+  "instances": 4,
+  "each": {
+   "lut": 23,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 92
+ },
+ {
+  "module": "$paramod$9e98c8b57b69a62ae23148e1bd6c526f9a7e6d2f\\gqa_hf_recFNToRawFN",
+  "instances": 23,
+  "each": {
+   "lut": 4,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 92
+ },
+ {
+  "module": "$paramod$54a8c316997fb7f1f3be7ac2b3249034ae9aa9cd\\gqa_hf_countLeadingZeros",
+  "instances": 1,
+  "each": {
+   "lut": 92,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 92
+ },
+ {
+  "module": "$paramod\\gqa_hf_iNToRawFN\\intWidth=s32'00000000000000000000000000001110",
+  "instances": 1,
+  "each": {
+   "lut": 86,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 86
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\isSigNaNRecFN",
+  "instances": 82,
+  "each": {
+   "lut": 1,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 82
+ },
+ {
+  "module": "$paramod$dd80e205aee52f86cea14c06ad7ff5bb661da9e0\\lowMaskLoHi",
+  "instances": 1,
+  "each": {
+   "lut": 77,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 77
+ },
+ {
+  "module": "$paramod$8b08fc1f1e3ce0e674358b53db357266a55d7b2c\\countLeadingZeros",
+  "instances": 1,
+  "each": {
+   "lut": 76,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 76
+ },
+ {
+  "module": "$paramod$2a1f131e11d1b2199ecce1cc3c4396a32c4d7a6f\\countLeadingZeros",
+  "instances": 8,
+  "each": {
+   "lut": 9,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 72
+ },
+ {
+  "module": "$paramod\\gqa_hf_compressBy4\\inWidth=s32'00000000000000000000000000011011",
+  "instances": 8,
+  "each": {
+   "lut": 7,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 56
+ },
+ {
+  "module": "$paramod$d05376f836b329f6904d9244a6b0ad14289846c8\\gqa_hf_countLeadingZeros",
+  "instances": 4,
+  "each": {
+   "lut": 13,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 52
+ },
+ {
+  "module": "$paramod\\gqa_hf_compressBy2\\inWidth=s32'00000000000000000000000000011010",
+  "instances": 4,
+  "each": {
+   "lut": 13,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 52
+ },
+ {
+  "module": "gemma_attention_fifo",
+  "instances": 1,
+  "each": {
+   "lut": 51,
+   "ff": 22,
+   "dsp": 0,
+   "bram": 2
+  },
+  "all_instances_lut": 51
+ },
+ {
+  "module": "$paramod\\gqa_hf_propagateFloatNaN_divSqrt\\sigWidth=s32'00000000000000000000000000011000",
+  "instances": 1,
+  "each": {
+   "lut": 46,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 46
+ },
+ {
+  "module": "$paramod$67c79c3dc6a1146044d8050a019e1b7663462195\\gqa_hf_isSigNaNRecFN",
+  "instances": 40,
+  "each": {
+   "lut": 1,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 40
+ },
+ {
+  "module": "$paramod$5375ee73d927dd34909ef9ee9857d981f55ce931\\recFNToRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 32,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 32
+ },
+ {
+  "module": "$paramod$7a439c7be247ce9adbcfb398145e5ed60f75bf76\\countLeadingZeros",
+  "instances": 1,
+  "each": {
+   "lut": 32,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 32
+ },
+ {
+  "module": "$paramod$9e98c8b57b69a62ae23148e1bd6c526f9a7e6d2f\\recFNToRawFN",
+  "instances": 8,
+  "each": {
+   "lut": 4,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 32
+ },
+ {
+  "module": "$paramod$5375ee73d927dd34909ef9ee9857d981f55ce931\\gqa_hf_recFNToRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 31,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 31
+ },
+ {
+  "module": "$paramod\\gqa_hf_compressBy4\\inWidth=s32'00000000000000000000000000011010",
+  "instances": 4,
+  "each": {
+   "lut": 7,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 28
+ },
+ {
+  "module": "$paramod$cb166f263936c00daad157a81751b7de55067091\\countLeadingZeros",
+  "instances": 1,
+  "each": {
+   "lut": 28,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 28
+ },
+ {
+  "module": "$paramod\\compressBy2\\inWidth=s32'00000000000000000000000000111000",
+  "instances": 1,
+  "each": {
+   "lut": 28,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 28
+ },
+ {
+  "module": "$paramod$ae9e06016ab44423c239ee1eb709530e006fd1f5\\roundAnyRawFNToRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 27,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 27
+ },
+ {
+  "module": "$paramod$ae9e06016ab44423c239ee1eb709530e006fd1f5\\gqa_hf_roundAnyRawFNToRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 26,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 26
+ },
+ {
+  "module": "$paramod\\compressBy2\\inWidth=s32'00000000000000000000000000110011",
+  "instances": 1,
+  "each": {
+   "lut": 25,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 25
+ },
+ {
+  "module": "$paramod$d9f287cbe40e2dc18b93a105bf3ec5303aec92fe\\gqa_hf_lowMaskHiLo",
+  "instances": 4,
+  "each": {
+   "lut": 6,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 24
+ },
+ {
+  "module": "$paramod$00523e890b4451fd98b209b9a9865ecf1b88b1e5\\gqa_hf_lowMaskLoHi",
+  "instances": 4,
+  "each": {
+   "lut": 6,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 24
+ },
+ {
+  "module": "$paramod\\gqa_hf_compressBy2\\inWidth=s32'00000000000000000000000000001101",
+  "instances": 4,
+  "each": {
+   "lut": 6,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 24
+ },
+ {
+  "module": "$paramod$43f1ef8ca9277048aa092f08bd29ca6b60416845\\gqa_hf_lowMaskLoHi",
+  "instances": 4,
+  "each": {
+   "lut": 5,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 20
+ },
+ {
+  "module": "$paramod$f9f5c71aa522c4e96336600e0db511906ef3778b\\gqa_hf_lowMaskHiLo",
+  "instances": 4,
+  "each": {
+   "lut": 5,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 20
+ },
+ {
+  "module": "$paramod$f56575e101c4ba5410127357d5dca74da04b7206\\recFNToRawFN",
+  "instances": 5,
+  "each": {
+   "lut": 4,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 20
+ },
+ {
+  "module": "$paramod$277d6c344f1691aa8957b4888d14b968036eb779\\gqa_hf_countLeadingZeros",
+  "instances": 1,
+  "each": {
+   "lut": 17,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 17
+ },
+ {
+  "module": "$paramod$218a886a4729fb2cba1ed5b382b47333c2874f44\\gqa_hf_roundAnyRawFNToRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 16,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 16
+ },
+ {
+  "module": "$paramod$9e98c8b57b69a62ae23148e1bd6c526f9a7e6d2f\\gqa_hf_isSigNaNRecFN",
+  "instances": 14,
+  "each": {
+   "lut": 1,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 14
+ },
+ {
+  "module": "$paramod\\compressBy4\\inWidth=s32'00000000000000000000000000011011",
+  "instances": 2,
+  "each": {
+   "lut": 7,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 14
+ },
+ {
+  "module": "$paramod\\compressBy4\\inWidth=s32'00000000000000000000000000110111",
+  "instances": 1,
+  "each": {
+   "lut": 14,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 14
+ },
+ {
+  "module": "$paramod$cc7f4a8ad1157a3620a0d07db72c1755e35d3f72\\lowMaskHiLo",
+  "instances": 1,
+  "each": {
+   "lut": 13,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 13
+ },
+ {
+  "module": "$paramod$f56575e101c4ba5410127357d5dca74da04b7206\\gqa_hf_recFNToRawFN",
+  "instances": 2,
+  "each": {
+   "lut": 4,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 8
+ },
+ {
+  "module": "$paramod$9e98c8b57b69a62ae23148e1bd6c526f9a7e6d2f\\isSigNaNRecFN",
+  "instances": 8,
+  "each": {
+   "lut": 1,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 8
+ },
+ {
+  "module": "$paramod$00523e890b4451fd98b209b9a9865ecf1b88b1e5\\lowMaskLoHi",
+  "instances": 1,
+  "each": {
+   "lut": 6,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 6
+ },
+ {
+  "module": "$paramod\\compressBy2\\inWidth=s32'00000000000000000000000000001101",
+  "instances": 1,
+  "each": {
+   "lut": 6,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 6
+ },
+ {
+  "module": "$paramod$f56575e101c4ba5410127357d5dca74da04b7206\\isSigNaNRecFN",
+  "instances": 5,
+  "each": {
+   "lut": 1,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 5
+ },
+ {
+  "module": "$paramod$43f1ef8ca9277048aa092f08bd29ca6b60416845\\lowMaskLoHi",
+  "instances": 1,
+  "each": {
+   "lut": 5,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 5
+ },
+ {
+  "module": "$paramod$f9f5c71aa522c4e96336600e0db511906ef3778b\\lowMaskHiLo",
+  "instances": 1,
+  "each": {
+   "lut": 5,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 5
+ },
+ {
+  "module": "$paramod\\gqa_hf_iNFromException\\width=s32'00000000000000000000000000001110",
+  "instances": 1,
+  "each": {
+   "lut": 2,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 2
+ },
+ {
+  "module": "$paramod$f56575e101c4ba5410127357d5dca74da04b7206\\gqa_hf_isSigNaNRecFN",
+  "instances": 1,
+  "each": {
+   "lut": 1,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 1
+ },
+ {
+  "module": "$paramod\\gqa_hf_reverse\\width=s32'00000000000000000000000000011001",
+  "instances": 10,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\gqa_hf_reverse\\width=s32'00000000000000000000000000010111",
+  "instances": 8,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\gqa_hf_reverse\\width=s32'00000000000000000000000000001101",
+  "instances": 4,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\gqa_hf_reverse\\width=s32'00000000000000000000000000000111",
+  "instances": 4,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\gqa_hf_reverse\\width=s32'00000000000000000000000000000110",
+  "instances": 12,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\gqa_hf_reverse\\width=s32'00000000000000000000000000011010",
+  "instances": 4,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\gqa_hf_reverse\\width=s32'00000000000000000000000000001100",
+  "instances": 9,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\gqa_hf_reverse\\width=s32'00000000000000000000000000001010",
+  "instances": 14,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\gqa_hf_reverse\\width=s32'00000000000000000000000000010000",
+  "instances": 1,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\gqa_hf_reverse\\width=s32'00000000000000000000000000110100",
+  "instances": 6,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\gqa_hf_reverse\\width=s32'00000000000000000000000000111000",
+  "instances": 1,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\reverse\\width=s32'00000000000000000000000000011001",
+  "instances": 24,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\reverse\\width=s32'00000000000000000000000000110110",
+  "instances": 1,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\reverse\\width=s32'00000000000000000000000000001101",
+  "instances": 17,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\reverse\\width=s32'00000000000000000000000000000111",
+  "instances": 17,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\reverse\\width=s32'00000000000000000000000000010111",
+  "instances": 9,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\reverse\\width=s32'00000000000000000000000000000110",
+  "instances": 3,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\reverse\\width=s32'00000000000000000000000000011010",
+  "instances": 1,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\reverse\\width=s32'00000000000000000000000000011100",
+  "instances": 1,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\reverse\\width=s32'00000000000000000000000000001110",
+  "instances": 1,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\reverse\\width=s32'00000000000000000000000000110100",
+  "instances": 1,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod$37cd5fc0891ece84f1ea1ff25d5eaec1c9b90e69\\prefill_ws_sdp_ram",
+  "instances": 1,
+  "each": {
+   "lut": 0,
+   "ff": 274,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod$86291a443fb4afbf6bd0dd55b1321a14799ee2e2\\prefill_ws_sdp_ram",
+  "instances": 1,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 4
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\reverse\\width=s32'00000000000000000000000000100000",
+  "instances": 16,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ },
+ {
+  "module": "$paramod\\reverse\\width=s32'00000000000000000000000000001010",
+  "instances": 8,
+  "each": {
+   "lut": 0,
+   "ff": 0,
+   "dsp": 0,
+   "bram": 0
+  },
+  "all_instances_lut": 0
+ }
+]

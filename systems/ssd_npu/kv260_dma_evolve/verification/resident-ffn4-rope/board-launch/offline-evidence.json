@@ -1,0 +1,52 @@
+{
+  "scope": "offline only",
+  "base": "7f8f7dfde460dcea5a2766ab5e968fec5bc9fd1f",
+  "runtime_version": 2,
+  "geometry_sha256": "bb13291aa503f69fe24be08556505ad81cd58f9a994e279ba963606ed8cb65e0",
+  "admitted_images": 0,
+  "artifact_sha256": {
+    "runtime.tgz": "6ebf304f0836b03f41346ba7f94b50655d054a27ca4fa9e766a44e83d29a5da9",
+    "driver-source.tgz": "93e354ebc7fd20062e24c571448cd9f884866f59684d360e798d2113c967aade",
+    "runner.tgz": "887229bd43b0918f7dd30ceeb79216a57d348523157df0073a0950459574d461",
+    "runtime-receipt.json": "a3653a368fa7893b6090dfda907a2ab4fa0f3b41bde264dd420ce8652e981ef6",
+    "offline.log": "5c0bc8a021a0346dd0f28f8de99354dde48e5cd656395e570724f75478e48873"
+  },
+  "runner_members": {
+    "board_state.py": "ba642629914c3d6016c620ef1af53028154803b9d5355d37fbba2e1e35eeee53",
+    "deploy.sh": "e24aab994eece759fb32cf8570d75c1f66481a2964c2d888599178f7bb7f115f",
+    "package.py": "5f7884cdc3b19f591e77584e69ad1c9d0db94b02cc6ee3d50680f72817cb54cc",
+    "trial.py": "d3e0be318880ec837db31f8c70438cd32b9a657cfa36461ada51df1907e74f12"
+  },
+  "fixture_inputs": {
+    "fixture_manifest": "84bcc9705437ee00c09149c7e4d433763beffee2644adef92265f31226b81986",
+    "short_and_storage": "7b613736c5a13d3abbb8983e87661b55bb9f404a45558d3c5c19fea908593957",
+    "holdout": "9d7d80868ab35f613b1b18cc8c60abf6de61f40c37f6ca6ed209fe8ac6992ecd"
+  },
+  "checks": [
+    "PASS refusal fixture refused",
+    "PASS active apt detection and idle shutdown helper",
+    "PASS rollback True 86 ['revoke', 'await:kv260-gemma-resident-ffn4', 'bind', 'idle:unbind', 'rmmod', 'xmutil:unloadapp 0', 'await:', 'await:', 'xmutil:loadapp k26-starter-kits', 'await:k26-starter-kits']",
+    "PASS rollback False 72 ['revoke', 'await:kv260-gemma-resident-ffn4', 'bind', 'idle:unbind']",
+    "PASS matched short {'expected_ffn4_read_bytes': 1579513824, 'expected_ffn4_commands': 378, 'issued': 11431, 'retired': 11431, 'stale': 0, 'cycles': 2442, 'uploaded_immutable_bytes': 289212928, 'axi_beat_counters': None}",
+    "PASS refusal oracle mismatch",
+    "PASS refusal driver receipt",
+    "PASS refusal driver receipt",
+    "PASS refusal host fallback",
+    "PASS refusal staging",
+    "PASS matched storage {'expected_ffn4_read_bytes': 3234242592, 'expected_ffn4_commands': 774, 'issued': 23355, 'retired': 23355, 'stale': 0, 'cycles': 4884, 'uploaded_immutable_bytes': 289212928, 'axi_beat_counters': None}",
+    "PASS refusal oracle mismatch",
+    "PASS refusal driver receipt",
+    "PASS refusal driver receipt",
+    "PASS refusal host fallback",
+    "PASS refusal staging",
+    "PASS matched holdout {'expected_ffn4_read_bytes': 2557308096, 'expected_ffn4_commands': 612, 'issued': 18477, 'retired': 18477, 'stale': 0, 'cycles': 3885, 'uploaded_immutable_bytes': 289212928, 'axi_beat_counters': None}",
+    "PASS refusal oracle mismatch",
+    "PASS refusal driver receipt",
+    "PASS refusal driver receipt",
+    "PASS refusal host fallback",
+    "PASS refusal staging",
+    "PASS offline only; no board, image programming, physical tokens or physical timing"
+  ],
+  "physical_timing": null,
+  "physical_rollback": null
+}

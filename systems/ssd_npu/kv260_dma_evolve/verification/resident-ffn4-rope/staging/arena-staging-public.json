@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "package": "gde1-ffn4",
+  "package_version": 2,
+  "source_commit": "7f8f7dfde460dcea5a2766ab5e968fec5bc9fd1f",
+  "profile_sha256": "c71bff86f5dc08e0e24bffd71243898765ca460717aa461b281d786aef681b59",
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "geometry_sha256": "bb13291aa503f69fe24be08556505ad81cd58f9a994e279ba963606ed8cb65e0",
+  "rom_sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+  "inputs": [
+    {
+      "id": 1,
+      "name": "projections",
+      "bytes": 106536960,
+      "sha256": "f32668d690a946517d499483e16e8ce6fab60181ab737def5b4a87342bdc09d1"
+    },
+    {
+      "id": 2,
+      "name": "vectors",
+      "bytes": 223744,
+      "sha256": "dfaf60911b5c0ba738d7ecfda228cf7bf77cc6a4133a9cfa6b3035f7c106c445"
+    },
+    {
+      "id": 3,
+      "name": "head",
+      "bytes": 178257920,
+      "sha256": "f04e39f80b7a3c7a79a1d49782d7d271a0a625758f6d18693fa742fa6906701b"
+    },
+    {
+      "id": 6,
+      "name": "rope",
+      "bytes": 4194304,
+      "sha256": "8525680202f4a2a4af1c7db6a52c952793e35719b802357d062bcc017da7a0bf"
+    }
+  ],
+  "total_bytes": 289212928,
+  "target_verification": {
+    "target": "KV260",
+    "readback_method": "Each owner-private file was closed after flush and fsync, reopened, and read to EOF for SHA-256. Verified size and digest for all four files before exclusively publishing the runtime manifest. Directory fsync followed publication.",
+    "completed_files": 4,
+    "readback_result": "all byte counts and SHA-256 values matched profile",
+    "manifest_sha256": "5d6e0f0c3c2141bf641d63d372cee67cfbed28f19092d97da5ea04d88d751827",
+    "private_receipt_sha256": "c8b1f5a1cbef153d737426f3bb071def7493b12d208b136ddc17f103f1097c26",
+    "device_loaded": false
+  },
+  "native_shard_verification": {
+    "scope": "Offline checkpoint byte comparisons and independent arithmetic replay against an existing native Cortex-A53 capture. This deployment did not program the accelerator or measure token throughput.",
+    "projection_bytes_scored": 106536960,
+    "ffn_shard_comparisons": 432,
+    "ffn_native_scores": 573056,
+    "attention_native_scores": 274176,
+    "total_score_mismatches": 0,
+    "mutation_and_addressing_negatives": {
+      "single_bit_flips_detected": 12,
+      "swap-gate-up": {
+        "shards_with_mismatch": 288,
+        "of": 432
+      },
+      "rotate-ports": {
+        "shards_with_mismatch": 432,
+        "of": 432
+      },
+      "legacy-fused-offsets": {
+        "shards_with_mismatch": 432,
+        "of": 432
+      }
+    },
+    "native_capture_index_sha256": "db18abc5b35430e7fa8eaa7bfc738dd688c10bc97e185fee459a11179ad8b350",
+    "native_capture_sha256": "395c176eb9babe053033d25f0d8b4b06e6f092937ead32eda273d683a66bf1f2",
+    "shard_verifier_sha256": "9f3cb63474c2171a1ea11671244655a2d910700d626dbc3a432ae456e9bbfc95",
+    "arithmetic_oracle_sha256": "280d628d323952a0abee92501423adf422aadb714eda1da9bcc57d50335c4ceb",
+    "shard_receipt_sha256": "1340b3c40296592ccfe0486b636e45e3ae161fb59ab4b2892602a6f354157190"
+  }
+}

@@ -1,0 +1,502 @@
+{
+  "a53_capture_sha256": "395c176eb9babe053033d25f0d8b4b06e6f092937ead32eda273d683a66bf1f2",
+  "a53_index_sha256": "db18abc5b35430e7fa8eaa7bfc738dd688c10bc97e185fee459a11179ad8b350",
+  "comparison": {
+    "all_126_raw_inputs_and_outputs_equal": true,
+    "all_ordered_events_equal_excluding_elapsed_cycles": true,
+    "delivery_hex": "2050617269732e",
+    "delivery_text": " Paris.",
+    "ffn_cycle_delta": 2495176,
+    "ffn_phase_read_bytes_per_HP_each_matrix": 348160,
+    "ffn_reads_activation_by_hp": [
+      688,
+      0,
+      0,
+      0
+    ],
+    "ffn_writes_by_hp": [
+      2560,
+      0,
+      0,
+      0
+    ],
+    "raw_input_bytes_each": 86688,
+    "raw_output_bytes_each": 322560,
+    "request_cycle_delta": 6142662
+  },
+  "fixture_inventory_files": 41,
+  "fixture_sha256": "260576501cd6488712a5e7fd82087fe8f07b51ad828de766c871f2800a01d501",
+  "live_invocation_witness": {
+    "cycle_limit": 400000000,
+    "ffn_layout": "striped",
+    "file": "stalled-process.txt",
+    "mode": "stalls",
+    "sha256": "03b4cb4cddadf91876d30fe59403da48b241ad25e5bb6c6e5d8e6c055ba3675d"
+  },
+  "negative_controls_rejected": {
+    "activation_port": "FFN per-stream bytes",
+    "ffn_missing": "missing adjacent FFN ledger",
+    "ffn_output_port": "FFN per-port read/write ledger",
+    "ffn_retire_latency": "FFN key/layer/cycles disagree with retirement",
+    "input_bit": "A53 input data differs at 0,0",
+    "output_bit": "A53 native_f32 data differs at 0,0",
+    "phase_count": "FFN per-stream bytes",
+    "retire_order": "Incorrect retirement at position 0, index 1",
+    "token_id": "Device-generated tokens differ from native A53",
+    "unknown_original_event": "Unknown or user-provided completion event"
+  },
+  "result": "PASS",
+  "runs": {
+    "normal": {
+      "a53": {
+        "cases": 121,
+        "input_bytes": 82280,
+        "output_bytes": 309760,
+        "padding_bytes_per_input_excluded_from_A53_comparison": 8,
+        "unavailable_position_layer": [
+          [
+            0,
+            17
+          ],
+          [
+            1,
+            17
+          ],
+          [
+            2,
+            17
+          ],
+          [
+            3,
+            17
+          ],
+          [
+            4,
+            17
+          ]
+        ]
+      },
+      "ffn_cycles": {
+        "max": 73452,
+        "min": 73452,
+        "total": 9254952
+      },
+      "frozen_score": {
+        "commands": 3801,
+        "cycles": 29590016,
+        "delivered_byte_count": 7,
+        "engine": {
+          "1": {
+            "ar": 0,
+            "b": 0,
+            "commands": 1,
+            "cycles": 3,
+            "r_bytes": 0,
+            "w_bytes": 0
+          },
+          "2": {
+            "ar": 301,
+            "b": 1120,
+            "commands": 7,
+            "cycles": 10192,
+            "r_bytes": 4816,
+            "w_bytes": 17920
+          },
+          "3": {
+            "ar": 1120,
+            "b": 1120,
+            "commands": 7,
+            "cycles": 24668,
+            "r_bytes": 17920,
+            "w_bytes": 17920
+          },
+          "4": {
+            "ar": 242560,
+            "b": 121280,
+            "commands": 1136,
+            "cycles": 4011225,
+            "r_bytes": 3880960,
+            "w_bytes": 1940480
+          },
+          "5": {
+            "ar": 72896,
+            "b": 19490,
+            "commands": 380,
+            "cycles": 2130186,
+            "r_bytes": 1166336,
+            "w_bytes": 311840
+          },
+          "8": {
+            "ar": 80640,
+            "b": 40320,
+            "commands": 630,
+            "cycles": 1172430,
+            "r_bytes": 1290240,
+            "w_bytes": 645120
+          },
+          "9": {
+            "ar": 32256,
+            "b": 32256,
+            "commands": 504,
+            "cycles": 711648,
+            "r_bytes": 516096,
+            "w_bytes": 516096
+          },
+          "10": {
+            "ar": 16128,
+            "b": 8064,
+            "commands": 126,
+            "cycles": 129402,
+            "r_bytes": 258048,
+            "w_bytes": 129024
+          },
+          "11": {
+            "ar": 64512,
+            "b": 32256,
+            "commands": 126,
+            "cycles": 748872,
+            "r_bytes": 1032192,
+            "w_bytes": 516096
+          },
+          "12": {
+            "ar": 80640,
+            "b": 40320,
+            "commands": 252,
+            "cycles": 1049328,
+            "r_bytes": 1290240,
+            "w_bytes": 645120
+          },
+          "14": {
+            "ar": 1392646,
+            "b": 2,
+            "commands": 2,
+            "cycles": 6291584,
+            "r_bytes": 356517216,
+            "w_bytes": 8
+          },
+          "16": {
+            "ar": 858564,
+            "b": 4284,
+            "commands": 504,
+            "cycles": 4043214,
+            "r_bytes": 219737952,
+            "w_bytes": 1096704
+          },
+          "17": {
+            "ar": 2056698,
+            "b": 1260,
+            "commands": 126,
+            "cycles": 9254952,
+            "r_bytes": 526504608,
+            "w_bytes": 322560
+          }
+        },
+        "exact_delivered_token_count": 2,
+        "exact_f32_words": 13440,
+        "exact_native_projection_f32_words": 2048,
+        "exact_q8_bytes": 4816,
+        "hp_ports": {
+          "0": {
+            "ar": 1669641,
+            "b": 301772,
+            "r_bytes": 285510704,
+            "w_bytes": 6158888
+          },
+          "1": {
+            "ar": 1076440,
+            "b": 0,
+            "r_bytes": 275568640,
+            "w_bytes": 0
+          },
+          "2": {
+            "ar": 1076440,
+            "b": 0,
+            "r_bytes": 275568640,
+            "w_bytes": 0
+          },
+          "3": {
+            "ar": 1076440,
+            "b": 0,
+            "r_bytes": 275568640,
+            "w_bytes": 0
+          }
+        },
+        "mode": "full"
+      },
+      "published_token_ids": [
+        9079,
+        236761
+      ],
+      "retired_token_ids": [
+        9079,
+        236761
+      ],
+      "row_counts": {
+        "ddr_token": 2,
+        "engine": 13,
+        "ffn": 126,
+        "port": 5696,
+        "retire": 3801,
+        "summary": 1,
+        "token": 2
+      },
+      "scorer_input_sha256": "04dcc0f3161fac22328ec69359c0c24d7228578ae69aa1d3085e35cf2effb982",
+      "sha256": {
+        "designs/gemma_decoder/tb/ffn4/ffn_system.cpp": "5d7615245c4e15c48ec952564b28bfdeca0fd2aeb737e7e4327e84b78c6460f3",
+        "ffn-in.bin": "75b9588aaa64c993fe6f1598c61c05bd4af09cd262edb41feeecd9cfd7b01571",
+        "ffn-out.bin": "5ed2dded4c6476942ac56817f7e3358358dd5778757af309a9cfb3e38e1279e9",
+        "full.code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "full.csv": "fc5057842883a687b62cc373a55b5210863904e39fee6d160f8c6738fd21c717",
+        "full.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/source-manifest.json": "1b12f41876ab5333926f1512fe7bb26ee89c043596beff725f8fce5cd1a565a4",
+        "obj/Vobserved_decoder": "cf8949ebbdf2d0cdca171bf6c5ec62c372d683f29803b690daa76b0e850411d9",
+        "observed_decoder.sv": "eab9d89eba2b6a8e8e5a1d91a0d0d8c296d2005edefe00f88e2aa263af1ececf",
+        "source-gate.json": "39a722bf3b6ddfa890226fc276aba6c8a319bda5ee94e8580807410251ad7a4e",
+        "system-revision": "8c4b6a8690c52a32ba09a1838e141ca86a999c46184dd960054f5dbdb435f209"
+      }
+    },
+    "stalls": {
+      "a53": {
+        "cases": 121,
+        "input_bytes": 82280,
+        "output_bytes": 309760,
+        "padding_bytes_per_input_excluded_from_A53_comparison": 8,
+        "unavailable_position_layer": [
+          [
+            0,
+            17
+          ],
+          [
+            1,
+            17
+          ],
+          [
+            2,
+            17
+          ],
+          [
+            3,
+            17
+          ],
+          [
+            4,
+            17
+          ]
+        ]
+      },
+      "ffn_cycles": {
+        "max": 93262,
+        "min": 93250,
+        "total": 11750128
+      },
+      "frozen_score": {
+        "commands": 3801,
+        "cycles": 35732678,
+        "delivered_byte_count": 7,
+        "engine": {
+          "1": {
+            "ar": 0,
+            "b": 0,
+            "commands": 1,
+            "cycles": 3,
+            "r_bytes": 0,
+            "w_bytes": 0
+          },
+          "2": {
+            "ar": 301,
+            "b": 1120,
+            "commands": 7,
+            "cycles": 11378,
+            "r_bytes": 4816,
+            "w_bytes": 17920
+          },
+          "3": {
+            "ar": 1120,
+            "b": 1120,
+            "commands": 7,
+            "cycles": 27799,
+            "r_bytes": 17920,
+            "w_bytes": 17920
+          },
+          "4": {
+            "ar": 242560,
+            "b": 121280,
+            "commands": 1136,
+            "cycles": 4450784,
+            "r_bytes": 3880960,
+            "w_bytes": 1940480
+          },
+          "5": {
+            "ar": 72896,
+            "b": 19490,
+            "commands": 380,
+            "cycles": 2233165,
+            "r_bytes": 1166336,
+            "w_bytes": 311840
+          },
+          "8": {
+            "ar": 80640,
+            "b": 40320,
+            "commands": 630,
+            "cycles": 1339757,
+            "r_bytes": 1290240,
+            "w_bytes": 645120
+          },
+          "9": {
+            "ar": 32256,
+            "b": 32256,
+            "commands": 504,
+            "cycles": 801330,
+            "r_bytes": 516096,
+            "w_bytes": 516096
+          },
+          "10": {
+            "ar": 16128,
+            "b": 8064,
+            "commands": 126,
+            "cycles": 150774,
+            "r_bytes": 258048,
+            "w_bytes": 129024
+          },
+          "11": {
+            "ar": 64512,
+            "b": 32256,
+            "commands": 126,
+            "cycles": 854609,
+            "r_bytes": 1032192,
+            "w_bytes": 516096
+          },
+          "12": {
+            "ar": 80640,
+            "b": 40320,
+            "commands": 252,
+            "cycles": 1202998,
+            "r_bytes": 1290240,
+            "w_bytes": 645120
+          },
+          "14": {
+            "ar": 1392646,
+            "b": 2,
+            "commands": 2,
+            "cycles": 7798958,
+            "r_bytes": 356517216,
+            "w_bytes": 8
+          },
+          "16": {
+            "ar": 858564,
+            "b": 4284,
+            "commands": 504,
+            "cycles": 5098694,
+            "r_bytes": 219737952,
+            "w_bytes": 1096704
+          },
+          "17": {
+            "ar": 2056698,
+            "b": 1260,
+            "commands": 126,
+            "cycles": 11750128,
+            "r_bytes": 526504608,
+            "w_bytes": 322560
+          }
+        },
+        "exact_delivered_token_count": 2,
+        "exact_f32_words": 13440,
+        "exact_native_projection_f32_words": 2048,
+        "exact_q8_bytes": 4816,
+        "hp_ports": {
+          "0": {
+            "ar": 1669641,
+            "b": 301772,
+            "r_bytes": 285510704,
+            "w_bytes": 6158888
+          },
+          "1": {
+            "ar": 1076440,
+            "b": 0,
+            "r_bytes": 275568640,
+            "w_bytes": 0
+          },
+          "2": {
+            "ar": 1076440,
+            "b": 0,
+            "r_bytes": 275568640,
+            "w_bytes": 0
+          },
+          "3": {
+            "ar": 1076440,
+            "b": 0,
+            "r_bytes": 275568640,
+            "w_bytes": 0
+          }
+        },
+        "mode": "full"
+      },
+      "published_token_ids": [
+        9079,
+        236761
+      ],
+      "retired_token_ids": [
+        9079,
+        236761
+      ],
+      "row_counts": {
+        "ddr_token": 2,
+        "engine": 13,
+        "ffn": 126,
+        "port": 5696,
+        "retire": 3801,
+        "summary": 1,
+        "token": 2
+      },
+      "scorer_input_sha256": "d0bfc25608fa1e174a9f3587be6f7f167b1a2528814222706c31c90201b6ef55",
+      "sha256": {
+        "designs/gemma_decoder/tb/ffn4/ffn_system.cpp": "5d7615245c4e15c48ec952564b28bfdeca0fd2aeb737e7e4327e84b78c6460f3",
+        "ffn-in.bin": "75b9588aaa64c993fe6f1598c61c05bd4af09cd262edb41feeecd9cfd7b01571",
+        "ffn-out.bin": "5ed2dded4c6476942ac56817f7e3358358dd5778757af309a9cfb3e38e1279e9",
+        "full.code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "full.csv": "cd3023acc31625b31cf334ba2cca66a8c75243f6268db88b55caea045d2f9d89",
+        "full.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native/source-manifest.json": "43177702364a3fb408c873aded3afe3873057f0e1e73e0a45f83e390a2f4ef44",
+        "obj/Vobserved_decoder": "415c7c4dd4ec903cbf91cf3464d81e51f7daae265f87a217e53b28f92a63cb06",
+        "observed_decoder.sv": "eab9d89eba2b6a8e8e5a1d91a0d0d8c296d2005edefe00f88e2aa263af1ececf",
+        "source-gate.json": "39a722bf3b6ddfa890226fc276aba6c8a319bda5ee94e8580807410251ad7a4e",
+        "system-revision": "e0dac430466bab46f6744b3d72f004f22066bbfa5922919aee811d29931f86f5"
+      }
+    }
+  },
+  "scope": "Seven positions of the six-token frozen request, first two generated tokens. Verilator with nominal and deterministic stalled AXI timing.",
+  "scorer_sha256": "57f02df89468ae1b706170a8806ad3aac022c8e5729d7e5ee9123478b86e0771",
+  "source_equivalence": {
+    "changed_paths_under_rtl": [
+      "designs/gemma_resident_head/rtl/gemma_ffn_pairs.sv"
+    ],
+    "compiled_harness_sha256": "5d7615245c4e15c48ec952564b28bfdeca0fd2aeb737e7e4327e84b78c6460f3",
+    "compiled_manifest_source_files": 78,
+    "formal_defined_in_either_build": false,
+    "git_diff_sha256": "d481183f0c1627bdfe3c654cf9312ac4fac6343899deb65f63bc658b9d2c6a71",
+    "other_changed_paths_outside_rtl": [
+      "designs/gemma_resident_head/evidence/ffn4/endpoint-normal.csv",
+      "designs/gemma_resident_head/evidence/ffn4/endpoint-replay.json",
+      "designs/gemma_resident_head/evidence/ffn4/endpoint-stalls.csv",
+      "designs/gemma_resident_head/evidence/ffn4/fixtures.json",
+      "designs/gemma_resident_head/evidence/ffn4/formal-block-neutral.txt",
+      "designs/gemma_resident_head/evidence/ffn4/formal-pairs.log",
+      "designs/gemma_resident_head/evidence/ffn4/mapping.json",
+      "designs/gemma_resident_head/evidence/ffn4/serial-variant.json",
+      "designs/gemma_resident_head/evidence/ffn4/weight-mutations.log",
+      "designs/gemma_resident_head/formal/ffn_pairs.sv",
+      "designs/gemma_resident_head/formal/ffn_pairs.ys",
+      "designs/gemma_resident_head/tb/ffn_summary.py"
+    ],
+    "post_guard_removal_sha256": "6fa5f06cf2a3ec7e35fc82550059d83605086baacbf064e6025b5e1383cc7343",
+    "revisions": [
+      "45165b397e5f185daa53e842737ba80e8979da01",
+      "ae6d3331c0f4480ba0b29e4069c798142eb963b7"
+    ],
+    "rtl_sha256_before_after": [
+      "6fa5f06cf2a3ec7e35fc82550059d83605086baacbf064e6025b5e1383cc7343",
+      "6fbf68d39ebcdc51b6863106116595c6dda86a81ea1da3c2f39396ebe7ebe7d2"
+    ]
+  },
+  "validator_sha256": "580f98f0454ad7b90fb67e490e511ba75521972431863303f7ed963f317bc5da"
+}

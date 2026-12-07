@@ -1,0 +1,174 @@
+{
+  "source_commit": "2cf813b7e2a0ae2dcc7f9c56e6829942937b95b7",
+  "baseline_commits": [
+    "d2d2de6206ab0c80317859ce0086b3d8084c4f0b",
+    "a8a9bfab36047e2c869926feef321abc327a198f",
+    "3f98cc6782ba7468b1ee9bbbc9ef5c0137dcf06e",
+    "361f3f673f42620a0be78776921d2fc57393ff0e",
+    "45165b397e5f185daa53e842737ba80e8979da01"
+  ],
+  "bitstream_qualified": false,
+  "release_binding": "none; post-route digest binding is a separate owner",
+  "native_inputs": {
+    "routing": {
+      "native_projection": "shared-head-four-ports",
+      "native_ffn": "shared-head-four-ports"
+    },
+    "ffn_weight_arena": "projections",
+    "duplicated_ffn_arena_bytes": 0,
+    "ffn_descriptors": 18,
+    "matrix_bytes": 1392640,
+    "read_bytes_per_port_per_matrix": 348160,
+    "read_bytes_per_command": 4178608,
+    "source_gate": {
+      "native_ffn": "shared-head-four-ports",
+      "ffn_descriptors": 18,
+      "ffn_weight_arena_bytes": 0,
+      "reserved_region_seven_bytes": 16,
+      "saved_arena_bytes": 75202560,
+      "frozen_sources": 10,
+      "rom_sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4"
+    }
+  },
+  "arena_bytes": [
+    106536960,
+    223744,
+    178257920,
+    90112,
+    108527616,
+    4194304,
+    16
+  ],
+  "reserved_arena7_bytes": 16,
+  "rope": {
+    "fix_commit": "3f98cc6782ba7468b1ee9bbbc9ef5c0137dcf06e",
+    "engine": "designs/gemma_vector_ops/rtl/gemma_vector_ops.sv",
+    "engine_sha256": "0f14c7dd1910338d733c7ff97a9ac86d4d80729ba512d8f75553b81ecaffb451",
+    "rounding": "fused x0 product, matching the board A53 library",
+    "table": "DDR arena ROPE (base register 0x34), written by the host; no table is built into the PL"
+  },
+  "gelu": {
+    "board_table_sha256": "2c59cff819adb2a2d0caeba2eae534dd0b47ee1e3dc2511916671901b3c72ac1",
+    "reachable_addresses_equal": 37378,
+    "compact_rom": [
+      "gelu_groups.hex",
+      "gelu_shapes.hex"
+    ]
+  },
+  "include_files": {
+    "HardFloat_consts.vi": "53d4c22ee61b9b81bc763330959327914d8e1952e15f3f66361d1a4e34e2802f",
+    "HardFloat_localFuncs.vi": "e6e8d53f362dc2c9fe14c9b0edbc73bc6367d8899276b3384e947a17029b5d50",
+    "HardFloat_specialize.vi": "c252f7e1638f63838f66e6f469bf86fdec0e4396f6b0be69172623a26519307c",
+    "deck.vh": "eba37171b227944d68e5f97ee344367ec6e7e6933008df7d1f835764c48fa856",
+    "expf_table.vh": "87306e4771813c09cb77c0e5dca779d9ad1c582f61ff714aee1f7292dbe7b366",
+    "ffn_numeric.svh": "be380b467b662ff72e7fc116458a7fedfdbd72d994743fae687bb066c7de16be",
+    "gqa_HardFloat_consts.vi": "075c787d8f3ea43022bcef6d69c3036048af7babcf63331afa65b4c5ceb60fe1",
+    "gqa_HardFloat_localFuncs.vi": "31bd34eeb1961b79c4e5613fc641f1f7bf410197423e5d8dbbe467142745ce18",
+    "gqa_HardFloat_specialize.vi": "24678e442fc0e2104158ddd6926bdd99adecb1fb17bf792b53dbb406b7ee615b",
+    "gqa_states.vh": "cee07b1415f5bf75e1166d029f296b510fed9626abc8d3173a8ac2ad23ce4794",
+    "tensor_layout.svh": "8102936f4bc8f5bc9fd11a006f2eae78b4118a4012b43479192d652d03dd79aa"
+  },
+  "model_manifest_object": "32b3c76db9a4e6a30a51edea36fcd52756061517:experiments/kv260-full-runtime/manifest.json",
+  "model_manifest_sha256": "3daa25c4dca39c8abff26636fba85396d2018e3b2a5a72d1e50192546d7e7756",
+  "top": "gemma_decoder_kv260",
+  "defines": [
+    "GQA_FOLDED_EXP",
+    "GQA_OUTPUT_LOOKAHEAD"
+  ],
+  "profile": "0x01080007",
+  "op_mask": "0x00035ffe",
+  "compiled_sources": {
+    "rtl/000_gemma_decoder.v": "designs/gemma_decoder/rtl/gemma_decoder.v",
+    "rtl/001_gemma_decoder_control.v": "designs/gemma_decoder/rtl/gemma_decoder_control.v",
+    "rtl/002_gemma_pfl_endpoint.v": "designs/gemma_decoder/rtl/gemma_pfl_endpoint.v",
+    "rtl/003_gemma_decoder_kv260.sv": "designs/gemma_decoder/rtl/gemma_decoder_kv260.sv",
+    "rtl/004_gemma_decoder_system.sv": "designs/gemma_decoder/rtl/gemma_decoder_system.sv",
+    "rtl/005_gemma_move_endpoint.sv": "designs/gemma_decoder/rtl/gemma_move_endpoint.sv",
+    "rtl/006_gemma_vector_endpoint.sv": "designs/gemma_decoder/rtl/gemma_vector_endpoint.sv",
+    "rtl/007_ffn_div.sv": "designs/gemma_tensor_move/rtl/ffn_div.sv",
+    "rtl/008_gemma_tensor_axi.sv": "designs/gemma_tensor_move/rtl/gemma_tensor_axi.sv",
+    "rtl/009_gemma_tensor_move.sv": "designs/gemma_tensor_move/rtl/gemma_tensor_move.sv",
+    "rtl/010_gemma_tensor_pack.sv": "designs/gemma_tensor_move/rtl/gemma_tensor_pack.sv",
+    "rtl/011_gemma_vector_ops.sv": "designs/gemma_vector_ops/rtl/gemma_vector_ops.sv",
+    "rtl/012_HardFloat_primitives.v": "designs/gemma_vector_ops/rtl/hardfloat/HardFloat_primitives.v",
+    "rtl/013_HardFloat_rawFN.v": "designs/gemma_vector_ops/rtl/hardfloat/HardFloat_rawFN.v",
+    "rtl/014_HardFloat_specialize.v": "designs/gemma_vector_ops/rtl/hardfloat/HardFloat_specialize.v",
+    "rtl/015_addRecFN.v": "designs/gemma_vector_ops/rtl/hardfloat/addRecFN.v",
+    "rtl/016_divSqrtRecFN_small.v": "designs/gemma_vector_ops/rtl/hardfloat/divSqrtRecFN_small.v",
+    "rtl/017_fNToRecFN.v": "designs/gemma_vector_ops/rtl/hardfloat/fNToRecFN.v",
+    "rtl/018_isSigNaNRecFN.v": "designs/gemma_vector_ops/rtl/hardfloat/isSigNaNRecFN.v",
+    "rtl/019_mulAddRecFN.v": "designs/gemma_vector_ops/rtl/hardfloat/mulAddRecFN.v",
+    "rtl/020_mulRecFN.v": "designs/gemma_vector_ops/rtl/hardfloat/mulRecFN.v",
+    "rtl/021_recFNToFN.v": "designs/gemma_vector_ops/rtl/hardfloat/recFNToFN.v",
+    "rtl/022_recFNToRecFN.v": "designs/gemma_vector_ops/rtl/hardfloat/recFNToRecFN.v",
+    "rtl/023_HardFloat_primitives.v": "generated/gqa/HardFloat_primitives.v",
+    "rtl/024_HardFloat_rawFN.v": "generated/gqa/HardFloat_rawFN.v",
+    "rtl/025_HardFloat_specialize.v": "generated/gqa/HardFloat_specialize.v",
+    "rtl/026_addRecFN.v": "generated/gqa/addRecFN.v",
+    "rtl/027_divSqrtRecFN_small.v": "generated/gqa/divSqrtRecFN_small.v",
+    "rtl/028_exp_folded_add.v": "generated/gqa/exp_folded_add.v",
+    "rtl/029_exp_folded_mul.v": "generated/gqa/exp_folded_mul.v",
+    "rtl/030_fNToRecFN.v": "generated/gqa/fNToRecFN.v",
+    "rtl/031_iNToRecFN.v": "generated/gqa/iNToRecFN.v",
+    "rtl/032_isSigNaNRecFN.v": "generated/gqa/isSigNaNRecFN.v",
+    "rtl/033_kv_exp_neg_f32_folded.v": "generated/gqa/kv_exp_neg_f32_folded.v",
+    "rtl/034_mulAddRecFN.v": "generated/gqa/mulAddRecFN.v",
+    "rtl/035_mulRecFN.v": "generated/gqa/mulRecFN.v",
+    "rtl/036_recFNToFN.v": "generated/gqa/recFNToFN.v",
+    "rtl/037_recFNToIN.v": "generated/gqa/recFNToIN.v",
+    "rtl/038_recFNToRecFN.v": "generated/gqa/recFNToRecFN.v",
+    "rtl/039_gemma_gqa_attention.sv": "generated/gqa/gemma_gqa_attention.sv",
+    "rtl/040_gqa_fp.sv": "generated/gqa/gqa_fp.sv",
+    "rtl/041_gqa_lane.sv": "generated/gqa/gqa_lane.sv",
+    "rtl/042_gemma_format_endpoint.sv": "designs/gemma_format_endpoint/rtl/gemma_format_endpoint.sv",
+    "rtl/043_gemma_attention_endpoint.sv": "designs/gemma_attention_endpoint/rtl/gemma_attention_endpoint.sv",
+    "rtl/044_gemma_attention_fifo.sv": "designs/gemma_attention_endpoint/rtl/gemma_attention_fifo.sv",
+    "rtl/045_pfl_fused_input.v": "designs/gemma_fused_ffn/rtl/pfl_fused_input.v",
+    "rtl/046_ffn_gelu_compact.sv": "designs/gemma_fused_ffn/rtl/ffn_gelu_compact.sv",
+    "rtl/047_gemma_ffn_bridge.sv": "designs/gemma_fused_ffn/rtl/gemma_ffn_bridge.sv",
+    "rtl/048_gemma_fused_ffn.sv": "designs/gemma_fused_ffn/rtl/gemma_fused_ffn.sv",
+    "rtl/049_gemma_q8_exact.sv": "designs/gemma_q8_exact/rtl/gemma_q8_exact.sv",
+    "rtl/050_pfl_exact_rows.sv": "designs/gemma_q8_exact/rtl/pfl_exact_rows.sv",
+    "rtl/051_gemma_body_writer.sv": "designs/gemma_resident_head/rtl/gemma_body_writer.sv",
+    "rtl/052_gemma_ffn_pairs.sv": "designs/gemma_resident_head/rtl/gemma_ffn_pairs.sv",
+    "rtl/053_gemma_head_lane.sv": "designs/gemma_resident_head/rtl/gemma_head_lane.sv",
+    "rtl/054_gemma_resident_head.sv": "designs/gemma_resident_head/rtl/gemma_resident_head.sv",
+    "rtl/055_iNToRecFN.v": "designs/gemma_q8_exact/rtl/hardfloat/iNToRecFN.v",
+    "rtl/056_kv260_live_prefill.v": "designs/kv260_live_prefill/rtl/kv260_live_prefill.v",
+    "rtl/057_kv_hp_reader.v": "designs/kv260_live_prefill/rtl/kv_hp_reader.v",
+    "rtl/058_pfl_q8_block.v": "designs/kv260_live_prefill/rtl/pfl_q8_block.v",
+    "rtl/059_pfl_result_dma.v": "designs/kv260_live_prefill/rtl/pfl_result_dma.v",
+    "rtl/060_prefill_ws_proj.v": "designs/kv260_live_prefill/rtl/prefill_ws_proj.v",
+    "rtl/061_prefill_ws_q40_lane.v": "designs/kv260_live_prefill/rtl/prefill_ws_q40_lane.v",
+    "rtl/062_prefill_ws_sdp_ram.v": "designs/kv260_live_prefill/rtl/prefill_ws_sdp_ram.v"
+  },
+  "rom_words": 546,
+  "rom_files": {
+    "gelu_shapes.hex": "ae95bcb3e59c2718f22af421c40f529ef506b4992ffac3bc751dd20e4929a4d0",
+    "gelu_groups.hex": "c90dc242db4e559bb159e45ea4c39f273cb52ff9401ad13903e841484804c79e",
+    "deck.hex": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4"
+  },
+  "four_hp_paths": {
+    "ps_ports": [
+      "S_AXI_HP0_FPD",
+      "S_AXI_HP1_FPD",
+      "S_AXI_HP2_FPD",
+      "S_AXI_HP3_FPD"
+    ],
+    "checked": [
+      "body_writer",
+      "ffn_pairs",
+      "four_readers_and_lanes",
+      "head_built_with_default_four_body_ports",
+      "hp2_endpoint_is_q40_only",
+      "op14_16_17_on_shared_head",
+      "ps_hp0_to_hp3"
+    ]
+  },
+  "definitions": {
+    "modules": 103,
+    "duplicate_modules": 0,
+    "unresolved_includes": 0,
+    "unresolved_memory_images": 0
+  }
+}
