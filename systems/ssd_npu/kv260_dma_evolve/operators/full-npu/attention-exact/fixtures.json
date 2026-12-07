@@ -1,0 +1,72 @@
+{
+  "fixtures-short.bin": {
+    "records": 72,
+    "layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "steps": [
+      1,
+      8,
+      64,
+      127
+    ],
+    "keys_min_max": [
+      7,
+      133
+    ],
+    "values": 73728,
+    "values_where_glibc_exp_differs": 0
+  },
+  "fixtures-storage.bin": {
+    "records": 72,
+    "layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "steps": [
+      1,
+      8,
+      64,
+      127
+    ],
+    "keys_min_max": [
+      29,
+      155
+    ],
+    "values": 73728,
+    "values_where_glibc_exp_differs": 504
+  }
+}

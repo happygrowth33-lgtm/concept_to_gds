@@ -1,0 +1,28 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "duration_ms": 28147,
+  "num_turns": 3,
+  "total_cost_usd": 0.7501796000000001,
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 74,
+      "outputTokens": 37178,
+      "cacheReadInputTokens": 1394796,
+      "cacheCreationInputTokens": 59693,
+      "webSearchRequests": 0,
+      "costUSD": 0.7501796000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12026,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 59693,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "native_receipt_sha256": "c77ae109efa9ca3b9533b1667384c08ed143a35ad3969a2fbd37618a4aa8ab93",
+  "external_elapsed_s": 2748.0
+}

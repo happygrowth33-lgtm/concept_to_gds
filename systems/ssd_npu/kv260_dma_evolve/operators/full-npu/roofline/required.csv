@@ -1,0 +1,6 @@
+target_tokens_per_s,A_exact_head_only_GB_s,B_or_C_full_context_32_GB_s,B_or_C_full_context_512_GB_s,B_or_C_full_context_2048_GB_s,B_or_C_full_context_8192_GB_s
+16.21,6.742,4.626,4.77,4.846,5.152
+20.0,12.085,5.708,5.885,5.979,6.357
+25.0,37.529,7.135,7.356,7.474,7.946
+32.42,,9.252,9.539,9.692,10.304
+40.0,,11.415,11.769,11.958,12.713

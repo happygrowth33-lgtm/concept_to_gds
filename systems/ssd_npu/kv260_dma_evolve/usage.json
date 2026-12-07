@@ -103,6 +103,23 @@
       "receipt": "search/history/g04/usage.json"
     },
     {
+      "job": "claude-formal",
+      "provider": "Claude",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "input_tokens": 1454563,
+        "cache_read_tokens": 1394796,
+        "cache_write_tokens": 59693,
+        "output_tokens": 37178,
+        "reasoning_tokens_in_output": 12026,
+        "accounted_tokens": 1491741
+      },
+      "seconds": 28.147,
+      "provider_list_usd": 0.7501796000000001,
+      "billed_usd": null,
+      "receipt": "peers/claude-formal.json"
+    },
+    {
       "job": "claude-four-body-bd",
       "provider": "Claude",
       "model": "claude-sonnet-5-5",
@@ -118,6 +135,23 @@
       "provider_list_usd": 0.2743109,
       "billed_usd": null,
       "receipt": "peers/claude-four-body-bd.json"
+    },
+    {
+      "job": "claude-four-prefill-bd",
+      "provider": "Claude",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "input_tokens": 149292,
+        "cache_read_tokens": 122576,
+        "cache_write_tokens": 26702,
+        "output_tokens": 7664,
+        "reasoning_tokens_in_output": 1622,
+        "accounted_tokens": 156956
+      },
+      "seconds": 67.792,
+      "provider_list_usd": 0.1957336,
+      "billed_usd": null,
+      "receipt": "peers/claude-four-prefill-bd.json"
     },
     {
       "job": "claude-fused",
@@ -294,22 +328,22 @@
       "billed_usd": null
     },
     "Claude": {
-      "calls": 11,
-      "calls_with_token_receipt": 11,
-      "known_tokens": 719924,
-      "total_per_call_seconds_known": 451.911,
-      "calls_with_list_cost": 11,
-      "known_list_usd": 1.544453,
+      "calls": 13,
+      "calls_with_token_receipt": 13,
+      "known_tokens": 2368621,
+      "total_per_call_seconds_known": 547.85,
+      "calls_with_list_cost": 13,
+      "known_list_usd": 2.4903662,
       "billed_usd": null
     }
   },
-  "calls": 17,
-  "calls_with_token_receipt": 16,
-  "known_tokens": 784995,
-  "total_per_call_seconds_known": 571.592012,
-  "calls_with_list_cost": 11,
-  "known_list_usd": 1.544453,
+  "calls": 19,
+  "calls_with_token_receipt": 18,
+  "known_tokens": 2433692,
+  "total_per_call_seconds_known": 667.531012,
+  "calls_with_list_cost": 13,
+  "known_list_usd": 2.4903662,
   "billed_usd": null,
-  "known_claude_list_usd": 1.544453,
+  "known_claude_list_usd": 2.4903662,
   "scope": "Only scoped native receipts. Claude input totals include cache reads/writes. Antigravity input and total follow its native report; cache reads are shown separately. Reasoning is included in output where exposed. The timeout has no receipt. Codex coordinator, board operation, EDA and any other unmetered work remain unpriced. Summed concurrent session durations exceed elapsed campaign time when they overlap."
 }

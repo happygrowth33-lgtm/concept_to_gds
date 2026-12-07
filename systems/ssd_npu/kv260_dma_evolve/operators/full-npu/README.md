@@ -1,0 +1,12 @@
+# Local design studies and target numerical checks
+
+The source and scalar summaries below preserve earlier engineering hypotheses. The roofline and desktop native replay were produced off-board. Formal properties, standalone mathematical probes and machine-code compatibility have different acceptance scopes.
+
+| Evidence | Supported conclusion |
+|---|---|
+| [Exact CPU operator replay](exact/README.md) and [attention fixture generator](attention-exact/README.md) | Desktop simulation and arithmetic diagnostics with pinned artifacts. The Apple dense-attention result is a diagnostic comparator. ARM production execution selects auto Flash for these requests. |
+| [Cortex-A53 expf probe](target/expf/board.log), [GELU table](target/gelu/result.json), [RoPE generation](target/rope/board.log) | Independently collected Linux target evidence for the stated domains and pinned software variants. The exponential domain and operation order matter. |
+| [Original roofline](roofline/README.md) and [calibrated system report](../../roofline/README.md) | The early model supplies hypotheses and a repeatable method. Physical four-port measurements apply only to the implemented vocabulary-head scan. |
+| [First GQA RTL error summary](../gqa-first.json) | Bit equality of the combined attention RTL against production A53 auto Flash remains open. Agreement of the CPU model or individual functions cannot qualify top-level RTL or delivered tokens. |
+
+Local fixture binaries, model weights, native executables and full build logs are excluded. Source, acquisition commands, fixture input checksums and aggregate output provide reproduction with independently supplied model inputs.

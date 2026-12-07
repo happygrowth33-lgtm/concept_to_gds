@@ -1,0 +1,51 @@
+contract,read_rate,read_rate_GB_s,rate_basis,context_tokens,pl_bytes_per_token,pl_mac_per_token,min_ms_per_token,max_tokens_per_s,ratio_to_measured_16.21,basis
+A_exact_head_only,2 ports 200 MHz,6.3846,measured,calibration run,178259296,167773455,63.17,15.83,0.977,PL read bound + measured CPU residual (context of the calibration run only)
+A_exact_head_only,2 ports 213 MHz,6.7511,measured,calibration run,178259296,167773455,61.654,16.219,1.001,PL read bound + measured CPU residual (context of the calibration run only)
+A_exact_head_only,10 GB/s,10.0,sensitivity,calibration run,178260672,167774750,53.076,18.841,1.162,PL read bound + measured CPU residual (context of the calibration run only)
+A_exact_head_only,4 ports 200 MHz at measured efficiency,12.6584,projected,calibration run,178260672,167774750,49.332,20.271,1.251,PL read bound + measured CPU residual (context of the calibration run only)
+A_exact_head_only,4 ports 200 MHz wire ceiling,12.8,ceiling,calibration run,178260672,167774750,49.177,20.335,1.254,PL read bound + measured CPU residual (context of the calibration run only)
+B_token_identity_full,2 ports 200 MHz,6.3846,measured,32,285384704,268597368,44.699,22.372,1.38,PL read bound only; operator latency and control not included
+B_token_identity_full,2 ports 200 MHz,6.3846,measured,512,294232064,276924296,46.085,21.699,1.339,PL read bound only; operator latency and control not included
+B_token_identity_full,2 ports 200 MHz,6.3846,measured,2048,298950656,281365323,46.824,21.357,1.317,PL read bound only; operator latency and control not included
+B_token_identity_full,2 ports 200 MHz,6.3846,measured,8192,317825024,299129434,49.78,20.088,1.239,PL read bound only; operator latency and control not included
+B_token_identity_full,2 ports 213 MHz,6.7511,measured,32,285384704,268597368,42.272,23.656,1.459,PL read bound only; operator latency and control not included
+B_token_identity_full,2 ports 213 MHz,6.7511,measured,512,294232064,276924296,43.583,22.945,1.415,PL read bound only; operator latency and control not included
+B_token_identity_full,2 ports 213 MHz,6.7511,measured,2048,298950656,281365323,44.282,22.583,1.393,PL read bound only; operator latency and control not included
+B_token_identity_full,2 ports 213 MHz,6.7511,measured,8192,317825024,299129434,47.077,21.242,1.31,PL read bound only; operator latency and control not included
+B_token_identity_full,10 GB/s,10.0,sensitivity,32,285384704,268597368,28.538,35.04,2.162,PL read bound only; operator latency and control not included
+B_token_identity_full,10 GB/s,10.0,sensitivity,512,294232064,276924296,29.423,33.987,2.097,PL read bound only; operator latency and control not included
+B_token_identity_full,10 GB/s,10.0,sensitivity,2048,298950656,281365323,29.895,33.45,2.064,PL read bound only; operator latency and control not included
+B_token_identity_full,10 GB/s,10.0,sensitivity,8192,317825024,299129434,31.783,31.464,1.941,PL read bound only; operator latency and control not included
+B_token_identity_full,4 ports 200 MHz at measured efficiency,12.6584,projected,32,285384704,268597368,22.545,44.355,2.736,PL read bound only; operator latency and control not included
+B_token_identity_full,4 ports 200 MHz at measured efficiency,12.6584,projected,512,294232064,276924296,23.244,43.022,2.654,PL read bound only; operator latency and control not included
+B_token_identity_full,4 ports 200 MHz at measured efficiency,12.6584,projected,2048,298950656,281365323,23.617,42.343,2.612,PL read bound only; operator latency and control not included
+B_token_identity_full,4 ports 200 MHz at measured efficiency,12.6584,projected,8192,317825024,299129434,25.108,39.828,2.457,PL read bound only; operator latency and control not included
+B_token_identity_full,4 ports 200 MHz wire ceiling,12.8,ceiling,32,285384704,268597368,22.296,44.852,2.767,PL read bound only; operator latency and control not included
+B_token_identity_full,4 ports 200 MHz wire ceiling,12.8,ceiling,512,294232064,276924296,22.987,43.503,2.684,PL read bound only; operator latency and control not included
+B_token_identity_full,4 ports 200 MHz wire ceiling,12.8,ceiling,2048,298950656,281365323,23.356,42.816,2.641,PL read bound only; operator latency and control not included
+B_token_identity_full,4 ports 200 MHz wire ceiling,12.8,ceiling,8192,317825024,299129434,24.83,40.274,2.484,PL read bound only; operator latency and control not included
+C_bit_exact_full,2 ports 200 MHz,6.3846,measured,32,285384704,268597368,44.699,22.372,1.38,PL read bound only; operator latency and control not included
+C_bit_exact_full,2 ports 200 MHz,6.3846,measured,512,294232064,276924296,46.085,21.699,1.339,PL read bound only; operator latency and control not included
+C_bit_exact_full,2 ports 200 MHz,6.3846,measured,2048,298950656,281365323,46.824,21.357,1.317,PL read bound only; operator latency and control not included
+C_bit_exact_full,2 ports 200 MHz,6.3846,measured,8192,317825024,299129434,49.78,20.088,1.239,PL read bound only; operator latency and control not included
+C_bit_exact_full,2 ports 213 MHz,6.7511,measured,32,285384704,268597368,42.272,23.656,1.459,PL read bound only; operator latency and control not included
+C_bit_exact_full,2 ports 213 MHz,6.7511,measured,512,294232064,276924296,43.583,22.945,1.415,PL read bound only; operator latency and control not included
+C_bit_exact_full,2 ports 213 MHz,6.7511,measured,2048,298950656,281365323,44.282,22.583,1.393,PL read bound only; operator latency and control not included
+C_bit_exact_full,2 ports 213 MHz,6.7511,measured,8192,317825024,299129434,47.077,21.242,1.31,PL read bound only; operator latency and control not included
+C_bit_exact_full,10 GB/s,10.0,sensitivity,32,285384704,268597368,28.538,35.04,2.162,PL read bound only; operator latency and control not included
+C_bit_exact_full,10 GB/s,10.0,sensitivity,512,294232064,276924296,29.423,33.987,2.097,PL read bound only; operator latency and control not included
+C_bit_exact_full,10 GB/s,10.0,sensitivity,2048,298950656,281365323,29.895,33.45,2.064,PL read bound only; operator latency and control not included
+C_bit_exact_full,10 GB/s,10.0,sensitivity,8192,317825024,299129434,31.783,31.464,1.941,PL read bound only; operator latency and control not included
+C_bit_exact_full,4 ports 200 MHz at measured efficiency,12.6584,projected,32,285384704,268597368,22.545,44.355,2.736,PL read bound only; operator latency and control not included
+C_bit_exact_full,4 ports 200 MHz at measured efficiency,12.6584,projected,512,294232064,276924296,23.244,43.022,2.654,PL read bound only; operator latency and control not included
+C_bit_exact_full,4 ports 200 MHz at measured efficiency,12.6584,projected,2048,298950656,281365323,23.617,42.343,2.612,PL read bound only; operator latency and control not included
+C_bit_exact_full,4 ports 200 MHz at measured efficiency,12.6584,projected,8192,317825024,299129434,25.108,39.828,2.457,PL read bound only; operator latency and control not included
+C_bit_exact_full,4 ports 200 MHz wire ceiling,12.8,ceiling,32,285384704,268597368,22.296,44.852,2.767,PL read bound only; operator latency and control not included
+C_bit_exact_full,4 ports 200 MHz wire ceiling,12.8,ceiling,512,294232064,276924296,22.987,43.503,2.684,PL read bound only; operator latency and control not included
+C_bit_exact_full,4 ports 200 MHz wire ceiling,12.8,ceiling,2048,298950656,281365323,23.356,42.816,2.641,PL read bound only; operator latency and control not included
+C_bit_exact_full,4 ports 200 MHz wire ceiling,12.8,ceiling,8192,317825024,299129434,24.83,40.274,2.484,PL read bound only; operator latency and control not included
+D_head_ffn_assumed,2 ports 200 MHz,6.3846,measured,calibration run,253460480,238551040,50.067,19.973,1.232,PL read bound + ASSUMED CPU share (bytes-proportional)
+D_head_ffn_assumed,2 ports 213 MHz,6.7511,measured,calibration run,253460480,238551040,47.911,20.872,1.288,PL read bound + ASSUMED CPU share (bytes-proportional)
+D_head_ffn_assumed,10 GB/s,10.0,sensitivity,calibration run,253460480,238551040,35.714,28.0,1.727,PL read bound + ASSUMED CPU share (bytes-proportional)
+D_head_ffn_assumed,4 ports 200 MHz at measured efficiency,12.6584,projected,calibration run,253460480,238551040,30.391,32.905,2.03,PL read bound + ASSUMED CPU share (bytes-proportional)
+D_head_ffn_assumed,4 ports 200 MHz wire ceiling,12.8,ceiling,calibration run,253460480,238551040,30.169,33.146,2.045,PL read bound + ASSUMED CPU share (bytes-proportional)

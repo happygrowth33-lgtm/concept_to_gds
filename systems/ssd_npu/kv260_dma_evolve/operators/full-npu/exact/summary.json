@@ -1,0 +1,446 @@
+{
+  "16/short": {
+    "output_tokens": 16,
+    "prompt_tokens": 6,
+    "values_compared": 12213888,
+    "bit_mismatches": 0,
+    "operators": {
+      "ADD": {
+        "nodes": 576,
+        "values": 477440,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "FLASH_ATTN_EXT": {
+        "nodes": 288,
+        "values": 387072,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "GEGLU": {
+        "nodes": 288,
+        "values": 763904,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "GET_ROWS": {
+        "nodes": 16,
+        "values": 13440,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 32
+      },
+      "MUL": {
+        "nodes": 1744,
+        "values": 1452160,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "RMS_NORM": {
+        "nodes": 1744,
+        "values": 1452160,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "ROPE": {
+        "nodes": 576,
+        "values": 483840,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "SCALE": {
+        "nodes": 304,
+        "values": 400512,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.attn_k": {
+        "nodes": 288,
+        "values": 96768,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.attn_output": {
+        "nodes": 288,
+        "values": 241920,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.attn_q": {
+        "nodes": 288,
+        "values": 387072,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.attn_v": {
+        "nodes": 288,
+        "values": 96768,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.ffn_down": {
+        "nodes": 288,
+        "values": 238720,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.ffn_gate": {
+        "nodes": 288,
+        "values": 763904,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.ffn_up": {
+        "nodes": 288,
+        "values": 763904,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.head": {
+        "nodes": 16,
+        "values": 4194304,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      }
+    },
+    "nodes_not_checked": {
+      "GET_ROWS": 32
+    },
+    "conversion_only_nodes": {
+      "CPY": 32,
+      "SET_ROWS": 576
+    }
+  },
+  "16/storage": {
+    "output_tokens": 16,
+    "prompt_tokens": 28,
+    "values_compared": 20394368,
+    "bit_mismatches": 0,
+    "operators": {
+      "ADD": {
+        "nodes": 576,
+        "values": 956160,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "FLASH_ATTN_EXT": {
+        "nodes": 288,
+        "values": 792576,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "GEGLU": {
+        "nodes": 288,
+        "values": 1529856,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "GET_ROWS": {
+        "nodes": 16,
+        "values": 27520,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 32
+      },
+      "MUL": {
+        "nodes": 1744,
+        "values": 2930560,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "RMS_NORM": {
+        "nodes": 1744,
+        "values": 2930560,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "ROPE": {
+        "nodes": 576,
+        "values": 990720,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "SCALE": {
+        "nodes": 304,
+        "values": 820096,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.attn_k": {
+        "nodes": 288,
+        "values": 198144,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.attn_output": {
+        "nodes": 288,
+        "values": 495360,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.attn_q": {
+        "nodes": 288,
+        "values": 792576,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.attn_v": {
+        "nodes": 288,
+        "values": 198144,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.ffn_down": {
+        "nodes": 288,
+        "values": 478080,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.ffn_gate": {
+        "nodes": 288,
+        "values": 1529856,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.ffn_up": {
+        "nodes": 288,
+        "values": 1529856,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.head": {
+        "nodes": 16,
+        "values": 4194304,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      }
+    },
+    "nodes_not_checked": {
+      "GET_ROWS": 32
+    },
+    "conversion_only_nodes": {
+      "CPY": 32,
+      "SET_ROWS": 576
+    }
+  },
+  "128/short": {
+    "output_tokens": 128,
+    "prompt_tokens": 6,
+    "values_compared": 84696704,
+    "bit_mismatches": 0,
+    "operators": {
+      "ADD": {
+        "nodes": 4608,
+        "values": 3057920,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "FLASH_ATTN_EXT": {
+        "nodes": 2304,
+        "values": 2451456,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "GEGLU": {
+        "nodes": 2304,
+        "values": 4892672,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "GET_ROWS": {
+        "nodes": 128,
+        "values": 85120,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 256
+      },
+      "MUL": {
+        "nodes": 13952,
+        "values": 9265280,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "RMS_NORM": {
+        "nodes": 13952,
+        "values": 9265280,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "ROPE": {
+        "nodes": 4608,
+        "values": 3064320,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "SCALE": {
+        "nodes": 2432,
+        "values": 2536576,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.attn_k": {
+        "nodes": 2304,
+        "values": 612864,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.attn_output": {
+        "nodes": 2304,
+        "values": 1532160,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.attn_q": {
+        "nodes": 2304,
+        "values": 2451456,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.attn_v": {
+        "nodes": 2304,
+        "values": 612864,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.ffn_down": {
+        "nodes": 2304,
+        "values": 1528960,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.ffn_gate": {
+        "nodes": 2304,
+        "values": 4892672,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.ffn_up": {
+        "nodes": 2304,
+        "values": 4892672,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.head": {
+        "nodes": 128,
+        "values": 33554432,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      }
+    },
+    "nodes_not_checked": {
+      "GET_ROWS": 256
+    },
+    "conversion_only_nodes": {
+      "CPY": 256,
+      "SET_ROWS": 4608
+    }
+  },
+  "128/storage": {
+    "output_tokens": 128,
+    "prompt_tokens": 28,
+    "values_compared": 92877184,
+    "bit_mismatches": 0,
+    "operators": {
+      "ADD": {
+        "nodes": 4608,
+        "values": 3536640,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "FLASH_ATTN_EXT": {
+        "nodes": 2304,
+        "values": 2856960,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "GEGLU": {
+        "nodes": 2304,
+        "values": 5658624,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "GET_ROWS": {
+        "nodes": 128,
+        "values": 99200,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 256
+      },
+      "MUL": {
+        "nodes": 13952,
+        "values": 10743680,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "RMS_NORM": {
+        "nodes": 13952,
+        "values": 10743680,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "ROPE": {
+        "nodes": 4608,
+        "values": 3571200,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "SCALE": {
+        "nodes": 2432,
+        "values": 2956160,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.attn_k": {
+        "nodes": 2304,
+        "values": 714240,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.attn_output": {
+        "nodes": 2304,
+        "values": 1785600,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.attn_q": {
+        "nodes": 2304,
+        "values": 2856960,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.attn_v": {
+        "nodes": 2304,
+        "values": 714240,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.ffn_down": {
+        "nodes": 2304,
+        "values": 1768320,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.ffn_gate": {
+        "nodes": 2304,
+        "values": 5658624,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.ffn_up": {
+        "nodes": 2304,
+        "values": 5658624,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      },
+      "q8_product.head": {
+        "nodes": 128,
+        "values": 33554432,
+        "bit_mismatches": 0,
+        "nodes_not_checked": 0
+      }
+    },
+    "nodes_not_checked": {
+      "GET_ROWS": 256
+    },
+    "conversion_only_nodes": {
+      "CPY": 256,
+      "SET_ROWS": 4608
+    }
+  }
+}
