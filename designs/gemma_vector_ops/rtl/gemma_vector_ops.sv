@@ -12,7 +12,7 @@ module gemma_vector_ops(
     typedef enum logic [4:0] {
         IDLE, LOAD, SUM_SQUARE, MEAN_REQ, MEAN_WAIT, ADD_EPS,
         ROOT_REQ, ROOT_WAIT, INV_REQ, INV_WAIT, FETCH, CALC,
-        SECOND, COMBINE, EMIT
+        SECOND, EMIT
     } state_t;
     state_t state;
     reg [2:0] op;
@@ -44,7 +44,7 @@ module gemma_vector_ops(
         end
     end
 
-    reg [31:0] gain, temporary, first_term, second_term, mean, eps_mean, root;
+    reg [31:0] gain, temporary, first_term, mean, eps_mean, root;
     reg [31:0] mul_a, mul_b, add_a, add_b;
     reg subtract;
     always @* begin
@@ -52,21 +52,18 @@ module gemma_vector_ops(
         case (state)
             LOAD: begin mul_a=in_x; mul_b=in_x; end
             CALC: case (op)
-                ROPE: mul_b=index_q[7] ? sin_coeff : a;
+                // Rounded partner product: x1*sin for the lower half, x1*cos for the upper.
+                ROPE: begin mul_a=upper; mul_b=index_q[7] ? a : sin_coeff; end
                 EMBED: mul_b=32'h41ca62c2;
                 QSCALE: mul_b=32'h3d800000;
                 default: mul_b=gain;
             endcase
-            SECOND: begin
-                mul_a=op==ROPE ? upper : temporary;
-                mul_b=op==ROPE && !index_q[7] ? sin_coeff : a;
-            end
+            SECOND: begin mul_a=temporary; mul_b=a; end
             default: ;
         endcase
         add_a=x; add_b=a; subtract=0;
         case (state)
             ADD_EPS: begin add_a=mean; add_b=32'h358637bd; end
-            COMBINE: begin add_a=first_term; add_b=second_term; subtract=!index_q[7]; end
             default: ;
         endcase
     end
@@ -79,6 +76,16 @@ module gemma_vector_ops(
     fNToRecFN #(8,24) ca0(add_a,add_a_rec), ca1(add_b,add_b_rec);
     addRecFN #(8,24) add(1'b1,subtract,add_a_rec,add_b_rec,3'b000,addition,);
     recFNToFN #(8,24) ca2(addition,addition_f32);
+
+    // The board library contracts the x0 product of each RoPE output (VEC-04):
+    // out[i]=fma(x0,cos,-(x1*sin)), out[i+128]=fma(x0,sin,x1*cos).
+    wire [32:0] fuse_a_rec,fuse_b_rec,fuse_c_rec,fused;
+    wire [31:0] fused_f32;
+    fNToRecFN #(8,24) cf0(x,fuse_a_rec), cf1(index_q[7] ? sin_coeff : a,fuse_b_rec),
+                      cf2(first_term,fuse_c_rec);
+    mulAddRecFN #(8,24) rotate(1'b1,{1'b0,!index_q[7]},fuse_a_rec,fuse_b_rec,fuse_c_rec,
+                               3'b000,fused,);
+    recFNToFN #(8,24) cf3(fused,fused_f32);
 
     reg [32:0] square;
     wire [64:0] square64,sum_next,denominator,quotient;
@@ -143,9 +150,7 @@ module gemma_vector_ops(
                     ADD: begin out_data<=addition_f32; state<=EMIT; end
                     default: begin out_data<=product_f32; state<=EMIT; end
                 endcase
-                SECOND: if (op==ROPE) begin second_term<=product_f32; state<=COMBINE; end
-                        else begin out_data<=product_f32; state<=EMIT; end
-                COMBINE: begin out_data<=addition_f32; state<=EMIT; end
+                SECOND: begin out_data<=op==ROPE ? fused_f32 : product_f32; state<=EMIT; end
                 EMIT: if (out_ready) begin
                     if (index_q==length-1'b1) begin done<=1; state<=IDLE; end
                     else begin index_q<=index_q+1'b1; state<=FETCH; end

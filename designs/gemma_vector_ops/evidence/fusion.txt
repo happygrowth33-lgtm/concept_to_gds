@@ -1,0 +1,25 @@
+model rope realistic    outputs differing from candidate 1: c0=234 c2=146 c3=166 c4=312
+model rope cancellation outputs differing from candidate 1: c0=456 c2=238 c3=253 c4=491
+model rope signed_zero  outputs differing from candidate 1: c0=12 c2=10 c3=9 c4=19
+model rope range_edge   outputs differing from candidate 1: c0=53 c2=16 c3=42 c4=58
+model rope sign-of-zero-only differences: c0=9 c4=15
+model denominator fused!=unfused: raise=109 hold=0 first=0 signed_zero=2 of 2290
+attention RTL identical to d2d2de6
+rtl base=0 tag=0 outputs=1024 mismatches c0=234 c1=0 c2=146 c3=166 c4=312
+rtl base=0 tag=1 outputs=768 mismatches c0=456 c1=0 c2=238 c3=253 c4=491
+rtl base=0 tag=2 outputs=512 mismatches c0=12 c1=0 c2=10 c3=9 c4=19
+rtl base=0 tag=3 outputs=256 mismatches c0=53 c1=0 c2=16 c3=42 c4=58
+rtl base=0 clocks=14079 for 10 RoPE commands
+PASS base=0: only candidate 1 matches in every class
+rtl base=1 tag=0 outputs=1024 mismatches c0=0 c1=234 c2=244 c3=223 c4=233
+rtl base=1 tag=1 outputs=768 mismatches c0=0 c1=456 c2=456 c3=453 c4=453
+rtl base=1 tag=2 outputs=512 mismatches c0=0 c1=12 c2=10 c3=9 c4=7
+rtl base=1 tag=3 outputs=256 mismatches c0=0 c1=53 c2=51 c3=20 c4=18
+rtl base=1 clocks=16516 for 10 RoPE commands
+PASS base=1: only candidate 0 matches in every class
+PASS lockstep: 102782 clocks, 19456 outputs and 4 rejected commands identical to base
+rtl denominator tag=0 rows=2000 mismatches fused=0 unfused=109
+rtl denominator tag=1 rows=150 mismatches fused=0 unfused=0
+rtl denominator tag=2 rows=50 mismatches fused=0 unfused=0
+rtl denominator tag=3 rows=90 mismatches fused=0 unfused=2
+PASS denominator is fused
