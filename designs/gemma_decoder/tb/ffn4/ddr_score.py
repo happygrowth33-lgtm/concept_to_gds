@@ -109,6 +109,33 @@ def check_local_decode(run, logical):
     return sum(counts.values(),Counter())
 
 
+def mmio_intervals(commands, observed_request_cycles):
+    """Reconstruct host token() call spans from measured issue-to-retire cycles."""
+    # Four reset edges, seven ABI reads, eight configuration writes, begin
+    # doorbell, one unsuccessful status poll plus 1024 ticks, final status,
+    # quiescence and three retirement-counter reads. Each MMIO op takes two.
+    startup = 4 + 7*2 + 8*2 + 2 + 1026 + 5*2
+    per_position = []
+    for p in range(7):
+        durations = [c[-1] for (position, pc),c in commands.items() if position==p and pc>0]
+        # token() writes ID, position, gather and doorbell (eight edges).
+        # Its first status read starts one edge before first descriptor issue.
+        # Consecutive issues add two fetch/issue edges after prior retirement.
+        # Published status can be sampled two edges after final retirement.
+        first_poll_to_published = sum(durations) + 2*(len(durations)-1) + 3
+        failed_polls = (first_poll_to_published + 1025)//1026
+        # One final status read, one quiescence read, three counter reads,
+        # and on the two gather positions one returned-token read.
+        end_reads = 5 + int(p>=5)
+        per_position.append(8 + failed_polls*1026 + end_reads*2)
+    require(startup+sum(per_position)==observed_request_cycles, "MMIO cycle reconstruction disagrees with full summary")
+    return {"method":"Reconstructed from measured command durations and frozen host/scheduler transitions; "
+                     "whole-request sum checked against the observed final clock.",
+            "startup_clocks":startup,"token_call_clocks_by_position":per_position,
+            "post_first_token_decode_clocks":per_position[6],
+            "prompt_to_final_from_first_token_call_clocks":sum(per_position)}
+
+
 def score(campaign, run, rd_latency, wr_latency):
     old = campaign/"attention-m4-integ-run"
     # This is the sealed R18 baseline verifier and native byte oracle.
@@ -153,7 +180,8 @@ def score(campaign, run, rd_latency, wr_latency):
             phases[phase,group].update(dict(commands=1,cycles=cycles,logical_reads=lr,physical_reads=rd,
                                            writes=wr,ar=ar,b=b))
     return {"result":"PASS","requested_first_r_and_b_cycles":[rd_latency,wr_latency],
-            "native_a53":native,"frozen_replay_audit":audited,"phase_command_sums":{
+             "mmio_interval_reconstruction":mmio_intervals(commands,audited["frozen_score"]["cycles"]),
+           "native_a53":native,"frozen_replay_audit":audited,"phase_command_sums":{
                 ":".join(k):v for k,v in sorted(phases.items())},"per_engine_port":stats,
             "decode_local_trace":addresses,"hashes":{name:digest(run/name) for name in
                ("full.csv","ffn-in.bin","ffn-out.bin","axi.csv","logical.csv","decode-local.csv")},
