@@ -1,0 +1,337 @@
+`timescale 1ns/1ps
+`default_nettype none
+module kv260_live_prefill (
+    (* X_INTERFACE_INFO="xilinx.com:signal:clock:1.0 clk CLK", X_INTERFACE_PARAMETER="XIL_INTERFACENAME clk, ASSOCIATED_BUSIF S_AXI:M_AXI, ASSOCIATED_RESET resetn" *)
+    input wire clk,
+    (* X_INTERFACE_INFO="xilinx.com:signal:reset:1.0 resetn RST", X_INTERFACE_PARAMETER="XIL_INTERFACENAME resetn, POLARITY ACTIVE_LOW" *)
+    input wire resetn,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI AWADDR", X_INTERFACE_PARAMETER = "XIL_INTERFACENAME S_AXI, PROTOCOL AXI4LITE, DATA_WIDTH 32, ADDR_WIDTH 19, READ_WRITE_MODE READ_WRITE" *)
+    input wire [18:0] s_axi_awaddr,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI AWPROT" *)
+    input wire [2:0] s_axi_awprot,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI AWVALID" *)
+    input wire s_axi_awvalid,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI AWREADY" *)
+    output wire s_axi_awready,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI WDATA" *)
+    input wire [31:0] s_axi_wdata,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI WSTRB" *)
+    input wire [3:0] s_axi_wstrb,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI WVALID" *)
+    input wire s_axi_wvalid,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI WREADY" *)
+    output wire s_axi_wready,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI BRESP" *)
+    output reg [1:0] s_axi_bresp,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI BVALID" *)
+    output reg s_axi_bvalid,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI BREADY" *)
+    input wire s_axi_bready,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI ARADDR" *)
+    input wire [18:0] s_axi_araddr,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI ARPROT" *)
+    input wire [2:0] s_axi_arprot,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI ARVALID" *)
+    input wire s_axi_arvalid,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI ARREADY" *)
+    output wire s_axi_arready,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *)
+    output reg [31:0] s_axi_rdata,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RRESP" *)
+    output reg [1:0] s_axi_rresp,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RVALID" *)
+    output reg s_axi_rvalid,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RREADY" *)
+    input wire s_axi_rready,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI ARADDR", X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M_AXI, PROTOCOL AXI4, DATA_WIDTH 128, ADDR_WIDTH 32, READ_WRITE_MODE READ_ONLY, ARUSER_WIDTH 1, MAX_BURST_LENGTH 16" *)
+    output wire [31:0] m_axi_araddr,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI ARLEN" *)
+    output wire [7:0] m_axi_arlen,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI ARSIZE" *)
+    output wire [2:0] m_axi_arsize,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI ARBURST" *)
+    output wire [1:0] m_axi_arburst,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI ARVALID" *)
+    output wire m_axi_arvalid,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI ARREADY" *)
+    input wire m_axi_arready,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI RDATA" *)
+    input wire [127:0] m_axi_rdata,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI RRESP" *)
+    input wire [1:0] m_axi_rresp,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI RLAST" *)
+    input wire m_axi_rlast,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI RVALID" *)
+    input wire m_axi_rvalid,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI RREADY" *)
+    output wire m_axi_rready,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI ARPROT" *)
+    output wire [2:0] m_axi_arprot,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI ARCACHE" *)
+    output wire [3:0] m_axi_arcache,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI ARUSER" *)
+    output wire m_axi_aruser,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI ARLOCK" *)
+    output wire m_axi_arlock,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI ARQOS" *)
+    output wire [3:0] m_axi_arqos
+);
+    localparam [1:0] OKAY = 2'b00, SLVERR = 2'b10;
+    localparam [1:0] IDLE = 0, CLEAR = 1, LAUNCH = 2, RUN = 3;
+    reg [1:0] state;
+    wire busy = state != IDLE;
+    reg done, error;
+
+    reg [31:0] base_addr, length, rows, batch;
+    reg [12:0] job_rows;
+    reg [3:0] job_batch;
+    reg [31:0] cycles, input_bytes, observed_rows, observed_results;
+    reg [31:0] act_beats, weight_beats;
+    reg [1:0] arithmetic_flags;
+    reg [16:0] expected_results;
+
+    // AXI4-Lite AW and W can arrive independently. Issue one B per pair.
+    reg have_aw, have_w, validating;
+    reg [18:0] saved_addr;
+    reg [31:0] saved_data;
+    reg [3:0] saved_strb;
+    wire free_write = resetn && !s_axi_bvalid && !validating;
+    assign s_axi_awready = free_write && !have_aw;
+    assign s_axi_wready = free_write && !have_w;
+    wire aw_fire = s_axi_awvalid && s_axi_awready;
+    wire w_fire = s_axi_wvalid && s_axi_wready;
+    wire wr = (have_aw || aw_fire) && (have_w || w_fire);
+    wire [18:0] wr_addr = have_aw ? saved_addr : s_axi_awaddr;
+    wire [31:0] wr_data = have_w ? saved_data : s_axi_wdata;
+    wire [3:0] wr_strb = have_w ? saved_strb : s_axi_wstrb;
+
+    // Limit the arithmetic to legal field widths; independently validate all
+    // 32 bits of software-provided rows and batch before accepting the command.
+    wire [21:0] weight_bytes = {9'd0,rows[12:0]} * 22'd680;
+    wire [21:0] padded_weight_bytes = (weight_bytes + 22'd15) & 22'h3ffff0;
+    wire [12:0] activation_bytes = {9'd0,batch[3:0]} * 13'd688;
+    reg [21:0] expected_length;
+    reg [32:0] end_exclusive;
+    wire descriptor_ok = rows > 0 && rows <= 4096 && batch > 0 && batch <= 8 &&
+                         base_addr[3:0] == 0 && length == {10'd0,expected_length} &&
+                         end_exclusive <= 33'h080000000;
+    wire accept_start = validating && descriptor_ok;
+
+    wire dma_done, dma_fault, stream_valid, stream_ready;
+    wire [127:0] stream_data;
+    wire launch = state == LAUNCH;
+    assign m_axi_arprot = 3'b010;
+    assign m_axi_arcache = 4'b0011;
+    assign m_axi_aruser = 1'b0;
+    assign m_axi_arlock = 1'b0;
+    assign m_axi_arqos = 4'b0000;
+    kv_hp_reader reader (
+        .clk(clk), .resetn(resetn), .start(launch), .base_addr(base_addr), .length_bytes(length),
+        .busy(), .done(dma_done), .fault(dma_fault),
+        .stream_valid(stream_valid), .stream_ready(stream_ready), .stream_data(stream_data),
+        .m_axi_araddr(m_axi_araddr), .m_axi_arlen(m_axi_arlen), .m_axi_arsize(m_axi_arsize),
+        .m_axi_arburst(m_axi_arburst), .m_axi_arvalid(m_axi_arvalid), .m_axi_arready(m_axi_arready),
+        .m_axi_rdata(m_axi_rdata), .m_axi_rresp(m_axi_rresp), .m_axi_rlast(m_axi_rlast),
+        .m_axi_rvalid(m_axi_rvalid), .m_axi_rready(m_axi_rready)
+    );
+
+    wire kernel_done, kernel_ready, kernel_err_cfg;
+    wire [3:0] m_valid;
+    wire [127:0] m_row_index;
+    wire [23:0] m_tok_index;
+    wire [255:0] m_value;
+    wire [1:0] flags;
+    wire [31:0] core_rows, core_outputs, core_act_beats, core_weight_beats;
+    reg kernel_finished, reader_finished;
+    // An unexpectedly early kernel termination still allows the reader to
+    // drain safely. Count only beats actually delivered to the kernel.
+    wire feed = state == RUN && !kernel_done && !kernel_finished;
+    assign stream_ready = feed ? kernel_ready : 1'b1;
+    wire delivered = feed && stream_valid && kernel_ready;
+    prefill_ws_proj #(.MAX_BATCH(8),.TOK_LANES(4)) projection (
+        .clk(clk), .resetn(resetn && state != CLEAR), .start(launch),
+        .batch_len({2'b00,job_batch}), .rows({19'd0,job_rows}), .row_base(32'd0),
+        .s_valid(feed && stream_valid), .s_ready(kernel_ready), .s_data(stream_data),
+        .busy(), .done(kernel_done), .err_cfg(kernel_err_cfg),
+        .m_valid(m_valid), .m_row_index(m_row_index), .m_tok_index(m_tok_index),
+        .m_value(m_value), .flags(flags), .rows_done(core_rows), .outputs_emitted(core_outputs),
+        .beats_in(), .act_beats_in(core_act_beats), .weight_beats_in(core_weight_beats),
+        .busy_cycles(), .stall_source_cycles(), .stall_wbuf_backpressure_cycles(), .compute_active_cycles()
+    );
+
+    // PFL-4. The engine's physical lane is token modulo four. Token bit 2
+    // selects the other row group in that lane's 8192 x 64 result RAM.
+    wire [11:0] rd_row = s_axi_araddr[17:6];
+    wire [2:0] rd_token = s_axi_araddr[5:3];
+    wire [12:0] rd_location = {rd_row, rd_token[2]};
+    wire result_allowed = s_axi_araddr[18] && s_axi_araddr[1:0] == 0 &&
+                          done && !error && !busy && !accept_start &&
+                          {1'b0,rd_row} < job_rows && {1'b0,rd_token} < job_batch;
+    reg ram_pending;
+    reg [1:0] selected_lane;
+    reg selected_high;
+    assign s_axi_arready = resetn && !s_axi_rvalid && !ram_pending;
+    wire read_request = s_axi_arvalid && s_axi_arready;
+    wire read_ram = read_request && result_allowed;
+    wire [63:0] bank_q [0:3];
+    genvar lane;
+    generate for (lane=0; lane<4; lane=lane+1) begin : results
+        (* ram_style = "block" *) reg [63:0] ram [0:8191];
+        reg [63:0] q;
+        wire [12:0] write_addr = {m_row_index[lane*32 +: 12], m_tok_index[lane*6+2]};
+        always @(posedge clk) begin
+            if (state == RUN && m_valid[lane])
+                ram[write_addr] <= m_value[lane*64 +: 64];
+            if (read_ram)
+                q <= ram[rd_location];
+        end
+        assign bank_q[lane] = q;
+    end endgenerate
+    wire [63:0] result_word = bank_q[selected_lane];
+
+    always @(posedge clk) begin
+        if (!resetn) begin
+            state <= IDLE;
+            done <= 0;
+            error <= 0;
+            base_addr <= 0;
+            length <= 0;
+            rows <= 0;
+            batch <= 0;
+            job_rows <= 0;
+            job_batch <= 0;
+            have_aw <= 0;
+            have_w <= 0;
+            validating <= 0;
+            kernel_finished <= 0;
+            reader_finished <= 0;
+            cycles <= 0;
+            input_bytes <= 0;
+            observed_rows <= 0;
+            observed_results <= 0;
+            act_beats <= 0;
+            weight_beats <= 0;
+            arithmetic_flags <= 0;
+            s_axi_bvalid <= 0;
+            s_axi_bresp <= OKAY;
+            s_axi_rvalid <= 0;
+            s_axi_rresp <= OKAY;
+            s_axi_rdata <= 0;
+            ram_pending <= 0;
+        end else begin
+            if (s_axi_bvalid && s_axi_bready) s_axi_bvalid <= 0;
+            if (aw_fire) begin saved_addr <= s_axi_awaddr; have_aw <= 1; end
+            if (w_fire) begin saved_data <= s_axi_wdata; saved_strb <= s_axi_wstrb; have_w <= 1; end
+            if (wr) begin
+                have_aw <= 0;
+                have_w <= 0;
+                s_axi_bvalid <= 1;
+                s_axi_bresp <= SLVERR;
+                if (!busy && wr_strb == 4'hf) begin
+                    case (wr_addr)
+                        'h04: if (wr_data == 1) begin
+                            validating <= 1;
+                            s_axi_bvalid <= 0;
+                            expected_length <= padded_weight_bytes + {9'd0,activation_bytes};
+                            end_exclusive <= {1'b0,base_addr} + {1'b0,length};
+                        end
+                        'h0c: begin base_addr <= wr_data; s_axi_bresp <= OKAY; end
+                        'h10: begin length <= wr_data;    s_axi_bresp <= OKAY; end
+                        'h14: begin rows <= wr_data;      s_axi_bresp <= OKAY; end
+                        'h18: begin batch <= wr_data;     s_axi_bresp <= OKAY; end
+                        default: s_axi_bresp <= SLVERR;
+                    endcase
+                end
+            end
+            if (validating) begin
+                validating <= 0;
+                s_axi_bvalid <= 1;
+                s_axi_bresp <= descriptor_ok ? OKAY : SLVERR;
+                if (descriptor_ok) begin
+                    state <= CLEAR;
+                    job_rows <= rows[12:0];
+                    job_batch <= batch[3:0];
+                    expected_results <= {4'd0,rows[12:0]} * {13'd0,batch[3:0]};
+                    done <= 0;
+                    error <= 0;
+                    kernel_finished <= 0;
+                    reader_finished <= 0;
+                    cycles <= 0;
+                    input_bytes <= 0;
+                    observed_rows <= 0;
+                    observed_results <= 0;
+                    act_beats <= 0;
+                    weight_beats <= 0;
+                    arithmetic_flags <= 0;
+                end
+            end
+            if (busy) cycles <= cycles + 1'b1;
+            case (state)
+                CLEAR: state <= LAUNCH;
+                LAUNCH: state <= RUN;
+                RUN: begin
+                    if (delivered) input_bytes <= input_bytes + 16;
+                    observed_rows <= core_rows;
+                    observed_results <= core_outputs;
+                    act_beats <= core_act_beats;
+                    weight_beats <= core_weight_beats;
+                    arithmetic_flags <= arithmetic_flags | flags;
+                    if (kernel_done) kernel_finished <= 1;
+                    if (dma_done) reader_finished <= 1;
+                    // The AXI reader reports a fault only after all read
+                    // requests have drained. The kernel can be starved then:
+                    // its remaining operands will never arrive.
+                    if (dma_done && dma_fault) begin
+                        state <= IDLE;
+                        done <= 1;
+                        error <= 1;
+                    end else if (reader_finished && kernel_finished) begin
+                        // Both terminal pulses were sampled on prior clocks,
+                        // including the last output write and counter update.
+                        state <= IDLE;
+                        done <= 1;
+                        error <= kernel_err_cfg || (|(arithmetic_flags | flags)) ||
+                                 input_bytes != length || core_rows != rows ||
+                                 core_outputs != {15'd0,expected_results};
+                    end
+                end
+                default: ;
+            endcase
+
+            if (s_axi_rvalid && s_axi_rready) s_axi_rvalid <= 0;
+            if (read_request) begin
+                s_axi_rresp <= OKAY;
+                if (result_allowed) begin
+                    selected_lane <= rd_token[1:0];
+                    selected_high <= s_axi_araddr[2];
+                    ram_pending <= 1;
+                end else begin
+                    s_axi_rvalid <= 1;
+                    case (s_axi_araddr)
+                        'h00: s_axi_rdata <= 32'h50464c31;
+                        'h08: s_axi_rdata <= {29'd0,error,done,busy};
+                        'h0c: s_axi_rdata <= base_addr;
+                        'h10: s_axi_rdata <= length;
+                        'h14: s_axi_rdata <= rows;
+                        'h18: s_axi_rdata <= batch;
+                        'h1c: s_axi_rdata <= cycles;
+                        'h20: s_axi_rdata <= input_bytes;
+                        'h24: s_axi_rdata <= observed_rows;
+                        'h28: s_axi_rdata <= observed_results;
+                        'h2c: s_axi_rdata <= {30'd0,arithmetic_flags};
+                        'h30: s_axi_rdata <= act_beats;
+                        'h34: s_axi_rdata <= weight_beats;
+                        default: begin s_axi_rdata <= 0; s_axi_rresp <= SLVERR; end
+                    endcase
+                end
+            end
+            if (ram_pending) begin
+                ram_pending <= 0;
+                s_axi_rvalid <= 1;
+                s_axi_rresp <= OKAY;
+                s_axi_rdata <= selected_high ? result_word[63:32] : result_word[31:0];
+            end
+        end
+    end
+endmodule
+`default_nettype wire

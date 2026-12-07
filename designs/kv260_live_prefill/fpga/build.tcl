@@ -1,8 +1,8 @@
 # Vivado 2022.2. Run in the directory that will receive image.bit and the reports.
-if {[llength $argv] < 2 || [llength $argv] > 4} {
-    error "usage: build.tcl kv260-board-repo fresh-project-dir ?prefill-rtl-dir? ?khh1-rtl-dir?"
+if {[llength $argv] < 2 || [llength $argv] > 3} {
+    error "usage: build.tcl kv260-board-repo fresh-project-dir ?prefill-rtl-dir?"
 }
-lassign $argv board_repo out prefill_dir head_dir
+lassign $argv board_repo out prefill_dir
 set here [file dirname [file normalize [info script]]]
 if {$prefill_dir eq ""} {set prefill_dir [file join $here .. rtl]}
 if {$head_dir eq ""} {
