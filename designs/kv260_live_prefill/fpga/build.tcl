@@ -47,16 +47,22 @@ create_bd_cell -type module -reference kv260_hp_bench probe
 # B4-1/B4-2: four independent single-token decode engines. An absent or ignored
 # DECODE_ONLY parameter must stop the build rather than yield 8-token engines.
 set bodies {body0 body1 body2 body3}
-proc require_decode_only {cell} {
-    set actual [get_property CONFIG.DECODE_ONLY [get_bd_cells $cell]]
-    if {$actual ne "1"} {error "$cell CONFIG.DECODE_ONLY '$actual', expected 1"}
-    puts "PARAMETER $cell DECODE_ONLY $actual"
+proc require_param {cell name expected} {
+    set actual [get_property CONFIG.$name [get_bd_cells $cell]]
+    if {$actual ne $expected} {error "$cell CONFIG.$name '$actual', expected $expected"}
+    puts "PARAMETER $cell $name $actual"
 }
 foreach body $bodies {
     create_bd_cell -type module -reference kv260_live_prefill $body
     set_property CONFIG.DECODE_ONLY 1 [get_bd_cells $body]
-    require_decode_only $body
+    require_param $body DECODE_ONLY 1
 }
+# P5-1: a separate full B1-8 engine with its results requested in UltraRAM.
+create_bd_cell -type module -reference kv260_live_prefill prefill
+set_property -dict {CONFIG.DECODE_ONLY 0 CONFIG.RESULTS_IN_URAM 1} [get_bd_cells prefill]
+require_param prefill DECODE_ONLY 0
+require_param prefill RESULTS_IN_URAM 1
+set engines [concat $bodies prefill]
 proc interface {cell name} {
     foreach pin [get_bd_intf_pins -of_objects [get_bd_cells $cell]] {
         if {[string equal -nocase [file tail $pin] $name]} {return $pin}
@@ -64,9 +70,9 @@ proc interface {cell name} {
     error "$cell has no inferred $name"
 }
 create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 control
-set_property -dict {CONFIG.NUM_SI 1 CONFIG.NUM_MI 5 CONFIG.NUM_CLKS 2} [get_bd_cells control]
+set_property -dict {CONFIG.NUM_SI 1 CONFIG.NUM_MI 6 CONFIG.NUM_CLKS 2} [get_bd_cells control]
 connect_bd_intf_net [get_bd_intf_pins ps/M_AXI_HPM0_FPD] [get_bd_intf_pins control/S00_AXI]
-foreach cell [concat probe $bodies] port {M00_AXI M01_AXI M02_AXI M03_AXI M04_AXI} {
+foreach cell [concat probe $engines] port {M00_AXI M01_AXI M02_AXI M03_AXI M04_AXI M05_AXI} {
     connect_bd_intf_net [get_bd_intf_pins control/$port] [interface $cell S_AXI]
 }
 create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wiz:6.0 fabric_clock
@@ -89,9 +95,9 @@ connect_bd_net $head_clk [get_bd_pins ps/maxihpm0_fpd_aclk] [get_bd_pins control
 connect_bd_net $prefill_clk [get_bd_pins control/aclk1]
 connect_bd_net [get_bd_pins rst/interconnect_aresetn] [get_bd_pins control/aresetn]
 connect_bd_net [get_bd_pins rst/peripheral_aresetn] [get_bd_pins probe/resetn]
-foreach body $bodies {
-    connect_bd_net $prefill_clk [get_bd_pins $body/clk]
-    connect_bd_net [get_bd_pins rst_prefill/peripheral_aresetn] [get_bd_pins $body/resetn]
+foreach engine $engines {
+    connect_bd_net $prefill_clk [get_bd_pins $engine/clk]
+    connect_bd_net [get_bd_pins rst_prefill/peripheral_aresetn] [get_bd_pins $engine/resetn]
 }
 set control_map {
     probe 0xA0020000 4K
@@ -99,6 +105,7 @@ set control_map {
     body1 0xA0180000 512K
     body2 0xA0200000 512K
     body3 0xA0280000 512K
+    prefill 0xA0300000 512K
 }
 foreach {cell offset span} $control_map {
     set seg [get_bd_addr_segs -of_objects [interface $cell S_AXI]]
@@ -107,10 +114,11 @@ foreach {cell offset span} $control_map {
 }
 # B4-1: HPi carries head Mi at 200 MHz and body i's reader/writer at 125 MHz;
 # each SmartConnect owns arbitration, CDC and response routing.
+# P5-2: HP2 also carries the separate prefill engine at 125 MHz on S02.
 set dma_masters {}
 foreach i {0 1 2 3} {
     create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 dma$i
-    set_property -dict {CONFIG.NUM_SI 2 CONFIG.NUM_MI 1 CONFIG.NUM_CLKS 2} [get_bd_cells dma$i]
+    set_property -dict [list CONFIG.NUM_SI [expr {$i == 2 ? 3 : 2}] CONFIG.NUM_MI 1 CONFIG.NUM_CLKS 2] [get_bd_cells dma$i]
     connect_bd_intf_net [interface probe M${i}_AXI] [get_bd_intf_pins dma$i/S00_AXI]
     connect_bd_intf_net [interface body$i M_AXI] [get_bd_intf_pins dma$i/S01_AXI]
     connect_bd_intf_net [get_bd_intf_pins dma$i/M00_AXI] [get_bd_intf_pins ps/S_AXI_HP${i}_FPD]
@@ -119,6 +127,8 @@ foreach i {0 1 2 3} {
     connect_bd_net [get_bd_pins rst/interconnect_aresetn] [get_bd_pins dma$i/aresetn]
     lappend dma_masters probe M${i}_AXI $i body$i M_AXI $i
 }
+connect_bd_intf_net [interface prefill M_AXI] [get_bd_intf_pins dma2/S02_AXI]
+lappend dma_masters prefill M_AXI 2
 foreach {cell bus i} $dma_masters {
     set gp [expr {$i + 2}]
     assign_bd_address -target_address_space [get_bd_addr_spaces -of_objects [interface $cell $bus]] \
@@ -162,7 +172,9 @@ foreach {cell bus i} $dma_masters {
         error "$cell/$bus lacks the 2 GiB HP${i}_DDR_LOW aperture at 0: '$mapped'"
     }
 }
-foreach body $bodies {require_decode_only $body}
+foreach body $bodies {require_param $body DECODE_ONLY 1}
+require_param prefill DECODE_ONLY 0
+require_param prefill RESULTS_IN_URAM 1
 # Check each aperture's owner too: swapped worker windows must not pass.
 set control_segs [get_bd_addr_segs -of_objects [get_bd_addr_spaces ps/Data]]
 if {[llength $control_segs] != [llength $control_map] / 3} {
