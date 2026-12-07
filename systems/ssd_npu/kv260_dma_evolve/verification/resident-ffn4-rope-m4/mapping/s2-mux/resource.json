@@ -1,0 +1,35 @@
+{
+  "status": "mapped",
+  "rc": 0,
+  "top": "gemma_decoder_kv260",
+  "defines": [
+    "GQA_FOLDED_EXP",
+    "GQA_OUTPUT_LOOKAHEAD",
+    "GQA_TWO_LANE_SHARE",
+    "GQA_LEGACY_MEM_MUX"
+  ],
+  "wall_seconds": 182.34,
+  "ffn_source_gate": {
+    "native_ffn": "shared-head-four-ports",
+    "ffn_descriptors": 18,
+    "ffn_weight_arena_bytes": 0,
+    "reserved_region_seven_bytes": 16,
+    "saved_arena_bytes": 75202560,
+    "frozen_sources": 10,
+    "rom_sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4"
+  },
+  "scope": "all real decoder RTL, PS and SmartConnect excluded",
+  "raw_lut1_6": 107181,
+  "flipflops": 27346,
+  "block_ram36": 29,
+  "block_ram18": 27,
+  "uram": 0,
+  "dsp": 242,
+  "ram32m16": 30,
+  "ram64m8": 235,
+  "carry4": 7432,
+  "muxf7": 29551,
+  "muxf8": 10841,
+  "muxf9": 3387,
+  "minimum_slices_from_lut_ff": 13398
+}

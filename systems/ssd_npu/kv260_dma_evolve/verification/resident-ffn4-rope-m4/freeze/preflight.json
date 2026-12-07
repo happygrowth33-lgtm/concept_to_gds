@@ -1,0 +1,61 @@
+{
+  "source_commit": "cddbf3d8994523d876bcf92058f8ebfe21b98a84",
+  "m4_hardware_commit": "29b79f25c8cfccabf56875ad9622e35e278cac34",
+  "repeated_archive_sha256": "824a866efe8cecdf4fd559e930e0e135320a32f41e5a642b49557b9da05b9e3f",
+  "independent_replay_source_proof_sha256": "e89721540d13634144e6dc95aba9b44ba9a2355bdb4aab05efabbfdc0c3d2927",
+  "matches_replay_inputs": {
+    "rtl/043_gemma_attention_endpoint.sv": "d8cd25e07de71402710b5adb691e4056bad683bdf046ae82a92391451a0b1417",
+    "rtl/039_gemma_gqa_attention.sv": "e883289d0ab6e116af7aa2283c86489a8d88301f943f2aece1ddba829b558181",
+    "rtl/041_gqa_lane.sv": "f38725526b1409a41209676c93f69eeeba26441e3eb58bf2a942a09f3ac2939a",
+    "include/gqa_states.vh": "6752d8d73b97a9c6e001ba0f468b0b96df32338353b5008841da1887cc55266f"
+  },
+  "staged_rtl_include_memory_files": 78,
+  "changed_relative_to_pre_m4": [
+    "include/gqa_states.vh",
+    "rtl/039_gemma_gqa_attention.sv",
+    "rtl/041_gqa_lane.sv",
+    "rtl/043_gemma_attention_endpoint.sv"
+  ],
+  "identical_to_control": "all other RTL, includes, ROMs, BD, clocks, top wrapper, firmware overlay and build constraints",
+  "negative_tests": [
+    "older physical Git revision rejected",
+    "existing output rejected"
+  ],
+  "isolated_queue_controls": {
+    "invalid_digest": "M4 queue rejected: archive digest mismatch\n",
+    "altered_archive": "M4 queue rejected: archive digest mismatch\n",
+    "altered_stage": "shasum: WARNING: 1 computed checksum did NOT match\nM4 queue rejected: staged source digest mismatch\n",
+    "path_traversal": "M4 queue rejected: non-canonical or existing output\n",
+    "live_predecessor": "QUEUED 2026-12-07T23:36:20Z controller=49248 ahead=$ACTIVE_PID archive=824a866efe8cecdf4fd559e930e0e135320a32f41e5a642b49557b9da05b9e3f\n",
+    "busy_guest": "QUEUED 2026-12-07T23:36:21Z controller=49266 ahead=2147483647 archive=824a866efe8cecdf4fd559e930e0e135320a32f41e5a642b49557b9da05b9e3f\nPREDECESSOR_EXIT 2026-12-07T23:36:21Z entering guest idle gate\n",
+    "unreachable_guest": "QUEUED 2026-12-07T23:36:22Z controller=49326 ahead=2147483647 archive=824a866efe8cecdf4fd559e930e0e135320a32f41e5a642b49557b9da05b9e3f\nPREDECESSOR_EXIT 2026-12-07T23:36:22Z entering guest idle gate\n"
+  },
+  "source_smoke": {
+    "decoder_commit": "cddbf3d8994523d876bcf92058f8ebfe21b98a84",
+    "m4_hardware_commit": "29b79f25c8cfccabf56875ad9622e35e278cac34",
+    "elaborated_attention": {
+      "LANES": 4,
+      "COUNTER_MEM": 1,
+      "lane_cells": 4
+    },
+    "tcl_port_check_and_3_mutants": "pass",
+    "verilog_suffix_files_parse_as_verilog": 40,
+    "yosys_elaboration_of_real_top": "pass",
+    "unresolved_or_duplicate_modules": 0,
+    "linked_shared_engine": "head, body writer, FFN pairs, four lanes and readers; no HP2 FFN engine",
+    "reserved_arena7_bytes": 16,
+    "rom_sha256": {
+      "gelu_shapes.hex": "ae95bcb3e59c2718f22af421c40f529ef506b4992ffac3bc751dd20e4929a4d0",
+      "gelu_groups.hex": "c90dc242db4e559bb159e45ea4c39f273cb52ff9401ad13903e841484804c79e",
+      "deck.hex": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4"
+    },
+    "reset": "active-low proc_sys_reset peripheral reset after MMCM lock",
+    "processor_ports": 46,
+    "expected_ps_bd_ports": 153,
+    "real_processor_hierarchy_verilator": "pass",
+    "all_4_hp_lane_bit_slices": "pass",
+    "dtb_driver_abi_and_afi": "pass",
+    "board_edge_model": "simulation only",
+    "vivado_execution": "physical-owner evidence is separate"
+  }
+}

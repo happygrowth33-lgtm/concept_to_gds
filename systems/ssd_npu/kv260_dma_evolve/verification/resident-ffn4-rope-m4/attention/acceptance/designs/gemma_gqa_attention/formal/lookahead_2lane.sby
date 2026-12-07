@@ -1,0 +1,12 @@
+[options]
+mode prove
+depth 8
+[engines]
+smtbmc z3
+[script]
+read -formal -sv -DGQA_OUTPUT_LOOKAHEAD -DGQA_TWO_LANE_SHARE control_check.sv gemma_gqa_attention.sv
+prep -top gemma_gqa_attention
+[files]
+formal/control_check.sv
+rtl/parallel/gqa_states.vh
+rtl/parallel/gemma_gqa_attention.sv

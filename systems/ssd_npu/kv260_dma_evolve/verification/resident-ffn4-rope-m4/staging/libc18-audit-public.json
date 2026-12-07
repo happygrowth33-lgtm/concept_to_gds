@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "scope": "KV260 executable math equivalence checks across the observed Ubuntu Jammy arm64 libc6 update",
+  "audit_start_utc": "2026-12-07T23:40:13Z",
+  "audit_end_utc": "2026-12-07T23:41:51Z",
+  "dpkg_upgrade_utc": "2026-12-07T22:23:19Z",
+  "sources": {
+    "historical_deb": "https://snapshot.ubuntu.com/ubuntu/20260301T000000Z/pool/main/g/glibc/libc6_2.35-0ubuntu3.13_arm64.deb",
+    "historical_package_index": "https://snapshot.ubuntu.com/ubuntu/20260301T000000Z/dists/jammy-security/main/binary-arm64/Packages.xz",
+    "installed_deb": "KV260 package cache and installed apt-cache package stanza; all three extracted ELFs matched independently read live installed file hashes."
+  },
+  "package_old": {
+    "Package": "libc6",
+    "Version": "2.35-0ubuntu3.13",
+    "Architecture": "arm64",
+    "deb_sha256": "39268442551926cf1234a382cd0b2748d9e1db709cac1747d07bbff4b0d76a35"
+  },
+  "package_new": {
+    "Package": "libc6",
+    "Version": "2.35-0ubuntu3.18",
+    "Architecture": "arm64",
+    "deb_sha256": "552390697756c005f8eff39b03392b2d8c6e148420c3e237d779fb44e54b5e72"
+  },
+  "elf_members": {
+    "ld-linux-aarch64.so.1": {
+      "old": {
+        "sha256": "fb4cb0c8dd9bac3bbd40f4b284d16ac11d282ab9069298de858d2301ada5e646",
+        "build_id": "99b08204b963492011ae38b7440cb05e11c2c61f",
+        "sections": {
+          ".text": {
+            "bytes": 124004,
+            "sha256": "a5bd72e65ed031c032fea0533b81859cb39e0af8f00577f0f6a5351dce9a1585"
+          },
+          ".rodata": {
+            "bytes": 25660,
+            "sha256": "84995b40e2b61c16e2bce45f1a7ba5b06bae6d775d7a80c3b06b1aa52f74f811"
+          }
+        }
+      },
+      "new": {
+        "sha256": "3213b75b3e2a415ab89f3b73644d6c12cdecc6f04269c09281137b9aaaa0cbc4",
+        "build_id": "601002d7cfcb29f15270cfb31d07f3637d3e41d4",
+        "sections": {
+          ".text": {
+            "bytes": 124004,
+            "sha256": "908c1a71bf059506029e83b8a4577ee707e11e85bbcd661df265b5c765ad8fc0"
+          },
+          ".rodata": {
+            "bytes": 25660,
+            "sha256": "415cf3cf08bdb4de736849f2eb5d975a1206659344382eb34c7d8abff0fc0416"
+          }
+        }
+      }
+    },
+    "libc.so.6": {
+      "old": {
+        "sha256": "f09403ee90fc8a4980e98d844ed73e8d5aaafc3e68b53398d9a17d2f01fa45a9",
+        "build_id": "9f32d43c341bff10b9e7196738eedcfc4f3cc36c",
+        "sections": {
+          ".text": {
+            "bytes": 1122336,
+            "sha256": "5660d3b9cc1b3fb8760f6ebfe633af15c37318dd32272a7b174e2eee15f86e26"
+          },
+          ".rodata": {
+            "bytes": 135180,
+            "sha256": "d7f759436d5e38a05a277a0330e746e9ff969c0b737585a5e24896b1bcbbf847"
+          }
+        }
+      },
+      "new": {
+        "sha256": "00da885fa75663f9c2463eac537c041b71716674cab7d7e8d5ab9b9d1f93b636",
+        "build_id": "6bd248e66005a48ede662a2833b8cdcce79c5b1e",
+        "sections": {
+          ".text": {
+            "bytes": 1122624,
+            "sha256": "7adbd304bee4eab65d6446fc50f70383a328f4c109d8d9572288adc23ee263fa"
+          },
+          ".rodata": {
+            "bytes": 135228,
+            "sha256": "db65f532177b389478bc9d44e1470187b83c26091a008c19c5a68f5c9f3f3177"
+          }
+        }
+      }
+    },
+    "libm.so.6": {
+      "old": {
+        "sha256": "bef4f59cfd4875e401d732ac93fc9bc17c6ddeeca1edb1247f8b82d91ac49bd6",
+        "build_id": "73e026d76de049de8c90a67a0218599c4274c03a",
+        "sections": {
+          ".text": {
+            "bytes": 292672,
+            "sha256": "32295ec00d6b6346815c980d019a866efcc4d5a8fe2cf8d8b03c6147fdb553cb"
+          },
+          ".rodata": {
+            "bytes": 154192,
+            "sha256": "e8180428c140b6ac362ff9ac58986b852a2e2738043bbddc8c57335c89decfdf"
+          }
+        }
+      },
+      "new": {
+        "sha256": "a3f650e70ff4a897ba4b2c1e18ce4bed425561eb4f03c1ef7f3ddc9131d7e879",
+        "build_id": "9e7eb42fc1107be8d92a557d0132eccfbd6d883d",
+        "sections": {
+          ".text": {
+            "bytes": 292672,
+            "sha256": "32295ec00d6b6346815c980d019a866efcc4d5a8fe2cf8d8b03c6147fdb553cb"
+          },
+          ".rodata": {
+            "bytes": 154192,
+            "sha256": "e8180428c140b6ac362ff9ac58986b852a2e2738043bbddc8c57335c89decfdf"
+          }
+        }
+      }
+    }
+  },
+  "libm_versioned_functions_with_byte_equal_bodies": [
+    "cosf@@GLIBC_2.17",
+    "erff@@GLIBC_2.17",
+    "exp@@GLIBC_2.29",
+    "exp@GLIBC_2.17",
+    "expf@@GLIBC_2.27",
+    "expf@GLIBC_2.17",
+    "expm1f@@GLIBC_2.17",
+    "fmaf@@GLIBC_2.17",
+    "logf@@GLIBC_2.27",
+    "logf@GLIBC_2.17",
+    "powf@@GLIBC_2.27",
+    "powf@GLIBC_2.17",
+    "sincosf@@GLIBC_2.17",
+    "sinf@@GLIBC_2.17",
+    "sqrtf@@GLIBC_2.17",
+    "tanhf@@GLIBC_2.17"
+  ],
+  "live_mappings": "The new expf process mapped device/inode identities of the inventoried .18 loader, libc and libm.",
+  "probe_source_sha256": {
+    "expf/replay.sh": "c546ac237ac0435244bdcc35a2f5e808fcee29b562e788f38968b61c750d181c",
+    "expf/board_probe.c": "c8ec6c3377d46be8e40b4c3180446e4c6a8125ff9f5f76f4c957ad3ffdab9e06",
+    "expf/expf_model.h": "5f4e1374a320b7f5b80cf9a8d441e28b2805a158dbb3b6e2e5516e283ac0cd4c",
+    "expf/table.inc": "7ea73b113b374042a9a69eb0725fa13f5222b2c3d888a968ac3ffe0df74def57",
+    "gelu/target_rom.py": "72b909a2e45ee6c3036259048c3e3eaf4cf2450f860802b2cdfd1582e084f069",
+    "tables2048/board_tables.c": "c28a2e9cccefe2670e63bc1b6938fea978f4f774801a4f1b69bf1a27490e8628",
+    "tables2048/tables.h": "307e995d844184af596d37079e0b0bba12ce6b7a3131582c6abb46b72ecfe18d",
+    "tables2048/native-replay.sh": "ee28d8f2e36d5f59785d7ff6817ce341807534afd60281ea7536ce39aa3d580e",
+    "tables2048/native_rope.c": "d7cbb89ad1263561c388bb08a367c876921a4c9005bdb54565dcf007c94f983c"
+  },
+  "expf": {
+    "domain": "Every binary32 encoding from negative zero through -104 inclusive",
+    "inputs": 1120927745,
+    "mismatches": 0,
+    "binary_sha256": "3e7991dc2b20f5f85cf466b9018480634e07dbe765644fd4fea3ed5f15497caa",
+    "output_identical_to_prior": true
+  },
+  "initialized_native_gelu": {
+    "entries": 65536,
+    "bytes": 131072,
+    "sha256": "b3975a17289009855950c7c44d48f1ac60111f2db173b8d575e4fdc93adec828",
+    "mismatches": 0,
+    "library_sha256": "51329094f1c88b0c1bf744e628be9fe6e657222c867d50480aba66813c6711a1"
+  },
+  "rope_native_graph": [
+    {
+      "type": "local",
+      "positions": 2048,
+      "words": 524288,
+      "bit_mismatches": 0,
+      "positions_256_plus_mismatches": 0,
+      "positions_512_plus_mismatches": 0,
+      "first_position": -1,
+      "first_table_index": -1,
+      "first_native": "00000000",
+      "first_table": "00000000"
+    },
+    {
+      "type": "global",
+      "positions": 2048,
+      "words": 524288,
+      "bit_mismatches": 0,
+      "positions_256_plus_mismatches": 0,
+      "positions_512_plus_mismatches": 0,
+      "first_position": -1,
+      "first_table_index": -1,
+      "first_native": "00000000",
+      "first_table": "00000000"
+    }
+  ],
+  "standalone_table_producer": {
+    "generated_file_sha256": {
+      "gelu.bin": "d9fa12bab29b3a1b8b5c44530332003cb04c291b39f39abca60d7fb2d641bf55",
+      "rope-local.bin": "22b4bface73d75a46aff3e12b36ee59d017397a082a9ae9f1071717b69fa548e",
+      "rope-global.bin": "06d5143c93bc136c45b721679aaef0fce91bad2d611e7126d5bdfba5524007c9"
+    },
+    "prior_byte_comparison": "all three standalone outputs equal corresponding historical standalone outputs; native initialized GELU above is the hardware pin"
+  },
+  "coordination": "Original CPU-only numeric probes in a new private directory with nice 19. Real apt workers active, starter image, board lease clear, no benchmark client. The exhaustive replay sampled these conditions 64 times. No accelerator commands or token throughput measurements.",
+  "provenance": {
+    "board2_128": "One exact_board2 invocation covered both prompts. Its run began at 22:10:23 UTC and finished at 22:35:55 UTC. ELF resolution and loading preceded the 22:23:19 update. Existing flash/rounding evidence belongs to that pre-update process. Historical evidence lacks a per-inode maps capture.",
+    "khh2": "Retain the timed KHH2 result in its original pre-upgrade fixed environment. This check supplies neither an .18 performance baseline nor a cross-environment gain.",
+    "arithmetic": "No change detected in the checked numeric paths. Only libm .text and .rodata matched across versions. Loader and libc .text and .rodata changed. The full checkpoint/128-token oracle was not rerun under .18."
+  },
+  "evidence_sha256": {
+    "board_run": "e13b4d42365e47f00b345e716d4685a6970bdf4c6fbb3ea1900494e5d40e014d",
+    "actual_mappings": "712fc83e23adc9787845ad94fa41feccd221c4b124882e4b949e28b91dcc5a65",
+    "elf_comparison": "00b85f10c8ee4806ec25d7c8e0d7b164ebff730065adba2f7d0a81055e294089",
+    "historical_rounding_run": "cc75cfcbd1bdc84995b96a6f1f1d402970990231e6a9e30255fac404f8f4c4d2",
+    "historical_rounding_times": "2fd845d8c1ea15c75059a79a9f31db7bb0f2c9449b6e5ab506294e9529793025",
+    "historical_rounding_result": "65ccdbe70afac7aecdd3fabfb32057eaf0b673f2b7e10809c3e2861f8bdbd0fb",
+    "historical_khh2_result": "c28e3a6808084a948679c2d447af4cecdb435734f166ca26505393d14f58784c"
+  }
+}

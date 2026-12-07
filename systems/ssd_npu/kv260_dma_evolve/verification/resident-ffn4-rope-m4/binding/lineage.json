@@ -1,0 +1,46 @@
+{
+  "files": {
+    "evidence/board-module-r18.log": {
+      "archive_sha256": "df82e1d6aaeb3292abc30800ba1ad5966d5b9fcba600914d3c46c47b371a17c0",
+      "source_sha256": "6b7583e9e04729fe9e169cbc70554bc858b07befdae8b11d5cb1d20f7348d34a"
+    },
+    "evidence/board-r18.log": {
+      "archive_sha256": "4a05b6213c069a82eb5c675581c84de55c701ec4b0814a04f7de6776902112bc",
+      "source_sha256": "4a05b6213c069a82eb5c675581c84de55c701ec4b0814a04f7de6776902112bc"
+    },
+    "evidence/native-r18.log": {
+      "archive_sha256": "13df75dfb80aa6f8339188b9e4180de706c53eb152bc43e76a41d3cebcd0c1f7",
+      "source_sha256": "13df75dfb80aa6f8339188b9e4180de706c53eb152bc43e76a41d3cebcd0c1f7"
+    },
+    "evidence/r18-binding.json": {
+      "archive_sha256": "4ddd738c44a3f4476c8e9d5fa40ae1f00f53f7f7fccbd8d21fd0828e19cdb5f3",
+      "source_sha256": "4ddd738c44a3f4476c8e9d5fa40ae1f00f53f7f7fccbd8d21fd0828e19cdb5f3"
+    },
+    "evidence/r18-package.json": {
+      "archive_sha256": "bbabc08d3e93307a81a6cc9dadb173952f064d2c8cea4896828527b257a2be4b",
+      "source_sha256": "bbabc08d3e93307a81a6cc9dadb173952f064d2c8cea4896828527b257a2be4b"
+    },
+    "evidence/rom-source-r18.json": {
+      "archive_sha256": "eaf6bd4ecbdbd73e2768b3c8059d1d840fe60df1cb2af578e0586eb00362a9e9",
+      "source_sha256": "eaf6bd4ecbdbd73e2768b3c8059d1d840fe60df1cb2af578e0586eb00362a9e9"
+    },
+    "evidence/runtime-r18.log": {
+      "archive_sha256": "e3d18ce2029a3834fcea7d93e45f256d6786cfdbdbb28b55e2b30f3545da7e5b",
+      "source_sha256": "e3d18ce2029a3834fcea7d93e45f256d6786cfdbdbb28b55e2b30f3545da7e5b"
+    },
+    "profile.json": {
+      "archive_sha256": "d674e53835c85fe9af6e568a4b170d303957e2eeaf5b3c8ea316f4931bcee90e",
+      "source_sha256": "d674e53835c85fe9af6e568a4b170d303957e2eeaf5b3c8ea316f4931bcee90e"
+    },
+    "release-allowlist.json": {
+      "archive_sha256": "a0cdd9d26dba877dc184fc5dd3755f82eeeadb1f9e739913022ce2a85eac5985",
+      "source_sha256": "a0cdd9d26dba877dc184fc5dd3755f82eeeadb1f9e739913022ce2a85eac5985"
+    },
+    "release/origin-sha256.sh": {
+      "archive_sha256": "c898e3035f7034e8e3347d7bc07104bc892254873d0b1eeb8d3ec413da41f036",
+      "source_sha256": "c898e3035f7034e8e3347d7bc07104bc892254873d0b1eeb8d3ec413da41f036"
+    }
+  },
+  "source_commit": "1cab7143dd8b6968e8606566adf6b2138962d56b",
+  "source_directory": "experiments/kv260-full-runtime/resident4/"
+}

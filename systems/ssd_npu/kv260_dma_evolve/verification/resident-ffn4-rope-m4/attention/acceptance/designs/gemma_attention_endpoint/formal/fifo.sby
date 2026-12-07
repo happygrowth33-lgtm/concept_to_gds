@@ -1,0 +1,11 @@
+[options]
+mode prove
+depth 4
+[engines]
+abc pdr
+[script]
+read -formal -sv gemma_attention_fifo.sv
+chparam -set ADDR_BITS 2 gemma_attention_fifo
+prep -top gemma_attention_fifo
+[files]
+../rtl/gemma_attention_fifo.sv

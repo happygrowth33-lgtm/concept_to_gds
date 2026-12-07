@@ -1,0 +1,36 @@
+{
+  "scope": "Independent check of AGY-reported results against existing 1008 + 144 case IDs, mode-specific raw CSV hashes and 1024 completed output words per case. No repeated core simulations.",
+  "agy_area_comparison_sha256": "febabd6576c9db21d43d2f03bd5804351bed634fdd39a2b43bcda5a495663cd6",
+  "peer_m4_verilated_gqa_binary_sha256": "f933c3713ad32f21d3ea0d26d6adfb3da065c89dcfe792ab71dbd63196be2c08",
+  "scores": [
+    {
+      "panel": "r7-all",
+      "mode": 0,
+      "csv_sha256": "34ab043ed87f67d2c83f2ca0b49498438e5e4855d820dd6bd1c9507a4838687f",
+      "names_in_order": 1008,
+      "completed_compared_words": 1032192
+    },
+    {
+      "panel": "r7-all",
+      "mode": 1,
+      "csv_sha256": "aefd126cca66f4be575ebbbcac0f3c7de6b18ce10997ca0d85cfe6f0f11a27df",
+      "names_in_order": 1008,
+      "completed_compared_words": 1032192
+    },
+    {
+      "panel": "physical",
+      "mode": 0,
+      "csv_sha256": "d46824ec99b2a0e2d2d1dce1038317c6ed00b9a107848d9b943b1caf941332ee",
+      "names_in_order": 144,
+      "completed_compared_words": 147456
+    },
+    {
+      "panel": "physical",
+      "mode": 1,
+      "csv_sha256": "64904ce9213f3add86cd63ebd91e73082932915d7542ab5f54659039760b3137",
+      "names_in_order": 144,
+      "completed_compared_words": 147456
+    }
+  ],
+  "result": "PASS"
+}

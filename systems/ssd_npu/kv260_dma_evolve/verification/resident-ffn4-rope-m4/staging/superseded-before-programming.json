@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "superseded_before_programming",
+  "admissible_for_current_r18": false,
+  "reason": "Physical owner corrected fail-open Bash handling in the initial frozen physical controller. The corrected archive, physical source and runtime geometry must be bound by a fresh manifest.",
+  "stage_receipt_sha256": "2fb1eaba171cf0397adcc37764177f1a2dcf8376342c12ee294f56770be09cf0",
+  "initial_manifest_sha256": "d70a3f056bc71697a6e5499ce039b508d371552391ad828702e86af73e3231a1",
+  "initial_profile_sha256": "0a4939a22870d3242ff245f880917f7ef6cfb8d9530a8588f55c567fac26cf63",
+  "initial_geometry_sha256": "36ebc8d3cd1efccc36997f626816b26bc186c8e1ecbdc10ae875e6086f8c5296",
+  "programming_actions": 0,
+  "accelerator_commands": 0,
+  "throughput_claims": 0
+}

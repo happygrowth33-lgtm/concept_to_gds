@@ -1,0 +1,14 @@
+{
+  "status": "mapped",
+  "rc": 0,
+  "wall_seconds": 231.51,
+  "raw_lut1_6": 129025,
+  "flipflops": 28745,
+  "block_ram36": 29,
+  "block_ram18": 31,
+  "dsp": 250,
+  "ram32m16": 48,
+  "carry4": 10411,
+  "muxf7": 38327,
+  "minimum_slices_from_lut_ff": 16129
+}

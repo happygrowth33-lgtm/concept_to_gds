@@ -1,0 +1,68 @@
+{
+  "scope": "Removed only individually verified failed img01 copies and placed/routed/synthesized Gen1 DCPs; empty directories removed. Live hybrid img02, images and all other jobs preserved. No KV260 board access.",
+  "full_window_before": {
+    "guest_available": 14484938752,
+    "host_available": 13374328832,
+    "utc": "2026-12-07T23:29:09.008814+00:00",
+    "vm_disk_logical": 68719476736,
+    "vm_sparse_disk_allocated": 52078362624
+  },
+  "before_unlink": {
+    "guest_available": 14308425728,
+    "host_available": 13247176704,
+    "utc": "2026-12-07T23:29:57.550492+00:00",
+    "vm_disk_logical": 68719476736,
+    "vm_sparse_disk_allocated": 52146376704
+  },
+  "after_unlink": {
+    "guest_available": 14380380160,
+    "host_available": 13217988608,
+    "utc": "2026-12-07T23:30:15.197600+00:00",
+    "vm_disk_logical": 68719476736,
+    "vm_sparse_disk_allocated": 52157624320
+  },
+  "delta_during_unlink": {
+    "guest_available": 71954432,
+    "host_available": -29188096,
+    "vm_sparse_disk_allocated": 11247616
+  },
+  "delta_across_full_window": {
+    "guest_available": -104558592,
+    "host_available": -156340224,
+    "vm_sparse_disk_allocated": 79261696
+  },
+  "file_logical_bytes_removed": 73425905,
+  "file_allocated_bytes_removed": 73482240,
+  "failed_archive": {
+    "bytes": 166332301,
+    "path": "../head4-body4-prefill-img01/failed-guest.tar.gz",
+    "sha256": "42f449596929092c5798039d7a1a8732d5a388b383a58956e54d35ac83d38df1",
+    "verified_remaining_files": 18
+  },
+  "new_checkpoint_archive": {
+    "allocated": 84729856,
+    "bytes": 72099840,
+    "path": "gen1-dma-img01-checkpoints.tar",
+    "sha256": "e7ffe758e3170b97f0cbd0d6147970840f3477a4c09c62cdb405e893aa6c15bb",
+    "verified_files": 3
+  },
+  "checkpoint_files": {
+    "gen1-dma-img01/out/placed.dcp": {
+      "allocated": 28176384,
+      "bytes": 28174184,
+      "sha256": "c1ead526f0c8d4873dac920e1b05ee1ab6cbeb42fe827b2ec1c38e1db67d66eb"
+    },
+    "gen1-dma-img01/out/routed.dcp": {
+      "allocated": 28524544,
+      "bytes": 28523848,
+      "sha256": "2b42436ea01dc8f366a32a90ced24ca2d231b5d444cc7d4ec8ba8df6e8b77001"
+    },
+    "gen1-dma-img01/out/synthesized.dcp": {
+      "allocated": 15396864,
+      "bytes": 15392769,
+      "sha256": "4fd0e8dfb198218d6072b914ba2c91a2209cda20b1748a65be4f02b718d98308"
+    }
+  },
+  "independent_postcheck": "After unlink absent: failed directory and all three DCPs. Gen1 image.bit and image.bit.bin passed original payload.sha256. Live hybrid img02 Vivado log present.",
+  "interpretation": "Free space is a filesystem-wide observation during concurrent writes. The local backup consumes host storage and the guest disk is sparse. No host-space recovery is attributed to guest unlink. No trim performed."
+}

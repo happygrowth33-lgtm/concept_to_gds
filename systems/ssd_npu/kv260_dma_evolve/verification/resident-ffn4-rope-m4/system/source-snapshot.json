@@ -1,0 +1,22 @@
+{
+  "designs/gemma_gqa_attention/spec.md": {
+    "sha256": "e0a0564687fb53806b5cae1dd5f3c319b2f4e0e30f6ff51b38a27a240f47b089",
+    "mtime_ns": 1796684098967934276
+  },
+  "designs/gemma_attention_endpoint/rtl/gemma_attention_endpoint.sv": {
+    "sha256": "d8cd25e07de71402710b5adb691e4056bad683bdf046ae82a92391451a0b1417",
+    "mtime_ns": 1796684564679911092
+  },
+  "designs/gemma_gqa_attention/rtl/parallel/gemma_gqa_attention.sv": {
+    "sha256": "ca895857845d1f20d5ad277f96557245bac1380485e4eebed2c5e3b93da4da47",
+    "mtime_ns": 1796684564562566295
+  },
+  "designs/gemma_gqa_attention/rtl/parallel/gqa_lane.sv": {
+    "sha256": "f343eca12975a6507594cb97a611de22b2de4d1beb386292c46cb22c62ea48c6",
+    "mtime_ns": 1796684564484736513
+  },
+  "designs/gemma_gqa_attention/rtl/parallel/gqa_states.vh": {
+    "sha256": "6752d8d73b97a9c6e001ba0f468b0b96df32338353b5008841da1887cc55266f",
+    "mtime_ns": 1796684564383631545
+  }
+}

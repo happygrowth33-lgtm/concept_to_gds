@@ -1,0 +1,14 @@
+{
+  "time_utc": "2026-12-07T23:38:18.420240+00:00",
+  "state": "queued behind live hybrid host and guest tool processes",
+  "m4_host_build_output_exists": false,
+  "m4_guest_output_exists": false,
+  "superseded_img01_guest_output_exists": false,
+  "release_qualified": false,
+  "archive_sha256": "824a866efe8cecdf4fd559e930e0e135320a32f41e5a642b49557b9da05b9e3f",
+  "paths_sha256": "02c4c1c807897bf5165cfba21f56855e5103786684467c8629269efc2e1e0fad",
+  "smoke_sha256": "00580250505c6e43ff9119efa802e3bb273ead4c58fff81391fbb344e3b764de",
+  "negative_controls_sha256": "ae6788e1d05b85bcb860d806f7b49327eb47352f426c28061023d380ecd39ffd",
+  "queue_entered_utc": "2026-12-07T23:36:51Z",
+  "full_private_cutoff_sha256": "5113bc24a7287d46203c1f1797f316be2f7197521fcd9829634f72ef970c5313"
+}

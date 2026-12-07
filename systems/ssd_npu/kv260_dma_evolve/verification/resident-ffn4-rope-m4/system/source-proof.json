@@ -1,0 +1,64 @@
+{
+  "experiment_contract_sha256": "a2ce1627d70dd077d70bca029b14486eb82c8e981d8f18f8f34ce7235b53734b",
+  "fixture_sha256": "260576501cd6488712a5e7fd82087fe8f07b51ad828de766c871f2800a01d501",
+  "known_baseline_gate_sha256": "79b6618f28160f59cd4455b0b494225456993f7f0c2dbdf148f8b1e753ffd2e1",
+  "result": "SOURCE AND INPUTS PASS",
+  "reused_validator_sha256": "580f98f0454ad7b90fb67e490e511ba75521972431863303f7ed963f317bc5da",
+  "source_proof": {
+    "agy_mapping_stages_match": [
+      "yosys-attn-m4-4l-counter",
+      "yosys-fulltop-m4-4l-counter"
+    ],
+    "candidate": "29b79f25c8cfccabf56875ad9622e35e278cac34",
+    "candidate_process_witness_sha256": "5a8273538110172408b0b9f85c66092ca2631ec54a10745fee1bc1c7234f4275",
+    "committed_candidate_rtl_sha256": {
+      "designs/gemma_attention_endpoint/rtl/gemma_attention_endpoint.sv": "d8cd25e07de71402710b5adb691e4056bad683bdf046ae82a92391451a0b1417",
+      "designs/gemma_gqa_attention/rtl/parallel/gemma_gqa_attention.sv": "ca895857845d1f20d5ad277f96557245bac1380485e4eebed2c5e3b93da4da47",
+      "designs/gemma_gqa_attention/rtl/parallel/gqa_lane.sv": "f343eca12975a6507594cb97a611de22b2de4d1beb386292c46cb22c62ea48c6",
+      "designs/gemma_gqa_attention/rtl/parallel/gqa_states.vh": "6752d8d73b97a9c6e001ba0f468b0b96df32338353b5008841da1887cc55266f"
+    },
+    "compiled_input_count": 78,
+    "defines": [
+      "GQA_FOLDED_EXP",
+      "GQA_OUTPUT_LOOKAHEAD"
+    ],
+    "elaborated_counter_memory_lanes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "elaboration_header_sha256": "013dab709d5cd03e8bbe567da72af229f9bcb9f5cea2791abdb81806188c9466",
+    "four_changed_prepared_sources": {
+      "designs/gemma_attention_endpoint/rtl/gemma_attention_endpoint.sv": {
+        "baseline": "7e741bc791382b08c518b7a65fd77cfb1e272ce9b43d2e7ec1deefa5e0c153cd",
+        "m4": "d8cd25e07de71402710b5adb691e4056bad683bdf046ae82a92391451a0b1417"
+      },
+      "native/gqa/gemma_gqa_attention.sv": {
+        "baseline": "9bfdc9322058e59a21a4fb9b7635a13e05ce3f7119079bc1aa6fb8b4363d7810",
+        "m4": "e883289d0ab6e116af7aa2283c86489a8d88301f943f2aece1ddba829b558181"
+      },
+      "native/gqa/gqa_lane.sv": {
+        "baseline": "ce3c4b9a94a9dab92277b3a92c8e24761871b37b429aa33fcba03b7782b40a2b",
+        "m4": "f38725526b1409a41209676c93f69eeeba26441e3eb58bf2a942a09f3ac2939a"
+      },
+      "native/gqa/gqa_states.vh": {
+        "baseline": "cee07b1415f5bf75e1166d029f296b510fed9626abc8d3173a8ac2ad23ce4794",
+        "m4": "6752d8d73b97a9c6e001ba0f468b0b96df32338353b5008841da1887cc55266f"
+      }
+    },
+    "frozen_deck_sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+    "frozen_model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+    "real_ddr_harness_sha256": "5d7615245c4e15c48ec952564b28bfdeca0fd2aeb737e7e4327e84b78c6460f3",
+    "silicon_parent": "45165b397e5f185daa53e842737ba80e8979da01",
+    "source_patch_sha256": "8756f07e2d3be72502cb850c78c84418b9d60b8bbc6d8ded3b14b0d30842d8f4",
+    "source_snapshot_sha256": "34f9031967ce4c929013ce703d4947a10469c18c6bad3018ee2ebb667ae0f56a",
+    "source_spec_sha256": "e0a0564687fb53806b5cae1dd5f3c319b2f4e0e30f6ff51b38a27a240f47b089",
+    "unchanged_compiled_input_hashes": 74,
+    "verilator_binary_sha256": "10c89e06b4a339b9a9e4683f1aff00c8d5453c6dc64d2fce993e1f8285c40fa9",
+    "verilator_generate_options": "--cc --exe --build -j 2 -O2 -CFLAGS -std=c++17 -O2 -Wno-fatal --top-module observed_decoder --Mdir @RUN@/obj -f sources.f @RUN@/observed_decoder.sv @FROZEN_HARNESS@",
+    "verilator_version": "Verilator 5.046 2026-02-28 rev vUNKNOWN-built20260228",
+    "watched_full_chip_top_sha256": "eab9d89eba2b6a8e8e5a1d91a0d0d8c296d2005edefe00f88e2aa263af1ececf"
+  },
+  "validator_sha256": "443549908437d63e13991caf224e141921683dccbba25e8c6c0c7512a8ef95bf"
+}

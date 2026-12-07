@@ -1,0 +1,626 @@
+{
+ "inputs": {
+  "Cbd": {
+   "path": "physical/resident-ffn4-rope-img01-stage/bd.tcl",
+   "sha256": "205996f1a7243518e902c99ecb061d7faa4cbb6b7935e7a53307c741e38e614c"
+  },
+  "Cbuild": {
+   "path": "physical/resident-ffn4-rope-img01-stage/build.tcl",
+   "sha256": "3cb5996c81313df3144696191eb8c85d42038508924012cacae65cf6a0ca1349"
+  },
+  "K": {
+   "path": "board/khh2/device.json",
+   "sha256": "18559a236aee6ba1c42d5887982c25e2c942112f77a00178a318c8285fbdba3d"
+  },
+  "N": {
+   "path": "integ-ffn4-rope-run/sys-45165b3-normal/full.csv",
+   "sha256": "fc5057842883a687b62cc373a55b5210863904e39fee6d160f8c6738fd21c717"
+  },
+  "R": {
+   "path": "board/khh2/model/runs.jsonl",
+   "sha256": "b96621daee4153ada7f3772c2b71bd4fc5923197504bc79f5ba9503e67294615"
+  },
+  "S": {
+   "path": "integ-ffn4-rope-run/sys-ae6d333-stalls/full.csv",
+   "sha256": "cd3023acc31625b31cf334ba2cca66a8c75243f6268db88b55caea045d2f9d89"
+  }
+ },
+ "rows": [
+  {
+   "denominators": {
+    "bytes": 17113024512,
+    "calls": 96,
+    "clock_hz": 199999998,
+    "cycles": 285321706
+   },
+   "formula": "bytes*f/cycles; head only, 4 HP, 200 MHz",
+   "id": "khh2.raw_GBps",
+   "sources": [
+    "board/khh2/device.json#bytes,cycles,clock_hz_from_pl0_and_mmcm"
+   ],
+   "unit": "GB/s",
+   "value": 11.9956
+  },
+  {
+   "denominators": {
+    "beats_per_port_call": 2785323
+   },
+   "formula": "calls*beats_per_port_call/cycles",
+   "id": "khh2.beat_duty",
+   "sources": [
+    "board/khh2/device.json#calls,bytes,cycles"
+   ],
+   "unit": "beats/port/cycle",
+   "value": 0.937156
+  },
+  {
+   "formula": "cycles/f/calls",
+   "id": "khh2.head_ms",
+   "sources": [
+    "board/khh2/device.json#avg_active_fabric_ms_per_head"
+   ],
+   "unit": "ms/head",
+   "value": 14.8605
+  },
+  {
+   "formula": "bd.tcl require_hz; build.tcl demands an 8.0 ns routed clock",
+   "id": "candidate.clock_hz",
+   "routed_evidence_present": false,
+   "sources": [
+    "physical/resident-ffn4-rope-img01-stage/bd.tcl#require_hz $ctrl 125000000",
+    "physical/resident-ffn4-rope-img01-stage/build.tcl#Missing 125 MHz routed decoder clock"
+   ],
+   "unit": "Hz",
+   "value": 125000000
+  },
+  {
+   "formula": "4 ports * 16 B * 125e6; below KHH2 raw service",
+   "id": "candidate.fabric_GBps",
+   "sources": [
+    "physical/resident-ffn4-rope-img01-stage/bd.tcl#require_hz",
+    "full16/designs/gemma_decoder/tb/ffn4/ffn_system.cpp#Port::burst"
+   ],
+   "unit": "GB/s",
+   "value": 8.0
+  },
+  {
+   "denominators": {
+    "commands": 543,
+    "ideal_ticks": 1749803,
+    "port_read_bytes": [
+     27996848,
+     26634240,
+     26634240,
+     26634240
+    ],
+    "read_bytes": 107899568,
+    "stalled_ticks": 3952802,
+    "write_bytes": 878912
+   },
+   "formula": "sum of issue-to-retire cycles",
+   "id": "trace.position0",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, column 2 == 0",
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#port rows, column 2 == 0"
+   ],
+   "unit": "ticks",
+   "value": 3290818
+  },
+  {
+   "denominators": {
+    "commands": 542,
+    "ideal_ticks": 1750955,
+    "port_read_bytes": [
+     28015280,
+     26634240,
+     26634240,
+     26634240
+    ],
+    "read_bytes": 107918000,
+    "stalled_ticks": 3963852,
+    "write_bytes": 878912
+   },
+   "formula": "sum of issue-to-retire cycles",
+   "id": "trace.position1",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, column 2 == 1",
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#port rows, column 2 == 1"
+   ],
+   "unit": "ticks",
+   "value": 3301842
+  },
+  {
+   "denominators": {
+    "commands": 542,
+    "ideal_ticks": 1752107,
+    "port_read_bytes": [
+     28033712,
+     26634240,
+     26634240,
+     26634240
+    ],
+    "read_bytes": 107936432,
+    "stalled_ticks": 3974767,
+    "write_bytes": 878912
+   },
+   "formula": "sum of issue-to-retire cycles",
+   "id": "trace.position2",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, column 2 == 2",
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#port rows, column 2 == 2"
+   ],
+   "unit": "ticks",
+   "value": 3312805
+  },
+  {
+   "denominators": {
+    "commands": 542,
+    "ideal_ticks": 1753259,
+    "port_read_bytes": [
+     28052144,
+     26634240,
+     26634240,
+     26634240
+    ],
+    "read_bytes": 107954864,
+    "stalled_ticks": 3985660,
+    "write_bytes": 878912
+   },
+   "formula": "sum of issue-to-retire cycles",
+   "id": "trace.position3",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, column 2 == 3",
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#port rows, column 2 == 3"
+   ],
+   "unit": "ticks",
+   "value": 3323765
+  },
+  {
+   "denominators": {
+    "commands": 542,
+    "ideal_ticks": 1754411,
+    "port_read_bytes": [
+     28070576,
+     26634240,
+     26634240,
+     26634240
+    ],
+    "read_bytes": 107973296,
+    "stalled_ticks": 3996690,
+    "write_bytes": 878912
+   },
+   "formula": "sum of issue-to-retire cycles",
+   "id": "trace.position4",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, column 2 == 4",
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#port rows, column 2 == 4"
+   ],
+   "unit": "ticks",
+   "value": 3334730
+  },
+  {
+   "denominators": {
+    "commands": 545,
+    "ideal_ticks": 4541366,
+    "port_read_bytes": [
+     72661856,
+     71198720,
+     71198720,
+     71198720
+    ],
+    "read_bytes": 286258016,
+    "stalled_ticks": 7917940,
+    "write_bytes": 882164
+   },
+   "formula": "sum of issue-to-retire cycles",
+   "id": "trace.position5",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, column 2 == 5",
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#port rows, column 2 == 5"
+   ],
+   "unit": "ticks",
+   "value": 6501394
+  },
+  {
+   "denominators": {
+    "commands": 545,
+    "ideal_ticks": 4542518,
+    "port_read_bytes": [
+     72680288,
+     71198720,
+     71198720,
+     71198720
+    ],
+    "read_bytes": 286276448,
+    "stalled_ticks": 7928666,
+    "write_bytes": 882164
+   },
+   "formula": "sum of issue-to-retire cycles",
+   "id": "trace.position6",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, column 2 == 6",
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#port rows, column 2 == 6"
+   ],
+   "unit": "ticks",
+   "value": 6512350
+  },
+  {
+   "denominators": {
+    "harness_cycles": 29590016,
+    "retire_ticks": 29577704
+   },
+   "formula": "summary cycles - sum(retire ticks): reset, MMIO submit/poll and inter-command gaps; excluded below",
+   "id": "trace.unattributed_ticks",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#summary row",
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows"
+   ],
+   "unit": "ticks",
+   "value": 12312
+  },
+  {
+   "denominators": {
+    "commands": 1,
+    "ideal_ticks": 43,
+    "read_bytes": 688,
+    "share_of_decode": 0.0002236,
+    "stalled_ticks": 1609
+   },
+   "formula": "position 6 ticks by opcode",
+   "id": "decode.op2",
+   "name": "small-vector",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, position 6, op 2",
+    "integ-ffn4-rope-run/sys-ae6d333-stalls/full.csv#retire rows, position 6, op 2"
+   ],
+   "unit": "ticks",
+   "value": 1456
+  },
+  {
+   "denominators": {
+    "commands": 1,
+    "ideal_ticks": 160,
+    "read_bytes": 2560,
+    "share_of_decode": 0.0005411,
+    "stalled_ticks": 3973
+   },
+   "formula": "position 6 ticks by opcode",
+   "id": "decode.op3",
+   "name": "small-vector",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, position 6, op 3",
+    "integ-ffn4-rope-run/sys-ae6d333-stalls/full.csv#retire rows, position 6, op 3"
+   ],
+   "unit": "ticks",
+   "value": 3524
+  },
+  {
+   "denominators": {
+    "commands": 163,
+    "ideal_ticks": 34880,
+    "read_bytes": 558080,
+    "share_of_decode": 0.08856,
+    "stalled_ticks": 639961
+   },
+   "formula": "position 6 ticks by opcode",
+   "id": "decode.op4",
+   "name": "small-vector",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, position 6, op 4",
+    "integ-ffn4-rope-run/sys-ae6d333-stalls/full.csv#retire rows, position 6, op 4"
+   ],
+   "unit": "ticks",
+   "value": 576765
+  },
+  {
+   "denominators": {
+    "commands": 55,
+    "ideal_ticks": 10528,
+    "read_bytes": 168448,
+    "share_of_decode": 0.04724,
+    "stalled_ticks": 322540
+   },
+   "formula": "position 6 ticks by opcode",
+   "id": "decode.op5",
+   "name": "fp32-to-q8",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, position 6, op 5",
+    "integ-ffn4-rope-run/sys-ae6d333-stalls/full.csv#retire rows, position 6, op 5"
+   ],
+   "unit": "ticks",
+   "value": 307653
+  },
+  {
+   "denominators": {
+    "commands": 90,
+    "ideal_ticks": 11520,
+    "read_bytes": 184320,
+    "share_of_decode": 0.02572,
+    "stalled_ticks": 191296
+   },
+   "formula": "position 6 ticks by opcode",
+   "id": "decode.op8",
+   "name": "small-vector",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, position 6, op 8",
+    "integ-ffn4-rope-run/sys-ae6d333-stalls/full.csv#retire rows, position 6, op 8"
+   ],
+   "unit": "ticks",
+   "value": 167490
+  },
+  {
+   "denominators": {
+    "commands": 72,
+    "ideal_ticks": 4608,
+    "read_bytes": 73728,
+    "share_of_decode": 0.01561,
+    "stalled_ticks": 114461
+   },
+   "formula": "position 6 ticks by opcode",
+   "id": "decode.op9",
+   "name": "small-vector",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, position 6, op 9",
+    "integ-ffn4-rope-run/sys-ae6d333-stalls/full.csv#retire rows, position 6, op 9"
+   ],
+   "unit": "ticks",
+   "value": 101664
+  },
+  {
+   "denominators": {
+    "commands": 18,
+    "ideal_ticks": 2304,
+    "read_bytes": 36864,
+    "share_of_decode": 0.002839,
+    "stalled_ticks": 21584
+   },
+   "formula": "position 6 ticks by opcode",
+   "id": "decode.op10",
+   "name": "small-vector",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, position 6, op 10",
+    "integ-ffn4-rope-run/sys-ae6d333-stalls/full.csv#retire rows, position 6, op 10"
+   ],
+   "unit": "ticks",
+   "value": 18486
+  },
+  {
+   "denominators": {
+    "commands": 18,
+    "ideal_ticks": 12672,
+    "read_bytes": 202752,
+    "share_of_decode": 0.02148,
+    "stalled_ticks": 154985
+   },
+   "formula": "position 6 ticks by opcode",
+   "id": "decode.op11",
+   "name": "attention",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, position 6, op 11",
+    "integ-ffn4-rope-run/sys-ae6d333-stalls/full.csv#retire rows, position 6, op 11"
+   ],
+   "unit": "ticks",
+   "value": 139878
+  },
+  {
+   "denominators": {
+    "commands": 36,
+    "ideal_ticks": 11520,
+    "read_bytes": 184320,
+    "share_of_decode": 0.02302,
+    "stalled_ticks": 171829
+   },
+   "formula": "position 6 ticks by opcode",
+   "id": "decode.op12",
+   "name": "small-vector",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, position 6, op 12",
+    "integ-ffn4-rope-run/sys-ae6d333-stalls/full.csv#retire rows, position 6, op 12"
+   ],
+   "unit": "ticks",
+   "value": 149904
+  },
+  {
+   "denominators": {
+    "commands": 1,
+    "ideal_ticks": 2785323,
+    "read_bytes": 178258608,
+    "share_of_decode": 0.4831,
+    "stalled_ticks": 3899478
+   },
+   "formula": "position 6 ticks by opcode",
+   "id": "decode.op14",
+   "name": "head+gather",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, position 6, op 14",
+    "integ-ffn4-rope-run/sys-ae6d333-stalls/full.csv#retire rows, position 6, op 14"
+   ],
+   "unit": "ticks",
+   "value": 3145792
+  },
+  {
+   "denominators": {
+    "commands": 72,
+    "ideal_ticks": 493146,
+    "read_bytes": 31391136,
+    "share_of_decode": 0.08869,
+    "stalled_ticks": 728354
+   },
+   "formula": "position 6 ticks by opcode",
+   "id": "decode.op16",
+   "name": "projection",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, position 6, op 16",
+    "integ-ffn4-rope-run/sys-ae6d333-stalls/full.csv#retire rows, position 6, op 16"
+   ],
+   "unit": "ticks",
+   "value": 577602
+  },
+  {
+   "denominators": {
+    "commands": 18,
+    "ideal_ticks": 1175814,
+    "read_bytes": 75214944,
+    "share_of_decode": 0.203,
+    "stalled_ticks": 1678596
+   },
+   "formula": "position 6 ticks by opcode",
+   "id": "decode.op17",
+   "name": "ffn",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, position 6, op 17",
+    "integ-ffn4-rope-run/sys-ae6d333-stalls/full.csv#retire rows, position 6, op 17"
+   ],
+   "unit": "ticks",
+   "value": 1322136
+  },
+  {
+   "assumption": "retired read bytes spread evenly over 4 ports, 1 beat/port/tick, zero compute",
+   "decode_ms": 35.785,
+   "e2e16_tokens_per_s": 25.0,
+   "formula": "1 / decode seconds",
+   "id": "bound.memory.balanced_ideal",
+   "kind": "memory-only",
+   "prefill_ms": 103.24,
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire and port rows",
+    "board/khh2/device.json#calls,bytes,cycles",
+    "physical/resident-ffn4-rope-img01-stage/bd.tcl#require_hz"
+   ],
+   "unit": "decode tokens/s",
+   "value": 27.945,
+   "vs_incumbent_decode": 1.711,
+   "vs_incumbent_e2e": 1.813
+  },
+  {
+   "assumption": "per-command max-port beats as actually striped, 1 beat/port/tick, zero compute",
+   "decode_ms": 36.34,
+   "e2e16_tokens_per_s": 24.558,
+   "formula": "1 / decode seconds",
+   "id": "bound.memory.striped_ideal",
+   "kind": "memory-only",
+   "prefill_ms": 106.42,
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire and port rows",
+    "board/khh2/device.json#calls,bytes,cycles",
+    "physical/resident-ffn4-rope-img01-stage/bd.tcl#require_hz"
+   ],
+   "unit": "decode tokens/s",
+   "value": 27.518,
+   "vs_incumbent_decode": 1.685,
+   "vs_incumbent_e2e": 1.781
+  },
+  {
+   "assumption": "as above with KHH2's measured beat duty carried from 200 to 125 MHz",
+   "decode_ms": 38.777,
+   "e2e16_tokens_per_s": 23.015,
+   "formula": "1 / decode seconds",
+   "id": "bound.memory.striped_khh2_duty",
+   "kind": "memory-only",
+   "prefill_ms": 113.55,
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire and port rows",
+    "board/khh2/device.json#calls,bytes,cycles",
+    "physical/resident-ffn4-rope-img01-stage/bd.tcl#require_hz"
+   ],
+   "unit": "decode tokens/s",
+   "value": 25.788,
+   "vs_incumbent_decode": 1.579,
+   "vs_incumbent_e2e": 1.669
+  },
+  {
+   "assumption": "scheduled ticks with an always-ready zero-latency AXI responder",
+   "decode_ms": 52.099,
+   "e2e16_tokens_per_s": 16.563,
+   "e2e16_with_linear_tick_growth": 16.407,
+   "formula": "1 / decode seconds",
+   "id": "bound.rtl.nominal",
+   "kind": "observed-RTL",
+   "prefill_ms": 184.52,
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire and port rows",
+    "board/khh2/device.json#calls,bytes,cycles",
+    "physical/resident-ffn4-rope-img01-stage/bd.tcl#require_hz"
+   ],
+   "unit": "decode tokens/s",
+   "value": 19.194,
+   "vs_incumbent_decode": 1.176,
+   "vs_incumbent_e2e": 1.201
+  },
+  {
+   "assumption": "same request with the periodic stall responder (R data ready 5/7 of cycles)",
+   "decode_ms": 63.429,
+   "e2e16_tokens_per_s": 13.631,
+   "formula": "1 / decode seconds",
+   "id": "bound.rtl.stalled",
+   "kind": "observed-RTL",
+   "prefill_ms": 222.33,
+   "sources": [
+    "integ-ffn4-rope-run/sys-ae6d333-stalls/full.csv#retire and port rows",
+    "board/khh2/device.json#calls,bytes,cycles",
+    "physical/resident-ffn4-rope-img01-stage/bd.tcl#require_hz"
+   ],
+   "unit": "decode tokens/s",
+   "value": 15.766,
+   "vs_incumbent_decode": 0.9656,
+   "vs_incumbent_e2e": 0.9883
+  },
+  {
+   "decode_ms": 61.245,
+   "denominators": {
+    "decode_tokens": 15,
+    "delivered_tokens": 16,
+    "prompt_tokens": 6,
+    "runs": 3
+   },
+   "e2e16_tokens_per_s": 13.792,
+   "formula": "median over rounds 1-3 of 15/(elapsed-ttft); e2e = 16/elapsed; CPU body + four-HP head at 200 MHz",
+   "id": "incumbent.hybrid_short",
+   "prefill_ms": 239.65,
+   "sources": [
+    "board/khh2/model/runs.jsonl#arm=head,prompt=short,round in 1..3: ttft_s,elapsed_s,prefill_s"
+   ],
+   "unit": "decode tokens/s",
+   "value": 16.328
+  },
+  {
+   "denominators": {
+    "khh2_head_ms": 14.861,
+    "op14_ideal_ticks": 2785323,
+    "op14_ms": 25.166,
+    "op14_ticks": 3145792,
+    "saved_ms": 10.306
+   },
+   "formula": "replace op14 ticks with KHH2's measured head time; everything else as rtl.nominal",
+   "id": "priority1.head_at_khh2_service",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, position 6, op 14",
+    "board/khh2/device.json#cycles,calls,clock_hz_from_pl0_and_mmcm"
+   ],
+   "unit": "decode tokens/s",
+   "value": 23.927
+  },
+  {
+   "denominators": {
+    "ideal_ticks": 88235,
+    "read_bytes": 1411760,
+    "saved_ms": 11.029,
+    "ticks": 1466820
+   },
+   "formula": "ops other than 14/16/17 reduced to their own byte bound; everything else as rtl.nominal",
+   "id": "priority2.small_ops_at_byte_bound",
+   "sources": [
+    "integ-ffn4-rope-run/sys-45165b3-normal/full.csv#retire rows, position 6, ops 2,3,4,5,8,9,10,11,12"
+   ],
+   "unit": "decode tokens/s",
+   "value": 24.349
+  }
+ ],
+ "schema": "kv260-roofline-r15-calibrated-v1",
+ "workload": {
+  "e2e16_rule": "16 / (positions 0..5 + 15 * position 6); host time zero; decode cost held at position 6",
+  "product_delivered_tokens": 16,
+  "prompt_positions": 6,
+  "simulated_decode_positions": 1
+ }
+}

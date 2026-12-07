@@ -1,0 +1,40 @@
+{
+  "package": "gde1-ffn4",
+  "package_version": 3,
+  "geometry_sha256": "1104d75e7e280566fa5beb4e93bcba52399a430ed9ba720daf8ff6149abf7aa8",
+  "rom_sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "releases": 0,
+  "userspace": {
+    "name": "runtime.tgz",
+    "sha256": "58a7ec8bfc67a4a1b70c0ebde8a44e04bdd83ebbf611c6779e7978a20dbdc673",
+    "files": {
+      "README.md": "177711f13e636d91fe8e72e476067b82c1df719082b2dd987a815811b5223c5a",
+      "deck.json": "919e1c6bf45c72dbad73514b1980de39240792b9797bc6465cc06ff4b70bd6b4",
+      "libggml-base.so": "fb052f040b8576ab2b48dc71d804416041a0d366918baf6f073ebfcbb4f6ea1f",
+      "libggml-cpu.so": "5a78e79c08c675cd5db9966eba3f8e546a5d96746cef5c2da85ad9370a44f2f6",
+      "libggml.so": "0758b3beb6eb627fafd8c0c188c54d3e14b268355480f4c7b36e057e7cb27130",
+      "libllama.so": "2f22ba3f70c9c662201d7600ed77b8a79c587d0254b9c53eabe0fcef71a3f9dc",
+      "libresident.so": "f0d2087c4a1efe6e425faadb243a2c14d542cdbf3072109973d8e5ea919c3bbc",
+      "profile.json": "d674e53835c85fe9af6e568a4b170d303957e2eeaf5b3c8ea316f4931bcee90e",
+      "release-allowlist.json": "a0cdd9d26dba877dc184fc5dd3755f82eeeadb1f9e739913022ce2a85eac5985",
+      "runtime.py": "2fad4157ce93e805885b0962914b2625d955000efcfeb91825054212f39a33d6"
+    }
+  },
+  "kernel_source": {
+    "name": "driver-source.tgz",
+    "sha256": "ead150e42ced812c8d0020c22e2f17fbc56dafff921647ec97458ac92a1f908c",
+    "members": {
+      "Makefile": "96a79f6d1ae03c18b029b432c109eb10a76a440bd36331e9aa5404d9d524e29e",
+      "gde1_ffn4.c": "036478001f99432982990ddeddc3d1e6f18f5070128fcc59f308b8f3ce7e0b53",
+      "gde1_ffn4.h": "9464e4b471c89c74bd7aeb24073270754c57f88bf33fae56fa625a4fa88d5f56",
+      "geometry.h": "7422b9a630e3a7e491d76177b4df93bb048a82de23f671bf35dce4e3fe35bbf7",
+      "release.h": "4660f0b297957d1036abdf2a80cfe6a49e2f870574ae1c976fe9882ef1425772",
+      "approval.inc": "8b38b056107844d0d28140c175e536cbe7d994a16250f019a797e93fe94d9f6a",
+      "command.inc": "ad7a30dd0b10b2d9f45da8e4367c4b0b53ddffe5971b149a191f4d5b6be58c4e",
+      "staging.inc": "9880046bf6060403b95cc378d4703244a8a8cbaf3563e592f92b4378685b68e0"
+    },
+    "build": "nice -n 19 make -j1 -C /lib/modules/$(uname -r)/build M=\"$PWD\" W=1 modules"
+  },
+  "scope": "AArch64 userspace and driver source; physical commands require a reviewed image in the kernel table."
+}
