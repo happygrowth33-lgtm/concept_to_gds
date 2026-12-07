@@ -1,0 +1,16 @@
+{
+  "requests": 6,
+  "clock_hz_from_pl0_and_mmcm": 199999998,
+  "calls": 96,
+  "cycles": 285321706,
+  "ioctl_ns": 1431111602,
+  "driver_ns": 1428944700,
+  "bytes": 17113024512,
+  "rows": 25165824,
+  "bytes_per_head": 178260672.0,
+  "average_driver_ms_per_head": 14.884840625,
+  "avg_active_fabric_ms_per_head": 14.860505669438389,
+  "active_fabric_GBps": 11.995599339974335,
+  "driver_wall_GBps": 11.97598795250789,
+  "syscall_wall_GBps": 11.957854641164456
+}
