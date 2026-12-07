@@ -1,8 +1,9 @@
 `timescale 1ns/1ps
 `default_nettype none
 module kv260_live_prefill #(
-    parameter integer DECODE_ONLY = 0,
-    parameter integer RESULTS_IN_URAM = 0
+    parameter integer ENABLE_FUSED_FFN = 0,
+    parameter integer RESULTS_IN_URAM = 0,
+    parameter integer DECODE_ONLY = 0
 ) (
     (* X_INTERFACE_INFO="xilinx.com:signal:clock:1.0 clk CLK", X_INTERFACE_PARAMETER="XIL_INTERFACENAME clk, ASSOCIATED_BUSIF S_AXI:M_AXI, ASSOCIATED_RESET resetn" *)
     input wire clk,
@@ -128,7 +129,8 @@ module kv260_live_prefill #(
 
     reg [31:0] base_addr, length, rows, batch, config_blocks;
     reg [31:0] weight_base_addr;
-    reg config_split;
+    reg config_split, config_fused;
+    localparam [23:0] FFN_WEIGHT_BYTES = 24'd4177920;
     reg reading_weights, launch_weights;
     reg [11:0] config_row_bytes;
     reg [7:0] config_act_row_beats;
@@ -189,7 +191,9 @@ module kv260_live_prefill #(
     wire output_ok = out_addr[3:0] == 0 && out_length == {12'd0,expected_out_length} &&
                      out_end_exclusive <= 33'h080000000 &&
                      disjoint_first && (!config_split || disjoint_weight);
-    wire descriptor_ok = input_ok && (!start_dma || output_ok);
+    wire fused_shape_ok = !config_fused ||
+                          (start_dma && config_blocks == 20 && rows == 640 && batch == 1);
+    wire descriptor_ok = input_ok && fused_shape_ok && (!start_dma || output_ok);
     wire accept_start = validating && descriptor_ok;
 
     wire dma_done, dma_fault, stream_valid, stream_ready;
@@ -214,13 +218,34 @@ module kv260_live_prefill #(
         .m_axi_rvalid(m_axi_rvalid), .m_axi_rready(m_axi_rready)
     );
 
-    wire kernel_done, kernel_ready, kernel_err_cfg;
-    wire [3:0] m_valid;
-    wire [127:0] m_row_index;
-    wire [23:0] m_tok_index;
-    wire [255:0] m_value;
-    wire [1:0] flags;
-    wire [31:0] core_rows, core_outputs, core_act_beats, core_weight_beats;
+    wire proj_done, proj_ready, proj_err_cfg;
+    wire [3:0] proj_valid;
+    wire [127:0] proj_row;
+    wire [23:0] proj_token;
+    wire [255:0] proj_value;
+    wire [1:0] proj_flags;
+    wire [31:0] proj_rows, proj_outputs, proj_act_beats, proj_weight_beats;
+
+    wire fused_done, fused_ready, fused_valid, fused_fault;
+    wire [9:0] fused_row;
+    wire [63:0] fused_value;
+    wire [31:0] fused_act_beats, fused_weight_beats;
+    reg [31:0] fused_rows;
+    reg fused_order_fault;
+    wire kernel_resetn = resetn && state != CLEAR;
+    wire kernel_done = config_fused ? fused_done : proj_done;
+    wire kernel_ready = config_fused ? fused_ready : proj_ready;
+    wire kernel_err_cfg = !config_fused && proj_err_cfg;
+    wire [3:0] m_valid = config_fused ? {3'd0,fused_valid} : proj_valid;
+    wire [127:0] m_row_index = config_fused ? {118'd0,fused_row} : proj_row;
+    wire [23:0] m_tok_index = config_fused ? 24'd0 : proj_token;
+    wire [255:0] m_value = config_fused ? {192'd0,fused_value} : proj_value;
+    wire [1:0] flags = config_fused ? {fused_order_fault,fused_fault} : proj_flags;
+    wire [31:0] core_rows = config_fused ? fused_rows : proj_rows;
+    wire [31:0] core_outputs = config_fused ? fused_rows : proj_outputs;
+    wire [31:0] core_act_beats = config_fused ? fused_act_beats : proj_act_beats;
+    wire [31:0] core_weight_beats = config_fused ? fused_weight_beats : proj_weight_beats;
+
     reg kernel_finished, reader_finished;
     // An unexpectedly early kernel termination still allows the reader to
     // drain safely. Count only beats actually delivered to the kernel.
@@ -228,25 +253,63 @@ module kv260_live_prefill #(
     assign stream_ready = feed ? kernel_ready : 1'b1;
     wire delivered = feed && stream_valid && kernel_ready;
     prefill_ws_proj #(.MAX_BATCH(MAX_JOB_BATCH),.TOK_LANES(TOKEN_LANES)) projection (
-        .clk(clk), .resetn(resetn && state != CLEAR), .start(launch),
+        .clk(clk), .resetn(kernel_resetn), .start(launch && !config_fused),
         .batch_len({2'b00,job_batch}), .rows({19'd0,job_rows}), .row_base(32'd0),
         .blocks(config_blocks[6:0]), .activation_row_beats(config_act_row_beats),
         .total_weight_beats(expected_weight_beats),
-        .s_valid(feed && stream_valid), .s_ready(kernel_ready), .s_data(stream_data),
-        .busy(), .done(kernel_done), .err_cfg(kernel_err_cfg),
-        .m_valid(m_valid[TOKEN_LANES-1:0]), .m_row_index(m_row_index[TOKEN_LANES*32-1:0]),
-        .m_tok_index(m_tok_index[TOKEN_LANES*6-1:0]),
-        .m_value(m_value[TOKEN_LANES*64-1:0]), .flags(flags), .rows_done(core_rows), .outputs_emitted(core_outputs),
-        .beats_in(), .act_beats_in(core_act_beats), .weight_beats_in(core_weight_beats),
+        .s_valid(feed && !config_fused && stream_valid), .s_ready(proj_ready), .s_data(stream_data),
+        .busy(), .done(proj_done), .err_cfg(proj_err_cfg),
+        .m_valid(proj_valid[TOKEN_LANES-1:0]), .m_row_index(proj_row[TOKEN_LANES*32-1:0]),
+        .m_tok_index(proj_token[TOKEN_LANES*6-1:0]),
+        .m_value(proj_value[TOKEN_LANES*64-1:0]), .flags(proj_flags), .rows_done(proj_rows), .outputs_emitted(proj_outputs),
+        .beats_in(), .act_beats_in(proj_act_beats), .weight_beats_in(proj_weight_beats),
         .busy_cycles(), .stall_source_cycles(), .stall_wbuf_backpressure_cycles(), .compute_active_cycles()
     );
 
     generate if (DECODE_ONLY != 0) begin : unused_projection_lanes
-        assign m_valid[3:1] = 0;
-        assign m_row_index[127:32] = 0;
-        assign m_tok_index[23:6] = 0;
-        assign m_value[255:64] = 0;
+        assign proj_valid[3:1] = 0;
+        assign proj_row[127:32] = 0;
+        assign proj_token[23:6] = 0;
+        assign proj_value[255:64] = 0;
     end endgenerate
+
+    generate if (ENABLE_FUSED_FFN != 0) begin : ffn
+        wire block_valid, block_ready;
+        wire [271:0] block_data;
+        wire fused_start = launch && config_fused;
+        pfl_fused_input gearbox(
+            .clk(clk), .resetn(kernel_resetn), .start(fused_start),
+            .beat_valid(feed && config_fused && stream_valid), .beat_ready(fused_ready),
+            .beat_data(stream_data), .block_valid(block_valid), .block_ready(block_ready),
+            .block_data(block_data), .activation_beats(fused_act_beats), .weight_beats(fused_weight_beats)
+        );
+        gemma_fused_ffn #(.COMPACT_ROM(1)) engine(
+            .clk(clk), .resetn(kernel_resetn), .start(fused_start),
+            .s_valid(block_valid), .s_ready(block_ready), .s_block(block_data),
+            .busy(), .done(fused_done), .fault(fused_fault),
+            .m_valid(fused_valid), .m_row(fused_row), .m_q40(fused_value),
+            .bridge_valid(), .bridge_block()
+        );
+    end else begin : no_ffn
+        assign fused_done = 0;
+        assign fused_ready = 0;
+        assign fused_valid = 0;
+        assign fused_fault = 0;
+        assign fused_row = 0;
+        assign fused_value = 0;
+        assign fused_act_beats = 0;
+        assign fused_weight_beats = 0;
+    end endgenerate
+
+    always @(posedge clk) begin
+        if (!kernel_resetn) begin
+            fused_rows <= 0;
+            fused_order_fault <= 0;
+        end else if (fused_valid) begin
+            if ({22'd0,fused_row} != fused_rows) fused_order_fault <= 1;
+            fused_rows <= fused_rows + 1'b1;
+        end
+    end
 
     // PFL-4. The engine's physical lane is token modulo four. Token bit 2
     // selects the other row group in that lane's 8192 x 64 result RAM.
@@ -331,6 +394,7 @@ module kv260_live_prefill #(
             config_blocks <= 32'd20;
             weight_base_addr <= 0;
             config_split <= 0;
+            config_fused <= 0;
             reading_weights <= 0;
             launch_weights <= 0;
             config_row_bytes <= 12'd680;
@@ -381,7 +445,7 @@ module kv260_live_prefill #(
                             expected_out_length <= {result_count,3'd0};
                             out_end_exclusive <= {1'b0,out_addr} + {13'd0,even_results,3'd0};
                             s_axi_bvalid <= 0;
-                            unaligned_weight_bytes <= weight_bytes;
+                            unaligned_weight_bytes <= config_fused ? FFN_WEIGHT_BYTES : weight_bytes;
                             expected_act_beats <= {8'd0,batch[3:0]} * {4'd0,config_act_row_beats};
                             end_exclusive <= {1'b0,base_addr} + {1'b0,length};
                         end
@@ -395,6 +459,10 @@ module kv260_live_prefill #(
                             config_blocks <= wr_data;
                             config_row_bytes <= next_row_bytes;
                             config_act_row_beats <= next_act_slot[11:4];
+                            s_axi_bresp <= OKAY;
+                        end
+                        'h5c: if (wr_data == 0 || (ENABLE_FUSED_FFN != 0 && wr_data == 1)) begin
+                            config_fused <= wr_data[0];
                             s_axi_bresp <= OKAY;
                         end
                         'h64: begin weight_base_addr <= wr_data; s_axi_bresp <= OKAY; end
@@ -514,6 +582,8 @@ module kv260_live_prefill #(
                         'h4c: s_axi_rdata <= {31'd0,wb_error};
                         'h50: s_axi_rdata <= 32'h50524701;
                         'h54: s_axi_rdata <= config_blocks;
+                        'h58: s_axi_rdata <= ENABLE_FUSED_FFN != 0 ? 32'h46555301 : 32'd0;
+                        'h5c: s_axi_rdata <= {31'd0,config_fused};
                         'h60: s_axi_rdata <= 32'h53504e01;
                         'h64: s_axi_rdata <= weight_base_addr;
                         'h68: s_axi_rdata <= {31'd0,config_split};

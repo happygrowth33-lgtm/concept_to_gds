@@ -207,7 +207,7 @@ def main():
                 )
 
     (args.output / "jobs.txt").write_text(
-        "".join(f"{case['blocks']} {case['rows']} {case['batch']} {case['weight_address']:08x}\n" for case in cases)
+        "".join(f"{case['blocks']} {case['rows']} {case['batch']} {case['weight_address']:08x} 0\n" for case in cases)
     )
     manifest = {
         "model_sha256": MODEL_SHA256,

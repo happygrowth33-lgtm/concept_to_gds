@@ -31,6 +31,20 @@ set_param general.maxThreads 2
 create_project hp_bench [file normalize $out] -part $part
 set_property board_part $board [current_project]
 add_files $rtl
+set using_fused 0
+if {[info exists ::env(KV260_FFN_RTL)]} {
+    set fused_dir [file normalize $::env(KV260_FFN_RTL)]
+    foreach source {ffn_div.sv ffn_gelu_compact.sv ffn_numeric.svh gemma_ffn_bridge.sv gemma_fused_ffn.sv pfl_fused_input.v} {
+        add_files [file join $fused_dir $source]
+    }
+    foreach init {gelu_groups.hex gelu_shapes.hex} {
+        set init_path [file join $fused_dir $init]
+        add_files $init_path
+        set_property file_type {Memory Initialization Files} [get_files $init_path]
+    }
+    set_property include_dirs [list $fused_dir] [current_fileset]
+    set using_fused 1
+}
 update_compile_order -fileset sources_1
 create_bd_design hp_bench
 create_bd_cell -type ip -vlnv xilinx.com:ip:zynq_ultra_ps_e:3.4 ps
@@ -44,6 +58,12 @@ set_property -dict {
 } [get_bd_cells ps]
 create_bd_cell -type module -reference kv260_hp_bench probe
 create_bd_cell -type module -reference kv260_live_prefill prefill
+if {$using_fused} {
+    set_property CONFIG.ENABLE_FUSED_FFN 1 [get_bd_cells prefill]
+}
+if {[info exists ::env(KV260_RESULTS_URAM)] && $::env(KV260_RESULTS_URAM) eq "1"} {
+    set_property CONFIG.RESULTS_IN_URAM 1 [get_bd_cells prefill]
+}
 proc interface {cell name} {
     foreach pin [get_bd_intf_pins -of_objects [get_bd_cells $cell]] {
         if {[string equal -nocase [file tail $pin] $name]} {return $pin}

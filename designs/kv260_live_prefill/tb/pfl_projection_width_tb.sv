@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
-module pfl_projection_width_tb #(parameter integer DECODE_ONLY=0);
+module pfl_projection_width_tb #(parameter integer FUSED_PRESENT=0, DECODE_ONLY=0);
     localparam integer MAX_N=4096*136+8*136, MAX_WORDS=4096*8, MAX_WB=(MAX_WORDS+1)/2;
-    integer ROWS, BATCH, BLOCKS, ACT, LENGTH, N, WORDS, BYTES, WB, case_id;
+    integer ROWS, BATCH, BLOCKS, ACT, LENGTH, N, WORDS, BYTES, WB, case_id, operation;
     localparam [31:0] DEST=32'h01008ff0; // Independent 4KiB boundary after first beat.
     localparam [7:0] CANARY=8'hd7;
     localparam [31:0] BASE=32'h1ff0;
@@ -127,7 +127,7 @@ module pfl_projection_width_tb #(parameter integer DECODE_ONLY=0);
     wire [127:0] m_axi_wdata;
     reg m_axi_awready=0,m_axi_wready=0,m_axi_bvalid=0;
     reg [1:0] m_axi_bresp=0;
-    kv260_live_prefill #(.DECODE_ONLY(DECODE_ONLY)) dut(.*);
+    kv260_live_prefill #(.ENABLE_FUSED_FFN(FUSED_PRESENT),.DECODE_ONLY(DECODE_ONLY)) dut(.*);
 
     reg [7:0] dest_bytes[0:MAX_WB*16+31];
     reg [127:0] data_fifo[0:MAX_WB];
@@ -263,8 +263,8 @@ module pfl_projection_width_tb #(parameter integer DECODE_ONLY=0);
                         $fatal(1,"Q40 mismatch row=%0d token=%0d byte=%0d got=%x",idx/(8*BATCH),(idx/8)%BATCH,idx%8,dest_bytes[16+idx]);
                 end
                 read_word('h1c,0,ticks);
-                $display("PASS DMA job=%0d weight_source=%x blocks=%0d rows=%0d batch=%0d packed_q40=%0d strobed_bytes=%0d AW/B=%0d fabric_cycles=%0d",
-                          case_id,weight_source,BLOCKS,ROWS,BATCH,WORDS,accepted_bytes,n_b,ticks);
+                $display("PASS DMA job=%0d operation=%0d weight_source=%x blocks=%0d rows=%0d batch=%0d packed_q40=%0d strobed_bytes=%0d AW/B=%0d fabric_cycles=%0d",
+                          case_id,operation,weight_source,BLOCKS,ROWS,BATCH,WORDS,accepted_bytes,n_b,ticks);
             end else begin
                 $display("PASS final BRESP SLVERR after drain, status=%x B=%0d",status,n_b);
             end
@@ -341,13 +341,15 @@ module pfl_projection_width_tb #(parameter integer DECODE_ONLY=0);
         repeat(5) @(negedge clk); resetn=1;
         rd(0,32'h50464c31); rd(8,0); rd('h38,32'h444d4101);
         rd('h50,32'h50524701); rd('h54,20);
+        rd('h58,FUSED_PRESENT ? 32'h46555301 : 32'd0); rd('h5c,0);
+        if (!FUSED_PRESENT) wr('h5c,1,2);
         rd('h60,32'h53504e01); rd('h68,0); rd('h6c,DECODE_ONLY ? 32'h00040001 : 32'h00100008);
         case_id=0;
-        parsed=$fscanf(jobs,"%d %d %d %h",BLOCKS,ROWS,BATCH,weight_source);
-        while(parsed==4) begin
+        parsed=$fscanf(jobs,"%d %d %d %h %d",BLOCKS,ROWS,BATCH,weight_source,operation);
+        while(parsed==5) begin
             ACT=(34*BLOCKS+15)/16;
             act_span_beats=ACT*BATCH;
-            N=act_span_beats+(34*BLOCKS*ROWS+15)/16;
+            N=act_span_beats+(operation==1 ? 261120 : (34*BLOCKS*ROWS+15)/16);
             LENGTH=N*16; WORDS=ROWS*BATCH; BYTES=WORDS*8; WB=(WORDS+1)/2;
             if(ROWS<1 || ROWS>4096 || BLOCKS<1 || BLOCKS>64 || BATCH<1 || BATCH>8)
                 $fatal(1,"bad fixture geometry job %0d",case_id);
@@ -355,7 +357,7 @@ module pfl_projection_width_tb #(parameter integer DECODE_ONLY=0);
             $readmemh($sformatf("%s/%0d.q40.hex",vector_dir,case_id),oracle,0,WORDS-1);
             wr('h0c,BASE,0);wr('h10,LENGTH,0);wr('h14,ROWS,0);wr('h18,BATCH,0);
             wr('h3c,DEST,0);wr('h40,BYTES,0);
-            wr('h64,weight_source,0);wr('h68,split_span,0);
+            wr('h64,weight_source,0);wr('h68,split_span,0);wr('h5c,operation,0);
             if(case_id==0) begin
                 if (DECODE_ONLY) begin
                     wr('h54,BLOCKS,0);
@@ -384,6 +386,11 @@ module pfl_projection_width_tb #(parameter integer DECODE_ONLY=0);
                 if(n_aw || n_w || ar_beats || m_axi_arvalid) $fatal(1,"invalid descriptors issued DMA");
             end
             wr('h54,BLOCKS,0);
+            if (operation==1) begin
+                wr('h14,639,0);wr(4,3,2);
+                wr('h14,640,0);wr(4,1,2);
+                if (case_id==1) run_failed_read(3);
+            end
             run_job(0,1);
             if(case_id==0) begin
                 run_job(1,0);
@@ -394,7 +401,7 @@ module pfl_projection_width_tb #(parameter integer DECODE_ONLY=0);
                 run_mmio();
             end
             case_id=case_id+1;
-            parsed=$fscanf(jobs,"%d %d %d %h",BLOCKS,ROWS,BATCH,weight_source);
+            parsed=$fscanf(jobs,"%d %d %d %h %d",BLOCKS,ROWS,BATCH,weight_source,operation);
         end
         if(case_id==0 || parsed>0 || aw_stalls==0 || w_stalls==0 ||
            total_ar_stalls==0 || total_r_idle==0 || b_hold_cycles==0)
