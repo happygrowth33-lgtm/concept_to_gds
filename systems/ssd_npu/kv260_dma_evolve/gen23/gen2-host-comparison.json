@@ -1,0 +1,111 @@
+{
+  "scope": "Same-image Gen2 physical application timing; three retained rounds of short+storage, two 16-token deliveries per round. Independent external output check on all 32 runs; operator counter audit separately.",
+  "raw_sha256": "8abf1bf67e3f7218bb301c2fc14f274cef0821300885efa6d019724fa1cf526b",
+  "exact_requests": 32,
+  "golden_sha256": [
+    "7b613736c5a13d3abbb8983e87661b55bb9f404a45558d3c5c19fea908593957",
+    "9d7d80868ab35f613b1b18cc8c60abf6de61f40c37f6ca6ed209fe8ac6992ecd"
+  ],
+  "arms": {
+    "L0": {
+      "round_rates": [
+        [
+          6.760405194417499,
+          8.953292561849562
+        ],
+        [
+          9.15877770221325,
+          13.506781009846067
+        ],
+        [
+          9.090518591154794,
+          13.435782975934021
+        ]
+      ],
+      "median_delivered": 9.090518591154794,
+      "median_decode": 13.435782975934021,
+      "quiet_windows_of_6": 3,
+      "paired_percent": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_paired_percent": 0.0
+    },
+    "L1": {
+      "round_rates": [
+        [
+          9.166267205277252,
+          13.531558828554168
+        ],
+        [
+          9.16403726214965,
+          13.536582820150686
+        ],
+        [
+          9.141513794793136,
+          13.531880841301081
+        ]
+      ],
+      "median_delivered": 9.16403726214965,
+      "median_decode": 13.531880841301081,
+      "quiet_windows_of_6": 3,
+      "paired_percent": [
+        35.58754159952464,
+        0.05742643950326087,
+        0.5609713365303692
+      ],
+      "median_paired_percent": 0.5609713365303692
+    },
+    "L4": {
+      "round_rates": [
+        [
+          9.118492426881174,
+          13.423416106936054
+        ],
+        [
+          9.220542991627829,
+          13.583851418181393
+        ],
+        [
+          9.227595393122884,
+          13.609043043253369
+        ]
+      ],
+      "median_delivered": 9.220542991627829,
+      "median_decode": 13.583851418181393,
+      "quiet_windows_of_6": 6,
+      "paired_percent": [
+        34.88085646716706,
+        0.6743835413720367,
+        1.5079095938648424
+      ],
+      "median_paired_percent": 1.5079095938648424
+    },
+    "L18": {
+      "round_rates": [
+        [
+          9.267571377816044,
+          13.611606907591048
+        ],
+        [
+          9.19087639174745,
+          13.37698070316892
+        ],
+        [
+          9.167000027248623,
+          13.441024108831607
+        ]
+      ],
+      "median_delivered": 9.19087639174745,
+      "median_decode": 13.441024108831607,
+      "quiet_windows_of_6": 3,
+      "paired_percent": [
+        37.08603421387926,
+        0.35046914094707393,
+        0.8413319364227068
+      ],
+      "median_paired_percent": 0.8413319364227068
+    }
+  }
+}

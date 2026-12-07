@@ -1,0 +1,35 @@
+{
+  "disposition": "rejected in qualification",
+  "arm": "18 QKV layers, scalar output conversion",
+  "trial": "0-holdout-q18-scalar-qualify",
+  "exact_output_tokens": 16,
+  "exact_output_bytes": 60,
+  "head": [
+    {
+      "phase": "warmup",
+      "calls": 1,
+      "certified": 1,
+      "fallback": 0,
+      "checked": 0,
+      "errors": 0
+    },
+    {
+      "phase": "prefill",
+      "calls": 1,
+      "certified": 1,
+      "fallback": 0,
+      "checked": 0,
+      "errors": 0
+    },
+    {
+      "phase": "decode",
+      "calls": 15,
+      "certified": 14,
+      "fallback": 1,
+      "checked": 0,
+      "errors": 0
+    }
+  ],
+  "stderr_sha256": "9d7790828909e519870bad902c6db0aa7d39f8b2802cc7e561492b2b805777e1",
+  "timed_rounds": 0
+}

@@ -1,0 +1,30 @@
+{
+  "decode_call_1_based": 7,
+  "output_token_1_based": 8,
+  "certification_predicate": "top score minus runner score strictly greater than twice Q40 radius, with other eligibility guards",
+  "comparison_scope": "different software revisions of hybrid qualification; no attribution to QKV alone",
+  "q18": {
+    "first": 506,
+    "second": 496,
+    "lead_q40": 17834682218400,
+    "runner_q40": 17831673180416,
+    "radius_q40": 3861362644,
+    "token": -1,
+    "gap_q40": 3009037984,
+    "required_exclusive_q40": 7722725288,
+    "ratio": 0.3896342122483122,
+    "source_sha256": "9d7790828909e519870bad902c6db0aa7d39f8b2802cc7e561492b2b805777e1"
+  },
+  "gen2_l18": {
+    "first": 506,
+    "second": 496,
+    "lead_q40": 17770956874208,
+    "runner_q40": 17761811051040,
+    "radius_q40": 3851386100,
+    "token": 506,
+    "gap_q40": 9145823168,
+    "required_exclusive_q40": 7702772200,
+    "ratio": 1.1873417687206171,
+    "source_sha256": "ec10a811204d5770f1209f2503657205f90fb578659ba762b865266ebf252f0b"
+  }
+}
