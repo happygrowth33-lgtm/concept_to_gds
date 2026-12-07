@@ -26,7 +26,7 @@ def check_reference():
     oracle = dict(contract['oracle'])
     old = next(r for r in read_rows(HIST/'model/runs.jsonl') if r['arm']=='external_cpu' and r['prompt']=='holdout')
     ext = read(SYSTEM/'kv260_max_campaign/evidence/replay/holdout.json')['response']
-    if ext['response'].encode().hex()!=old['delivered_hex']:
+    if ext['response'].encode().hex()!=old['delivered_hex'] or ext['context']!=old['prompt_ids'][1:]+old['output_ids']:
         raise ValueError('external held-out bytes differ from native reference')
     oracle['holdout'] = {k:old[k] for k in ('prompt_ids','output_ids','delivered_hex','eog')}
     return oracle
