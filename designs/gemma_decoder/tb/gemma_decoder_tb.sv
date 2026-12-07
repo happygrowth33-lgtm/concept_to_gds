@@ -32,7 +32,7 @@ module gemma_decoder_tb #(parameter integer LONG_CONTEXT=0);
     reg result_ready=0;
     wire [1:0] result_status;
     wire [31:0] result_token_id,issued_commands,retired_commands,stale_completions;
-    gemma_decoder dut(.*);
+    gemma_decoder dut(.line_probe_addr(32'd0),.line_contained(),.*);
 
     localparam integer RETIREMENTS=1 + WARMUP_LAST + LAST_COMMAND;
     reg [383:0] oracle[0:RETIREMENTS-1];

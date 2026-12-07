@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 `default_nettype none
-module gemma_decoder_system #(parameter DECK_FILE = "deck.hex") (
+module gemma_decoder_system #(parameter DECK_FILE = "deck.hex", parameter READ_LINES=0) (
     input wire clk, resetn,
     input wire begin_valid,
     output wire begin_ready,
@@ -69,7 +69,10 @@ module gemma_decoder_system #(parameter DECK_FILE = "deck.hex") (
     assign scheduler_ready=local_route ? local_ready[active] : cmd_ready;
     assign external_retire_ready=retire_active && !local_route;
 
+    wire line_allowed;
+    wire [31:0] mem_addr;
     gemma_decoder #(.DECK_FILE(DECK_FILE)) scheduler(
+        .line_probe_addr(mem_addr), .line_contained(line_allowed),
         .cmd_valid(scheduler_valid), .cmd_ready(scheduler_ready),
         .retire_valid(local_route ? local_retire[active] : external_retire_valid),
         .retire_ready(retire_active),
@@ -84,7 +87,7 @@ module gemma_decoder_system #(parameter DECK_FILE = "deck.hex") (
     );
     wire mem_valid=local_route && local_mem_valid[active];
     wire mem_write=local_mem_write[active];
-    wire [31:0] mem_addr=local_mem_addr[active];
+    assign mem_addr=local_mem_addr[active];
     wire [127:0] mem_wdata=local_mem_wdata[active];
     wire rsp_ready=local_route && local_rsp_ready[active];
     wire mem_ready,rsp_valid,rsp_error;
@@ -132,6 +135,10 @@ module gemma_decoder_system #(parameter DECK_FILE = "deck.hex") (
         .rsp_valid(rsp_valid && local_select[3]), .rsp_ready(local_rsp_ready[3]), .*
     );
     assign local_memory_idle=mem_ready;
-    gemma_tensor_axi transport(.reset(!resetn), .*);
+    // Every foreign PL writer runs under another serialized descriptor. The
+    // host owns DMA memory only when no command is active. Never retain a
+    // line across the retirement edge, including a failed command.
+    wire line_flush = !retire_active || !local_route || local_retire[active];
+    gemma_tensor_axi #(.READ_LINES(READ_LINES)) transport(.reset(!resetn), .*);
 endmodule
 `default_nettype wire
