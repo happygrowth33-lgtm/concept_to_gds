@@ -1,0 +1,71 @@
+{
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "arenas": [
+    {
+      "id": 1,
+      "name": "projections",
+      "bytes": 106536960,
+      "access": "read_only",
+      "sha256": "f32668d690a946517d499483e16e8ce6fab60181ab737def5b4a87342bdc09d1"
+    },
+    {
+      "id": 2,
+      "name": "vectors",
+      "bytes": 223744,
+      "access": "read_only",
+      "sha256": "dfaf60911b5c0ba738d7ecfda228cf7bf77cc6a4133a9cfa6b3035f7c106c445"
+    },
+    {
+      "id": 3,
+      "name": "head",
+      "bytes": 178257920,
+      "access": "read_only",
+      "sha256": "f04e39f80b7a3c7a79a1d49782d7d271a0a625758f6d18693fa742fa6906701b"
+    },
+    {
+      "id": 4,
+      "name": "scratch",
+      "bytes": 90112,
+      "access": "device_state"
+    },
+    {
+      "id": 5,
+      "name": "cache",
+      "bytes": 108527616,
+      "access": "device_state"
+    },
+    {
+      "id": 6,
+      "name": "rope",
+      "bytes": 4194304,
+      "access": "read_only",
+      "sha256": "8525680202f4a2a4af1c7db6a52c952793e35719b802357d062bcc017da7a0bf"
+    },
+    {
+      "id": 7,
+      "name": "fused",
+      "bytes": 75202560,
+      "access": "read_only",
+      "sha256": "b31631c8968952836d9c394a3e510dd2c25d7825c94f8c46baff6523be90ad72"
+    }
+  ],
+  "reserved_total_bytes": 473033216,
+  "lookup_receipt": {
+    "gelu": {
+      "bytes": 131072,
+      "sha256": "b3975a17289009855950c7c44d48f1ac60111f2db173b8d575e4fdc93adec828",
+      "source": "initialized KV260 target library, all 65,536 binary16 input encodings"
+    },
+    "rope_local": {
+      "bytes": 2097152,
+      "sha256": "22b4bface73d75a46aff3e12b36ee59d017397a082a9ae9f1071717b69fa548e",
+      "source": "KV260 Cortex-A53 native local RoPE, 2,048 positions"
+    },
+    "rope_global": {
+      "bytes": 2097152,
+      "sha256": "06d5143c93bc136c45b721679aaef0fce91bad2d611e7126d5bdfba5524007c9",
+      "source": "KV260 Cortex-A53 native global RoPE, 2,048 positions"
+    }
+  },
+  "gelu_residency": "GELU ROM must match qualified image; no programmable GELU arena"
+}

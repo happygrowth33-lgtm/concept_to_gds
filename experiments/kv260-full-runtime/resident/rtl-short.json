@@ -1,0 +1,9 @@
+{
+  "workload": "short",
+  "evidence": "Icarus RTL controller, arithmetic endpoint return values supplied by independently checked native reference",
+  "rtl_sha256": "906b4c52c029dd74852f5f003e2e10afc282244c46a7a94fbbde8b801a75e526",
+  "rom_sha256": "a7bb6e424bcb7de9326faf38167a1b84664a66a9310c79f08b95c5b900f0fe78",
+  "receipt": "PASS real controller positions=21 issued=13337 retired=13337 stale=0",
+  "source_rows": 21,
+  "physical_token_s": null
+}

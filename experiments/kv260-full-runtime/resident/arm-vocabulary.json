@@ -1,0 +1,1 @@
+{"arch": "AArch64 Linux guest", "vocab_only": true, "prompt_ids": [2, 818, 5279, 529, 7001, 563], "first_oracle_token_piece": "205061726973", "cpu_math_rejected": true, "physical_device": false}

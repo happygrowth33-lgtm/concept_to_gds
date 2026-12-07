@@ -1,0 +1,8 @@
+# Finite autoregressive Gemma descriptor runtime
+
+The input is a UTF-8 prompt and a positive output-token limit. A true resident execution tokenizes the input on the host, loads verified persistent coefficient and lookup-table bytes, and submits one epoch and one TOKEN doorbell per input/feedback position. The host may handle token IDs, EOG and detokenization. Every embedding lookup, vector operation, projection, KV write, attention computation and vocabulary winner belongs to the resident device in physical mode.
+
+- RES-1 — before work confirm fixed checkpoint/layout profile, actual programmed image evidence and all required compiled operation bits. Reject stub bits, unsupported profile or partial route without progressing to BEGIN.
+- RES-2 — bind exact immutable tensors, 18 layer-ordered gate/up/down payloads, initialized A53 GELU and two exact RoPE regimes to known lengths and digests. Allocate disjoint and low-addressable areas. Scratch/cache are private device state and are never allocated with userspace-provided physical addresses.
+- RES-3 — monotonic absolute position and epoch, input token range, no post-error reuse, budgeted context and output cap. Last prompt token gathers an output, later steps submit only prior gathered IDs. Emit a token only after terminal completion, validated counters, proper gather state and successful head; terminate before issuing another descriptor on EOG.
+- RES-4 — native numerical software, command-trace checks, connected RTL and physical submissions each retain their own provenance. A board score requires a physical receipt for every delivered token. No CPU numeric rescue of physical descriptors.

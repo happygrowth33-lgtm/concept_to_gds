@@ -1,0 +1,10 @@
+{
+  "host": "development Mac",
+  "device_present": false,
+  "exit_code": 1,
+  "events": [
+    "failed"
+  ],
+  "physical_tokens_delivered": 0,
+  "native_fallback": false
+}

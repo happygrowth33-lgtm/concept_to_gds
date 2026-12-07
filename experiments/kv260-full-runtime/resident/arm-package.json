@@ -1,0 +1,16 @@
+{
+  "package_sha256": "edf960e1274cf27904472e7e0ded55db8e1a1e16cde9d276e5c6b87b0d4584d0",
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "files": {
+    "README.md": "a11c66bdbb2a76b9be3f4d1a123d68fbd229c2b2e62a87954df5d7008d54d644",
+    "arena-contract.json": "76a7af6adf32bb2c65c4cebb9de95cd09cfe5d8e6a81443c1e671320e88a67ba",
+    "deck.json": "c741c7c36f675d23ae677f32872b4c839a71e93968354f61e43d940b085f84d2",
+    "libggml-base.so": "fb052f040b8576ab2b48dc71d804416041a0d366918baf6f073ebfcbb4f6ea1f",
+    "libggml-cpu.so": "5a78e79c08c675cd5db9966eba3f8e546a5d96746cef5c2da85ad9370a44f2f6",
+    "libggml.so": "0758b3beb6eb627fafd8c0c188c54d3e14b268355480f4c7b36e057e7cb27130",
+    "libllama.so": "2f22ba3f70c9c662201d7600ed77b8a79c587d0254b9c53eabe0fcef71a3f9dc",
+    "libresident.so": "f0d2087c4a1efe6e425faadb243a2c14d542cdbf3072109973d8e5ea919c3bbc",
+    "runtime.py": "2b94f80007c910b5851b88f3674d7da130dc4fe35d51829c5d689d32fae0443a"
+  },
+  "scope": "AArch64 userspace bundle, Python 3.10+, separate kernel/image required; GDE1 physical execution unqualified"
+}
