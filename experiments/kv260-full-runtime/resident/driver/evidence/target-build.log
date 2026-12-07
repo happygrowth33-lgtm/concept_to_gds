@@ -1,0 +1,12 @@
+/home/ubuntu/gemma-kv260/dma-evolve-v1/gde1-compile.acKeYTsX
+source.tgz: OK
+make: Entering directory '/usr/src/linux-headers-5.15.0-1070-xilinx-zynqmp'
+  CC [M]  /home/ubuntu/gemma-kv260/dma-evolve-v1/gde1-compile.acKeYTsX/gde1.o
+  MODPOST /home/ubuntu/gemma-kv260/dma-evolve-v1/gde1-compile.acKeYTsX/Module.symvers
+  CC [M]  /home/ubuntu/gemma-kv260/dma-evolve-v1/gde1-compile.acKeYTsX/gde1.mod.o
+  LD [M]  /home/ubuntu/gemma-kv260/dma-evolve-v1/gde1-compile.acKeYTsX/gde1.ko
+  BTF [M] /home/ubuntu/gemma-kv260/dma-evolve-v1/gde1-compile.acKeYTsX/gde1.ko
+make: Leaving directory '/usr/src/linux-headers-5.15.0-1070-xilinx-zynqmp'
+3f164088e5b9c10ffaff3d6f8bd5e37ac8ad4c7acf1fa31bc288e3655b432e92  gde1.ko
+5.15.0-1070-xilinx-zynqmp SMP mod_unload modversions aarch64
+k26-starter-kits.bit.bin
