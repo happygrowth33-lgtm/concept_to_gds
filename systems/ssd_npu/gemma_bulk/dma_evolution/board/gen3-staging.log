@@ -1,0 +1,4 @@
+downloads/gen3.tgz: OK
+libggml-cpu.so: OK
+libllama.so: OK
+libpfl_project.so: OK
