@@ -1,0 +1,73 @@
+{
+  "finished_at": "2026-12-07T20:19:35.617024+00:00",
+  "initial_df_available_KiB": 15538672,
+  "final_df_available_KiB": 17700204,
+  "net_available_change_GiB": 2.0613975524902344,
+  "verified_clones": 9459,
+  "logical_referenced_bytes": 3925380057,
+  "observed_free_bytes_change_during_batches": [
+    2963484672,
+    830754816,
+    15671296
+  ],
+  "observed_GiB_sum_during_batches": 3.5482559204101562,
+  "physical_vm_free_human": "16G available on /dev/vda1 at 20:02 UTC, existing operating point from physical owner",
+  "safety": "Closed untracked duplicates; APFS clonefile, target metadata copied (including ACL), xattr values/mode/uid/gid/mtime/creation time compared; content hashed before clone and again after atomic rename. Original files retained. No models, DCPs, live build directories, VM or installations modified.",
+  "scope": "macOS APFS free under concurrent compilation and guest writes. Global initial-to-final net and finite clone-batch deltas are both recorded. No claim about future space or reclaimable guest blocks.",
+  "closed_tree_counts": {
+    "build/campaigns": [
+      97,
+      397701127
+    ],
+    "build/gemm-200mhz": [
+      7,
+      70473921
+    ],
+    "build/kv-attention-gds": [
+      8,
+      22105777
+    ],
+    "build/kv-npu-dma-100mhz": [
+      8,
+      68854880
+    ],
+    "build/kv-npu-dma-closure": [
+      8,
+      67665778
+    ],
+    "build/kv-npu-sram": [
+      7,
+      51393933
+    ],
+    "build/kv-npu-sram-closure": [
+      8,
+      55604651
+    ],
+    "build/kv-npu-sram-deterministic": [
+      21,
+      126221673
+    ],
+    "build/kv-npu-sram-hier": [
+      8,
+      54775985
+    ],
+    "build/nexus-subsystem-page-read": [
+      8,
+      67664823
+    ],
+    "build/nexus-subsystem-r2": [
+      51,
+      428463995
+    ],
+    "build/nvme-rtl": [
+      9212,
+      2436835629
+    ],
+    "build/results": [
+      16,
+      77617885
+    ]
+  },
+  "local_audit": "build/kv260-gemma-dma-evolve/space/apfs-results.jsonl",
+  "local_audit_sha256": "1aca2d3ce176326cc3497bb6a4d48e9705d5222c649eefcfcf7664f09a5b0ce7"
+}
