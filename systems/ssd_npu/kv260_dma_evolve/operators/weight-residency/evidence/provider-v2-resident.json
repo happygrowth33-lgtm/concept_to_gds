@@ -1,0 +1,19 @@
+{
+  "mode": "resident",
+  "spin_us": 0,
+  "collectives": 252,
+  "children": 1008,
+  "cold_host_weight": 106536960,
+  "kernel_meter": true,
+  "per_command_kernel_samples": 0,
+  "phases": {
+    "body_forward": {
+      "jobs": 252,
+      "host_weight": 0,
+      "host_activation": 239904,
+      "pl_activation": 965376,
+      "pl_weight": 213073920,
+      "pl_output": 1990656
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "short-per_call.log": {
+    "mode": "per_call",
+    "spin_us": 0,
+    "collectives": 2019,
+    "children": 8076,
+    "cold_host_weight": 0,
+    "kernel_meter": true,
+    "per_command_kernel_samples": 0,
+    "phases": {
+      "warmup": {
+        "jobs": 126,
+        "host_weight": 106536960,
+        "host_activation": 119952,
+        "pl_activation": 482688,
+        "pl_weight": 106536960,
+        "pl_output": 995328
+      },
+      "prefill_final_ffn": {
+        "jobs": 3,
+        "host_weight": 4177920,
+        "host_activation": 3536,
+        "pl_activation": 14208,
+        "pl_weight": 4177920,
+        "pl_output": 37888
+      },
+      "after_first": {
+        "jobs": 1890,
+        "host_weight": 1598054400,
+        "host_activation": 1799280,
+        "pl_activation": 7240320,
+        "pl_weight": 1598054400,
+        "pl_output": 14929920
+      }
+    },
+    "input_sha256": "8c9265107ca84c2968c43efef11a6a2235a1bed09298b46c98dfc7dafac89b54",
+    "device": "native PRJ4 device double with real GGML graph"
+  },
+  "short-resident.log": {
+    "mode": "resident",
+    "spin_us": 0,
+    "collectives": 2019,
+    "children": 8076,
+    "cold_host_weight": 106536960,
+    "kernel_meter": true,
+    "per_command_kernel_samples": 0,
+    "phases": {
+      "warmup": {
+        "jobs": 126,
+        "host_weight": 0,
+        "host_activation": 119952,
+        "pl_activation": 482688,
+        "pl_weight": 106536960,
+        "pl_output": 995328
+      },
+      "prefill_final_ffn": {
+        "jobs": 3,
+        "host_weight": 0,
+        "host_activation": 3536,
+        "pl_activation": 14208,
+        "pl_weight": 4177920,
+        "pl_output": 37888
+      },
+      "after_first": {
+        "jobs": 1890,
+        "host_weight": 0,
+        "host_activation": 1799280,
+        "pl_activation": 7240320,
+        "pl_weight": 1598054400,
+        "pl_output": 14929920
+      }
+    },
+    "input_sha256": "3366fd2bbdeea1943e721266b03bdd7fcf8b9cb14038836f6364d6baadae734d",
+    "device": "native PRJ4 device double with real GGML graph"
+  },
+  "storage-per_call.log": {
+    "mode": "per_call",
+    "spin_us": 0,
+    "collectives": 2019,
+    "children": 8076,
+    "cold_host_weight": 0,
+    "kernel_meter": true,
+    "per_command_kernel_samples": 0,
+    "phases": {
+      "warmup": {
+        "jobs": 126,
+        "host_weight": 106536960,
+        "host_activation": 119952,
+        "pl_activation": 482688,
+        "pl_weight": 106536960,
+        "pl_output": 995328
+      },
+      "prefill_final_ffn": {
+        "jobs": 3,
+        "host_weight": 4177920,
+        "host_activation": 3536,
+        "pl_activation": 14208,
+        "pl_weight": 4177920,
+        "pl_output": 37888
+      },
+      "after_first": {
+        "jobs": 1890,
+        "host_weight": 1598054400,
+        "host_activation": 1799280,
+        "pl_activation": 7240320,
+        "pl_weight": 1598054400,
+        "pl_output": 14929920
+      }
+    },
+    "input_sha256": "ab8394c8f341cb7833a8e4db058a4617aa6056fbb55c9d5d70b009688013f749",
+    "device": "native PRJ4 device double with real GGML graph"
+  },
+  "storage-resident.log": {
+    "mode": "resident",
+    "spin_us": 0,
+    "collectives": 2019,
+    "children": 8076,
+    "cold_host_weight": 106536960,
+    "kernel_meter": true,
+    "per_command_kernel_samples": 0,
+    "phases": {
+      "warmup": {
+        "jobs": 126,
+        "host_weight": 0,
+        "host_activation": 119952,
+        "pl_activation": 482688,
+        "pl_weight": 106536960,
+        "pl_output": 995328
+      },
+      "prefill_final_ffn": {
+        "jobs": 3,
+        "host_weight": 0,
+        "host_activation": 3536,
+        "pl_activation": 14208,
+        "pl_weight": 4177920,
+        "pl_output": 37888
+      },
+      "after_first": {
+        "jobs": 1890,
+        "host_weight": 0,
+        "host_activation": 1799280,
+        "pl_activation": 7240320,
+        "pl_weight": 1598054400,
+        "pl_output": 14929920
+      }
+    },
+    "input_sha256": "c68491e9d9cbd584b38b6cc7965e166a06b6947bfd80173af83e767d40a9547e",
+    "device": "native PRJ4 device double with real GGML graph"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "fixture": "native provider+PRJ4 userspace device double",
+  "negative_cases_rejected": [
+    "same_shape_K_claims_V_identity",
+    "duplicate_slot",
+    "after_seal_weight_copy",
+    "kernel_meter_detects_hidden_copy",
+    "missed_cold_stage",
+    "bad_run_counter",
+    "wrong_epoch",
+    "bad_child_slice",
+    "one_child_missing",
+    "one_command_missing",
+    "bad_meter_source",
+    "missing_copy_total",
+    "wrong_per_call_probe",
+    "missing_per_call_probe",
+    "purged_probe_stream"
+  ]
+}

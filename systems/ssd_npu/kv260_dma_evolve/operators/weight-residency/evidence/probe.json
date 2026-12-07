@@ -1,0 +1,24 @@
+{
+  "source": "production driver includes, memory and MMIO double",
+  "legacy_forwards": 2,
+  "legacy_weight_bytes": 213073920,
+  "legacy_activation_bytes": 239904,
+  "sealed_upload_bytes": 106536960,
+  "protected_warm_forwards": 3,
+  "warm_commands": 378,
+  "warm_weight_bytes": 0,
+  "warm_activation_bytes": 359856,
+  "same_shape_K_V_distinguished": true,
+  "release_and_stale_epoch_rejected": true,
+  "driver_sha256": {
+    "prj4.h": "5349f0b81ef6b7bd7a37828d9c3e44a8a0e8d9f56aff83984c5b2fca59491e37",
+    "prj4_resident.h": "3425181550ecdea400cb3a0740e3c89160bba9c7d1cdc07f7bb604473658d99b",
+    "catalog.inc": "05685bd2f087b971d2935b091341a2f1b34374df9b1546fc90ef700db428d246",
+    "command.inc": "24111e4021bf9db7c26204eb133be5fc64ded879bb8e417569e455571393874d",
+    "transfer.inc": "61b6d86c0fc7e44d91993b91e0b952681f3876914a4fea6237d0cd5a54f92466",
+    "copy_weight.inc": "c79e84acf14b33e206fc15f96dca92e78a4567ad84e0ef6f8c0db1161d184c5e",
+    "resident.inc": "fe07da22211284c8cba6afd85c5a17820419b4586b8d96bcfefc22261a58468f",
+    "resident_ioctl.inc": "26537df161effc5b6e3db4f11c4f3c7a2535d770dc065920be9b4fa4b8c548b4"
+  },
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881"
+}

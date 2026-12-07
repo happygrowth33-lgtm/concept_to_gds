@@ -1,0 +1,35 @@
+{
+  "mode": "resident",
+  "spin_us": 0,
+  "collectives": 2019,
+  "children": 8076,
+  "cold_host_weight": 106536960,
+  "kernel_meter": false,
+  "per_command_kernel_samples": 0,
+  "phases": {
+    "warmup": {
+      "jobs": 126,
+      "host_weight": 0,
+      "host_activation": 119952,
+      "pl_activation": 482688,
+      "pl_weight": 106536960,
+      "pl_output": 995328
+    },
+    "prefill_final_ffn": {
+      "jobs": 3,
+      "host_weight": 0,
+      "host_activation": 3536,
+      "pl_activation": 14208,
+      "pl_weight": 4177920,
+      "pl_output": 37888
+    },
+    "after_first": {
+      "jobs": 1890,
+      "host_weight": 0,
+      "host_activation": 1799280,
+      "pl_activation": 7240320,
+      "pl_weight": 1598054400,
+      "pl_output": 14929920
+    }
+  }
+}
