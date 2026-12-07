@@ -118,7 +118,9 @@ module kv260_live_prefill (
     wire busy = state != IDLE;
     reg done, error;
 
-    reg [31:0] base_addr, length, rows, batch;
+    reg [31:0] base_addr, length, rows, batch, config_blocks;
+    reg [11:0] config_row_bytes;
+    reg [7:0] config_act_row_beats;
     reg [12:0] job_rows;
     reg [3:0] job_batch;
     reg [31:0] cycles, input_bytes, observed_rows, observed_results;
@@ -130,11 +132,11 @@ module kv260_live_prefill (
     reg start_dma, job_dma, wb_start;
 
     // AXI4-Lite AW and W can arrive independently. Issue one B per pair.
-    reg have_aw, have_w, validating;
+    reg have_aw, have_w, sizing, validating;
     reg [18:0] saved_addr;
     reg [31:0] saved_data;
     reg [3:0] saved_strb;
-    wire free_write = resetn && !s_axi_bvalid && !validating;
+    wire free_write = resetn && !s_axi_bvalid && !sizing && !validating;
     assign s_axi_awready = free_write && !have_aw;
     assign s_axi_wready = free_write && !have_w;
     wire aw_fire = s_axi_awvalid && s_axi_awready;
@@ -144,15 +146,20 @@ module kv260_live_prefill (
     wire [31:0] wr_data = have_w ? saved_data : s_axi_wdata;
     wire [3:0] wr_strb = have_w ? saved_strb : s_axi_wstrb;
 
-    // Limit the arithmetic to legal field widths; independently validate all
-    // 32 bits of software-provided rows and batch before accepting the command.
-    wire [21:0] weight_bytes = {9'd0,rows[12:0]} * 22'd680;
-    wire [21:0] padded_weight_bytes = (weight_bytes + 22'd15) & 22'h3ffff0;
-    wire [12:0] activation_bytes = {9'd0,batch[3:0]} * 13'd688;
-    reg [21:0] expected_length;
+    // Products are registered before round-up and the input length check.
+    // Invalid dimensions are rejected using the full 32-bit CSR values.
+    wire [11:0] next_row_bytes = {5'd0,wr_data[6:0]} * 12'd34;
+    wire [11:0] next_act_slot = next_row_bytes + 12'd15;
+    wire [23:0] weight_bytes = {11'd0,rows[12:0]} * {12'd0,config_row_bytes};
+    reg [23:0] unaligned_weight_bytes;
+    wire [23:0] padded_weight_bytes = (unaligned_weight_bytes + 24'd15) & 24'hfffff0;
+    reg [11:0] expected_act_beats;
+    reg [19:0] expected_weight_beats;
+    reg [23:0] expected_length;
     reg [32:0] end_exclusive;
     wire input_ok = rows > 0 && rows <= 4096 && batch > 0 && batch <= 8 &&
-                    base_addr[3:0] == 0 && length == {10'd0,expected_length} &&
+                    config_blocks > 0 && config_blocks <= 64 &&
+                    base_addr[3:0] == 0 && length == {8'd0,expected_length} &&
                     end_exclusive <= 33'h080000000;
     // WB-1: the output length is 8*R*B; its span is rounded up to a whole
     // 16-byte beat for the bound and overlap checks.
@@ -200,6 +207,8 @@ module kv260_live_prefill (
     prefill_ws_proj #(.MAX_BATCH(8),.TOK_LANES(4)) projection (
         .clk(clk), .resetn(resetn && state != CLEAR), .start(launch),
         .batch_len({2'b00,job_batch}), .rows({19'd0,job_rows}), .row_base(32'd0),
+        .blocks(config_blocks[6:0]), .activation_row_beats(config_act_row_beats),
+        .total_weight_beats(expected_weight_beats),
         .s_valid(feed && stream_valid), .s_ready(kernel_ready), .s_data(stream_data),
         .busy(), .done(kernel_done), .err_cfg(kernel_err_cfg),
         .m_valid(m_valid), .m_row_index(m_row_index), .m_tok_index(m_tok_index),
@@ -265,7 +274,9 @@ module kv260_live_prefill (
 
     wire compute_error = kernel_err_cfg || (|(arithmetic_flags | flags)) ||
                          input_bytes != length || core_rows != rows ||
-                         core_outputs != {15'd0,expected_results};
+                         core_outputs != {15'd0,expected_results} ||
+                         core_act_beats != {20'd0,expected_act_beats} ||
+                         core_weight_beats != {12'd0,expected_weight_beats};
 
     always @(posedge clk) begin
         if (!resetn) begin
@@ -276,6 +287,9 @@ module kv260_live_prefill (
             length <= 0;
             rows <= 0;
             batch <= 0;
+            config_blocks <= 32'd20;
+            config_row_bytes <= 12'd680;
+            config_act_row_beats <= 8'd43;
             out_addr <= 0;
             out_length <= 0;
             start_dma <= 0;
@@ -285,6 +299,7 @@ module kv260_live_prefill (
             job_batch <= 0;
             have_aw <= 0;
             have_w <= 0;
+            sizing <= 0;
             validating <= 0;
             kernel_finished <= 0;
             reader_finished <= 0;
@@ -315,12 +330,13 @@ module kv260_live_prefill (
                 if (!busy && wr_strb == 4'hf) begin
                     case (wr_addr)
                         'h04: if (wr_data == 1 || wr_data == 3) begin
-                            validating <= 1;
+                            sizing <= 1;
                             start_dma <= wr_data[1];
                             expected_out_length <= {result_count,3'd0};
                             out_end_exclusive <= {1'b0,out_addr} + {13'd0,even_results,3'd0};
                             s_axi_bvalid <= 0;
-                            expected_length <= padded_weight_bytes + {9'd0,activation_bytes};
+                            unaligned_weight_bytes <= weight_bytes;
+                            expected_act_beats <= {8'd0,batch[3:0]} * {4'd0,config_act_row_beats};
                             end_exclusive <= {1'b0,base_addr} + {1'b0,length};
                         end
                         'h0c: begin base_addr <= wr_data; s_axi_bresp <= OKAY; end
@@ -329,9 +345,21 @@ module kv260_live_prefill (
                         'h18: begin batch <= wr_data;     s_axi_bresp <= OKAY; end
                         'h3c: begin out_addr <= wr_data;   s_axi_bresp <= OKAY; end
                         'h40: begin out_length <= wr_data; s_axi_bresp <= OKAY; end
+                        'h54: begin
+                            config_blocks <= wr_data;
+                            config_row_bytes <= next_row_bytes;
+                            config_act_row_beats <= next_act_slot[11:4];
+                            s_axi_bresp <= OKAY;
+                        end
                         default: s_axi_bresp <= SLVERR;
                     endcase
                 end
+            end
+            if (sizing) begin
+                sizing <= 0;
+                validating <= 1;
+                expected_length <= padded_weight_bytes + {8'd0,expected_act_beats,4'd0};
+                expected_weight_beats <= padded_weight_bytes[23:4];
             end
             if (validating) begin
                 validating <= 0;
@@ -426,6 +454,8 @@ module kv260_live_prefill (
                         'h44: s_axi_rdata <= wb_bytes;
                         'h48: s_axi_rdata <= wb_responses;
                         'h4c: s_axi_rdata <= {31'd0,wb_error};
+                        'h50: s_axi_rdata <= 32'h50524701;
+                        'h54: s_axi_rdata <= config_blocks;
                         default: begin s_axi_rdata <= 0; s_axi_rresp <= SLVERR; end
                     endcase
                 end

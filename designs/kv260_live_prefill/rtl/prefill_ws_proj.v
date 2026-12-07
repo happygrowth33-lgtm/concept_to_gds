@@ -3,13 +3,13 @@
 
 // FFN-FIX3-20261207: Area-Bounded Weight-Stationary Prefill Q8_0 Projection Engine.
 //
-// Consumes `batch_len` (1 .. MAX_BATCH) distinct 640-element Q8_0 prompt-token
-// activations once (43 x 16B beats each), then streams `rows` 640-element Q8_0
-// weight rows ONCE into a bounded 2-row ping-pong weight tile SRAM (64 x 274b),
-// replaying all `batch_len` prompt positions across `TOK_LANES` exact Q24.40 lanes.
+// Loads the native Q8_0 activation batch once and streams width-matched
+// weight rows through a two-row ping-pong weight tile. Each token lane
+// uses the existing exact signed Q40 accumulation and error policy.
 module prefill_ws_proj #(
     parameter integer MAX_BATCH = 8,
-    parameter integer TOK_LANES = 1
+    parameter integer TOK_LANES = 1,
+    parameter integer MAX_BLOCKS = 64
 ) (
     input  wire                     clk,
     input  wire                     resetn,
@@ -17,6 +17,10 @@ module prefill_ws_proj #(
     input  wire [5:0]               batch_len,
     input  wire [31:0]              rows,
     input  wire [31:0]              row_base,
+
+    input  wire [6:0]                blocks,
+    input  wire [7:0]                activation_row_beats,
+    input  wire [19:0]               total_weight_beats,
 
     // Single 128-bit (16 B/beat) input stream (same port budget as projections.v)
     input  wire                     s_valid,
@@ -63,10 +67,9 @@ module prefill_ws_proj #(
 
     localparam integer MAX_GROUPS = (MAX_BATCH + TOK_LANES - 1) / TOK_LANES;
     localparam integer GRP_W      = clog2_min1(MAX_GROUPS);
-    localparam integer ACT_ADDR_W = (MAX_GROUPS <= 1) ? 5 : (5 + GRP_W);
-
-    localparam [4:0] BLOCKS    = 5'd20;
-    localparam [5:0] ACT_BEATS = 6'd43;
+    localparam integer BLOCK_ADDR_W = clog2_min1(MAX_BLOCKS);
+    localparam integer ACT_ADDR_W = (MAX_GROUPS <= 1) ? BLOCK_ADDR_W : (BLOCK_ADDR_W + GRP_W);
+    localparam [6:0] MAX_BLOCK_COUNT = MAX_BLOCKS[6:0];
 
     localparam [1:0] IDLE    = 2'd0;
     localparam [1:0] ACT     = 2'd1;
@@ -77,29 +80,32 @@ module prefill_ws_proj #(
     reg [5:0]  batch_len_r;
     reg [31:0] rows_r;
     reg [31:0] base_r;
-    reg [31:0] expected_w_beats;
+    reg [19:0] expected_w_beats;
+    reg [7:0]  expected_act_row_beats;
+    reg [BLOCK_ADDR_W-1:0] last_block;
+    wire [6:0] last_requested_block = blocks - 7'd1;
 
     // 16B -> 34B gearbox (shared sequentially between ACT load and WEIGHTS unpack)
     reg [511:0] bytes;
     reg [6:0]   count;
-    reg [5:0]   act_tok_beats;
+    reg [7:0]   act_tok_beats;
     reg [5:0]   act_tok_idx;
     reg [5:0]   act_wr_lane;
     reg [GRP_W-1:0] act_wr_grp;
-    reg [4:0]   act_blk_idx;
+    reg [BLOCK_ADDR_W-1:0] act_blk_idx;
 
-    // Ping-pong 2-row weight tile state (2 x 20 blocks; bounded at 64 x 274b)
+    // Two-row ping-pong weight tile state.
     reg [1:0]  w_bank_full;
     reg        wr_bank;
     reg        rd_bank;
-    reg [4:0]  w_blk_idx;
+    reg [BLOCK_ADDR_W-1:0] w_blk_idx;
     reg [31:0] rows_to_fetch;
 
     // Multi-token stationary sequencer state
     reg [31:0]      seq_row_idx;
     reg [5:0]       seq_grp_base;
     reg [GRP_W-1:0] seq_grp_idx;
-    reg [4:0]       seq_blk;
+    reg [BLOCK_ADDR_W-1:0] seq_blk;
 
     // Gearbox decode of current 34-byte Q8_0 block at bytes[271:0]
     wire [15:0]  half         = bytes[15:0];
@@ -112,7 +118,7 @@ module prefill_ws_proj #(
 
     // ACT / WEIGHTS gearbox progress signals
     wire can_unpack_w      = (state == WEIGHTS) && (rows_to_fetch != 32'd0) && !w_bank_full[wr_bank];
-    wire need_more_w_beats = (weight_beats_in < expected_w_beats);
+    wire need_more_w_beats = (weight_beats_in < {12'd0, expected_w_beats});
 
     wire emit_act = (state == ACT) && (count >= 7'd34);
     wire emit_w   = can_unpack_w && (count >= 7'd34);
@@ -121,35 +127,34 @@ module prefill_ws_proj #(
     wire [6:0]   count_after = emit_any ? (count - 7'd34) : count;
     wire [511:0] bytes_after = emit_any ? (bytes >> 272) : bytes;
 
-    wire s_ready_act = (state == ACT) && (act_tok_beats != ACT_BEATS) && (count_after <= 7'd48);
+    wire s_ready_act = (state == ACT) && (act_tok_beats < expected_act_row_beats) && (count_after <= 7'd48);
     wire s_ready_w   = can_unpack_w && need_more_w_beats && (count_after <= 7'd48);
     assign s_ready   = s_ready_act || s_ready_w;
 
     wire accept = s_valid && s_ready;
 
-    // Expected weight beats = ceil(rows * 680 / 16) = (rows * 85 + 1) >> 1
-    wire [38:0] w_half_beats_w = ({7'd0, rows} * 39'd85) + 39'd1;
-    wire        cfg_ok         = (batch_len != 6'd0) && ({26'd0, batch_len} <= MAX_BATCH[31:0]);
+    wire cfg_ok = batch_len != 6'd0 && {26'd0, batch_len} <= MAX_BATCH[31:0] &&
+                  blocks != 0 && blocks <= MAX_BLOCK_COUNT;
 
-    // Sequencer advances 1 block/cycle whenever rd_bank holds a complete 20-block weight row
+    // Advance one block per cycle when the read bank holds a complete row.
     wire seq_fire     = ((state == WEIGHTS) || (state == DRAIN)) && w_bank_full[rd_bank] && (seq_row_idx < rows_r);
-    wire seq_last_blk = (seq_blk == (BLOCKS - 5'd1));
+    wire seq_last_blk = (seq_blk == last_block);
     wire seq_last_grp = (({26'd0, seq_grp_base} + TOK_LANES[31:0]) >= {26'd0, batch_len_r});
 
     // Ping-pong bank set/clear signals
-    wire w_last_blk = (w_blk_idx == (BLOCKS - 5'd1));
+    wire w_last_blk = (w_blk_idx == last_block);
     wire set_bank0  = emit_w && w_last_blk && (wr_bank == 1'b0);
     wire set_bank1  = emit_w && w_last_blk && (wr_bank == 1'b1);
     wire clr_bank0  = seq_fire && seq_last_blk && seq_last_grp && (rd_bank == 1'b0);
     wire clr_bank1  = seq_fire && seq_last_blk && seq_last_grp && (rd_bank == 1'b1);
 
-    // Ping-pong Weight Tile SRAM (64 x 274b)
-    wire [5:0]   w_waddr = {wr_bank, w_blk_idx};
-    wire [5:0]   w_raddr = {rd_bank, seq_blk};
+    // Ping-pong weight tile SRAM.
+    wire [BLOCK_ADDR_W:0] w_waddr = {wr_bank, w_blk_idx};
+    wire [BLOCK_ADDR_W:0] w_raddr = {rd_bank, seq_blk};
     wire [273:0] w_rdata;
 
     prefill_ws_sdp_ram #(
-        .ADDR_W(6),
+        .ADDR_W(BLOCK_ADDR_W + 1),
         .DATA_W(274)
     ) u_weight_tile_ram (
         .clk  (clk),
@@ -261,7 +266,6 @@ module prefill_ws_proj #(
     assign flags = flags_or;
 
     wire all_pipes_empty = !sram_valid && !launch_valid && (lane_pipe_busy == {TOK_LANES{1'b0}});
-    wire _unused_ok = &{1'b0, bytes_after[511:272], w_half_beats_w[38:33], w_half_beats_w[0]};
 
     integer lj;
     always @(posedge clk) begin
@@ -273,23 +277,25 @@ module prefill_ws_proj #(
             batch_len_r                    <= 6'd1;
             rows_r                         <= 32'd0;
             base_r                         <= 32'd0;
-            expected_w_beats               <= 32'd0;
+            expected_w_beats               <= 20'd0;
+            expected_act_row_beats         <= 8'd0;
+            last_block                     <= 0;
             bytes                          <= 512'd0;
             count                          <= 7'd0;
-            act_tok_beats                  <= 6'd0;
+            act_tok_beats                  <= 8'd0;
             act_tok_idx                    <= 6'd0;
             act_wr_lane                    <= 6'd0;
             act_wr_grp                     <= {GRP_W{1'b0}};
-            act_blk_idx                    <= 5'd0;
+            act_blk_idx                    <= 0;
             w_bank_full                    <= 2'b00;
             wr_bank                        <= 1'b0;
             rd_bank                        <= 1'b0;
-            w_blk_idx                      <= 5'd0;
+            w_blk_idx                      <= 0;
             rows_to_fetch                  <= 32'd0;
             seq_row_idx                    <= 32'd0;
             seq_grp_base                   <= 6'd0;
             seq_grp_idx                    <= {GRP_W{1'b0}};
-            seq_blk                        <= 5'd0;
+            seq_blk                        <= 0;
             sram_valid                     <= 1'b0;
             sram_last_blk                  <= 1'b0;
             sram_row_idx                   <= 32'd0;
@@ -343,7 +349,7 @@ module prefill_ws_proj #(
                 compute_active_cycles <= compute_active_cycles + 32'd1;
 
                 if (seq_last_blk) begin
-                    seq_blk <= 5'd0;
+                    seq_blk <= 0;
                     if (seq_last_grp) begin
                         seq_grp_base <= 6'd0;
                         seq_grp_idx  <= {GRP_W{1'b0}};
@@ -354,7 +360,7 @@ module prefill_ws_proj #(
                         seq_grp_idx  <= seq_grp_idx + {{(GRP_W-1){1'b0}}, 1'b1};
                     end
                 end else begin
-                    seq_blk <= seq_blk + 5'd1;
+                    seq_blk <= seq_blk + 1'b1;
                 end
             end
 
@@ -385,19 +391,19 @@ module prefill_ws_proj #(
                         compute_active_cycles          <= 32'd0;
                         bytes                          <= 512'd0;
                         count                          <= 7'd0;
-                        act_tok_beats                  <= 6'd0;
+                        act_tok_beats                  <= 8'd0;
                         act_tok_idx                    <= 6'd0;
                         act_wr_lane                    <= 6'd0;
                         act_wr_grp                     <= {GRP_W{1'b0}};
-                        act_blk_idx                    <= 5'd0;
+                        act_blk_idx                    <= 0;
                         w_bank_full                    <= 2'b00;
                         wr_bank                        <= 1'b0;
                         rd_bank                        <= 1'b0;
-                        w_blk_idx                      <= 5'd0;
+                        w_blk_idx                      <= 0;
                         seq_row_idx                    <= 32'd0;
                         seq_grp_base                   <= 6'd0;
                         seq_grp_idx                    <= {GRP_W{1'b0}};
-                        seq_blk                        <= 5'd0;
+                        seq_blk                        <= 0;
 
                         if (!cfg_ok) begin
                             err_cfg <= 1'b1;
@@ -410,7 +416,9 @@ module prefill_ws_proj #(
                             rows_r           <= rows;
                             base_r           <= row_base;
                             rows_to_fetch    <= rows;
-                            expected_w_beats <= w_half_beats_w[32:1];
+                            expected_w_beats <= total_weight_beats;
+                            expected_act_row_beats <= activation_row_beats;
+                            last_block <= last_requested_block[BLOCK_ADDR_W-1:0];
                             state            <= ACT;
                         end
                     end
@@ -426,16 +434,16 @@ module prefill_ws_proj #(
                     if (accept) begin
                         beats_in      <= beats_in + 32'd1;
                         act_beats_in  <= act_beats_in + 32'd1;
-                        act_tok_beats <= act_tok_beats + 6'd1;
+                        act_tok_beats <= act_tok_beats + 1'b1;
                     end
 
                     if (emit_act) begin
-                        if (act_blk_idx == (BLOCKS - 5'd1)) begin
-                            // Drop 8 pad bytes of beat 43 between tokens and before weights
+                        if (act_blk_idx == last_block) begin
+                            // Drop the activation slot's final pad bytes.
                             bytes         <= 512'd0;
                             count         <= 7'd0;
-                            act_blk_idx   <= 5'd0;
-                            act_tok_beats <= 6'd0;
+                            act_blk_idx   <= 0;
+                            act_tok_beats <= 8'd0;
 
                             if ((act_tok_idx + 6'd1) == batch_len_r) begin
                                 state <= (rows_r == 32'd0) ? DRAIN : WEIGHTS;
@@ -449,7 +457,7 @@ module prefill_ws_proj #(
                                 end
                             end
                         end else begin
-                            act_blk_idx <= act_blk_idx + 5'd1;
+                            act_blk_idx <= act_blk_idx + 1'b1;
                         end
                     end
                 end
@@ -472,13 +480,13 @@ module prefill_ws_proj #(
 
                     if (emit_w) begin
                         if (w_last_blk) begin
-                            w_blk_idx     <= 5'd0;
+                            w_blk_idx     <= 0;
                             wr_bank       <= ~wr_bank;
                             rows_to_fetch <= rows_to_fetch - 32'd1;
                             if (rows_to_fetch == 32'd1)
                                 state <= DRAIN;
                         end else begin
-                            w_blk_idx <= w_blk_idx + 5'd1;
+                            w_blk_idx <= w_blk_idx + 1'b1;
                         end
                     end
                 end
