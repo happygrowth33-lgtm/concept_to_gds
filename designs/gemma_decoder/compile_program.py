@@ -8,7 +8,10 @@ from pathlib import Path
 MODEL = "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881"
 LAYERS = 18
 CACHE_BYTES = 108527616
-FFN_BYTES_PER_LAYER = 4177920
+FFN_MATRIX_BYTES = 1392640
+FFN_BYTES_PER_LAYER = 3 * FFN_MATRIX_BYTES
+# Region seven stays in the seven-base ABI as one unread aligned beat.
+RESERVED_ARENA_BYTES = 16
 
 OP = {
     "cache_begin": 1, "embed": 2, "embed_scale": 3, "rms": 4, "quantize": 5,
@@ -136,12 +139,15 @@ def compile_model(index, context, exact_body, exact_head, exact_ffn):
              dst=scratch("res_b"), rd=5120, wr=2560)
         normal("ffn_rms", layer, 640, scratch("res_b"), "ffn_norm.weight", scratch("norm"))
         quant("ffn_quantize", layer, 640, scratch("norm"))
-        for item, dims in (("gate", [640, 2048]), ("up", [640, 2048]), ("down", [2048, 640])):
-            weight(f"blk.{layer}.ffn_{item}.weight", dims, "Q8_0")
+        gate, up, down = (weight(f"blk.{layer}.ffn_{item}.weight", dims, "Q8_0")[0]
+                          for item, dims in (("gate", [640, 2048]), ("up", [640, 2048]), ("down", [2048, 640])))
         if exact_ffn:
+            # The four-port engine reads the packed projection arena in place:
+            # src1 is gate immediately followed by up, src2 is down.
+            if up != gate + FFN_MATRIX_BYTES or not (down + FFN_MATRIX_BYTES <= gate or up + FFN_MATRIX_BYTES <= down):
+                raise ValueError(f"layer {layer} gate/up are not adjacent in the projection arena")
             emit("native_gate_up_geglu_down", "native_ffn", layer, 640, 640, scratch("q8"),
-                 addr(FUSED, layer*FFN_BYTES_PER_LAYER), dst=scratch("ffn"),
-                 rd=688+FFN_BYTES_PER_LAYER, wr=2560)
+                 gate, down, dst=scratch("ffn"), rd=688+FFN_BYTES_PER_LAYER, wr=2560)
         else:
             emit("gate_up_geglu_down", "fused_ffn", layer, 640, 640, scratch("q8"),
                  addr(FUSED, layer*FFN_BYTES_PER_LAYER), dst=scratch("q40"),
@@ -164,7 +170,8 @@ def compile_model(index, context, exact_body, exact_head, exact_ffn):
     return {
         "model_sha256": MODEL,
         "arena_bytes": [segments["projections"], segments["vectors"], segments["head"],
-                        SCRATCH_BYTES, CACHE_BYTES, context * 2 * 1024, LAYERS * FFN_BYTES_PER_LAYER],
+                        SCRATCH_BYTES, CACHE_BYTES, context * 2 * 1024,
+                        RESERVED_ARENA_BYTES if exact_ffn else LAYERS * FFN_BYTES_PER_LAYER],
         "rope_positions": context,
         "profile_id": (1 << 24) | (context << 8) | int(exact_body) | (int(exact_head) << 1) | (int(exact_ffn) << 2),
         "warmup_last_command": tail - 1,

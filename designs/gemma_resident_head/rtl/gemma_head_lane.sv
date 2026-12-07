@@ -1,7 +1,9 @@
 module gemma_head_lane (
-    input wire clk,resetn,start, input wire [6:0] blocks,input wire [7:0] act_beats,
+    input wire clk,resetn,start,rephase, input wire [6:0] blocks,input wire [7:0] act_beats,
     input wire [16:0] rows,input wire [17:0] base_id,
     input wire beat_valid, output wire beat_ready,input wire [127:0] beat_data,
+    // A later FFN phase keeps the gearbox position and replaces the stored activation.
+    input wire hidden_valid,input wire [5:0] hidden_index,input wire [271:0] hidden_block,
     output wire score_valid, output wire [17:0] score_id, output wire [31:0] score_bits,
     output reg [16:0] rows_seen, output reg numeric_fault,
     output reg [17:0] best_id, output reg [31:0] best_bits, output reg [31:0] best_key
@@ -35,7 +37,6 @@ module gemma_head_lane (
         end else begin
             if (take) begin
                 if (block_data[14:10]==5'h1f) numeric_fault<=1;
-                if (loading) activation[group_index]<=block_data;
                 if (last_group) begin group_index<=0;loading<=0;end
                 else group_index<=group_index+1'b1;
             end
@@ -46,6 +47,14 @@ module gemma_head_lane (
                 end
                 rows_seen<=rows_seen+1'b1;
             end
+            if (rephase) begin
+                if (group_index!=0 || score_valid) numeric_fault<=1;
+                rows_seen<=0;
+            end
         end
     end
+    // One write port: the command stream while loading, otherwise the GEGLU result.
+    wire store_stream=resetn && !start && take && loading;
+    always @(posedge clk)
+        if (store_stream || hidden_valid) activation[store_stream ? group_index : hidden_index]<=store_stream ? block_data : hidden_block;
 endmodule

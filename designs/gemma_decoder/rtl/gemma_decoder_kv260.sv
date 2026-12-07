@@ -55,8 +55,9 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex") (
     wire [15:0] cmd_epoch,cmd_position,cmd_first_key,cmd_visible_keys;
     wire [17:0] cmd_token_id;
     wire [31:0] cmd_width,cmd_rows,cmd_src0,cmd_src1,cmd_src2,cmd_dst,cmd_read_bytes,cmd_write_bytes;
-    wire selected_head=cmd_op==14 || cmd_op==16;
-    wire selected_projection=cmd_op==6 || cmd_op==17;
+    // Head, native projection and native FFN time-share the four resident lanes.
+    wire selected_head=cmd_op==14 || cmd_op==16 || cmd_op==17;
+    wire selected_projection=cmd_op==6;
     wire external_retire_ready,projection_retire,head_retire,projection_fault,head_fault;
     wire [9:0] projection_index,head_index;
     wire [15:0] projection_epoch,head_epoch,projection_position,head_position;
@@ -213,7 +214,7 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex") (
         .retire_epoch(projection_epoch), .retire_position(projection_position),
         .retire_read_bytes(projection_read_bytes), .retire_write_bytes(projection_write_bytes), .*
     );
-    kv260_live_prefill #(.DECODE_ONLY(1),.ENABLE_EXACT_Q8(0),.ENABLE_EXACT_FFN(1)) projection(
+    kv260_live_prefill #(.DECODE_ONLY(1),.ENABLE_EXACT_Q8(0),.ENABLE_EXACT_FFN(0)) projection(
         .clk(clk), .resetn(resetn), .s_axi_awprot(0), .s_axi_arprot(0),
         .s_axi_awaddr(cfg_awaddr),
         .s_axi_awvalid(cfg_awvalid),
@@ -265,6 +266,7 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex") (
         .retire_position(head_position), .retire_read_bytes(head_read_bytes),
         .retire_write_bytes(head_write_bytes), .retire_token_id(head_token),
         .trace_valid(), .trace_id(), .trace_score(), .capability(), .body_capability(),
+        .ffn_phase(), .ffn_hidden_valid(), .ffn_hidden_index(), .ffn_hidden_block(),
         .araddr(head_araddr),
         .arlen(head_arlen),
         .arsize(head_arsize),
@@ -295,8 +297,8 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex") (
 
     // The ROM opcode stays stable until the only active endpoint has
     // retired. Every endpoint retires after draining both read and write work.
-    // Native projection shares the head's four readers and FP32 lanes.
-    // FFN and legacy Q40 projection use HP2. Local DDR and head
+    // Native projection and native FFN share the head's four readers and
+    // FP32 lanes. Legacy Q40 projection uses HP2. Local DDR and head
     // return traffic share HP0 at different points in the token sequence.
     genvar port;
     generate for (port=0; port<4; port=port+1) begin : hp

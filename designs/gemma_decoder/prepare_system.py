@@ -35,7 +35,7 @@ def prepare(manifest, out):
     files = []
     for settings in (decoder/"rtl", move, vector, common, out/"gqa",
                      root/"gemma_format_endpoint/rtl", root/"gemma_attention_endpoint/rtl",
-                     fused, exact, root/"gemma_exact_ffn/rtl", root/"gemma_resident_head/rtl"):
+                     fused, exact, root/"gemma_resident_head/rtl"):
         files.extend(sorted(settings.glob("*.v")) + sorted(settings.glob("*.sv")))
     files.remove(fused/"ffn_div.sv")
     files.append(exact/"hardfloat/iNToRecFN.v")
@@ -55,7 +55,8 @@ def prepare(manifest, out):
     receipt = {"source_top": "gemma_decoder_kv260", "bitstream_qualified": False,
                "includes": list(map(str,includes)), "defines": defines,
                "compile_files": list(map(str,files)), "op_mask": "0x00035ffe",
-               "routing": {"native_projection": "shared-head-four-ports", "native_ffn": "HP2"},
+               "routing": {"native_projection": "shared-head-four-ports", "native_ffn": "shared-head-four-ports"},
+               "ffn_weight_arena": "projections", "duplicated_ffn_arena_bytes": 0,
                "hashes": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in dict.fromkeys(material)}}
     (out/"source-manifest.json").write_text(json.dumps(receipt, indent=2)+"\n")
 
