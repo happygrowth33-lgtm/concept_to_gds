@@ -1,0 +1,47 @@
+Mon Dec  7 18:15:15 UTC 2026
+ 18:15:15 up 16 min,  0 users,  load average: 1.61, 2.44, 1.71
+4
+pid 5813's current affinity list: 0-3
+0::/user.slice/user-1000.slice/session-22.scope
+0-3
+0-3
+
+333333
+1333333
+1333333
+userspace
+some avg10=3.85 avg60=3.92 avg300=8.83 total=107005898
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.90 total=40378854
+full avg10=0.00 avg60=0.00 avg300=0.50 total=27807164
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+MemAvailable:    3373640 kB
+SwapTotal:             0 kB
+Dirty:              1384 kB
+Writeback:             0 kB
+WritebackTmp:          0 kB
+COMMAND          NI %CPU STAT     ELAPSED
+unattended-upgr  19 99.3 RNl        08:31
+systemd           0 40.0 Ss         00:04
+snapd-desktop-i   0 36.6 Ss         00:03
+pulseaudio        0 10.0 Ssl        00:03
+snapd-desktop-i   0  4.0 Sl         00:01
+snapd             0  3.1 Ssl        09:55
+polkitd           0  2.4 Ssl        15:59
+sshd              0  2.0 Ss         00:05
+pipewire-media-   0  2.0 Ssl        00:03
+xdg-document-po   0  2.0 Ssl        00:01
+irq/56-fd4a0000   -  1.9 S          16:24
+pipewire          0  1.6 Ssl        00:03
+dbus-daemon       0  1.5 Ss         00:02
+systemd           0  1.4 Ss         16:30
+gnome-shell       0  1.1 Sl+        15:41
+dbus-daemon       0  1.0 Ss         15:59
+xdg-permission-   0  1.0 Ssl        00:01
+ 11:     192510     147197     179624     171809     GICv2  30 Level     arch_timer
+IPI0:     10526      40320      51060      50496       Rescheduling interrupts
+IPI1:     41890      68930      74017      69138       Function call interrupts
+/home/ubuntu/gemma-kv260/bulk-v1/run-KHH1.YKlUFSzl
+/home/ubuntu/gemma-kv260/bulk-v1/run-KHH1.z3dKvPah
+k26-starter-kits.bit.bin

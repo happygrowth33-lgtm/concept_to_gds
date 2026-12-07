@@ -1,0 +1,29 @@
+Mon Dec  7 18:01:32 UTC 2026
+Linux 5.15.0-1070-xilinx-zynqmp aarch64 GNU/Linux
+ 18:01:32 up 2 min,  0 users,  load average: 0.79, 0.63, 0.27
+k26-starter-kits.bit.bin
+k26-starter-kits_image_1
+USER         PID COMMAND         %CPU     ELAPSED
+ubuntu      2084 systemd         39.5       00:04
+ubuntu      2098 snapd-desktop-i 31.5       00:02
+ubuntu      2097 pulseaudio      15.5       00:02
+gdm         1534 gnome-shell      5.9       01:57
+root         258 irq/56-fd4a0000  4.5       02:40
+ubuntu      2197 snapd-desktop-i  4.0       00:01
+root           1 systemd          3.6       02:46
+ubuntu      2095 pipewire         3.0       00:02
+root        2081 sshd             2.5       00:04
+ubuntu      2096 pipewire-media-  2.5       00:02
+root         913 polkitd          2.2       02:15
+root         917 snapd            2.1       02:15
+root           9 kworker/u8:0-ev  1.6       02:46
+ubuntu      2129 dbus-daemon      1.5       00:02
+ubuntu      2130 xdg-document-po  1.5       00:02
+message+     895 dbus-daemon      1.3       02:15
+-rwxrwxr-x 1 ubuntu ubuntu     30896 Dec  6 12:24 /home/ubuntu/gemma-kv260/bulk-v1/khh1/client
+-rwxrwxr-x 1 ubuntu ubuntu     13752 Dec  6 12:21 /home/ubuntu/gemma-kv260/bulk-v1/libkhh_user.so
+-rw-rw-r-- 1 ubuntu ubuntu      3263 Dec  6 12:34 /home/ubuntu/gemma-kv260/bulk-v1/physical_khh.sh
+-rw-rw-r-- 1 ubuntu ubuntu 291543744 Dec  6 11:07 /home/ubuntu/gemma-kv260/model.gguf
+userspace
+1333333
+sudo: a password is required
