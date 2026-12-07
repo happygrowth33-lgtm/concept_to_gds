@@ -125,6 +125,16 @@ def tick(root):
         dispatch(root,2,m,{'prior_job_status':read(rounds[0]/'finished.json')['status'],'action':'one structured-output recovery'})
         return 'awaiting_handback'
     p=root/'handback.json'
+    gate=root.parent/'review/gen1-board.json'
+    if gate.is_file() and not p.exists():
+        result=read(gate)
+        if result.get('phase')!='gen1_matched_three_arm' or not isinstance(result.get('rate_criterion'),bool) or result.get('runs',0)<42:
+            return 'awaiting_handback'
+        if set(result.get('median_tokens_s',{}))!={'native','mmio','dma'} or not result.get('verified_traces'):
+            return 'awaiting_handback'
+        passed=result['rate_criterion']
+        save_next='evaluate wider verified prefill coverage' if not passed else 'qualify winning transport on another workload'
+        record(p,dict(generation=1,decision='accepted' if passed else 'rejected',sha256=sha(gate),evidence=str(gate.resolve()),next_measurement=save_next))
     if p.is_file():
         trigger=read_trigger(p)
         # A second, conditional analysis removes the first selected interval and asks for the largest remaining one.
