@@ -1,0 +1,7 @@
+37818d4f1362ee0ecfa6c69b7a3c3c0ded69c2df7b60861860232cb3fdf7015b  exact_board.cpp
+a6ef1b88cf70484095b25f3a80000889a16e8c02d04b23e71b23add7d2b7b711  exact_board
+fb052f040b8576ab2b48dc71d804416041a0d366918baf6f073ebfcbb4f6ea1f  /home/ubuntu/gemma-kv260/bulk-v1/khh1/libggml-base.so
+51329094f1c88b0c1bf744e628be9fe6e657222c867d50480aba66813c6711a1  /home/ubuntu/gemma-kv260/bulk-v1/khh1/libggml-cpu.so
+0758b3beb6eb627fafd8c0c188c54d3e14b268355480f4c7b36e057e7cb27130  /home/ubuntu/gemma-kv260/bulk-v1/khh1/libggml.so
+54b95d6b179e49514b2ae09bdc4de1ebd07468d975c7a1330b5fa9e67e710d99  /home/ubuntu/gemma-kv260/bulk-v1/khh1/libllama.so
+e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881  /home/ubuntu/gemma-kv260/model.gguf

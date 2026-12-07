@@ -1,4 +1,4 @@
-653f868f104a968d52bd9522e7216ab1a9c2f0803a275841c14ae45dbac76e37  ./README.md
+9deda0dabc82f98bb7c5946b1244cc4f4acfb802b5d0a91257b24a396b49e0e7  ./README.md
 660f6f0b1b70e601731bb7a927c4e701d84387fe6469a75463acfd1502d03fab  ./attention-exact/README.md
 4da8354c67f556701fa31f28069ff8bc5bd8368c83ab7a8922eb30b403c8fef9  ./attention-exact/attention_exact.h
 6fe80fea7f9890992a9678c55cabbdafa0f86d9dfc80a8ad578cf9aac8146d27  ./attention-exact/dump.cpp
@@ -40,3 +40,13 @@ c28a2e9cccefe2670e63bc1b6938fea978f4f774801a4f1b69bf1a27490e8628  ./target/table
 9c50925996aae84a58d08fbbc96d1acecdb773e2d300c559c3a6e64822c489f3  ./target/tables2048/comparison.json
 307e995d844184af596d37079e0b0bba12ce6b7a3131582c6abb46b72ecfe18d  ./target/tables2048/tables.h
 587595a0e2dcefb75f8283dfa5a598662a745e65d17e2d27d3371a1d893fa4da  ./target/tables2048/validate.py
+be9d6828378840547977a99dd37c54aea8cac9b7d144996d12fc3dcdc9941fdf  ./target/rounding/README.md
+9b4cf318d41d7d80483f5e205d35296e4976e118ab4103d0e2197b9de9b285a8  ./target/rounding/apple-long-700.json
+090bf61a3c643cd886f5a3182b741d3abc644b35ba1951fc5e8d6a7bf9d32d7d  ./target/rounding/board-8.json
+37818d4f1362ee0ecfa6c69b7a3c3c0ded69c2df7b60861860232cb3fdf7015b  ./target/rounding/exact_board.cpp
+e23f137e3d3ec0efd7955cc15a42bc1ddc9d8d972f96523a00030754c8f1a687  ./target/rounding/gcc-16.json
+41588cca11ae66dbe1ae36df2dc26dba091d51ffdeb002a79cf461b9a063c0a7  ./target/rounding/linked.txt
+d9c9713797ef04a4cea134ab8f6dd12cf01b4c87a9f1d3c7b72396f2b3ef2284  ./target/rounding/mac-8.json
+acb8184b945be799305f339397de041623f078f83f6fb868d9e0170409a32dcc  ./target/rounding/source-target.sha256
+4e376df0cf231dc907fe0a142de1217ed3771ec10f1640d4504f15dfaabeb57c  ./target/rounding/summarize.py
+40050697568d49f4e6a528bdc712d03c117d5d779cbb87690e6b433a6f18848c  ./target/rounding/summary.json

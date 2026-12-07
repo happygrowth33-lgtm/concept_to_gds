@@ -1,0 +1,63 @@
+{
+  "denominator_candidate": 1,
+  "prompts": {
+    "short": {
+      "not_modelled_nodes": {
+        "CPY": 16,
+        "SET_ROWS": 288
+      },
+      "output_tokens": 8,
+      "prompt_tokens": 6,
+      "rejected_candidates": {
+        "FLASH_ATTN_EXT.denominator_candidate_0": {
+          "bit_mismatches": 5808,
+          "values": 239616
+        },
+        "ROPE.candidate_0": {
+          "bit_mismatches": 47236,
+          "values": 299520
+        },
+        "ROPE.candidate_2": {
+          "bit_mismatches": 37217,
+          "values": 299520
+        },
+        "ROPE.candidate_3": {
+          "bit_mismatches": 37003,
+          "values": 299520
+        },
+        "ROPE.candidate_4": {
+          "bit_mismatches": 74220,
+          "values": 299520
+        }
+      },
+      "selected_bit_mismatches": 0,
+      "selected_nodes": 3784,
+      "selected_nodes_not_checked": {
+        "GET_ROWS": 16
+      },
+      "selected_operator_rows": [
+        "ADD",
+        "FLASH_ATTN_EXT.denominator_candidate_1",
+        "GEGLU",
+        "GET_ROWS",
+        "MUL",
+        "RMS_NORM",
+        "ROPE.candidate_1",
+        "SCALE",
+        "q8_product.attn_k",
+        "q8_product.attn_output",
+        "q8_product.attn_q",
+        "q8_product.attn_v",
+        "q8_product.ffn_down",
+        "q8_product.ffn_gate",
+        "q8_product.ffn_up",
+        "q8_product.head"
+      ],
+      "selected_words": 7036544
+    }
+  },
+  "receipt": "board-8.json",
+  "receipt_sha256": "090bf61a3c643cd886f5a3182b741d3abc644b35ba1951fc5e8d6a7bf9d32d7d",
+  "rope_candidate": 1,
+  "token_limit": 8
+}
