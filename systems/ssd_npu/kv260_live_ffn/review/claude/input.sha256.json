@@ -1,0 +1,11 @@
+{
+  "board/pfl1_driver/pfl1.h": "d0d4d5db020eecf21f86ddcd00599780207b0b6142deddc779be0e96cfdf9ba6",
+  "board/pfl1_driver/pfl1.c": "6a3be08e1c900efe3e2dfb4b02427a9d219331dc9991c8e1f8e6b0167ea4d368",
+  "board/pfl1_driver/pfl1_command.inc": "ce6bcaa528e3641443d47d4d3c47b8e458862dec706cfc1d0c8345bd642e9b07",
+  "board/pfl1_driver/pfl1_quiescent.c": "34ea60458ab3cded10f08c304b8f4c9d1d5cdec412b127c8d3b340ad47389ab5",
+  "hw/designs/kv260_live_prefill/rtl/kv260_live_prefill.v": "2956bdad272d29bcb4fa0c4e6dd028bb7192749fbcacf2c3472e0a7205440571",
+  "hw/designs/kv260_live_prefill/rtl/kv_hp_reader.v": "4a8e2e6456d280675827f05348b5155422d610a6e4f65fb6539ab4f9f1da9229",
+  "board/deploy_combo.sh": "bbdf095133272720949a1e97d6eb0253fd02c8b3f590c21456edb7c3578edb5d",
+  "board/user_combo.sh": "dd285d8c2f1b882f89cd8674a4097711be38d170721b69256f2bfbf113660b87",
+  "board/combo_trial.py": "dc42cd45ad95a362ded0b66e6731d549629aaf248a21308e82345b1b377081f2"
+}

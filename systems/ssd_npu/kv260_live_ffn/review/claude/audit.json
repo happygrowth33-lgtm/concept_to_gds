@@ -1,0 +1,89 @@
+{
+  "scope": "Offline source and simulation review only. Physical restoration derives separately from the copied board transcript.",
+  "reviewed_sources": "input.sha256.json",
+  "current_sources_changed_since_provider": {
+    "board/pfl1_driver/pfl1.c": "a6a056b4fec6dcd9bb3afaab12b68d99722d47eb353308193108206932bacc1f",
+    "board/pfl1_driver/pfl1_command.inc": "d1b216b0ca739857b39b695bf148a24b76e5bf520808db46a687ce796200dfa4",
+    "board/deploy_combo.sh": "5f056967a28db5c0f8257d8ec864c60d788fb5cddb4eaeff45902b2e463aa946"
+  },
+  "claude": {
+    "model": "claude-sonnet-5-5",
+    "receipt": "provider-receipt.json",
+    "review": "provider-review.md",
+    "list_price_usd": 0.262118,
+    "turns": 1
+  },
+  "normal_client": {
+    "blockers_identified": 0,
+    "assumptions": [
+      "one process, one userspace mapper before serial commands",
+      "same-device ordered MMIO and AXI-compliant interconnect",
+      "operators hold deployment flock"
+    ]
+  },
+  "offline": {
+    "simulations": {
+      "rtl-run": {
+        "exact_outputs_per_success": 24,
+        "successes": 2,
+        "outstanding_bursts_at_fault": 4,
+        "restart": "passed"
+      },
+      "rtl-real": {
+        "exact_outputs_per_success": 24,
+        "successes": 2,
+        "outstanding_bursts_at_fault": 4,
+        "restart": "passed"
+      }
+    },
+    "command_simulator": "host-driver.json",
+    "descriptors": 32768,
+    "min_bytes": 1376,
+    "max_bytes": 2790784,
+    "result_word_addresses": 65536,
+    "last_32bit_word": "0x7fffc",
+    "restore_mock_cases": 13,
+    "restore_mock_wrapper_sha256": "5f056967a28db5c0f8257d8ec864c60d788fb5cddb4eaeff45902b2e463aa946"
+  },
+  "review_disposition": [
+    {
+      "issue": "mmap_lock and driver mutex order",
+      "source": "board/pfl1_driver/pfl1.c:130,168-183",
+      "finding": "Fixed in reviewed successor. The mmap callback uses mutex_trylock and returns EBUSY on contention, removing its wait edge. The normal hook issues commands from ith==0 after one map."
+    },
+    {
+      "issue": "Arithmetic-only error classification",
+      "source": "board/pfl1_driver/pfl1_command.inc:67-73; kv260_live_prefill.v:293",
+      "finding": "Fixed in reviewed successor. Complete counters plus arithmetic flags now return ERANGE; incomplete counters or unexplained FAULT return EIO. Exact candidate command simulator passed."
+    },
+    {
+      "issue": "Restore after pre-DMA probe failure",
+      "source": "board/deploy_combo.sh:133-136",
+      "finding": "Intentional retention if the wrapper cannot attest both devices. Reproduced control flow in mock only."
+    },
+    {
+      "issue": "Interrupted console logging",
+      "source": "board/deploy_combo.sh:8,126-129",
+      "finding": "Fixed in successor deploy_combo.sh at lines 71, 157\u2013168, 176\u2013180. It opens a private regular log before reconfiguration, ignores PIPE, and mirrors rollback output only after restoration. The updated wrapper passed all 13 mocked cleanup cases."
+    },
+    {
+      "issue": "Overlapping AXI status and doorbell",
+      "source": "kv260_live_prefill.v:230-256,301-312; pfl1_command.inc:50-53",
+      "finding": "Conditional, no board ordering failure established. Valid START clears old DONE before write response. Ordered same-device access is assumed; a raw AXI master must observe the acknowledged START before treating a status sample as current."
+    },
+    {
+      "issue": "Exact pairing and aggregation",
+      "source": "board/combo_trial.py:50-54,68-99; review/check_run.py:217-239",
+      "finding": "Same preloads, clock settings, firmware and workload, PFL verify disabled in measured arms. Independent postprocessor requires equal per-phase head fallback counts within pairs. Thermal/within-run frequency variation remains unmeasured."
+    },
+    {
+      "issue": "remove lifetime observation",
+      "source": "board/pfl1_driver/pfl1.c:118-121,285-297",
+      "finding": "No demonstrated use-after-free in normal deployment. Both helpers and module references must be clear before rmmod."
+    }
+  ],
+  "candidate_board_restore": {
+    "status": "pending",
+    "scope": "No candidate board restoration transcript received. Baseline213 is a different image."
+  }
+}

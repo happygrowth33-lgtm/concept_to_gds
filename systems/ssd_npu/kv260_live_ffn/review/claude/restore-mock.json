@@ -1,0 +1,161 @@
+{
+  "wrapper_sha256": "5f056967a28db5c0f8257d8ec864c60d788fb5cddb4eaeff45902b2e463aa946",
+  "scope": "Mock EXIT wrapper called with representative signal exit codes. No hardware, live signals or real kernel unbind.",
+  "cases": [
+    {
+      "case": "success",
+      "exit": 0,
+      "events": [
+        "revoke",
+        "ensure 0",
+        "ensure 1",
+        "idle",
+        "rmmod pfl1",
+        "rmmod khh",
+        "unloadapp 0",
+        "loadapp k26-starter-kits"
+      ],
+      "final_image": "k26-starter-kits.bit.bin"
+    },
+    {
+      "case": "failed-workload",
+      "exit": 39,
+      "events": [
+        "revoke",
+        "ensure 0",
+        "ensure 1",
+        "idle",
+        "rmmod pfl1",
+        "rmmod khh",
+        "unloadapp 0",
+        "loadapp k26-starter-kits"
+      ],
+      "final_image": "k26-starter-kits.bit.bin"
+    },
+    {
+      "case": "interrupt",
+      "exit": 130,
+      "events": [
+        "revoke",
+        "ensure 0",
+        "ensure 1",
+        "idle",
+        "rmmod pfl1",
+        "rmmod khh",
+        "unloadapp 0",
+        "loadapp k26-starter-kits"
+      ],
+      "final_image": "k26-starter-kits.bit.bin"
+    },
+    {
+      "case": "terminate",
+      "exit": 143,
+      "events": [
+        "revoke",
+        "ensure 0",
+        "ensure 1",
+        "idle",
+        "rmmod pfl1",
+        "rmmod khh",
+        "unloadapp 0",
+        "loadapp k26-starter-kits"
+      ],
+      "final_image": "k26-starter-kits.bit.bin"
+    },
+    {
+      "case": "hangup",
+      "exit": 129,
+      "events": [
+        "revoke",
+        "ensure 0",
+        "ensure 1",
+        "idle",
+        "rmmod pfl1",
+        "rmmod khh",
+        "unloadapp 0",
+        "loadapp k26-starter-kits"
+      ],
+      "final_image": "k26-starter-kits.bit.bin"
+    },
+    {
+      "case": "before-candidate-load",
+      "exit": 1,
+      "events": [
+        "revoke",
+        "loadapp k26-starter-kits"
+      ],
+      "final_image": "k26-starter-kits.bit.bin"
+    },
+    {
+      "case": "already-starter",
+      "exit": 1,
+      "events": [
+        "revoke"
+      ],
+      "final_image": "k26-starter-kits.bit.bin"
+    },
+    {
+      "case": "busy",
+      "exit": 72,
+      "events": [
+        "revoke",
+        "ensure 0",
+        "ensure 1",
+        "idle",
+        "stop 72"
+      ],
+      "final_image": "kv260-head-prefill.bit.bin"
+    },
+    {
+      "case": "unbound-prefill",
+      "exit": 72,
+      "events": [
+        "revoke",
+        "ensure 0",
+        "ensure 1",
+        "stop 72"
+      ],
+      "final_image": "kv260-head-prefill.bit.bin"
+    },
+    {
+      "case": "revoke-failure",
+      "exit": 71,
+      "events": [
+        "revoke",
+        "stop 71"
+      ],
+      "final_image": "kv260-head-prefill.bit.bin"
+    },
+    {
+      "case": "remove-refused",
+      "exit": 73,
+      "events": [
+        "revoke",
+        "ensure 0",
+        "ensure 1",
+        "idle",
+        "rmmod pfl1",
+        "stop 73"
+      ],
+      "final_image": "kv260-head-prefill.bit.bin"
+    },
+    {
+      "case": "uncertain-identity",
+      "exit": 72,
+      "events": [
+        "revoke",
+        "stop 72"
+      ],
+      "final_image": "kv260-head-prefill.bit.bin"
+    },
+    {
+      "case": "unexpected-image",
+      "exit": 74,
+      "events": [
+        "revoke",
+        "stop 74"
+      ],
+      "final_image": "other.bit.bin"
+    }
+  ]
+}
