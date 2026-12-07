@@ -1,0 +1,11 @@
+{
+  "platform": "Darwin",
+  "scope": "Candidate C command simulator with mock CSRs. UAPI typedefs supplied on macOS. Kernel and ARM MMIO are outside this test.",
+  "stdout": "PASS PFL1 ABI, odd/even bounds, fixed-stride signed PIO, count-only, fault, timeout, retirement\n",
+  "sha256": {
+    "pfl1.h": "d0d4d5db020eecf21f86ddcd00599780207b0b6142deddc779be0e96cfdf9ba6",
+    "pfl1_command.inc": "d1b216b0ca739857b39b695bf148a24b76e5bf520808db46a687ce796200dfa4",
+    "test_pfl1.c": "9220a3d8e020c411a8b669416f6288019924366d573cec965c7757bb8705792f",
+    "pfl1.c": "a6a056b4fec6dcd9bb3afaab12b68d99722d47eb353308193108206932bacc1f"
+  }
+}

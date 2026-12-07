@@ -1,0 +1,7 @@
+{"test": "correct_6_28_19_and_qualifications", "synthetic_pfl": true, "passed": true, "errors": []}
+{"test": "missing_launch", "synthetic_pfl": true, "passed": false, "errors": ["ERROR: inconsistent derived positions: len(prompt_ids)=28, pfl_apply.positions=28, pfl_apply.returned/2048=28, pfl_apply.positions=28, pfl_apply.returned/2048=28, sum(pfl_launch.batch)=24", "ERROR: prefill arm with n=28 requires 4 launches, got 3", "ERROR: wrong launch sequence: [0, 8, 16] != [0, 8, 16, 24]"]}
+{"test": "false_same_pair", "synthetic_pfl": true, "passed": false, "errors": ["ERROR: invalid gate/up pair lifecycle"]}
+{"test": "wrong_positions", "synthetic_pfl": true, "passed": false, "errors": ["ERROR: inconsistent derived positions: len(prompt_ids)=28, pfl_apply.positions=27, pfl_apply.returned/2048=28, pfl_apply.positions=28, pfl_apply.returned/2048=28, sum(pfl_launch.batch)=28", "ERROR: pfl_apply[0] wrong apply positions=27 != 28"]}
+{"test": "mock_backend", "synthetic_pfl": true, "passed": false, "errors": ["ERROR: launch[0] backend='mock' != 'physical'"]}
+{"test": "parity_mismatch_with_exact_output", "synthetic_pfl": true, "passed": false, "errors": ["ERROR: fallback parity[storage:r1][decode]: A=1/15 != B=0/15"]}
+{"test": "wrong_token_ids", "synthetic_pfl": true, "passed": false, "errors": ["ERROR: pair ('storage', 1) mismatch: output_ids mismatch"]}

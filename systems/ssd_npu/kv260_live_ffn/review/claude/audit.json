@@ -4,7 +4,8 @@
   "current_sources_changed_since_provider": {
     "board/pfl1_driver/pfl1.c": "a6a056b4fec6dcd9bb3afaab12b68d99722d47eb353308193108206932bacc1f",
     "board/pfl1_driver/pfl1_command.inc": "d1b216b0ca739857b39b695bf148a24b76e5bf520808db46a687ce796200dfa4",
-    "board/deploy_combo.sh": "5f056967a28db5c0f8257d8ec864c60d788fb5cddb4eaeff45902b2e463aa946"
+    "board/deploy_combo.sh": "5f056967a28db5c0f8257d8ec864c60d788fb5cddb4eaeff45902b2e463aa946",
+    "board/combo_trial.py": "b239c785231fbe09166c4f565d4fcfb303ce0c2e72f9815d4d2cbeaebb3f506d"
   },
   "claude": {
     "model": "claude-sonnet-5-5",
