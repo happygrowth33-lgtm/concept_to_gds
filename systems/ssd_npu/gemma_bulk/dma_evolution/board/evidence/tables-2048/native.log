@@ -1,0 +1,8 @@
+                 U ggml_rope_ext
+d7cbb89ad1263561c388bb08a367c876921a4c9005bdb54565dcf007c94f983c  native_rope.c
+c870bd2969b8851373992953a41074dbcad67a2e2b845cbaa0ef9305ee62d2c7  native_rope
+51329094f1c88b0c1bf744e628be9fe6e657222c867d50480aba66813c6711a1  /home/ubuntu/gemma-kv260/bulk-v1/khh1/libggml-cpu.so
+fb052f040b8576ab2b48dc71d804416041a0d366918baf6f073ebfcbb4f6ea1f  /home/ubuntu/gemma-kv260/bulk-v1/khh1/libggml-base.so
+0758b3beb6eb627fafd8c0c188c54d3e14b268355480f4c7b36e057e7cb27130  /home/ubuntu/gemma-kv260/bulk-v1/khh1/libggml.so
+{"type":"local","positions":2048,"words":524288,"bit_mismatches":0,"positions_256_plus_mismatches":0,"positions_512_plus_mismatches":0,"first_position":-1,"first_table_index":-1,"first_native":"00000000","first_table":"00000000"}
+{"type":"global","positions":2048,"words":524288,"bit_mismatches":0,"positions_256_plus_mismatches":0,"positions_512_plus_mismatches":0,"first_position":-1,"first_table_index":-1,"first_native":"00000000","first_table":"00000000"}

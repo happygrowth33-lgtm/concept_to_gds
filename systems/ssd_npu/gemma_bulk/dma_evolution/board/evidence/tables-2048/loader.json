@@ -23,7 +23,12 @@
       "cos",
       "sin"
     ],
-    "frequency_base": 10000
+    "frequency_base": 10000,
+    "native_ggml_graph": {
+      "words": 524288,
+      "bit_mismatches": 0,
+      "evidence": "native.log"
+    }
   },
   "rope_global": {
     "file": "rope-global.bin",
@@ -39,6 +44,11 @@
       "cos",
       "sin"
     ],
-    "frequency_base": 1000000
+    "frequency_base": 1000000,
+    "native_ggml_graph": {
+      "words": 524288,
+      "bit_mismatches": 0,
+      "evidence": "native.log"
+    }
   }
 }
