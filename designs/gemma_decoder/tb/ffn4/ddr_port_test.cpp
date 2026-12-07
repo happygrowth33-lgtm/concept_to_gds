@@ -58,6 +58,42 @@ int main(int argc,char **argv) try {
                 p.stats.gap.count==3 && p.stats.gap.sum==0 &&
                 p.stats.stalled[1]==4 && p.stats.stalled[4]==4,"Backpressure stats");
     }
+    {
+        // Independent queue scoreboard with seeded R/B backpressure and the
+        // existing deterministic five-channel stall schedule. Sources hold
+        // VALID/payload until each independent handshake.
+        Port p;p.timing(24,12);reset_pins();
+        unsigned next_ar=0,next_aw=0,next_w=0,next_r=0,next_b=0;
+        std::array<U64,128> ars{},aws{},wlast{};
+        uint32_t seed=0xa5319u;
+        for(unsigned t=0;t<2000;++t){
+            seed^=seed<<13;seed^=seed>>17;seed^=seed<<5;
+            d.m_axi_arvalid=next_ar<128;d.m_axi_awvalid=next_aw<128;d.m_axi_wvalid=next_w<128;
+            d.m_axi_araddr[0]=rom+16*next_ar;d.m_axi_awaddr[0]=ram+16*next_aw;
+            d.m_axi_rready=seed&1;d.m_axi_bready=(seed>>1)&1;
+            d.m_axi_wdata[0]=next_w;d.m_axi_wstrb=0x000f;
+            p.drive(d,memory,0,t,true);
+            if(d.m_axi_arvalid && (d.m_axi_arready&1))ars[next_ar++]=t;
+            if(d.m_axi_awvalid && (d.m_axi_awready&1))aws[next_aw++]=t;
+            if(d.m_axi_wvalid && (d.m_axi_wready&1))wlast[next_w++]=t;
+            if(d.m_axi_rready && (d.m_axi_rvalid&1)){
+                require(next_r<next_ar && t-ars[next_r]>=24,"Premature random R");
+                auto expected=memory.read(rom+16*next_r++);
+                require(!std::memcmp(expected.data(),&d.m_axi_rdata[0],16),"Random R mismatch");
+            }
+            if(d.m_axi_bready && (d.m_axi_bvalid&1)){
+                require(next_b<next_aw && next_b<next_w && t-std::max(aws[next_b],wlast[next_b])>=12,
+                        "Premature random B");
+                ++next_b;
+            }
+            p.update(d,memory,0,t);
+            if(next_r==128 && next_b==128)break;
+        }
+        require(next_r==128 && next_b==128 && p.idle() && p.stats.wbytes==512,"Random coverage");
+        require(std::all_of(p.stats.stalled.begin(),p.stats.stalled.end(),[](U64 n){return n>0;}),"No channel stalls");
+        for(unsigned i=0;i<128;++i)memory.check(ram+16*i,{uint8_t(i),0,0,0});
+        std::cout<<"seed,0xa5319,128,512,all five channels stalled\n";
+    }
     for(bool write:{false,true})for(bool cross:{false,true}){
         Port p;reset_pins();
         const uint32_t addr=cross ? rom+4080 : 0x7ffffff0;
