@@ -55,6 +55,7 @@ def prepare(manifest, out):
     receipt = {"source_top": "gemma_decoder_kv260", "bitstream_qualified": False,
                "includes": list(map(str,includes)), "defines": defines,
                "compile_files": list(map(str,files)), "op_mask": "0x00035ffe",
+               "routing": {"native_projection": "shared-head-four-ports", "native_ffn": "HP2"},
                "hashes": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in dict.fromkeys(material)}}
     (out/"source-manifest.json").write_text(json.dumps(receipt, indent=2)+"\n")
 

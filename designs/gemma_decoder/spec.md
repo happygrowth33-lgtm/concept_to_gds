@@ -105,3 +105,16 @@ writes, and opens a fresh epoch after the failure.
 BUILD=/absolute/path/to/new/control-check \
   designs/gemma_decoder/check_system_control.sh /path/to/tensor-manifest.json
 ```
+
+## Matched four-port projection candidate
+
+This candidate uses the shared exact head/projection engine at `f23e64d`.
+The ROM and UAPI retain the native profile. Op16 now uses four HP read ports
+and returns the same ordered compact FP32 rows through HP0. Op17 stays on
+HP2. The head phase and projection phase share an engine, so the dispatcher
+cannot issue them concurrently.
+
+The standalone matched projection replay checked 39,168 exact FP32
+outputs and reduced the 72-command subtotal from 2,222,676 to 590,760 RTL
+clocks. This branch's full integrated result and physical timing require
+separate qualification.
