@@ -264,7 +264,7 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex") (
         .retire_fault(head_fault), .retire_index(head_index), .retire_epoch(head_epoch),
         .retire_position(head_position), .retire_read_bytes(head_read_bytes),
         .retire_write_bytes(head_write_bytes), .retire_token_id(head_token),
-        .trace_valid(), .trace_id(), .trace_score(), .capability(),
+        .trace_valid(), .trace_id(), .trace_score(), .capability(), .body_capability(),
         .araddr(head_araddr),
         .arlen(head_arlen),
         .arsize(head_arsize),
