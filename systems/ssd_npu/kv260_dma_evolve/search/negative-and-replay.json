@@ -1,0 +1,12 @@
+{
+  "generations": 4,
+  "rechecked_parent_child_cases": 128,
+  "confirmation_cases": 32,
+  "rejected_corruptions": [
+    "first_q40",
+    "second",
+    "certified",
+    "ideal_dual_port_cycles",
+    "scan_coverage"
+  ]
+}

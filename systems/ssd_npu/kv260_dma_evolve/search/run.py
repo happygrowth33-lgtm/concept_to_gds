@@ -130,11 +130,18 @@ def campaign(root,engine):
             if proposal is None:
                 row={'round':i,'parent':parent,'status':'provider_failed_or_interrupted','selected':parent}
             else:
-                c=proposal['candidate']; metrics=evaluate(out/'child',engine,c,'short',root)
-                keep=metrics['ideal_cycles_mean']<prior['ideal_cycles_mean']
-                row=dict(round=i,parent=parent,candidate=c,status='selected_offline' if keep else 'rejected_offline',
-                         parent_metrics=prior,candidate_metrics=metrics,selected=c if keep else parent,
-                         physical_champion_changed=False)
+                c=proposal['candidate']
+                try:
+                    metrics=evaluate(out/'child',engine,c,'short',root)
+                except (RuntimeError,ValueError,OSError) as e:
+                    if (root/'STOP').exists():return
+                    row=dict(round=i,parent=parent,candidate=c,status='candidate_validation_failed',
+                             reason=str(e),parent_metrics=prior,selected=parent,physical_champion_changed=False)
+                else:
+                    keep=metrics['ideal_cycles_mean']<prior['ideal_cycles_mean']
+                    row=dict(round=i,parent=parent,candidate=c,status='selected_offline' if keep else 'rejected_offline',
+                             parent_metrics=prior,candidate_metrics=metrics,selected=c if keep else parent,
+                             physical_champion_changed=False)
             row['utc']=meter.utc_now();save(receipt,row)
         row=read(receipt)
         if row['parent']!=parent:raise ValueError('lineage parent mismatch')
