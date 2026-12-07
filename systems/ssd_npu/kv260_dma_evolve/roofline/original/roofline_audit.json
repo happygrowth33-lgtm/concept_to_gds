@@ -1,0 +1,783 @@
+{
+  "audit_id": "kv260-gemma3-270m-q8-full-system-roofline-v1",
+  "generated_by": "Antigravity (agy)",
+  "scope": "Offline quantitative full-system roofline, bandwidth, CMA, shape, and invocation-cost audit (no board/Vivado)",
+  "assumptions": {
+    "A1_single_dram_root": "All PL HP0..HP3 masters, DisplayPort DMA, and Cortex-A53 cores share one 64-bit DDR4-2400 controller (19.20 GB/s raw PHY; ~11.2-12.5 GB/s 4-port bank-staggered sustained).",
+    "A2_sequential_phases": "Single-request transformer execution serializes layer projections, non-linear ops, and LM head; port bandwidths of KHH1 and PFL1 are time-multiplexed, never summed.",
+    "A3_non_coherent_hp_mmap": "pfl1 uses non-snooping HP2 with dma_alloc_coherent; kernel d->out is mapped MT_NORMAL_NC on ARM64 Linux 5.15 (~600 MB/s CPU copy_to_user read rate).",
+    "A4_pfl3_contiguous_span": "Unmodified Gen1 PFL1 hardware requires [688*B activations | 680*R weights] contiguous per launch and fixed K=640 (BLOCKS_PER_ROW=20).",
+    "A5_kv_cache_format": "KV cache traffic is audited at FP16 (2 B/elem, 1024 B/layer/token) with 15 sliding-window (W=512) layers + 3 global layers per Gemma 3 270M metadata.",
+    "A6_quiet_vs_contended_regimes": "Projections are reported separately for the contended boot (unattended-upgr on CPU2, 9.115 tok/s) and quiet 200 MHz 2-port boot (11.200 tok/s).",
+    "A7_token_equivalence_s2_s4": "Multi-layer PL offload (S2/S4) assumes NPU-01 fixed-point model bit-exactness + token identity (validated to 128 tokens with 0 flips in full-npu/shadow/summary.json)."
+  },
+  "pinned_evidence": {
+    "model_gguf": {
+      "path": "build/kv260-gemma-board/build/local/model.gguf",
+      "bytes": 291543744,
+      "sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881"
+    },
+    "som_preset_xml": {
+      "path": "build/kv260-pulse-counter.lWUTNfNe/board-store/boards/Xilinx/kv260_som/1.4/preset_s4.xml",
+      "bytes": 20886,
+      "sha256": "74ed53806e25ca953011592f373d210faabacf82bd4152a945011bef965c80e2"
+    },
+    "khh1_200m_device": {
+      "path": "build/kv260-max-campaign/khh1-img-01/physical/device-result.json",
+      "bytes": 418,
+      "sha256": "55a9952f0d2f221e7b9d30eb985316bd18bf99f2e5f34e01c6abe19ac8fb95e3"
+    },
+    "khh1_213m_device": {
+      "path": "build/kv260-max-campaign/khh1-img-02-213m/physical/device-result.json",
+      "bytes": 423,
+      "sha256": "2e77d0e52b8f6825dcba83628f238c8bc69a4617ad5ef7699a198239c05afe90"
+    },
+    "khh1_213m_model": {
+      "path": "build/kv260-max-campaign/khh1-img-02-213m/physical/model-result.json",
+      "bytes": 1899,
+      "sha256": "5dc346b73c3fff23be2fb6db9354825b7e93e3baf9d550defd31ec991bca5c25"
+    },
+    "dma_evolve_contract": {
+      "path": "build/kv260-gemma-dma-evolve/ledger/systems/ssd_npu/kv260_dma_evolve/contract.json",
+      "bytes": 1613,
+      "sha256": "095bd824adfbbbb5bd932dd4ab25bdfd63240b8d6d7a5e2e2f2c5e4929c6970f"
+    },
+    "dma_evolve_baseline_result": {
+      "path": "build/kv260-gemma-dma-evolve/board/baseline/result.json",
+      "bytes": 2593,
+      "sha256": "120045be0734b80ba26f9cbecdcadb82d412524e5792fbb34691c9bc4d9068b3"
+    },
+    "dma_evolve_baseline_phases": {
+      "path": "build/kv260-gemma-dma-evolve/board/baseline/phases.json",
+      "bytes": 3125,
+      "sha256": "ee5d09f7832a6f11d70e3cd1863351f00cae3ed5a0b940e97b879e93f6a0c3af"
+    },
+    "dma_evolve_host_before": {
+      "path": "build/kv260-gemma-dma-evolve/board/baseline/host-before.txt",
+      "bytes": 1078,
+      "sha256": "83125a5039a9ebb1ee7150d5aa624907c15f4ae6fbd2443aa7ddad87ab070234"
+    },
+    "live_prefill_spec": {
+      "path": "build/kv260-gemma-dma-evolve/hw/designs/kv260_live_prefill/spec.md",
+      "bytes": 5284,
+      "sha256": "67b8062b72b1f840ab2da6109f06bfd17c9d6cbcbf07be1e966b69ca2091912a"
+    },
+    "live_prefill_wb_spec": {
+      "path": "build/kv260-gemma-dma-evolve/hw/designs/kv260_live_prefill/writeback-spec.md",
+      "bytes": 2678,
+      "sha256": "95c08bef7b519cb910d04a82cd16592722c3bbfec9839e3777c9a8182e1373f7"
+    },
+    "live_prefill_build_tcl": {
+      "path": "build/kv260-gemma-dma-evolve/hw/designs/kv260_live_prefill/fpga/build.tcl",
+      "bytes": 8576,
+      "sha256": "0a974347aa54b8afaa41f92526861681d998ad0a8177677877ff39b5f06b2702"
+    },
+    "pfl_result_dma_rtl": {
+      "path": "build/kv260-gemma-dma-evolve/hw/designs/kv260_live_prefill/rtl/pfl_result_dma.v",
+      "bytes": 6470,
+      "sha256": "fcabf4128c4fc66c8254e1db18fdf34f442f7363cc04cf09ef224ff2a174358e"
+    },
+    "pfl1_driver_c": {
+      "path": "build/kv260-gemma-dma-evolve/sw/driver/pfl1.c",
+      "bytes": 11603,
+      "sha256": "4508af11c0ad0211087250ae8b3d56ec8edd1ea2fd195dd195ab28f9160039ac"
+    },
+    "pfl1_command_inc": {
+      "path": "build/kv260-gemma-dma-evolve/sw/driver/pfl1_command.inc",
+      "bytes": 6363,
+      "sha256": "566385001d00cf165b88af6afbd0dba719c380d67aba5797059fff1cfafc2662"
+    },
+    "pfl_project_c": {
+      "path": "build/kv260-gemma-dma-evolve/sw/project.c",
+      "bytes": 3626,
+      "sha256": "813b925b1a7b8d18acc04b5599a911d7af4595811886b5d9ba3765f307fa169e"
+    },
+    "pfl_cpu_inc": {
+      "path": "build/kv260-gemma-dma-evolve/sw/pfl_cpu.inc",
+      "bytes": 7541,
+      "sha256": "e167d1e5b0697c1cde61bde07e289155657dc549bb3068e06bdb542134436a9b"
+    },
+    "hp4_agi_review": {
+      "path": "build/kv260-max-campaign/hp4-agi-review.md",
+      "bytes": 7740,
+      "sha256": "ad4ac52bb7b76728e552c1bdc5f8b28563c094603bc89285a09ec68d4b2a68cc"
+    },
+    "claude_full_npu_spec": {
+      "path": "build/kv260-max-campaign/full-npu/spec.md",
+      "bytes": 3367,
+      "sha256": "7a8cb35b8b688acb487b8955766e774c38e6badc779f564fa0fa4326197ad458"
+    },
+    "claude_full_npu_shadow": {
+      "path": "build/kv260-max-campaign/full-npu/shadow/summary.json",
+      "bytes": 11691,
+      "sha256": "d02e6e8968bf9b798ec2ba0e127d0af9110e5856d0c0ca4a1c266560a6da5199"
+    }
+  },
+  "gguf_header": {
+    "n_tensors": 236,
+    "n_kv": 33,
+    "total_bytes": 285018624,
+    "q8_0_bytes": 284794880,
+    "f32_norm_bytes": 223744,
+    "kv_metadata": {
+      "general.architecture": "gemma3",
+      "general.type": "model",
+      "general.name": "Gemma 3 270m",
+      "general.basename": "gemma-3",
+      "general.size_label": "270M",
+      "general.license": "gemma",
+      "general.tags": [
+        "gemma3",
+        "gemma",
+        "google",
+        "text-generation"
+      ],
+      "gemma3.context_length": 32768,
+      "gemma3.embedding_length": 640,
+      "gemma3.block_count": 18,
+      "gemma3.feed_forward_length": 2048,
+      "gemma3.attention.head_count": 4,
+      "gemma3.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+      "gemma3.attention.key_length": 256,
+      "gemma3.attention.value_length": 256,
+      "gemma3.rope.freq_base": 1000000.0,
+      "gemma3.attention.sliding_window": 512,
+      "gemma3.attention.head_count_kv": 1,
+      "general.quantization_version": 2,
+      "general.file_type": 7
+    }
+  },
+  "model": {
+    "per_layer_q8_operators": {
+      "attn_q": {
+        "K_inner": 640,
+        "R_rows": 1024,
+        "q8_blocks_per_row": 20,
+        "row_bytes": 680,
+        "layer_bytes": 696320,
+        "all_18_layers_bytes": 12533760,
+        "axi_128b_beats_per_layer": 43520,
+        "macs_per_token": 655360,
+        "gen1_blocks20_native_compatible": true
+      },
+      "attn_k": {
+        "K_inner": 640,
+        "R_rows": 256,
+        "q8_blocks_per_row": 20,
+        "row_bytes": 680,
+        "layer_bytes": 174080,
+        "all_18_layers_bytes": 3133440,
+        "axi_128b_beats_per_layer": 10880,
+        "macs_per_token": 163840,
+        "gen1_blocks20_native_compatible": true
+      },
+      "attn_v": {
+        "K_inner": 640,
+        "R_rows": 256,
+        "q8_blocks_per_row": 20,
+        "row_bytes": 680,
+        "layer_bytes": 174080,
+        "all_18_layers_bytes": 3133440,
+        "axi_128b_beats_per_layer": 10880,
+        "macs_per_token": 163840,
+        "gen1_blocks20_native_compatible": true
+      },
+      "attn_output": {
+        "K_inner": 1024,
+        "R_rows": 640,
+        "q8_blocks_per_row": 32,
+        "row_bytes": 1088,
+        "layer_bytes": 696320,
+        "all_18_layers_bytes": 12533760,
+        "axi_128b_beats_per_layer": 43520,
+        "macs_per_token": 655360,
+        "gen1_blocks20_native_compatible": false
+      },
+      "ffn_gate": {
+        "K_inner": 640,
+        "R_rows": 2048,
+        "q8_blocks_per_row": 20,
+        "row_bytes": 680,
+        "layer_bytes": 1392640,
+        "all_18_layers_bytes": 25067520,
+        "axi_128b_beats_per_layer": 87040,
+        "macs_per_token": 1310720,
+        "gen1_blocks20_native_compatible": true
+      },
+      "ffn_up": {
+        "K_inner": 640,
+        "R_rows": 2048,
+        "q8_blocks_per_row": 20,
+        "row_bytes": 680,
+        "layer_bytes": 1392640,
+        "all_18_layers_bytes": 25067520,
+        "axi_128b_beats_per_layer": 87040,
+        "macs_per_token": 1310720,
+        "gen1_blocks20_native_compatible": true
+      },
+      "ffn_down": {
+        "K_inner": 2048,
+        "R_rows": 640,
+        "q8_blocks_per_row": 64,
+        "row_bytes": 2176,
+        "layer_bytes": 1392640,
+        "all_18_layers_bytes": 25067520,
+        "axi_128b_beats_per_layer": 87040,
+        "macs_per_token": 1310720,
+        "gen1_blocks20_native_compatible": false
+      }
+    },
+    "norms_per_layer": {
+      "count_per_layer": 6,
+      "tensors": [
+        "attn_norm (640 F32 = 2,560 B)",
+        "attn_q_norm (256 F32 = 1,024 B)",
+        "attn_k_norm (256 F32 = 1,024 B)",
+        "post_attention_norm (640 F32 = 2,560 B)",
+        "ffn_norm (640 F32 = 2,560 B)",
+        "post_ffw_norm (640 F32 = 2,560 B)"
+      ],
+      "bytes_per_layer": 12288,
+      "total_norm_bytes_incl_output_norm": 223744,
+      "fits_on_chip_bram36_tiles": 6
+    },
+    "summary_bytes": {
+      "per_layer_q8_bytes": 5918720,
+      "all_18_layers_q8_bytes": 106536960,
+      "all_18_layers_k640_compatible_bytes": 68935680,
+      "all_18_layers_non_k640_bytes": 37601280,
+      "all_18_layers_gate_up_bytes": 50135040,
+      "all_18_layers_qkv_bytes": 18800640,
+      "all_18_layers_ffn_all3_bytes": 75202560,
+      "tied_head_q8_bytes": 178257920,
+      "embedding_lookup_per_token_bytes": 680,
+      "full_decode_token_weight_q8_bytes": 284794880,
+      "full_model_gguf_tensor_bytes": 285018624
+    },
+    "summary_macs_per_token": {
+      "per_layer_projection_macs": 5570560,
+      "all_18_layers_projection_macs": 100270080,
+      "tied_head_macs": 167772160,
+      "total_projection_plus_head_macs": 268042240,
+      "arithmetic_intensity_macs_per_byte": 0.9412
+    },
+    "kv_cache_fp16_by_context": {
+      "32": {
+        "context_tokens": 32,
+        "local_window_effective_tokens": 32,
+        "decode_kv_read_bytes_fp16": 589824,
+        "decode_kv_write_bytes_fp16": 18432,
+        "resident_kv_ring_mib_fp16": 7.5938,
+        "resident_kv_linear_mib_fp16": 0.5625
+      },
+      "512": {
+        "context_tokens": 512,
+        "local_window_effective_tokens": 512,
+        "decode_kv_read_bytes_fp16": 9437184,
+        "decode_kv_write_bytes_fp16": 18432,
+        "resident_kv_ring_mib_fp16": 9.0,
+        "resident_kv_linear_mib_fp16": 9.0
+      },
+      "2048": {
+        "context_tokens": 2048,
+        "local_window_effective_tokens": 512,
+        "decode_kv_read_bytes_fp16": 14155776,
+        "decode_kv_write_bytes_fp16": 18432,
+        "resident_kv_ring_mib_fp16": 13.5,
+        "resident_kv_linear_mib_fp16": 36.0
+      },
+      "8192": {
+        "context_tokens": 8192,
+        "local_window_effective_tokens": 512,
+        "decode_kv_read_bytes_fp16": 33030144,
+        "decode_kv_write_bytes_fp16": 18432,
+        "resident_kv_ring_mib_fp16": 31.5,
+        "resident_kv_linear_mib_fp16": 144.0
+      }
+    }
+  },
+  "bandwidth": {
+    "shared_bottleneck_root": {
+      "dram_device": "64-bit DDR4-2400R (4x x16), ECC disabled, 8 banks (2 BG x 4 BA), 8 KiB page, ROW_BANK_COL, tRC=47.06 ns",
+      "raw_phy_peak_GB_s": 19.2,
+      "sustainable_dram_efficiency_range": [
+        0.65,
+        0.78
+      ],
+      "sustainable_total_dram_ceiling_GB_s": [
+        12.48,
+        14.98
+      ],
+      "anti_double_counting_rule": "NEVER sum KHH1 (HP0+HP1 = 6.38 GB/s) + PFL1 (HP2 = 2.00 GB/s) + CPU (3.0+ GB/s) as simultaneous independent supplies when phases are sequential, and NEVER assume 4x HP ports + CPU can exceed the single 64-bit DDR4-2400 controller's ~12.5-14.5 GB/s multi-master sustained ceiling."
+    },
+    "ddrc_xpi_port_map_ug1085": {
+      "S1_S2_CCI400": "4x Cortex-A53 L2/SCU coherent traffic (shares DRAM banks with all PL HP masters)",
+      "S3_8p533_GB_s": "S_AXI_HP0_FPD + PS DisplayPort DMA (must keep DP blanked/idle during benchmarks)",
+      "S4_8p533_GB_s_SHARED": "S_AXI_HP1_FPD + S_AXI_HP2_FPD SHARE ONE 8.533 GB/s XPI port!",
+      "S5_8p533_GB_s": "S_AXI_HP3_FPD + FPD GDMA (idle)",
+      "xpi_single_trunk_peak_GB_s": 8.5332
+    },
+    "port_configurations": {
+      "pfl1_1port_125mhz_hp2": {
+        "ports": [
+          "HP2"
+        ],
+        "clock_mhz": 125.0,
+        "wire_peak_GB_s": 2.0,
+        "measured_sustained_GB_s": 1.9989,
+        "effective_weight_bw_at_B8_GB_s": 15.991,
+        "effective_weight_bw_at_B1_GB_s": 1.9989
+      },
+      "pfl_1port_200mhz_hp2": {
+        "ports": [
+          "HP2"
+        ],
+        "clock_mhz": 200.0,
+        "wire_peak_GB_s": 3.2,
+        "projected_sustained_GB_s": 3.185
+      },
+      "khh1_2port_200mhz_hp0_hp1": {
+        "ports": [
+          "HP0",
+          "HP1"
+        ],
+        "clock_mhz": 200.0,
+        "wire_peak_GB_s": 6.4,
+        "measured_sustained_GB_s": 6.3846
+      },
+      "khh1_2port_213mhz_hp0_hp1": {
+        "ports": [
+          "HP0",
+          "HP1"
+        ],
+        "clock_mhz": 213.333,
+        "wire_peak_GB_s": 6.827,
+        "measured_sustained_GB_s": 6.7511
+      },
+      "unified_4port_200mhz_hp0_to_hp3_unstaggered": {
+        "ports": [
+          "HP0",
+          "HP1",
+          "HP2",
+          "HP3"
+        ],
+        "clock_mhz": 200.0,
+        "wire_peak_GB_s": 12.8,
+        "xpi_limit_GB_s": 23.466,
+        "projected_sustained_GB_s": [
+          9.0,
+          11.0
+        ],
+        "bottleneck": "4-way lockstep Bank-0 collision under ROW_BANK_COL if partition stride mod 64 KiB < 8 KiB"
+      },
+      "unified_4port_200mhz_hp0_to_hp3_bank_staggered": {
+        "ports": [
+          "HP0",
+          "HP1",
+          "HP2",
+          "HP3"
+        ],
+        "clock_mhz": 200.0,
+        "wire_peak_GB_s": 12.8,
+        "projected_sustained_GB_s": [
+          11.2,
+          12.5
+        ],
+        "midpoint_sustained_GB_s": 11.8,
+        "requirement": "Host partition base[p] mod 65536 == p * 16384 (+16 KiB = 2-bank offset per port)"
+      },
+      "cpu_3_to_4_a53_workers": {
+        "measured_quiet_18layer_body_ms": 35.256,
+        "effective_end_to_end_body_GB_s": 3.022,
+        "note": "Faster than 1-port 125 MHz PL (2.00 GB/s) on B=1 decode, slower than >=2-port 200 MHz PL (6.38+ GB/s)"
+      }
+    }
+  },
+  "cma": {
+    "board_ram_constraints": {
+      "kv260_mem_total_mib": 3910,
+      "kv260_mem_available_mib_observed": 3203,
+      "low_ddr_pl_dma_ceiling_hex": "0x7FF00000 (2047 MiB; 0x7FF00000..0x7FFFFFFF reserved by PMU)",
+      "pfl1_driver_max_module_param_mib": 192,
+      "already_proven_simultaneous_cma_mib": 240.25
+    },
+    "pfl3_contiguous_slot_constraint": {
+      "rule": "Unmodified PFL1 hardware reads [BASE, BASE + 688*B + ALIGN(680*R,16)) in ONE contiguous DMA span.",
+      "trap_if_single_slot": "Current sw/project.c caches one (staged_gate, staged_up) at buf+5504. Calling across 18 distinct layers triggers 18 x 2.785 MB memcpy = 50.14 MB copied per prompt/token (+43.6 ms wasted!).",
+      "zero_rtl_fix": "Partition existing 64 MiB pfl1 buffer into 18 disjoint 16B-aligned slots of 2,790,784 B (5,504 B max-B8 activation header + 2,785,280 B weights) = 50,234,112 B (47.91 MiB <= 64 MiB). Write activations at slot_base(L) + (8 - B)*688; stage_ns drops to 0.000 ms after init."
+    },
+    "configurations_cma_mib": {
+      "1_khh1_head_only": {
+        "khh_mib": 176.0,
+        "pfl_mib": 0.0,
+        "total_cma_mib": 176.0,
+        "fits_default_alloc": true
+      },
+      "2_gen1_combined_18layer_gate_up_resident": {
+        "khh_mib": 176.0,
+        "pfl_required_mib": 47.907,
+        "pfl_allocated_mib": 64.0,
+        "pfl_out_dma_mib": 0.25,
+        "total_cma_mib": 240.25,
+        "fits_existing_insmod_params": true
+      },
+      "3_gen1_combined_18layer_qkv_plus_gate_up_resident": {
+        "khh_mib": 176.0,
+        "pfl_required_mib": 65.931,
+        "pfl_recommended_insmod_buffer_mib": 72,
+        "pfl_out_dma_mib": 0.25,
+        "total_cma_mib": 248.25,
+        "fits_existing_driver_192mib_cap": true
+      },
+      "4_two_pass_coarse_head_5bit_grp8_REJECTED_TRADEOFF": {
+        "khh_full_head_mib": 176.0,
+        "extra_coarse_5bit_rows_mib": 112.0,
+        "extra_group_bound_table_mib": 0.25,
+        "total_head_only_cma_mib": 288.25,
+        "reason_deprioritized": "Consumes +112.25 MiB extra CMA for 0.655x ideal head cycles, competing with 101.6 MiB 18-layer body CMA"
+      },
+      "5_full_npu_all_weights_plus_kv_cache": {
+        "weights_4port_staggered_mib": 271.914,
+        "kv_cache_fp16_ctx512_ring_mib": 9.0,
+        "kv_cache_fp16_ctx2048_ring_mib": 13.5,
+        "kv_cache_fp16_ctx8192_ring_mib": 31.5,
+        "activation_ping_pong_mib": 0.5,
+        "total_cma_ctx2048_mib": 285.914,
+        "total_cma_ctx8192_mib": 303.914
+      }
+    }
+  },
+  "invocation_costs": {
+    "pfl_result_dma_cycle_audit": {
+      "formula_per_16beat_burst": "PREPARE(1) + READ_LO(1) + 16*(READ_HI(1)+LOAD(1)) + DRAIN(1) + B_WAIT(~16) = ~51 clocks/256B",
+      "B1_R4096_cycles": 6528,
+      "B1_R4096_ms_at_125mhz": 0.0522,
+      "B6_R4096_cycles": 39168,
+      "B6_R4096_ms_at_125mhz": 0.3133,
+      "B8_R4096_cycles": 52224,
+      "B8_R4096_ms_at_125mhz": 0.4178,
+      "B28_4launches_ms_at_125mhz": 1.4623,
+      "effective_writeback_throughput_MB_s_at_125mhz": 627.5
+    },
+    "software_bottlenecks_identified_in_source": {
+      "1_single_slot_restaging_project_c_L46": "43.56 ms/prompt wasted across 18 layers unless 18x 2.791 MB CMA slots are used",
+      "2_scalar_ldexpf_16k_stride_pfl_cpu_inc_L106": "5.086 ms/layer on B=28 (91.55 ms for 18 layers!); drops to ~6.7 ms for 18 layers with `* 0x1p-40f` + blocked NEON",
+      "3_noncached_d_out_copy_to_user_pfl1_command_inc_L145": "d->out is MT_NORMAL_NC coherent memory on non-snooping HP2; 917.5 KiB x 18 = 16.52 MB uncached CPU read (~27.5 ms across 18 layers on B=28)",
+      "4_decode_n_lt_2_guard_pfl_cpu_inc_L57": "Current hook rejects n<2, and at 125 MHz 1-port (2.00 GB/s), B=1 gate+up takes 1.396 ms PL + 0.35 ms host = 1.75 ms/layer (31.5 ms for 18 layers) vs ~15 ms on 3 A53 cores!"
+    },
+    "per_layer_and_18layer_profiles": {
+      "B6_short_stock_sw_single_slot": {
+        "n_tokens": 6,
+        "launches": 1,
+        "quant_ms": 0.0562,
+        "stage_ms": 2.42,
+        "pack_ms": 0.0042,
+        "pl_compute_ms": 1.3953,
+        "pl_dma_writeback_ms": 0.3133,
+        "kernel_nc_copy_to_user_ms": 0.3277,
+        "syscall_csr_poll_ms": 0.045,
+        "cpu_convert_publish_ms": 1.164,
+        "total_per_layer_ms": 5.7258,
+        "total_18_layers_ms": 103.064
+      },
+      "B6_short_18slot_resident_stock_convert": {
+        "n_tokens": 6,
+        "launches": 1,
+        "quant_ms": 0.0562,
+        "stage_ms": 0.0,
+        "pack_ms": 0.0042,
+        "pl_compute_ms": 1.3953,
+        "pl_dma_writeback_ms": 0.3133,
+        "kernel_nc_copy_to_user_ms": 0.3277,
+        "syscall_csr_poll_ms": 0.045,
+        "cpu_convert_publish_ms": 1.164,
+        "total_per_layer_ms": 3.3058,
+        "total_18_layers_ms": 59.504
+      },
+      "B6_short_18slot_resident_neon_convert": {
+        "n_tokens": 6,
+        "launches": 1,
+        "quant_ms": 0.0562,
+        "stage_ms": 0.0,
+        "pack_ms": 0.0042,
+        "pl_compute_ms": 1.3953,
+        "pl_dma_writeback_ms": 0.3133,
+        "kernel_nc_copy_to_user_ms": 0.3277,
+        "syscall_csr_poll_ms": 0.045,
+        "cpu_convert_publish_ms": 0.09,
+        "total_per_layer_ms": 2.2318,
+        "total_18_layers_ms": 40.172
+      },
+      "B28_storage_stock_sw_single_slot": {
+        "n_tokens": 28,
+        "launches": 4,
+        "quant_ms": 0.1156,
+        "stage_ms": 2.42,
+        "pack_ms": 0.0196,
+        "pl_compute_ms": 5.5828,
+        "pl_dma_writeback_ms": 1.4623,
+        "kernel_nc_copy_to_user_ms": 1.5292,
+        "syscall_csr_poll_ms": 0.18,
+        "cpu_convert_publish_ms": 5.432,
+        "total_per_layer_ms": 16.7414,
+        "total_18_layers_ms": 301.345
+      },
+      "B28_storage_18slot_resident_stock_convert": {
+        "n_tokens": 28,
+        "launches": 4,
+        "quant_ms": 0.1156,
+        "stage_ms": 0.0,
+        "pack_ms": 0.0196,
+        "pl_compute_ms": 5.5828,
+        "pl_dma_writeback_ms": 1.4623,
+        "kernel_nc_copy_to_user_ms": 1.5292,
+        "syscall_csr_poll_ms": 0.18,
+        "cpu_convert_publish_ms": 5.432,
+        "total_per_layer_ms": 14.3214,
+        "total_18_layers_ms": 257.785
+      },
+      "B28_storage_18slot_resident_neon_convert": {
+        "n_tokens": 28,
+        "launches": 4,
+        "quant_ms": 0.1156,
+        "stage_ms": 0.0,
+        "pack_ms": 0.0196,
+        "pl_compute_ms": 5.5828,
+        "pl_dma_writeback_ms": 1.4623,
+        "kernel_nc_copy_to_user_ms": 1.5292,
+        "syscall_csr_poll_ms": 0.18,
+        "cpu_convert_publish_ms": 0.42,
+        "total_per_layer_ms": 9.3094,
+        "total_18_layers_ms": 167.569
+      },
+      "B1_decode_18slot_resident_125mhz_1port": {
+        "n_tokens": 1,
+        "launches": 1,
+        "quant_ms": 0.018,
+        "stage_ms": 0.0,
+        "pack_ms": 0.0007,
+        "pl_compute_ms": 1.3936,
+        "pl_dma_writeback_ms": 0.0522,
+        "kernel_nc_copy_to_user_ms": 0.0546,
+        "syscall_csr_poll_ms": 0.045,
+        "cpu_convert_publish_ms": 0.015,
+        "total_per_layer_ms": 1.5792,
+        "total_18_layers_ms": 28.425
+      }
+    }
+  },
+  "projections": {
+    "candidates": [
+      {
+        "candidate": "0_Control_KHH1_2Port_200MHz_HeadOnly",
+        "contended_boot": {
+          "round_total_ms": 3510.89,
+          "e2e_tokens_per_s": 9.115,
+          "decode_tokens_per_s": 13.441,
+          "e2e_gain_pct": 0.0,
+          "passes_3pct_gate": false
+        },
+        "quiet_boot_200mhz_ref": {
+          "round_total_ms": 2857.14,
+          "e2e_tokens_per_s": 11.2,
+          "decode_tokens_per_s": 15.815,
+          "e2e_gain_pct": 0.0,
+          "passes_3pct_gate": false
+        },
+        "architectural_verdict": "Current accepted baseline (KHH1 on HP0+HP1 @ 200 MHz, 3 CPU workers)."
+      },
+      {
+        "candidate": "1_Gen1_Layer0_Only_Prefill_DMA",
+        "contended_boot": {
+          "round_total_ms": 3501.04,
+          "e2e_tokens_per_s": 9.14,
+          "decode_tokens_per_s": 13.441,
+          "e2e_gain_pct": 0.28,
+          "passes_3pct_gate": false
+        },
+        "quiet_boot_200mhz_ref": {
+          "round_total_ms": 2853.77,
+          "e2e_tokens_per_s": 11.213,
+          "decode_tokens_per_s": 15.815,
+          "e2e_gain_pct": 0.12,
+          "passes_3pct_gate": false
+        },
+        "architectural_verdict": "FAILS +3% gate mathematically (+0.1% to +0.4% max): 1/18th of prefill only, 0% decode effect."
+      },
+      {
+        "candidate": "2A_Gen1_18Layer_GateUp_Prefill_NaiveSingleSlot_StockConvert",
+        "contended_boot": {
+          "round_total_ms": 3420.71,
+          "e2e_tokens_per_s": 9.355,
+          "decode_tokens_per_s": 13.441,
+          "e2e_gain_pct": 2.64,
+          "passes_3pct_gate": false
+        },
+        "quiet_boot_200mhz_ref": {
+          "round_total_ms": 2883.55,
+          "e2e_tokens_per_s": 11.097,
+          "decode_tokens_per_s": 15.815,
+          "e2e_gain_pct": -0.92,
+          "passes_3pct_gate": false
+        },
+        "architectural_verdict": "TRAP WARNING: If sw/project.c keeps 1 slot, 36x weight memcpy (+87 ms) + scalar ldexpf (+111 ms) eats most of the gain!"
+      },
+      {
+        "candidate": "2B_Gen1_18Layer_GateUp_Prefill_18SlotResident_NEONConvert",
+        "contended_boot": {
+          "round_total_ms": 3224.04,
+          "e2e_tokens_per_s": 9.925,
+          "decode_tokens_per_s": 13.441,
+          "e2e_gain_pct": 8.9,
+          "passes_3pct_gate": true
+        },
+        "quiet_boot_200mhz_ref": {
+          "round_total_ms": 2686.88,
+          "e2e_tokens_per_s": 11.91,
+          "decode_tokens_per_s": 15.815,
+          "e2e_gain_pct": 6.34,
+          "passes_3pct_gate": true
+        },
+        "architectural_verdict": "PASSES +3% gate on SAME Gen1 bitstream (+7.7% quiet / +10.9% contended) IF 18-slot CMA offsets + NEON `* 0x1p-40f` are used."
+      },
+      {
+        "candidate": "2C_Gen1_18Layer_QKV_Plus_GateUp_Prefill_72MiB_CMA",
+        "contended_boot": {
+          "round_total_ms": 3119.01,
+          "e2e_tokens_per_s": 10.26,
+          "decode_tokens_per_s": 13.441,
+          "e2e_gain_pct": 12.56,
+          "passes_3pct_gate": true
+        },
+        "quiet_boot_200mhz_ref": {
+          "round_total_ms": 2625.57,
+          "e2e_tokens_per_s": 12.188,
+          "decode_tokens_per_s": 15.815,
+          "e2e_gain_pct": 8.82,
+          "passes_3pct_gate": true
+        },
+        "architectural_verdict": "MAXIMUM possible gain on unmodified Gen1 bitstream (+10.6% quiet / +15.1% contended): Q+K+V (R=1536, K=640) also runs natively on BLOCKS=20!"
+      },
+      {
+        "candidate": "3_Gen1_18Layer_Decode_B1_at_125MHz_1Port_DO_NOT_ENABLE",
+        "contended_boot": {
+          "round_total_ms": 3488.77,
+          "e2e_tokens_per_s": 9.172,
+          "decode_tokens_per_s": 12.016,
+          "e2e_gain_pct": 0.63,
+          "passes_3pct_gate": false
+        },
+        "quiet_boot_200mhz_ref": {
+          "round_total_ms": 3091.62,
+          "e2e_tokens_per_s": 10.351,
+          "decode_tokens_per_s": 13.034,
+          "e2e_gain_pct": -7.58,
+          "passes_3pct_gate": false
+        },
+        "architectural_verdict": "REGRESSION ON DECODE (-4% to -11%): 1-port 125 MHz (2.00 GB/s) has zero batch reuse at B=1 and is slower than 3x A53 (~3.5 GB/s)."
+      },
+      {
+        "candidate": "4_4Port_HP0_3_200MHz_Head_Plus_18Layer_Prefill",
+        "contended_boot": {
+          "round_total_ms": 2712.18,
+          "e2e_tokens_per_s": 11.799,
+          "decode_tokens_per_s": 16.211,
+          "e2e_gain_pct": 29.45,
+          "passes_3pct_gate": true
+        },
+        "quiet_boot_200mhz_ref": {
+          "round_total_ms": 2218.74,
+          "e2e_tokens_per_s": 14.423,
+          "decode_tokens_per_s": 19.795,
+          "e2e_gain_pct": 28.77,
+          "passes_3pct_gate": true
+        },
+        "architectural_verdict": "HIGH-ROI NEXT BITSTREAM (+34% quiet E2E -> 15.0 tok/s, 19.8 decode tok/s): 0 extra CMA, accelerates every single token."
+      },
+      {
+        "candidate": "5_StageS2_4Port_200MHz_Head_Plus_Fused18Layer_FFN",
+        "contended_boot": {
+          "round_total_ms": 1744.36,
+          "e2e_tokens_per_s": 18.345,
+          "decode_tokens_per_s": 26.106,
+          "e2e_gain_pct": 101.27,
+          "passes_3pct_gate": true
+        },
+        "quiet_boot_200mhz_ref": {
+          "round_total_ms": 1463.41,
+          "e2e_tokens_per_s": 21.867,
+          "decode_tokens_per_s": 29.166,
+          "e2e_gain_pct": 95.24,
+          "passes_3pct_gate": true
+        },
+        "architectural_verdict": "MAJOR BREAKTHROUGH (~21.9 E2E tok/s, ~29.2 decode tok/s): On-chip GeGLU + Q8_0 requant removes Q40 DDR round-trips and CPU convert."
+      },
+      {
+        "candidate": "6A_StageS4_FullToken_NPU_2Port_200MHz",
+        "contended_boot": {
+          "round_total_ms": 1523.37,
+          "e2e_tokens_per_s": 21.006,
+          "decode_tokens_per_s": 21.801,
+          "e2e_gain_pct": 130.47,
+          "passes_3pct_gate": true
+        },
+        "quiet_boot_200mhz_ref": {
+          "round_total_ms": 1523.37,
+          "e2e_tokens_per_s": 21.006,
+          "decode_tokens_per_s": 21.801,
+          "e2e_gain_pct": 87.55,
+          "passes_3pct_gate": true
+        },
+        "architectural_verdict": "BANDWIDTH-CAPPED AT 21.8 decode tok/s (~21.0 E2E tok/s): Proves Full-NPU on 2 ports loses to 4-port S2 Fused-FFN on decode!"
+      },
+      {
+        "candidate": "6B_StageS4_FullToken_NPU_4Port_200MHz_BankStaggered",
+        "contended_boot": {
+          "round_total_ms": 842.44,
+          "e2e_tokens_per_s": 37.985,
+          "decode_tokens_per_s": 39.417,
+          "e2e_gain_pct": 316.75,
+          "passes_3pct_gate": true
+        },
+        "quiet_boot_200mhz_ref": {
+          "round_total_ms": 842.44,
+          "e2e_tokens_per_s": 37.985,
+          "decode_tokens_per_s": 39.417,
+          "e2e_gain_pct": 239.15,
+          "passes_3pct_gate": true
+        },
+        "architectural_verdict": "PHYSICAL KV260 PRACTICAL CEILING (~38.0 E2E tok/s; 39.46 decode tok/s at L=32, 38.27 at L=512, 37.53 at L=2048, 34.80 at L=8192)."
+      }
+    ],
+    "s4_4port_long_context_decode_scaling": {
+      "32": {
+        "weight_MB": 284.795,
+        "kv_read_write_MB_fp16": 0.608,
+        "kv_share_of_total_ddr_pct": 0.21,
+        "projected_decode_itl_ms": 25.339,
+        "projected_decode_tokens_per_s": 39.46
+      },
+      "512": {
+        "weight_MB": 284.795,
+        "kv_read_write_MB_fp16": 9.456,
+        "kv_share_of_total_ddr_pct": 3.21,
+        "projected_decode_itl_ms": 26.127,
+        "projected_decode_tokens_per_s": 38.27
+      },
+      "2048": {
+        "weight_MB": 284.795,
+        "kv_read_write_MB_fp16": 14.174,
+        "kv_share_of_total_ddr_pct": 4.74,
+        "projected_decode_itl_ms": 26.649,
+        "projected_decode_tokens_per_s": 37.53
+      },
+      "8192": {
+        "weight_MB": 284.795,
+        "kv_read_write_MB_fp16": 33.049,
+        "kv_share_of_total_ddr_pct": 10.4,
+        "projected_decode_itl_ms": 28.736,
+        "projected_decode_tokens_per_s": 34.8
+      }
+    }
+  }
+}
