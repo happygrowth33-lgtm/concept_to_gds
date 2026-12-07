@@ -110,11 +110,31 @@ BUILD=/absolute/path/to/new/control-check \
 
 This candidate uses the shared exact head/projection engine at `f23e64d`.
 The ROM and UAPI retain the native profile. Op16 now uses four HP read ports
-and returns the same ordered compact FP32 rows through HP0. Op17 stays on
-HP2. The head phase and projection phase share an engine, so the dispatcher
-cannot issue them concurrently.
+and returns the same ordered compact FP32 rows through HP0. The head phase and projection phase share an engine, so the dispatcher
+cannot issue them concurrently. Op17 stayed on HP2 in that candidate and is
+moved by the section below.
 
 The standalone matched projection replay checked 39,168 exact FP32
 outputs and reduced the 72-command subtotal from 2,222,676 to 590,760 RTL
 clocks. This branch's full integrated result and physical timing require
 separate qualification.
+
+## Four-port in-place FFN
+
+Op17 now runs on the shared head/projection engine under
+[GFFN-1 to GFFN-6](../gemma_resident_head/spec.md). The descriptor keeps its
+slot, activation source, destination and byte counts. `src1` becomes the
+layer's gate matrix in the projection arena, with up directly after it, and
+`src2` becomes the down matrix. Region seven is a 16-byte reserved slot in the
+seven-base table. The HP2 endpoint keeps only the legacy Q40 projection.
+
+```sh
+python3 designs/gemma_decoder/prepare_system.py /path/to/tensor-manifest.json /absolute/new/release
+python3 designs/gemma_decoder/tb/ffn4/ffn_source_gate.py /absolute/new/release /path/to/tensor-manifest.json
+```
+
+The source gate fails when the release still compiles the HP2 FFN engine,
+dispatches op17 elsewhere, allocates a fused arena, or changes a frozen numeric
+source. `tb/ffn4/ffn_system.sh` replays the frozen seven-position request
+through `gemma_decoder_kv260` and fails unless every FFN command reads each of
+its three matrices in equal quarters on HP0 to HP3.

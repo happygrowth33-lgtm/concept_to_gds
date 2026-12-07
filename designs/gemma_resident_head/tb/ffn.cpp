@@ -52,8 +52,10 @@ struct Case {
     Bytes act,gate,up,hidden,down;
 };
 struct Burst {uint32_t addr; unsigned n;};
-enum class Fault {good, descriptor, activation, gate, up, down, write};
-static const char* fault_name[]={"good","descriptor","activation","gate","up","down","write"};
+enum class Fault {good, descriptor, activation, gate, up, down, write, scale};
+static const char* fault_name[]={"good","descriptor","activation","gate","up","down","write","scale"};
+// Finite Q8 records whose GEGLU product exceeds the largest binary16 block scale.
+static uint8_t huge(uint32_t offset) { const unsigned i=offset%34; return i==0?0xff:i==1?0x7b:0x7f; }
 static unsigned row_id(const DUT& d,unsigned p) {
     unsigned bit=p*18, i=bit/32, sh=bit%32;
     uint64_t bits=d.trace_id[i];
@@ -104,7 +106,16 @@ static Result run(DUT& d, const Arena& arena, const Case& c, Fault fault, bool s
             if(reads[p].empty() || (stalls && !rheld[p] && (cycle+11*p)%13==5)) continue;
             auto burst=reads[p].front();
             const bool act=burst.addr>=ACT && burst.addr<ACT+act_size;
-            if(act) memcpy(&d.rdata[4*p], &c.act[burst.addr-ACT],16);
+            if(fault==Fault::scale) {
+                // Activation and every weight row carry scale 65504 and code 127.
+                const int s=classify(burst.addr);
+                uint8_t beat[16];
+                for(unsigned i=0;i<16;i++) {
+                    const uint32_t o=act ? burst.addr-ACT+i : burst.addr-base[s<0?0:s]+i;
+                    beat[i]=act && o>=680 ? 0 : huge(o);
+                }
+                memcpy(&d.rdata[4*p],beat,16);
+            } else if(act) memcpy(&d.rdata[4*p], &c.act[burst.addr-ACT],16);
             else {
                 check(burst.addr>=PROJ && burst.addr-PROJ+16<=arena.size,"read outside arena");
                 memcpy(&d.rdata[4*p], arena.data+(burst.addr-PROJ),16);
@@ -136,6 +147,11 @@ static Result run(DUT& d, const Arena& arena, const Case& c, Fault fault, bool s
                 }
                 check(out.act_bytes==act_size && hidden_seen==(ffn?64u:0u),"activation or hidden count");
             } else if(fault==Fault::write) check(w_bytes==256 && b_count==1,"failed B did not stop");
+            else if(fault==Fault::scale) {
+                // Gate and up were read completely; the fault precedes any down read or write.
+                check(!w_bytes && read_bytes==act_size+2*MATRIX && hidden_seen==0,"scale overflow escaped");
+                for(unsigned p=0;p<4;p++) check(out.stream[0][p]==span && out.stream[1][p]==span && !out.stream[2][p],"scale overflow reads");
+            }
             else check(!w_bytes && (fault!=Fault::descriptor || !read_bytes),"fault transferred data");
             check(std::all_of(output.begin(),output.begin()+16,[](auto x){return x==0xa5;}) &&
                   std::all_of(output.end()-16,output.end(),[](auto x){return x==0xa5;}),"red zone");
@@ -254,7 +270,7 @@ int main(int argc,char**argv) {
         for(const Case& c:cases) {
             // The same instance takes every fault, then must still produce exact results.
             if(c.op==17 && !faults_done && flip<0) {
-                for(auto f:{Fault::descriptor,Fault::activation,Fault::gate,Fault::up,Fault::down,Fault::write})
+                for(auto f:{Fault::descriptor,Fault::activation,Fault::gate,Fault::up,Fault::down,Fault::write,Fault::scale})
                     run(d,arena,c,f,stalls,++serial,-1,std::cout);
                 faults_done=true;
             }

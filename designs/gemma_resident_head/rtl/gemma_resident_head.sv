@@ -98,7 +98,8 @@ module gemma_resident_head #(parameter integer VOCAB_ROWS=262144, BODY_PORTS=4)(
         .clk(clk),.resetn(resetn),.clear(state==INIT),
         .capture_gate(ffn && state==WGT && phase==0),.capture_up(ffn && state==WGT && phase==1),
         .score_valid(trace_valid),.local_row(local_rows),.score_data(trace_score),
-        .run(state==GEGLU),.hidden_valid(ffn_hidden_valid),.hidden_index(ffn_hidden_index),
+        .run(ffn && phase==1 && (state==WGT || state==GEGLU)),.commit(state==GEGLU),
+        .hidden_valid(ffn_hidden_valid),.hidden_index(ffn_hidden_index),
         .hidden_block(ffn_hidden_block),.done(pairs_done),.fault(pairs_fault));
 
     wire [3:0] reader_done,reader_fault,stream_valid,stream_ready,lane_ready,numeric_fault,rows_complete;
@@ -185,7 +186,7 @@ module gemma_resident_head #(parameter integer VOCAB_ROWS=262144, BODY_PORTS=4)(
                         end else state<=GEGLU;
                     end
                 end
-                // Every up row is stored before the ordered GEGLU pass replaces the lane activation.
+                // GEGLU overlaps the up stream; the lanes take the hidden activation only once idle.
                 GEGLU: if (pairs_done) begin
                     if (pairs_fault) begin retire_fault<=1;state<=RETIRE;end
                     else begin

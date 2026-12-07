@@ -45,3 +45,29 @@ A 16-step bounded check covered one outstanding command, stable retirement metad
 | Following decode position | 262,144 | 236,761 | 3,145,803 | 178,258,608 / 4 |
 
 The RTL matched all 524,288 binary32 logits and delivered the two native greedy tokens in order. Both checks used captured upstream activations from the full model. The pinned Linux board-package CPU kernel independently reproduced the complete raw-score hashes for both positions. The two-per-position comparisons exercise the entire vocabulary, while full graph generation of the activation and board-level sustained decode remain separate gates. These counters belong only to the head endpoint and include the artificial memory schedule of the bus test. [Full RTL bus replay](evidence/full-head.log) and [board-package reference hashes](evidence/native-linux.sha256).
+
+## Four-port native FFN on the shared lanes (op17)
+
+The decoder's fused FFN command runs on the same four readers and FP32 lanes as
+the head (op14) and native projection (op16). It replaces the single-lane HP2
+engine and reads the three matrices where the packed projection arena already
+holds them.
+
+| ID | Contract |
+| --- | --- |
+| GFFN-1 | Accept op17 with width 640 and rows 640 when built with four body ports. `src0` is the 688-byte Q8 activation slot. `src1` is the gate matrix immediately followed by the up matrix (2 × 1,392,640 bytes). `src2` is the down matrix (1,392,640 bytes). `dst` receives 2,560 bytes. Every address is 16-byte aligned and below 2 GiB. The destination is disjoint from all three sources, and the activation and the two weight spans are pairwise disjoint. Any other descriptor retires with a fault and no AXI traffic. |
+| GFFN-2 | Read the activation once on port 0. Then read gate, up and down in that order, each as four equal consecutive row shards, one per port: 348,160 bytes per port per matrix, covering 512, 512 and 160 rows. A matrix starts only after every row of the previous one is scored and its readers have finished. A successful command accepts exactly 4,178,608 read bytes. |
+| GFFN-3 | Gate and up rows use the unchanged native Q8 row engine. GEGLU and the Q8 repack use the unchanged `gemma_ffn_fp32_bridge` with the compressed board-calibrated GELU table. Row r of gate pairs with row r of up. Each 32-channel block is formed from consecutive rows and is independent of the others, so blocks are computed round-robin across the four shards while up is still streaming. The 64 hidden blocks are staged on chip and loaded into the lanes in block order after the up matrix completes. Down rows use the same lanes with that 64-block activation. |
+| GFFN-4 | Hold the 640 results on chip until every read response is known and no fault is pending. Write 160 full beats through the single write channel. Report success only after the last OKAY write response. A read error in any stream, a nonfinite operand scale or score, an overflowed hidden block scale, or a write error gives a failed retirement. A fault before commit writes nothing. The next command is accepted without reset. |
+| GFFN-5 | The linked decoder dispatches op17 to this endpoint and builds no HP2 FFN mode. The command ROM addresses gate, up and down in the projection arena. Region seven shrinks from the 75,202,560-byte fused copy to a 16-byte reserved slot that no command addresses. Deck compilation fails if gate and up are not adjacent for any layer. |
+| GFFN-6 | Compare every gate, up and down score, every hidden Q8 block and every written word with the native A53 capture on the real GGUF bytes. Record accepted read bytes per port and per matrix. Compare cycles and DDR bytes with the HP2 baseline on the same request through the full linked top. |
+
+`ffn_phase` reports the matrix being scored on `trace_valid`. The
+`ffn_hidden_*` outputs show the 64 blocks as they are loaded into the lanes.
+The linked top leaves these trace outputs unconnected.
+
+Assumptions and open points:
+
+- Gate and up are adjacent in the pinned GGUF and in the packed arena for all 18 layers. A packer that separates them needs a third source address, which the 10-word descriptor does not have.
+- Hidden staging is a 64 × 272-bit distributed memory. Each lane's activation memory keeps one write port.
+- The command and retirement tags, byte counts and profile ID are unchanged. A driver that sizes region seven from the old profile must use the new arena table.
