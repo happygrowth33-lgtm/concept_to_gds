@@ -40,6 +40,40 @@ def trace(oracle):
                 commands=commands, raw_command_receipts=receipts, quiet_after_command=fences)
 
 
+def module_gate(temp):
+    shell = (package.HERE / "deploy.sh").read_text()
+    check = shell[shell.index("verify_module() {"):shell.index("\nrollback()")]
+    fixture = temp / "module fixture"
+    (fixture / "firmware").mkdir(parents=True)
+    image = fixture / "firmware" / (package.APP+".bit.bin")
+    image.write_bytes(b"synthetic board preflight")
+    sha = package.sha(image)
+    env = """set -eu -o pipefail
+bundle=$1; app=$2; module=gde1_ffn4
+fixture_geometry=$3; fixture_kernel=$4; fixture_image=$5
+modinfo() {
+    [[ $3 == "$bundle/$module.ko" ]] || return 1
+    case $2 in
+        name) echo gde1_ffn4;;
+        gd4_geometry) echo "$fixture_geometry";;
+        vermagic) echo "$fixture_kernel SMP aarch64";;
+        gd4_image) echo "$fixture_image";;
+    esac
+}
+"""
+    target_kernel = subprocess.check_output(["uname", "-r"], text=True).strip()
+    for geometry, kernel, digest, expected in (
+        (package.GEOMETRY, target_kernel, sha, 0),
+        ("bb13291aa503f69fe24be08556505ad81cd58f9a994e279ba963606ed8cb65e0", target_kernel, sha, 1),
+        (package.GEOMETRY, "wrong-kernel", sha, 1),
+        (package.GEOMETRY, target_kernel, "", 1),
+    ):
+        proc = subprocess.run(["bash", "-c", env+check+"\nverify_module", "test", str(fixture), package.APP,
+                               geometry, kernel, digest], cwd=temp, capture_output=True)
+        assert proc.returncode == expected, (proc, expected)
+    print("PASS board module gate: exact kernel/geometry/image, v2 geometry, former kernel and empty table")
+
+
 def rollback(temp):
     # Exercise the actual deployed recovery function, replacing effects with a recorder.
     shell = (package.HERE / "deploy.sh").read_text()
@@ -48,7 +82,7 @@ def rollback(temp):
 set -u
 node=/dev/null
 module=fixture-never-loaded
-app=kv260-gemma-resident-ffn4
+app=kv260-gemma-resident-ffn4-m4
 starter=k26-starter-kits
 observed_image=$app.bit.bin
 exec 3>"$1"
@@ -70,7 +104,7 @@ xmutil() {
         r = subprocess.run(["bash", "-c", pre + func + "\nrollback 86", "sh", str(log)], capture_output=True)
         assert r.returncode == want, (r,log.read_text())
         events = log.read_text().splitlines()
-        assert events[:4] == ["revoke","await:kv260-gemma-resident-ffn4","bind","idle:unbind"]
+        assert events[:4] == ["revoke","await:kv260-gemma-resident-ffn4-m4","bind","idle:unbind"]
         if drained:
             assert events[4:] == ["rmmod","xmutil:unloadapp 0","await:","await:","xmutil:loadapp k26-starter-kits",
                                   "await:k26-starter-kits"]
@@ -92,6 +126,7 @@ def main():
     print("PASS active apt detection and idle shutdown helper")
     with tempfile.TemporaryDirectory() as root:
         tmp = Path(root)
+        module_gate(tmp)
         rollback(tmp)
         (tmp/"oracles").mkdir()
         for n, src in (("ollama.json",a.search),("holdout.json",a.heldout)):

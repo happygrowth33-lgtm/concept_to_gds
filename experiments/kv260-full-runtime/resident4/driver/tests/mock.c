@@ -143,6 +143,10 @@ int main(int argc,char **argv)
     assert(!release_match(NATIVE_2048,any,GD4_ROM_SHA256,GD4_GEOMETRY_SHA256));
     assert(!release_match(NATIVE_2048,GD4_ROM_SHA256,GD4_ROM_SHA256,GD4_GEOMETRY_SHA256));
     assert(!release_match(NATIVE_2048,NULL,NULL,NULL));
+    assert(!release_match(NATIVE_2048,
+        "532eeafe531f32f5e65f7e32706b60c4e182d281e90b8332a5575abb0e712b00",GD4_ROM_SHA256,
+        "bb13291aa503f69fe24be08556505ad81cd58f9a994e279ba963606ed8cb65e0"));
+    puts("PASS archived FFN4 v2 fixture .bit.bin and v2 overlay geometry refused.");
     puts("PASS production release table is empty: no overlay content yields approval.");
 #else
     assert(release_match(NATIVE_2048,TEST_IMAGE,GD4_ROM_SHA256,GD4_GEOMETRY_SHA256));
@@ -150,6 +154,8 @@ int main(int argc,char **argv)
     assert(!release_match(NATIVE_2048,TEST_IMAGE,NULL,NULL));                 /* HP2-style overlay: image digest only */
     assert(!release_match(NATIVE_2048,TEST_IMAGE,LEGACY_ROM,GD4_GEOMETRY_SHA256));
     assert(!release_match(NATIVE_2048,TEST_IMAGE,GD4_ROM_SHA256,any));
+    assert(!release_match(NATIVE_2048,TEST_IMAGE,GD4_ROM_SHA256,
+        "bb13291aa503f69fe24be08556505ad81cd58f9a994e279ba963606ed8cb65e0"));  /* FFN4 v2 overlay */
     assert(!release_match(NATIVE_2048,TEST_IMAGE,GD4_ROM_SHA256,NULL));
     assert(!release_match(NATIVE_2048,NULL,GD4_ROM_SHA256,GD4_GEOMETRY_SHA256));
     assert(!release_match(0x01080000,TEST_IMAGE,GD4_ROM_SHA256,GD4_GEOMETRY_SHA256));

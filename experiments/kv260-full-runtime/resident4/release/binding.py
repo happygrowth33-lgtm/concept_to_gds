@@ -1,10 +1,14 @@
-"""Verify the merged R15 build from frozen inputs through the programmable image."""
+"""Verify the merged R18 build from frozen inputs through the programmable image."""
+import functools
 import hashlib
+import io
 import json
 import re
 import subprocess
 import tarfile
 import tempfile
+import sys
+import zipfile
 from pathlib import Path
 
 from . import physical_gates as gates
@@ -12,12 +16,12 @@ from runtime import (ARENA_BYTES, GEOMETRY, HW, IMMUTABLE_MASK, LINUX, PROFILE,
                      ROM, digest, read_deck, require)
 
 HERE = Path(__file__).resolve().parent.parent
-RTL = '45165b397e5f185daa53e842737ba80e8979da01'
-PHYSICAL = '2cf813b7e2a0ae2dcc7f9c56e6829942937b95b7'
-ARCHIVE = '49aef61d1f06221c705bef0f5b9ad36872a47e2d623a20f37a0d6f19b584e7f4'
-GEOMETRY_PIN = 'bb13291aa503f69fe24be08556505ad81cd58f9a994e279ba963606ed8cb65e0'
-APP = 'kv260-gemma-resident-ffn4'
-JOB = 'resident-ffn4-rope-img01'
+RTL = '29b79f25c8cfccabf56875ad9622e35e278cac34'
+PHYSICAL = 'cddbf3d8994523d876bcf92058f8ebfe21b98a84'
+ARCHIVE = '824a866efe8cecdf4fd559e930e0e135320a32f41e5a642b49557b9da05b9e3f'
+GEOMETRY_PIN = '1104d75e7e280566fa5beb4e93bcba52399a430ed9ba720daf8ff6149abf7aa8'
+APP = 'kv260-gemma-resident-ffn4-m4'
+JOB = 'resident-ffn4-rope-m4-img02'
 EXTRA = ('stdout.log', 'placed-timing.rpt', 'synthesized-utilization.rpt', 'synthesized-hierarchy.rpt')
 
 
@@ -44,6 +48,22 @@ def freeze(archive, stage):
     return sums
 
 
+@functools.lru_cache(maxsize=1)
+def generated_gqa():
+    """Rebuild the namespaced GQA from the immutable hardware Git object."""
+    paths = ['designs/gemma_decoder/prepare_gqa.py', 'designs/gemma_gqa_attention/rtl/parallel',
+             'designs/kv_exp_neg_f32/rtl', 'designs/kv_exp_neg_f32_folded/rtl']
+    repo = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], cwd=HERE, text=True).strip()
+    data = subprocess.check_output(['git', 'archive', '--format=zip', RTL, *paths], cwd=repo)
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            archive.extractall(root)
+        out = root/'generated'
+        subprocess.run([sys.executable, root/paths[0], out], check=True)
+        return {p.name: digest(p) for p in out.iterdir()}
+
+
 def verify_source(stage):
     manifest = json.loads((stage/'source-manifest.json').read_bytes())
     require(GEOMETRY == GEOMETRY_PIN and HW['source_commit'] == RTL and
@@ -55,6 +75,20 @@ def verify_source(stage):
         if orig.startswith('designs/'):
             blob = subprocess.check_output(['git', 'show', f'{RTL}:{orig}'], cwd=HERE)
             require((stage/staged).read_bytes() == blob, 'staged RTL differs from merged source: '+orig)
+    m4 = manifest['m4']
+    require(m4['hardware_commit'] == RTL and
+            all(m4[k] == v for k, v in HW['attention'].items()) and manifest['defines'] == m4['defines'],
+            'wrong M4 attention parameters')
+    for path, object_id in m4['hardware_input_objects'].items():
+        for commit in (RTL, PHYSICAL):
+            require(subprocess.check_output(['git', 'rev-parse', f'{commit}:{path}'], cwd=HERE,
+                                            text=True).strip() == object_id, 'M4 input tree differs: '+path)
+    generated = generated_gqa()
+    for staged, original in manifest['compiled_sources'].items():
+        if original.startswith('generated/gqa/'):
+            require(digest(stage/staged) == generated[Path(original).name], 'regenerated M4 RTL differs: '+staged)
+    for name in sorted(set(generated) & set(manifest['include_files'])):
+        require(digest(stage/'include'/name) == generated[name], 'regenerated M4 include differs: '+name)
     deck = read_deck(stage/'deck.json')
     mask = 0
     for op in deck['ops']:
@@ -68,8 +102,16 @@ def verify_source(stage):
             'source ROM, routing or RoPE mismatch')
     return {'physical_commit': PHYSICAL, 'rtl_commit': RTL, 'archive_sha256': ARCHIVE,
             'source_manifest_sha256': digest(stage/'source-manifest.json'), 'roms': manifest['rom_files'],
+            'm4': m4,
             'geometry_sha256': GEOMETRY, 'arena_bytes': ARENA_BYTES, 'immutable_mask': IMMUTABLE_MASK,
             'scheduled_op_mask': mask, 'connected_op_mask': HW['op_mask'], 'rope': manifest['rope']}
+
+
+def check_extra_reports(out):
+    for name in EXTRA:
+        raw = (out/name).read_bytes()
+        require(raw and gates.SYNTHETIC_MARKER not in raw and gates.SYNTHETIC_PART.encode() not in raw,
+                'empty or synthetic supplementary report: '+name)
 
 
 def verify_run(archive, run, fixture=False):
@@ -82,6 +124,8 @@ def verify_run(archive, run, fixture=False):
                 'controller manifest differs')
         require((run/'source-archive.sha256').read_text().split() == [ARCHIVE, 'source.tar'],
                 'controller archive receipt differs')
+        require((run/'remote-archive-verified.log').read_text().splitlines() == ['source.tar: OK'],
+                'remote archive verification incomplete')
         expected = sorted(name+': OK' for name in sums)
         for log in (run/'source-verified.log', run/'remote-source-verified.log', out/'source-verified.log'):
             require(sorted(log.read_text().splitlines()) == expected, 'source verification incomplete: '+log.name)
@@ -90,6 +134,8 @@ def verify_run(archive, run, fixture=False):
                 any(re.fullmatch(r'FINISH \S+ rc=0', x) for x in job) and
                 any(x.startswith('remote /opt/vivado-installer/'+JOB+' guest_uptime_at_launch ') for x in job) and
                 job[-1].startswith('PACKAGED-UNQUALIFIED '), 'physical run incomplete or wrong job')
+        if not fixture:
+            check_extra_reports(out)
         payload = gates.verify_payload(out, fixture)
         physical = gates.verify_routed_io_clocks_and_timing(stage, out, fixture, LINUX['compatible'])
         vivado = (out/'vivado.log').read_text()
@@ -108,10 +154,10 @@ def verify_run(archive, run, fixture=False):
                 'source-container digest record differs from collected image or reports')
         require(hashes['image.bit.bin'] == payload['bitstream_bin_sha256'] and
                 hashes['image.bit'] == payload['image_bit_sha256'], 'image changed during verification')
-        return {'schema': 'gde1-ffn4-postroute-v2', 'scope': 'fixture-only' if fixture else 'verified-physical-run',
+        return {'schema': 'gde1-ffn4-postroute-v3', 'scope': 'fixture-only' if fixture else 'verified-physical-run',
                 'source': source, 'payload': payload, 'physical': physical,
                 'controller_sha256': {name: digest(run/name) for name in
-                                      ('source-verified.log', 'remote-source-verified.log', 'source-manifest.json',
+                                      ('source-verified.log', 'remote-source-verified.log', 'remote-archive-verified.log', 'source-manifest.json',
                                        'source-archive.sha256', 'job.log', 'origin.sha256')}}
 
 

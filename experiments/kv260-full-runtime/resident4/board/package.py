@@ -8,9 +8,9 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-APP = "kv260-gemma-resident-ffn4"
+APP = "kv260-gemma-resident-ffn4-m4"
 ROM = "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4"
-GEOMETRY = "bb13291aa503f69fe24be08556505ad81cd58f9a994e279ba963606ed8cb65e0"
+GEOMETRY = "1104d75e7e280566fa5beb4e93bcba52399a430ed9ba720daf8ff6149abf7aa8"
 MODEL = "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881"
 CONTROL = {
     "affinity_client": "0a0e6fbe4c6392491b3c685a2ee746e34ef88f0bea3e5a28a19d73dc58387772",
@@ -52,9 +52,9 @@ def admit(product):
     receipt = read(product / "physical-receipt.json")
     require(receipt.get("scope") == "verified-physical-run", "physical review required; fixture refused")
     runtime = read(product / "runtime-receipt.json")
-    require(receipt["schema"] == "gde1-ffn4-postroute-v2" and
+    require(receipt["schema"] == "gde1-ffn4-postroute-v3" and
             receipt["source"]["geometry_sha256"] == GEOMETRY and receipt["source"]["roms"]["deck.hex"] == ROM and
-            runtime["package"] == "gde1-ffn4" and runtime["package_version"] == 2 and runtime["releases"] > 0 and
+            runtime["package"] == "gde1-ffn4" and runtime["package_version"] == 3 and runtime["releases"] > 0 and
             (runtime["geometry_sha256"], runtime["rom_sha256"], runtime["model_sha256"]) == (GEOMETRY, ROM, MODEL),
             "wrong FFN4 release identity")
     return receipt, runtime
@@ -116,7 +116,7 @@ def assemble(a, dst):
     for fixed, arena in zip(profile["arenas"], private["arenas"], strict=True):
         require(all(arena.get(k) == v for k, v in fixed.items()), "arena identity mismatch")
         if fixed["access"] == "read_only":
-            source = Path(arena["source"])
+            source = a.arenas.parent / arena["source"]
             arena["source"] = f"data/{fixed['name']}.bin"
             copy(source, dst / arena["source"], fixed["sha256"])
         else:

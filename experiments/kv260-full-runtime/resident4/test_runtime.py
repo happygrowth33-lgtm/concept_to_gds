@@ -105,7 +105,7 @@ class Delivery(unittest.TestCase):
 
 class Admission(unittest.TestCase):
     def test_pinned_identity(self):
-        self.assertEqual(GEOMETRY, 'bb13291aa503f69fe24be08556505ad81cd58f9a994e279ba963606ed8cb65e0')
+        self.assertEqual(GEOMETRY, '1104d75e7e280566fa5beb4e93bcba52399a430ed9ba720daf8ff6149abf7aa8')
         self.assertEqual((sum(ARENA_BYTES), IMMUTABLE_MASK, ARENA_BYTES[6]), (397830672, 0x4e, 16))
         self.assertEqual(sum(a['bytes'] for a in PROFILE['arenas'] if a['access'] == 'read_only'), 289212928)
         self.assertEqual(struct.calcsize(INFO_FORMAT), 160)
@@ -123,7 +123,8 @@ class Admission(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'physical image'):
                 check_info(good_info(**{index: value}))
         info = list(good_info())
-        for slot, other in ((24, hashlib.sha256(b'other geometry').digest()),
+        for slot, other in ((24, bytes.fromhex('bb13291aa503f69fe24be08556505ad81cd58f9a994e279ba963606ed8cb65e0')),
+                            (24, hashlib.sha256(b'other geometry').digest()),
                             (25, bytes.fromhex(PROFILE['refused_legacy']['rom_sha256'][0]))):
             changed = info.copy()
             changed[slot] = other
@@ -153,7 +154,7 @@ class Admission(unittest.TestCase):
                 if a['access'] == 'read_only':
                     (tmp/a['name']).write_bytes(small[a['name']])
                     record.update(bytes=len(small[a['name']]), sha256=hashlib.sha256(small[a['name']]).hexdigest(),
-                                  source=str(tmp/a['name']))
+                                  source=a['name'])
                 arenas.append(record)
             fixed = [{k: v for k, v in a.items() if k != 'source'} for a in arenas]
             manifest = {'package': PROFILE['package'], 'geometry_sha256': GEOMETRY,

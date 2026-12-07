@@ -1,10 +1,30 @@
 # Runtime port for the four-port in-place FFN decoder (`gde1-ffn4`)
 
-Version 2 covers merged hardware source `45165b397e5f185daa53e842737ba80e8979da01` and frozen physical source `2cf813b7e2a0ae2dcc7f9c56e6829942937b95b7`. The original version-1 runtime and its archived results were built at runtime commit `81d350e37b4363ee1f0a84d7c6053922d21d1590` for RTL `361f3f6`. The application contract is unchanged from `../resident/spec.md` (RES-1 to RES-4). This document adds what the new geometry requires.
+The archived version 2 covers merged hardware source `45165b397e5f185daa53e842737ba80e8979da01` and frozen physical source `2cf813b7e2a0ae2dcc7f9c56e6829942937b95b7`. The original version-1 runtime and its archived results were built at runtime commit `81d350e37b4363ee1f0a84d7c6053922d21d1590` for RTL `361f3f6`. The application contract is unchanged from `../resident/spec.md` (RES-1 to RES-4). This document adds what the new geometry requires.
 
-Status: **software package complete and verified offline. Nothing is promoted.** No four-port bitstream exists, the release allowlist is empty, and no physical token has been delivered.
+## R18 four-lane M4 contract
 
-## What changed in the hardware contract
+Package version 3 targets full decoder RTL `29b79f25c8cfccabf56875ad9622e35e278cac34`. The functional contract and board-facing interfaces match version 2. Only the internal attention scheduling and release identity change. The frozen workload and measured equivalence are tracked by the full-decoder verification owner.
+
+| ID | Acceptance rule |
+| --- | --- |
+| R18-1 | Bind the full decoder commit, physical commit, whole input tar, M4 parameters, source digests, command ROM and arena geometry. Regenerate the namespaced attention RTL and include bytes from the Git object. Reject the former physical archive. |
+| R18-2 | Keep the independent R15-2 post-route, port, clock, ROM, payload and origin checks. Production rejects fixture markers in supplementary reports as well as the image. Version 3 starts with an empty approved-image table. |
+| R18-3 | Preserve ABI 2 and the 546-word deck. Reject the v2 overlay and device geometry even if all CSRs, ROM, and arena sizes match. Before programming, require the reviewed module to name the running kernel, geometry and selected image. |
+| R18-4 | The four checked immutable inputs total 289,212,928 bytes. Accept a freshly bound v3 manifest referencing identical files. Resolve relative filenames from that manifest. |
+
+The canonical physical source is `cddbf3d8994523d876bcf92058f8ebfe21b98a84`. The source archive is `824a866efe8cecdf4fd559e930e0e135320a32f41e5a642b49557b9da05b9e3f`. The runtime, kernel and module gate share geometry `1104d75e7e280566fa5beb4e93bcba52399a430ed9ba720daf8ff6149abf7aa8`.
+
+| Req | Recorded verification |
+| --- | --- |
+| R18-1, R18-2 | `evidence/r18-binding.json` covers 93 members, regenerated GQA, substituted sources, former v2 and img01 archives, isolated fixture markers outside the image, failed physical gates and swapped payloads. A second CLI invocation from an unrelated working directory reproduced the same fixture manifest. `evidence/rom-source-r18.json` covers all eight pinned source digests and the independently recompiled ROM. |
+| R18-3 | `evidence/board-module-r18.log` records a W=1 AArch64 module build using downloaded Ubuntu headers for the board ABI 5.15.0-1070-xilinx-zynqmp. The module contains this geometry and zero image rows. BTF generation was skipped because the build host lacks the kernel vmlinux. `evidence/board-r18.log` covers kernel and geometry mismatch, empty approval, and the rollback drill with device operations mocked. |
+| R18-3, R18-4 | `evidence/native-r18.log` covers rejection of the actual v2 fixture image digest and overlay geometry, along with four pinned inputs in 277 simulated uploads. `evidence/runtime-r18.log` records the runtime tests and control CSRs exercised in RTL simulation. |
+| R18-4 | The img02 target input receipt digest `3bbce0876e4db69a2ce2f74c1cd8495a2fdebf5769fcf0ce1eea8965cd98f339` records the fresh manifest and in-place file readback. |
+
+`evidence/r18-package.json` pins the offline userspace and kernel source archives. The current fixture emits no programming payload. Production inspection still requires a successful img02 route, origin record and independent review. Any approved image will require a regenerated driver module. Physical tokens, actual kernel insertion, rollback and performance require the board trial.
+
+## Earlier transition from HP2 to the four-port FFN
 
 - Op17 reads gate and up from `src1` (adjacent in the projection arena) and down from `src2`. Each matrix is read as four equal consecutive row shards of 348,160 bytes, one per HP port.
 - Region seven shrinks from 75,202,560 bytes to 16 reserved bytes that no command addresses.
@@ -73,7 +93,7 @@ Board measurements (commit `7f90384`, starter image, kernel 5.15.0-1070-xilinx-z
 
 **The existing physical evidence does not suffice.** It covers the pool size (the plan is 37.9% of it) and a single run larger than the head. It does not cover the total, which exceeds the largest demonstrated hold by 30,208,000 bytes; three runs over 100 MiB together; physical addresses below 2 GiB; or the driver's own 31-bit `dma_alloc_coherent` path. `cma_plan_probe.c` measures the first three on the board. Only the driver on a released image measures the fourth.
 
-## Not promoted, and open gaps
+## Historical version-1 scope and open gaps
 
 1. **No bitstream.** Synthesis, timing, routing, MMIO, DMA and inference on the four-port image are all outstanding. End-to-end board inference is reserved for the coordinator.
 2. **Identity is not measurable through the CSRs.** The two images report identical values. Approval therefore rests on the overlay and a trusted loader. Recommended to the hardware owner: expose arena seven's size or a ROM digest in the control block. That changes the control RTL and needs a new pin here.
@@ -85,7 +105,7 @@ Board measurements (commit `7f90384`, starter image, kernel 5.15.0-1070-xilinx-z
 8. **Later hardware revisions.** `integration/kv260-ffn4-rope-fusion` exists. If it changes the ROM, the arena table or these sources, it needs a new package version; this one will refuse it.
 9. "Bank packing" was taken to mean the packed arena files the device reads. If it names a different per-port weight layout, that layout is not in `361f3f6` and is not covered.
 
-## Reproduce
+## Reproduce the version-1 offline workflow
 
 From `experiments/kv260-full-runtime/resident4`, with `DATA` the private data directory:
 

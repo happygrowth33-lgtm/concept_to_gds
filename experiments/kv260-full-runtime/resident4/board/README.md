@@ -1,10 +1,11 @@
 # FFN4 board launch
 
-Use the v2 product from the independently reviewed binding procedure in the parent README. The release owner builds `gde1_ffn4.ko` from that product's driver source against the running KV260 kernel and supplies its SHA-256 separately. Keep the product manifest digest from the independent review. A fixture or an empty release allowlist fails before assembly.
+Use the v3 M4 product from the independently reviewed binding procedure in the parent README. The release owner builds `gde1_ffn4.ko` from that product's driver source against the running KV260 kernel and supplies its SHA-256 separately. Keep the product manifest digest from the independent review. A fixture or an empty release allowlist fails before assembly.
 
 Run the following on a staging machine with the Linux ARM inputs available. `PACKED` points to the original packed GGUF segment directory containing `projections.bin`, `vectors.bin` and `head.bin`. The four FFN ports address consecutive rows in the same projections file. `TABLES` contains the verified `gelu/target.bin` and `tables2048/rope-{local,global}.bin`. `PRIVATE` is a new directory. The module, client, baseline libraries, model and oracle paths refer to files accessible on the staging machine.
 
 ```sh
+# For fresh weights. A verified v3 manifest using the four existing input files can also be passed directly.
 python3 ../pack_arenas.py "$PACKED" "$TABLES" "$PRIVATE"
 python3 package.py --product "$PRODUCT" --product-sha256 "$REVIEWED_PRODUCT_SHA" \
   --module "$MODULE" --module-sha256 "$REVIEWED_MODULE_SHA" \
@@ -13,7 +14,9 @@ python3 package.py --product "$PRODUCT" --product-sha256 "$REVIEWED_PRODUCT_SHA"
   --oracles "$BASE/bulk-v1" --out "$STAGE"
 ```
 
-The packer records absolute source paths in the staging manifest. The assembler copies those files under `data/` and writes relative paths into the packaged `arenas.json`. The runtime opens each path relative to its process working directory. The launcher starts each physical child with the bundle root as its working directory.
+The img02 staging receipt `3bbce0876e4db69a2ce2f74c1cd8495a2fdebf5769fcf0ce1eea8965cd98f339` records readback of the existing four files. The rebinding published one fresh manifest with SHA-256 `c9ce4738cdf005f9203413a97f2ec7ebd9bf6166c83eb27149340bf3be5b937d`. Set `--arenas` to that manifest on the target to assemble the sealed bundle.
+
+The packer records absolute source paths in the staging manifest. The assembler copies those files under `data/` and writes relative paths into the packaged `arenas.json`. The runtime resolves relative sources from the directory containing the manifest. Both staging and runtime accept absolute paths. The launcher starts each physical child with the bundle root as its working directory.
 
 The assembler prints the digests of `SHA256SUMS` and `deploy.sh`. The board owner verifies both through the trusted channel. The complete tree includes the model, four arena binaries, both application/library stacks, oracle files, module, image, overlay, release receipts, and runner. Install it as root-owned regular files under a fresh `/var/lib/kv260-ffn4/<manifest-digest>/` with readable data and traversable directories. The deployment entry point checks every file, rejects extra files or writable paths, and rechecks the live firmware identity, compatible, clock binding, AFI and ABI. This root shell sequence installs the reviewed copy before invoking it. It assumes a trusted root-owned `/var/lib`.
 
@@ -40,7 +43,7 @@ Both modes hold the same board lock from entry through starter restoration. The 
 
 ## Reading the result
 
-Three interleaved pairs per prompt cover the two search cases and the held-out case. Each new child warms up on BOS before the measured request. The CPU control uses the archived `affinity_client` with source-pinned libraries, three individually observed prefill/decode workers on CPUs 0–2, zero polling and greedy sampling. Each arm must reproduce all 16 token IDs and delivered bytes. The manifest records settings, hardware identity, input digests and timing boundaries. Busy windows, active package maintenance, frequency changes or thermal throttling invalidate the affected pair. The launcher retains the diagnostic and retries the whole pair up to three attempts.
+Three interleaved pairs per prompt cover the two search cases and the held-out case. Each new child warms up on BOS before the measured request. The CPU control uses the archived `affinity_client` with source-pinned libraries, three individually observed prefill/decode workers on CPUs 0–2, zero polling and greedy sampling. Each arm must reproduce all 16 token IDs and delivered bytes. The manifest records settings, hardware identity, input digests, OS release, system libc/libm hashes and timing boundaries. The launcher rechecks both system library digests around every arm. Busy windows, active package maintenance, frequency changes or thermal throttling invalidate the affected pair. The launcher retains the diagnostic and retries the whole pair up to three attempts.
 
 Per-arm outputs retain TTFT, prompt-to-final and post-first decode rates. Physical output also includes cold allocation/upload, vocabulary initialization and warm-up through the final delivered token. The control exposes request timing. Both arms have an outer process wall time that also includes startup and teardown. The incumbent KHH2 physical comparison requires a separate adjacent incumbent run. The reported medians compare FFN4 with the same-image CPU control only.
 

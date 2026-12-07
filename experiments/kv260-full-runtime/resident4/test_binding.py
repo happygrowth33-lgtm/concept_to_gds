@@ -1,4 +1,4 @@
-"""R15 integration replay. The controller, bitstream and reports here are synthetic."""
+"""R18 integration replay. The controller, bitstream and reports here are synthetic."""
 import argparse
 import hashlib
 import json
@@ -10,7 +10,7 @@ from types import SimpleNamespace
 
 import bind_image
 import generate
-from release.binding import (ARCHIVE, EXTRA, GEOMETRY_PIN, JOB, check_qualification,
+from release.binding import (ARCHIVE, EXTRA, GEOMETRY_PIN, JOB, check_extra_reports, check_qualification,
                              encoded, freeze, verify_run, verify_source)
 from release.physical_gates import REQUIRED_VIVADO_FILES
 from release.fixture import populate_synthetic_vivado_out
@@ -27,7 +27,7 @@ def edit(path, new):
         path.write_bytes(old)
 
 
-def run(archive, input_bundle, out):
+def run(archive, input_bundle, out, refused_archives=()):
     out.mkdir(parents=True, exist_ok=False)
     stage = out/'stage'
     stage.mkdir()
@@ -44,6 +44,7 @@ def run(archive, input_bundle, out):
     for name in ('source-verified.log', 'remote-source-verified.log'):
         shutil.copyfile(reports/'source-verified.log', controller/name)
     shutil.copyfile(stage/'source-manifest.json', controller/'source-manifest.json')
+    (controller/'remote-archive-verified.log').write_text('source.tar: OK\n')
     (controller/'source-archive.sha256').write_text(ARCHIVE+'  source.tar\n')
     (controller/'job.log').write_text('remote /opt/vivado-installer/'+JOB+' guest_uptime_at_launch 1\n'
                                       'FINISH fixture-time rc=0\nPACKAGED-UNQUALIFIED fixture\n')
@@ -78,11 +79,26 @@ def run(archive, input_bundle, out):
     def check():
         verify_run(archive, controller, True)
 
+    extra_only = out/'supplementary-reports'
+    extra_only.mkdir()
+    for name in EXTRA:
+        (extra_only/name).write_bytes(b'report without a fixture marker\n')
+    check_extra_reports(extra_only)
+    for name in EXTRA:
+        with edit(extra_only/name, b'SYNTHETIC_FIXTURE_DO_NOT_DEPLOY\n'):
+            rejected('fixture marker outside image: '+name, lambda: check_extra_reports(extra_only),
+                     'synthetic supplementary report: '+name)
+    legacy = {'49aef61d1f06221c705bef0f5b9ad36872a47e2d623a20f37a0d6f19b584e7f4': 'actual v2 source archive',
+              '82a2610097f37e6a87d0de3e21fb44ff97e4c54b963604855d8f8c54e08d5191': 'superseded M4 img01 archive'}
+    for path in refused_archives:
+        rejected(legacy[digest(path)], lambda: verify_run(path, controller, True), 'wrong physical source archive')
     rejected('production mode rejects fixture', lambda: verify_run(archive, controller), 'synthetic')
     rejected('no reviewed release', lambda: check_qualification({'verification_evidence_sha256': '0'*64,
              'verification_evidence': 'arbitrary-evidence.json'}, archive, controller), 'content addressed')
     with edit(controller/'source-archive.sha256', b'0  source.tar\n'):
         rejected('wrong controller archive receipt', check, 'controller archive')
+    with edit(controller/'remote-archive-verified.log', b'source.tar: FAILED\n'):
+        rejected('unverified remote archive', check, 'remote archive verification incomplete')
     with edit(controller/'job.log', (controller/'job.log').read_bytes().replace(b'rc=0', b'rc=1')):
         rejected('failed build', check, 'physical run incomplete')
     with edit(controller/'remote-source-verified.log', b'foo: OK\n'):
@@ -96,6 +112,13 @@ def run(archive, input_bundle, out):
     rope = stage/'rtl/011_gemma_vector_ops.sv'
     with edit(rope, rope.read_bytes()+b'\n'):
         rejected('swapped RoPE RTL', lambda: verify_source(stage), 'staged RTL differs')
+    for name, expect in [('rtl/039_gemma_gqa_attention.sv', 'RTL'), ('rtl/041_gqa_lane.sv', 'RTL'),
+                         ('include/gqa_states.vh', 'include')]:
+        candidate = stage/name
+        with edit(candidate, candidate.read_bytes()+b'\n'):
+            rejected('substituted M4 '+name, lambda: verify_source(stage), 'regenerated M4 '+expect+' differs')
+    with edit(path, encoded({**old, 'm4': {**old['m4'], 'lanes': 8}})):
+        rejected('eight attention lanes', lambda: verify_source(stage), 'wrong M4 attention parameters')
     new_archive = out/'wrong-source.tar'
     new_archive.write_bytes(archive.read_bytes()+b'\0')
     rejected('one-byte archive change', lambda: verify_run(new_archive, controller, True), 'wrong physical source archive')
@@ -146,5 +169,6 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     for arg in ('archive', 'input-bundle', 'out'):
         p.add_argument('--'+arg, type=Path, required=True)
+    p.add_argument('--refused-archive', type=Path, action='append', default=[])
     a = p.parse_args()
-    run(a.archive.resolve(), a.input_bundle.resolve(), a.out.resolve())
+    run(a.archive.resolve(), a.input_bundle.resolve(), a.out.resolve(), a.refused_archive)

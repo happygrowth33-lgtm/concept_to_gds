@@ -352,5 +352,6 @@ static struct platform_driver gde_driver = {
     .driver={ .name=GD4_NAME, .of_match_table=gde_match },
 };
 module_platform_driver(gde_driver);
+MODULE_INFO(gd4_geometry, GD4_GEOMETRY_SHA256);
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("KV260 resident Gemma decoder, four-port in-place FFN package (gde1-ffn4)");

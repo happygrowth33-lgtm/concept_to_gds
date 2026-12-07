@@ -48,7 +48,7 @@ def geometry_digest(profile=PROFILE):
         'context': hw['context'], 'warmup_retire': hw['warmup_retire'], 'gather_retire': hw['gather_retire'],
         'source_commit': hw['source_commit'], 'physical_source_commit': hw['physical_source_commit'],
         'stage_archive_sha256': hw['stage_archive_sha256'], 'rope_fix_commit': hw['rope_fix_commit'],
-        'rope_engine_sha256': hw['source_sha256']['designs/gemma_vector_ops/rtl/gemma_vector_ops.sv'],
+        'source_sha256': hw['source_sha256'], 'attention': hw['attention'],
         'scheduled_mask': profile['rom']['scheduled_mask'], 'rom_sha256': profile['rom']['sha256'],
         'arenas': [[a['id'], a['name'], a['bytes'], a['access'], a.get('sha256')] for a in profile['arenas']],
     }
@@ -189,7 +189,7 @@ class PhysicalBackend:
             if fixed['access'] != 'read_only':
                 require('source' not in src, 'only read-only arenas have a host source')
                 continue
-            path = Path(src['source'])
+            path = arena_manifest.parent / src['source']
             h = hashlib.sha256()
             offset = 0
             with path.open('rb') as f:

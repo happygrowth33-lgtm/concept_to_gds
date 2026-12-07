@@ -18,10 +18,10 @@ done
 printf '%s  SHA256SUMS\n' "$1" | sha256sum -c --strict - >/dev/null
 sha256sum -c --strict SHA256SUMS >/dev/null
 [[ $(find . -type f | wc -l) == $(( $(wc -l < SHA256SUMS) + 1 )) ]] || die 65 "unlisted file"
-for tool in xmutil flock fdtget setpriv setfacl getfacl insmod rmmod taskset timeout; do command -v "$tool" >/dev/null; done
+for tool in xmutil flock modinfo fdtget setpriv setfacl getfacl insmod rmmod taskset timeout; do command -v "$tool" >/dev/null; done
 exec 9>/run/lock/kv260-pulse-counter.lock
 flock -n 9 || die 75 "KV260 lease occupied"
-app=kv260-gemma-resident-ffn4
+app=kv260-gemma-resident-ffn4-m4
 starter=k26-starter-kits
 node=/dev/kv260-gemma-decoder-ffn4
 module=gde1_ffn4
@@ -50,6 +50,14 @@ bind_driver() {
     return 1
 }
 idle() { /usr/bin/python3 -I -B "$bundle/trial.py" quiet "$1" && [[ $(cat "/sys/module/$module/refcnt") == 0 ]]; }
+verify_module() {
+    local image_hash expected_geometry module_file="$bundle/$module.ko"
+    expected_geometry=1104d75e7e280566fa5beb4e93bcba52399a430ed9ba720daf8ff6149abf7aa8
+    image_hash=$(sha256sum "$bundle/firmware/$app.bit.bin") || return 1
+    [[ $(modinfo -F name "$module_file") == "$module" && $(modinfo -F vermagic "$module_file") == "$(uname -r) "* &&
+       $(modinfo -F gd4_geometry "$module_file") == "$expected_geometry" ]] || return 1
+    modinfo -F gd4_image "$module_file" | grep -Fx -- "${image_hash%% *}" >/dev/null
+}
 rollback() {
     local rc=$1 observed
     if [[ -c $node ]]; then
@@ -82,7 +90,7 @@ image_is "$starter" || die 69 "sole starter overlay required"
 for mod in gde1_ffn4 gde1 khh2 prj4 pfl1 khh khb spn1; do [[ ! -d /sys/module/$mod ]] || die 69 "module in use: $mod"; done
 [[ ! -e $node ]] || die 69 "unexpected existing FFN4 node"
 grep -aq KV260 /proc/device-tree/model || die 69 "wrong board"
-[[ $(modinfo -F name "$module.ko") == "$module" && $(modinfo -F vermagic "$module.ko") == "$(uname -r) "* ]] || die 65 "incompatible module"
+verify_module || die 65 "incompatible module or missing image approval"
 [[ $(id -u nobody) != 0 ]] || die 69 "missing workload user"
 python3 -I -B trial.py preflight > "$out/package.json"
 if [[ ! -e $fwroot ]]; then

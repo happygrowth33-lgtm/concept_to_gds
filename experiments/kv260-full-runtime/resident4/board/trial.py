@@ -13,12 +13,12 @@ from contextlib import ExitStack
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-APP = "kv260-gemma-resident-ffn4"
+APP = "kv260-gemma-resident-ffn4-m4"
 BIT = HERE / "firmware" / (APP + ".bit.bin")
 DTBO = BIT.with_name(APP + ".dtbo")
 NODE = "/fragment@1/__overlay__/gemma-decoder@a0800000"
 ROM = "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4"
-GEOMETRY = "bb13291aa503f69fe24be08556505ad81cd58f9a994e279ba963606ed8cb65e0"
+GEOMETRY = "1104d75e7e280566fa5beb4e93bcba52399a430ed9ba720daf8ff6149abf7aa8"
 
 
 def module(name, path):
@@ -253,6 +253,12 @@ def run_child(arm, name, epoch, logs):
     return {"request": rates(result), "process_wall_s": (end-start)/1e9, "samples": samples, **counters}
 
 
+def system_libraries(rt):
+    root = Path("/lib/aarch64-linux-gnu")
+    return {name: {"path": str((root/name).resolve(strict=True)), "sha256": rt.digest(root/name)}
+            for name in ("libc.so.6", "libm.so.6")}
+
+
 def measure(rt, out):
     manifest = {"identity": live(rt), "board": host.state(), "suite_sha256": rt.digest(HERE/"SHA256SUMS"),
                 "sampling": "3 interleaved pairs per prompt, alternating arm order; medians per prompt",
@@ -268,6 +274,8 @@ def measure(rt, out):
                 "warmup": "one synchronized BOS forward before each timed request; discard KV via clear/new epoch",
                 "physical": "vocabulary-only host; full decoder on PL; only GD4 exposes command/fence counters",
                 "prompts": {n: oracle(n) for n in ("short","storage","holdout")}, "generated_tokens": 16}
+    manifest["system_libraries"] = system_libraries(rt)
+    manifest["os_release"] = Path("/etc/os-release").read_text()
     write(out/"manifest.json", manifest)
     pairs = []
     for rnd in range(3):
@@ -279,11 +287,13 @@ def measure(rt, out):
                 tag = f"{rnd+1}-{name}-a{attempt+1}"
                 try:
                     for arm in order:
+                        host.window(system_libraries(rt) == manifest["system_libraries"], "system library drift")
                         before = host.wait_quiet()
                         host.window(before["boot"] == manifest["board"]["boot"] and
                                     host.clock_rate() == manifest["identity"]["pl0_ref_hz"], "host/PL clock drift")
                         result = run_child(arm, name, epoch, out/(tag+"-"+arm))
                         pair[arm] = {"before": before, "after": host.quiet(), **result}
+                        host.window(system_libraries(rt) == manifest["system_libraries"], "system library drift")
                 except host.WindowDrift as exc:
                     write(out/(tag+"-diagnostic.json"), {**pair, "reason": str(exc)})
                     if attempt == 2:
