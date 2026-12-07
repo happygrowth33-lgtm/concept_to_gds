@@ -1,0 +1,11 @@
+779f3f87dbb05d7b7dd2c78d1a956ce4933ca26833e0406ed55f8700d0bb574c  deploy_gen1.sh
+7fc95fc5876aa74fef23816256186c7f1c42f536a2fd752f7cb8c964bcbfa7d1  user_gen1.sh
+6278e2309109172c796f8302fde7ea5057dd33095014c9dd4eb5752ff9dc3e1c  gen1_trial.py
+e27ca5a28f91629440893544a655a8da1bea08222ccb916b3ff4dd28b25798f8  noise.py
+958904ab6c5c0381d487107a26dd580681123c4da90063a4b3dbabb2bf1215cf  driver/pfl1.ko
+b72db74e50c8e9dd273053a756650e159e1bc950e37b22d6c96921e4a7e7c3c2  driver/pfl1_quiescent
+a757893f37b5a16dea63905851267064868caa4e1cb6e30d8840d81cf12daf5c  runtime-gen1/check_transport
+269ccb2192f2d1bebca1cde446bacfe26301bb642b84f2fb010671ddd7190567  /home/ubuntu/gemma-kv260/bulk-v1/fullhead/driver/khh.ko
+cb01d2d08ab8d97f94e0a71812fa34eca971317a37a9cc65038ea3e23c58d7ad  /home/ubuntu/gemma-kv260/bulk-v1/driver/khb_quiescent
+k26-starter-kits.bit.bin
+/dev/mmcblk1p2  114G  8.1G  101G   8% /

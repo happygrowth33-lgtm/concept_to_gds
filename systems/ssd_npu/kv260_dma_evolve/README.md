@@ -8,7 +8,7 @@ The physical objective is delivered Gemma 3 270M output tokens/s. Use 3 pinned w
 | Eliminate only result readback | [Recalculation from individual requests](baseline/replay.json) | The modeled median paired upper gain is +1.913% vs MMIO and −0.183% vs native, assuming all other intervals stay fixed. |
 | CPU-only poll=50 vs 0 | [Physical sibling](host-candidates/poll.json) | −0.219% median paired. Keep poll=0. |
 | MMIO spin vs sleep | [Physical sibling](host-candidates/sleep.json) | Sleep −1.532% median paired. Keep spin. |
-| Gen1, hardware row-result DMA | [Independent RTL and driver evidence](verification/release.sha256) | Awaiting complete physical three-arm replay. |
+| Gen1, hardware row-result DMA | [Independent RTL and driver evidence](verification/release.sha256) · [42-receipt physical cohort](gen1/README.md) | All 42 requests exact. DMA 9.0865 vs native 9.1409 and MMIO 8.9979 delivered tok/s. Median paired change −0.843% vs native, +0.906% vs MMIO. Rate gate not passed. The cohort ran beside `unattended-upgrades` and is diagnostic. |
 | Four-port KHH2 head, 200 MHz | [Physical cohort and preregistered calibration](roofline/README.md) | 10.37569 delivered tok/s vs same-cohort CPU 6.91446. 11.99560 GB/s of observed fabric traffic for this head. |
 | Vocabulary-head search | [Four automatic mutations, full model-weight replays](search/history/complete.json) | Selected a 16-row refinement group for its lower modeled AXI cost. It has no board result. |
 

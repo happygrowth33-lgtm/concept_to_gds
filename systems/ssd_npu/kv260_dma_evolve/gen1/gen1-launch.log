@@ -1,0 +1,73 @@
+[sudo] password for ubuntu: 
+/root/.kv260-gen1-wrapper.b54Hjzhh: OK
+[combo] Verifying seven private artifact copies in /root/.kv260-head-prefill.zHZbZEkn
+/root/.kv260-head-prefill.zHZbZEkn/kv260-head-prefill-dma.bit.bin: OK
+/root/.kv260-head-prefill.zHZbZEkn/kv260-head-prefill-dma.dtbo: OK
+/root/.kv260-head-prefill.zHZbZEkn/shell.json: OK
+/root/.kv260-head-prefill.zHZbZEkn/khh.ko: OK
+/root/.kv260-head-prefill.zHZbZEkn/khb_quiescent: OK
+/root/.kv260-head-prefill.zHZbZEkn/pfl1.ko: OK
+/root/.kv260-head-prefill.zHZbZEkn/pfl1_quiescent: OK
+[combo] Installing firmware package from verified copies
+[combo] Switching from k26-starter-kits to kv260-head-prefill-dma
+remove from slot 0 returns: 0 (Ok)
+kv260-head-prefill-dma: loaded to slot 0
+[combo] Loading verified khh with buffer_mib=176
+[combo] Loading verified pfl1 with buffer_mib=64
+[combo] Checking exclusive khh open, PL clock, and DMA idle
+{"status":0,"pending":0,"quiescent":1,"pl0_ref_hz":99999999}
+[combo] Checking exclusive pfl1 open, PL clock, and DMA idle
+{"device_id":1346784305,"pl0_ref_hz":99999999,"buffer_bytes":67108864,"status":0,"pending":0,"quiescent":1}
+[combo] Executing unprivileged combined workload
+Evidence directory /home/ubuntu/gemma-kv260/dma-evolve-v1/gen1.2M98Sfgk
+Starting 2026-12-07T22:05:11.741021+00:00 0-short-dma-qualify
+Starting 2026-12-07T22:05:18.108208+00:00 1-short-native
+Starting 2026-12-07T22:05:24.319466+00:00 1-short-mmio
+Starting 2026-12-07T22:05:30.503534+00:00 1-short-dma
+Starting 2026-12-07T22:05:36.658020+00:00 1-storage-mmio
+Starting 2026-12-07T22:05:43.641864+00:00 1-storage-dma
+Starting 2026-12-07T22:05:50.566897+00:00 1-storage-native
+Starting 2026-12-07T22:05:57.531212+00:00 2-short-mmio
+Starting 2026-12-07T22:06:03.691137+00:00 2-short-dma
+Starting 2026-12-07T22:06:10.655440+00:00 2-short-native
+Starting 2026-12-07T22:06:16.918056+00:00 2-storage-dma
+Starting 2026-12-07T22:06:23.984379+00:00 2-storage-native
+Starting 2026-12-07T22:06:31.017235+00:00 2-storage-mmio
+Starting 2026-12-07T22:06:38.028132+00:00 3-short-dma
+Starting 2026-12-07T22:06:44.584336+00:00 3-short-native
+Starting 2026-12-07T22:06:50.740628+00:00 3-short-mmio
+Starting 2026-12-07T22:06:56.951140+00:00 3-storage-native
+Starting 2026-12-07T22:07:03.910724+00:00 3-storage-mmio
+Starting 2026-12-07T22:07:10.870199+00:00 3-storage-dma
+Starting 2026-12-07T22:07:17.980351+00:00 4-short-dma
+Starting 2026-12-07T22:07:25.814067+00:00 4-short-mmio
+Starting 2026-12-07T22:07:32.740194+00:00 4-short-native
+Starting 2026-12-07T22:07:39.013841+00:00 4-storage-native
+Starting 2026-12-07T22:07:46.074102+00:00 4-storage-dma
+Starting 2026-12-07T22:07:53.393954+00:00 4-storage-mmio
+Starting 2026-12-07T22:08:00.374088+00:00 5-short-native
+Starting 2026-12-07T22:08:07.864676+00:00 5-short-dma
+Starting 2026-12-07T22:08:14.175540+00:00 5-short-mmio
+Starting 2026-12-07T22:08:20.386227+00:00 5-storage-mmio
+Starting 2026-12-07T22:08:27.370754+00:00 5-storage-native
+Starting 2026-12-07T22:08:34.350086+00:00 5-storage-dma
+Starting 2026-12-07T22:08:41.416551+00:00 6-short-mmio
+Starting 2026-12-07T22:08:47.678068+00:00 6-short-native
+Starting 2026-12-07T22:08:53.887687+00:00 6-short-dma
+Starting 2026-12-07T22:09:00.052065+00:00 6-storage-dma
+Starting 2026-12-07T22:09:07.683420+00:00 6-storage-mmio
+Starting 2026-12-07T22:09:14.697965+00:00 6-storage-native
+Starting 2026-12-07T22:09:21.712036+00:00 0-storage-dma-qualify
+Starting 2026-12-07T22:09:29.400205+00:00 0-holdout-dma-qualify
+Starting 2026-12-07T22:09:36.212576+00:00 0-holdout-native
+Starting 2026-12-07T22:09:42.878093+00:00 0-holdout-mmio
+Starting 2026-12-07T22:09:49.542097+00:00 0-holdout-dma
+Completed /home/ubuntu/gemma-kv260/dma-evolve-v1/gen1.2M98Sfgk
+[combo] Starting rollback after workload/deployment exit 0
+[combo] Checking exclusive khh open, PL clock, and DMA idle
+{"status":2,"pending":0,"quiescent":1,"pl0_ref_hz":99999999}
+[combo] Checking exclusive pfl1 open, PL clock, and DMA idle
+{"device_id":1346784305,"pl0_ref_hz":99999999,"buffer_bytes":67108864,"status":2,"pending":0,"quiescent":1}
+remove from slot 0 returns: 0 (Ok)
+k26-starter-kits: loaded to slot 0
+[combo] Restored k26-starter-kits.bit.bin, benchmark/deployment exit=0

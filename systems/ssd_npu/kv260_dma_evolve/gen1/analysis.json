@@ -1,0 +1,3495 @@
+{
+  "schema": "kv260-gen1-score-v1",
+  "receipt_count": 42,
+  "timed_count": 36,
+  "round_count": 6,
+  "arms": {
+    "native": {
+      "rounds": [
+        {
+          "round": 1,
+          "app_tps": 9.17128484254907,
+          "tail_tps": 13.551293396332223
+        },
+        {
+          "round": 2,
+          "app_tps": 9.131428625092022,
+          "tail_tps": 13.46195724922135
+        },
+        {
+          "round": 3,
+          "app_tps": 9.177148794309103,
+          "tail_tps": 13.571955319049296
+        },
+        {
+          "round": 4,
+          "app_tps": 9.101526158212671,
+          "tail_tps": 13.447331677150698
+        },
+        {
+          "round": 5,
+          "app_tps": 9.11767189534501,
+          "tail_tps": 13.480676540765543
+        },
+        {
+          "round": 6,
+          "app_tps": 9.150433581599867,
+          "tail_tps": 13.586433314837713
+        }
+      ],
+      "median_app_tps": 9.140931103345945,
+      "median_tail_tps": 13.515984968548883,
+      "by_prompt": {
+        "short": {
+          "app_tps": 11.830816786570722,
+          "tail_tps": 13.64014709721912,
+          "ttft_s": 0.2530090775,
+          "prefill_s": 0.25233426800000003,
+          "elapsed_s": 1.352435631
+        },
+        "storage": {
+          "app_tps": 7.461538123495881,
+          "tail_tps": 13.40535397675728,
+          "ttft_s": 1.0247119265,
+          "prefill_s": 1.0234743065,
+          "elapsed_s": 2.144330223
+        }
+      }
+    },
+    "mmio": {
+      "rounds": [
+        {
+          "round": 1,
+          "app_tps": 8.998343056638678,
+          "tail_tps": 13.482453723723548
+        },
+        {
+          "round": 2,
+          "app_tps": 9.002847629401757,
+          "tail_tps": 13.529840307010728
+        },
+        {
+          "round": 3,
+          "app_tps": 9.035703677818338,
+          "tail_tps": 13.574400662213563
+        },
+        {
+          "round": 4,
+          "app_tps": 8.852632991946988,
+          "tail_tps": 13.254663037842136
+        },
+        {
+          "round": 5,
+          "app_tps": 8.997496957360738,
+          "tail_tps": 13.506976088412934
+        },
+        {
+          "round": 6,
+          "app_tps": 8.966178066094075,
+          "tail_tps": 13.417566544055648
+        }
+      ],
+      "median_app_tps": 8.997920006999708,
+      "median_tail_tps": 13.494714906068241,
+      "by_prompt": {
+        "short": {
+          "app_tps": 11.67882111944292,
+          "tail_tps": 13.595774406093476,
+          "ttft_s": 0.2657749965,
+          "prefill_s": 0.265107472,
+          "elapsed_s": 1.370008126
+        },
+        "storage": {
+          "app_tps": 7.304609243974757,
+          "tail_tps": 13.371958022300422,
+          "ttft_s": 1.067213179,
+          "prefill_s": 1.065982055,
+          "elapsed_s": 2.190397919
+        }
+      }
+    },
+    "dma": {
+      "rounds": [
+        {
+          "round": 1,
+          "app_tps": 9.20292854637399,
+          "tail_tps": 13.616277504143579
+        },
+        {
+          "round": 2,
+          "app_tps": 9.138545514419128,
+          "tail_tps": 13.52317695037597
+        },
+        {
+          "round": 3,
+          "app_tps": 9.063311823940895,
+          "tail_tps": 13.405529269983834
+        },
+        {
+          "round": 4,
+          "app_tps": 6.574688382879654,
+          "tail_tps": 9.784616791492747
+        },
+        {
+          "round": 5,
+          "app_tps": 8.994141116416946,
+          "tail_tps": 13.247427884921624
+        },
+        {
+          "round": 6,
+          "app_tps": 9.109683576817709,
+          "tail_tps": 13.54902090773443
+        }
+      ],
+      "median_app_tps": 9.0864977003793,
+      "median_tail_tps": 13.464353110179902,
+      "by_prompt": {
+        "short": {
+          "app_tps": 11.842070516688949,
+          "tail_tps": 13.690468921890577,
+          "ttft_s": 0.25585220399999997,
+          "prefill_s": 0.25520698399999997,
+          "elapsed_s": 1.3511186525
+        },
+        "storage": {
+          "app_tps": 7.403944671601444,
+          "tail_tps": 13.324498220769662,
+          "ttft_s": 1.0308330505,
+          "prefill_s": 1.029585611,
+          "elapsed_s": 2.1610138635
+        }
+      }
+    }
+  },
+  "dma_paired_gains": {
+    "native": {
+      "fraction_by_round": [
+        0.0034503021515712717,
+        0.0007793839955720916,
+        -0.012404394101008798,
+        -0.27762791991241487,
+        -0.01354850013753317,
+        -0.004453341409318523
+      ],
+      "median_fraction": -0.00842886775516366,
+      "wins": 2,
+      "pass": false
+    },
+    "mmio": {
+      "fraction_by_round": [
+        0.022735906871696354,
+        0.015072773704867037,
+        0.003055450588793862,
+        -0.25731831548190487,
+        -0.0003729749462206833,
+        0.016005204186865907
+      ],
+      "median_fraction": 0.00906411214683045,
+      "wins": 4,
+      "pass": false
+    }
+  },
+  "fastest_in_cohort_control": [
+    "native"
+  ],
+  "rate_gate_pass_over_fastest": false,
+  "native_rate_dispersion": {
+    "min": 9.101526158212671,
+    "max": 9.177148794309103,
+    "mad": 0.026806473602030145,
+    "sample_sd": 0.030016198283814,
+    "sample_cv": 0.0032834795165244115
+  },
+  "prefill_per_request_median": {
+    "short": {
+      "mmio": {
+        "physical": {
+          "bytes": 2789408.0,
+          "result_bytes": 196608.0,
+          "cycles": 174435.0,
+          "outputs": 24576.0,
+          "checked": 0.0,
+          "write_bytes": 0.0,
+          "b_responses": 0.0,
+          "pio_words": 49152.0,
+          "write_fault": 0.0,
+          "launches": 1.0
+        },
+        "nonoverlap_wall_ns": {
+          "quant_ns": 46015.0,
+          "audit_ns": 0.0,
+          "convert_ns": 1054838.5,
+          "stage_ns": 2429303.5,
+          "pack_ns": 4725.0,
+          "init_ns": 329952.5,
+          "device_ns": 1405995.5,
+          "return_ns": 11855192.0,
+          "out_copy_ns": 288317.5,
+          "prep_other_ns": 15405.0,
+          "kernel_other_ns": 56836.0,
+          "ioctl_other_ns": 13920.0,
+          "submit_other_ns": 10060.0,
+          "publish_ns": 103796.0
+        },
+        "inclusive_and_cpu_ns": {
+          "submit_ns": 16414367.5,
+          "ioctl_ns": 13609556.5,
+          "kernel_ns": 13597631.5,
+          "input_prep_ns": 2772262.0,
+          "input_cpu_ns": 2772393.0,
+          "gate_wall_ns": 17738697.5,
+          "up_wall_ns": 83355.0
+        }
+      },
+      "dma": {
+        "physical": {
+          "bytes": 2789408.0,
+          "result_bytes": 196608.0,
+          "cycles": 220516.5,
+          "outputs": 24576.0,
+          "checked": 0.0,
+          "write_bytes": 196608.0,
+          "b_responses": 768.0,
+          "pio_words": 0.0,
+          "write_fault": 0.0,
+          "launches": 1.0
+        },
+        "nonoverlap_wall_ns": {
+          "quant_ns": 42675.5,
+          "audit_ns": 0.0,
+          "convert_ns": 1062258.5,
+          "stage_ns": 2365128.0,
+          "pack_ns": 4640.0,
+          "init_ns": 325103.0,
+          "device_ns": 1776419.0,
+          "return_ns": 2910.0,
+          "out_copy_ns": 1608178.0,
+          "prep_other_ns": 16110.5,
+          "kernel_other_ns": 6950.0,
+          "ioctl_other_ns": 14495.5,
+          "submit_other_ns": 11240.5,
+          "publish_ns": 91670.5
+        },
+        "inclusive_and_cpu_ns": {
+          "submit_ns": 6127233.0,
+          "ioctl_ns": 3399451.5,
+          "kernel_ns": 3385941.0,
+          "input_prep_ns": 2705851.0,
+          "input_cpu_ns": 2705842.0,
+          "gate_wall_ns": 7443367.5,
+          "up_wall_ns": 79175.5
+        }
+      }
+    },
+    "storage": {
+      "mmio": {
+        "physical": {
+          "bytes": 11160384.0,
+          "result_bytes": 917504.0,
+          "cycles": 697892.0,
+          "outputs": 114688.0,
+          "checked": 0.0,
+          "write_bytes": 0.0,
+          "b_responses": 0.0,
+          "pio_words": 229376.0,
+          "write_fault": 0.0,
+          "launches": 4.0
+        },
+        "nonoverlap_wall_ns": {
+          "quant_ns": 112971.0,
+          "audit_ns": 0.0,
+          "convert_ns": 4936288.0,
+          "stage_ns": 2436414.0,
+          "pack_ns": 13345.0,
+          "init_ns": 335887.5,
+          "device_ns": 5617598.5,
+          "return_ns": 55199064.5,
+          "out_copy_ns": 523248.5,
+          "prep_other_ns": 35105.5,
+          "kernel_other_ns": 167143.0,
+          "ioctl_other_ns": 55771.0,
+          "submit_other_ns": 19800.0,
+          "publish_ns": 651994.5
+        },
+        "inclusive_and_cpu_ns": {
+          "submit_ns": 64382616.0,
+          "ioctl_ns": 61548029.5,
+          "kernel_ns": 61504124.0,
+          "input_prep_ns": 2828277.0,
+          "input_cpu_ns": 2798432.5,
+          "gate_wall_ns": 70145691.0,
+          "up_wall_ns": 388377.5
+        }
+      },
+      "dma": {
+        "physical": {
+          "bytes": 11160384.0,
+          "result_bytes": 917504.0,
+          "cycles": 912962.0,
+          "outputs": 114688.0,
+          "checked": 0.0,
+          "write_bytes": 917504.0,
+          "b_responses": 3584.0,
+          "pio_words": 0.0,
+          "write_fault": 0.0,
+          "launches": 4.0
+        },
+        "nonoverlap_wall_ns": {
+          "quant_ns": 105326.0,
+          "audit_ns": 0.0,
+          "convert_ns": 5243125.5,
+          "stage_ns": 2452219.5,
+          "pack_ns": 14360.5,
+          "init_ns": 339957.5,
+          "device_ns": 7348992.5,
+          "return_ns": 11475.0,
+          "out_copy_ns": 7146590.5,
+          "prep_other_ns": 45515.5,
+          "kernel_other_ns": 24660.5,
+          "ioctl_other_ns": 54700.0,
+          "submit_other_ns": 18335.0,
+          "publish_ns": 652980.0
+        },
+        "inclusive_and_cpu_ns": {
+          "submit_ns": 17466581.0,
+          "ioctl_ns": 14568347.5,
+          "kernel_ns": 14513647.5,
+          "input_prep_ns": 2865147.5,
+          "input_cpu_ns": 2829568.0,
+          "gate_wall_ns": 23813300.0,
+          "up_wall_ns": 398188.0
+        }
+      }
+    }
+  },
+  "noise": {
+    "all_42_quiet": false,
+    "all_timed_quiet": false,
+    "quiet_by_round": {
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": false,
+      "5": false,
+      "6": false
+    },
+    "windows": [
+      {
+        "line": 1,
+        "round": 0,
+        "prompt": "short",
+        "arm": "dma",
+        "quiet": false,
+        "busy_cores_0_2": 0.8763963963963964
+      },
+      {
+        "line": 2,
+        "round": 1,
+        "prompt": "short",
+        "arm": "native",
+        "quiet": false,
+        "busy_cores_0_2": 0.9944807965860598
+      },
+      {
+        "line": 3,
+        "round": 1,
+        "prompt": "short",
+        "arm": "mmio",
+        "quiet": true,
+        "busy_cores_0_2": 0.0
+      },
+      {
+        "line": 4,
+        "round": 1,
+        "prompt": "short",
+        "arm": "dma",
+        "quiet": true,
+        "busy_cores_0_2": 0.02649122807017544
+      },
+      {
+        "line": 5,
+        "round": 1,
+        "prompt": "storage",
+        "arm": "mmio",
+        "quiet": false,
+        "busy_cores_0_2": 0.6029018492176388
+      },
+      {
+        "line": 6,
+        "round": 1,
+        "prompt": "storage",
+        "arm": "dma",
+        "quiet": true,
+        "busy_cores_0_2": 0.06527682843472317
+      },
+      {
+        "line": 7,
+        "round": 1,
+        "prompt": "storage",
+        "arm": "native",
+        "quiet": false,
+        "busy_cores_0_2": 0.7492492492492493
+      },
+      {
+        "line": 8,
+        "round": 2,
+        "prompt": "short",
+        "arm": "mmio",
+        "quiet": false,
+        "busy_cores_0_2": 0.3561643835616438
+      },
+      {
+        "line": 9,
+        "round": 2,
+        "prompt": "short",
+        "arm": "dma",
+        "quiet": true,
+        "busy_cores_0_2": 0.013513513513513514
+      },
+      {
+        "line": 10,
+        "round": 2,
+        "prompt": "short",
+        "arm": "native",
+        "quiet": true,
+        "busy_cores_0_2": 0.0
+      },
+      {
+        "line": 11,
+        "round": 2,
+        "prompt": "storage",
+        "arm": "dma",
+        "quiet": true,
+        "busy_cores_0_2": 0.0
+      },
+      {
+        "line": 12,
+        "round": 2,
+        "prompt": "storage",
+        "arm": "native",
+        "quiet": true,
+        "busy_cores_0_2": 0.13157894736842105
+      },
+      {
+        "line": 13,
+        "round": 2,
+        "prompt": "storage",
+        "arm": "mmio",
+        "quiet": true,
+        "busy_cores_0_2": 0.0
+      },
+      {
+        "line": 14,
+        "round": 3,
+        "prompt": "short",
+        "arm": "dma",
+        "quiet": true,
+        "busy_cores_0_2": 0.013333333333333334
+      },
+      {
+        "line": 15,
+        "round": 3,
+        "prompt": "short",
+        "arm": "native",
+        "quiet": true,
+        "busy_cores_0_2": 0.0
+      },
+      {
+        "line": 16,
+        "round": 3,
+        "prompt": "short",
+        "arm": "mmio",
+        "quiet": true,
+        "busy_cores_0_2": 0.025974025974025976
+      },
+      {
+        "line": 17,
+        "round": 3,
+        "prompt": "storage",
+        "arm": "native",
+        "quiet": true,
+        "busy_cores_0_2": 0.0
+      },
+      {
+        "line": 18,
+        "round": 3,
+        "prompt": "storage",
+        "arm": "mmio",
+        "quiet": true,
+        "busy_cores_0_2": 0.05405405405405406
+      },
+      {
+        "line": 19,
+        "round": 3,
+        "prompt": "storage",
+        "arm": "dma",
+        "quiet": true,
+        "busy_cores_0_2": 0.013333333333333334
+      },
+      {
+        "line": 20,
+        "round": 4,
+        "prompt": "short",
+        "arm": "dma",
+        "quiet": false,
+        "busy_cores_0_2": 1.0
+      },
+      {
+        "line": 21,
+        "round": 4,
+        "prompt": "short",
+        "arm": "mmio",
+        "quiet": true,
+        "busy_cores_0_2": 0.013333333333333334
+      },
+      {
+        "line": 22,
+        "round": 4,
+        "prompt": "short",
+        "arm": "native",
+        "quiet": false,
+        "busy_cores_0_2": 1.04
+      },
+      {
+        "line": 23,
+        "round": 4,
+        "prompt": "storage",
+        "arm": "native",
+        "quiet": false,
+        "busy_cores_0_2": 0.9996396396396395
+      },
+      {
+        "line": 24,
+        "round": 4,
+        "prompt": "storage",
+        "arm": "dma",
+        "quiet": true,
+        "busy_cores_0_2": 0.02649122807017544
+      },
+      {
+        "line": 25,
+        "round": 4,
+        "prompt": "storage",
+        "arm": "mmio",
+        "quiet": false,
+        "busy_cores_0_2": 0.33783783783783783
+      },
+      {
+        "line": 26,
+        "round": 5,
+        "prompt": "short",
+        "arm": "native",
+        "quiet": true,
+        "busy_cores_0_2": 0.0
+      },
+      {
+        "line": 27,
+        "round": 5,
+        "prompt": "short",
+        "arm": "dma",
+        "quiet": true,
+        "busy_cores_0_2": 0.0
+      },
+      {
+        "line": 28,
+        "round": 5,
+        "prompt": "short",
+        "arm": "mmio",
+        "quiet": false,
+        "busy_cores_0_2": 1.0133333333333334
+      },
+      {
+        "line": 29,
+        "round": 5,
+        "prompt": "storage",
+        "arm": "mmio",
+        "quiet": true,
+        "busy_cores_0_2": 0.0
+      },
+      {
+        "line": 30,
+        "round": 5,
+        "prompt": "storage",
+        "arm": "native",
+        "quiet": true,
+        "busy_cores_0_2": 0.02631578947368421
+      },
+      {
+        "line": 31,
+        "round": 5,
+        "prompt": "storage",
+        "arm": "dma",
+        "quiet": true,
+        "busy_cores_0_2": 0.039824561403508776
+      },
+      {
+        "line": 32,
+        "round": 6,
+        "prompt": "short",
+        "arm": "mmio",
+        "quiet": true,
+        "busy_cores_0_2": 0.14473684210526316
+      },
+      {
+        "line": 33,
+        "round": 6,
+        "prompt": "short",
+        "arm": "native",
+        "quiet": false,
+        "busy_cores_0_2": 0.5594736842105263
+      },
+      {
+        "line": 34,
+        "round": 6,
+        "prompt": "short",
+        "arm": "dma",
+        "quiet": true,
+        "busy_cores_0_2": 0.0
+      },
+      {
+        "line": 35,
+        "round": 6,
+        "prompt": "storage",
+        "arm": "dma",
+        "quiet": true,
+        "busy_cores_0_2": 0.05298245614035088
+      },
+      {
+        "line": 36,
+        "round": 6,
+        "prompt": "storage",
+        "arm": "mmio",
+        "quiet": true,
+        "busy_cores_0_2": 0.02631578947368421
+      },
+      {
+        "line": 37,
+        "round": 6,
+        "prompt": "storage",
+        "arm": "native",
+        "quiet": false,
+        "busy_cores_0_2": 0.7125041407665778
+      },
+      {
+        "line": 38,
+        "round": 0,
+        "prompt": "storage",
+        "arm": "dma",
+        "quiet": true,
+        "busy_cores_0_2": 0.013157894736842105
+      },
+      {
+        "line": 39,
+        "round": 0,
+        "prompt": "holdout",
+        "arm": "dma",
+        "quiet": true,
+        "busy_cores_0_2": 0.013333333333333334
+      },
+      {
+        "line": 40,
+        "round": 0,
+        "prompt": "holdout",
+        "arm": "native",
+        "quiet": false,
+        "busy_cores_0_2": 0.3466666666666667
+      },
+      {
+        "line": 41,
+        "round": 0,
+        "prompt": "holdout",
+        "arm": "mmio",
+        "quiet": true,
+        "busy_cores_0_2": 0.0
+      },
+      {
+        "line": 42,
+        "round": 0,
+        "prompt": "holdout",
+        "arm": "dma",
+        "quiet": false,
+        "busy_cores_0_2": 0.4398293029871977
+      }
+    ],
+    "removed": 0
+  },
+  "physical_operations": [
+    {
+      "raw_line": 1,
+      "round": 0,
+      "prompt": "short",
+      "arm": "dma",
+      "qualification": true,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 6,
+          "input_bytes": 2789408,
+          "output_bytes": 196608,
+          "cycles": 220518,
+          "pio_words": 0,
+          "dma_written_bytes": 196608,
+          "write_responses": 768,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 37761,
+            "audit_ns": 30255894,
+            "convert_ns": 1291560,
+            "stage_ns": 2684211,
+            "pack_ns": 5710,
+            "init_ns": 335362,
+            "device_ns": 1773894,
+            "return_ns": 2990,
+            "out_copy_ns": 1717043,
+            "prep_other_ns": 15870,
+            "kernel_other_ns": 7910,
+            "ioctl_other_ns": 18130,
+            "submit_other_ns": 8610
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3501837,
+            "ioctl_ns": 3519967,
+            "submit_ns": 6569730,
+            "input_prep_ns": 3041153,
+            "input_cpu_ns": 3039180
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 3,
+      "round": 1,
+      "prompt": "short",
+      "arm": "mmio",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 6,
+          "input_bytes": 2789408,
+          "output_bytes": 196608,
+          "cycles": 174432,
+          "pio_words": 49152,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 99141,
+            "audit_ns": 0,
+            "convert_ns": 1045378,
+            "stage_ns": 2435588,
+            "pack_ns": 4861,
+            "init_ns": 328373,
+            "device_ns": 1405301,
+            "return_ns": 11856361,
+            "out_copy_ns": 325133,
+            "prep_other_ns": 13250,
+            "kernel_other_ns": 56000,
+            "ioctl_other_ns": 13930,
+            "submit_other_ns": 9500
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 13642795,
+            "ioctl_ns": 13656725,
+            "submit_ns": 16448297,
+            "input_prep_ns": 2782072,
+            "input_cpu_ns": 2781358
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 4,
+      "round": 1,
+      "prompt": "short",
+      "arm": "dma",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 6,
+          "input_bytes": 2789408,
+          "output_bytes": 196608,
+          "cycles": 220555,
+          "pio_words": 0,
+          "dma_written_bytes": 196608,
+          "write_responses": 768,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 40840,
+            "audit_ns": 0,
+            "convert_ns": 1101229,
+            "stage_ns": 2345338,
+            "pack_ns": 4360,
+            "init_ns": 322683,
+            "device_ns": 1774954,
+            "return_ns": 2800,
+            "out_copy_ns": 1631073,
+            "prep_other_ns": 16220,
+            "kernel_other_ns": 6440,
+            "ioctl_other_ns": 14780,
+            "submit_other_ns": 9280
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3415267,
+            "ioctl_ns": 3430047,
+            "submit_ns": 6127928,
+            "input_prep_ns": 2688601,
+            "input_cpu_ns": 2687067
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 5,
+      "round": 1,
+      "prompt": "storage",
+      "arm": "mmio",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174520,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 117291,
+            "audit_ns": 0,
+            "convert_ns": 1387990,
+            "stage_ns": 2415209,
+            "pack_ns": 4330,
+            "init_ns": 344852,
+            "device_ns": 1404671,
+            "return_ns": 15775232,
+            "out_copy_ns": 317333,
+            "prep_other_ns": 17451,
+            "kernel_other_ns": 57480,
+            "ioctl_other_ns": 9090,
+            "submit_other_ns": 11170
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17554716,
+            "ioctl_ns": 17563806,
+            "submit_ns": 20356818,
+            "input_prep_ns": 2781842,
+            "input_cpu_ns": 2780757
+          }
+        },
+        {
+          "first": 8,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174523,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1385310,
+            "stage_ns": 0,
+            "pack_ns": 2830,
+            "init_ns": 140,
+            "device_ns": 1399031,
+            "return_ns": 15761742,
+            "out_copy_ns": 59190,
+            "prep_other_ns": 5400,
+            "kernel_other_ns": 38620,
+            "ioctl_other_ns": 5750,
+            "submit_other_ns": 2050
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17258583,
+            "ioctl_ns": 17264333,
+            "submit_ns": 17274753,
+            "input_prep_ns": 8370,
+            "input_cpu_ns": 6650
+          }
+        },
+        {
+          "first": 16,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174520,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1378540,
+            "stage_ns": 0,
+            "pack_ns": 2950,
+            "init_ns": 100,
+            "device_ns": 1399041,
+            "return_ns": 15776402,
+            "out_copy_ns": 55160,
+            "prep_other_ns": 8410,
+            "kernel_other_ns": 38300,
+            "ioctl_other_ns": 34261,
+            "submit_other_ns": 2250
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17268903,
+            "ioctl_ns": 17303164,
+            "submit_ns": 17316874,
+            "input_prep_ns": 11460,
+            "input_cpu_ns": 10380
+          }
+        },
+        {
+          "first": 24,
+          "batch": 4,
+          "input_bytes": 2788032,
+          "output_bytes": 131072,
+          "cycles": 174324,
+          "pio_words": 32768,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 717386,
+            "stage_ns": 0,
+            "pack_ns": 1970,
+            "init_ns": 90,
+            "device_ns": 1396711,
+            "return_ns": 7881961,
+            "out_copy_ns": 31240,
+            "prep_other_ns": 4050,
+            "kernel_other_ns": 29370,
+            "ioctl_other_ns": 5500,
+            "submit_other_ns": 1880
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 9339282,
+            "ioctl_ns": 9344782,
+            "submit_ns": 9352772,
+            "input_prep_ns": 6110,
+            "input_cpu_ns": 5230
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 6,
+      "round": 1,
+      "prompt": "storage",
+      "arm": "dma",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235965,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 104101,
+            "audit_ns": 0,
+            "convert_ns": 1400491,
+            "stage_ns": 2335378,
+            "pack_ns": 5060,
+            "init_ns": 503714,
+            "device_ns": 1895925,
+            "return_ns": 2860,
+            "out_copy_ns": 2056556,
+            "prep_other_ns": 16720,
+            "kernel_other_ns": 7290,
+            "ioctl_other_ns": 14380,
+            "submit_other_ns": 13450
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3962631,
+            "ioctl_ns": 3977011,
+            "submit_ns": 6851333,
+            "input_prep_ns": 2860872,
+            "input_cpu_ns": 2689627
+          }
+        },
+        {
+          "first": 8,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235969,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1360340,
+            "stage_ns": 0,
+            "pack_ns": 2710,
+            "init_ns": 220,
+            "device_ns": 1898215,
+            "return_ns": 2510,
+            "out_copy_ns": 1803974,
+            "prep_other_ns": 4080,
+            "kernel_other_ns": 3260,
+            "ioctl_other_ns": 8000,
+            "submit_other_ns": 1960
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3707959,
+            "ioctl_ns": 3715959,
+            "submit_ns": 3724929,
+            "input_prep_ns": 7010,
+            "input_cpu_ns": 6230
+          }
+        },
+        {
+          "first": 16,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235996,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1357260,
+            "stage_ns": 0,
+            "pack_ns": 3060,
+            "init_ns": 90,
+            "device_ns": 1902264,
+            "return_ns": 2490,
+            "out_copy_ns": 1794294,
+            "prep_other_ns": 3710,
+            "kernel_other_ns": 3230,
+            "ioctl_other_ns": 3850,
+            "submit_other_ns": 1920
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3702278,
+            "ioctl_ns": 3706128,
+            "submit_ns": 3714908,
+            "input_prep_ns": 6860,
+            "input_cpu_ns": 6090
+          }
+        },
+        {
+          "first": 24,
+          "batch": 4,
+          "input_bytes": 2788032,
+          "output_bytes": 131072,
+          "cycles": 205045,
+          "pio_words": 0,
+          "dma_written_bytes": 131072,
+          "write_responses": 512,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 696696,
+            "stage_ns": 0,
+            "pack_ns": 1710,
+            "init_ns": 90,
+            "device_ns": 1654733,
+            "return_ns": 2500,
+            "out_copy_ns": 897157,
+            "prep_other_ns": 4000,
+            "kernel_other_ns": 2800,
+            "ioctl_other_ns": 4170,
+            "submit_other_ns": 1880
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 2557190,
+            "ioctl_ns": 2561360,
+            "submit_ns": 2569040,
+            "input_prep_ns": 5800,
+            "input_cpu_ns": 4950
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 8,
+      "round": 2,
+      "prompt": "short",
+      "arm": "mmio",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 6,
+          "input_bytes": 2789408,
+          "output_bytes": 196608,
+          "cycles": 174435,
+          "pio_words": 49152,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 40361,
+            "audit_ns": 0,
+            "convert_ns": 1039018,
+            "stage_ns": 2400449,
+            "pack_ns": 4790,
+            "init_ns": 331532,
+            "device_ns": 1409480,
+            "return_ns": 11863562,
+            "out_copy_ns": 253612,
+            "prep_other_ns": 15400,
+            "kernel_other_ns": 57341,
+            "ioctl_other_ns": 14850,
+            "submit_other_ns": 9130
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 13583995,
+            "ioctl_ns": 13598845,
+            "submit_ns": 16360146,
+            "input_prep_ns": 2752171,
+            "input_cpu_ns": 2751017
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 9,
+      "round": 2,
+      "prompt": "short",
+      "arm": "dma",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 6,
+          "input_bytes": 2789408,
+          "output_bytes": 196608,
+          "cycles": 220515,
+          "pio_words": 0,
+          "dma_written_bytes": 196608,
+          "write_responses": 768,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 51720,
+            "audit_ns": 0,
+            "convert_ns": 1032448,
+            "stage_ns": 2390388,
+            "pack_ns": 4720,
+            "init_ns": 327523,
+            "device_ns": 1766283,
+            "return_ns": 2920,
+            "out_copy_ns": 1585283,
+            "prep_other_ns": 17490,
+            "kernel_other_ns": 7470,
+            "ioctl_other_ns": 14281,
+            "submit_other_ns": 10180
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3361956,
+            "ioctl_ns": 3376237,
+            "submit_ns": 6126538,
+            "input_prep_ns": 2740121,
+            "input_cpu_ns": 2738707
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 11,
+      "round": 2,
+      "prompt": "storage",
+      "arm": "dma",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235964,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 97211,
+            "audit_ns": 0,
+            "convert_ns": 1535592,
+            "stage_ns": 2459060,
+            "pack_ns": 5240,
+            "init_ns": 327522,
+            "device_ns": 1891094,
+            "return_ns": 2890,
+            "out_copy_ns": 2250608,
+            "prep_other_ns": 19580,
+            "kernel_other_ns": 7960,
+            "ioctl_other_ns": 12940,
+            "submit_other_ns": 10590
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 4152552,
+            "ioctl_ns": 4165492,
+            "submit_ns": 6987484,
+            "input_prep_ns": 2811402,
+            "input_cpu_ns": 2808848
+          }
+        },
+        {
+          "first": 8,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235964,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1640403,
+            "stage_ns": 0,
+            "pack_ns": 3370,
+            "init_ns": 230,
+            "device_ns": 1890795,
+            "return_ns": 3010,
+            "out_copy_ns": 1948925,
+            "prep_other_ns": 10880,
+            "kernel_other_ns": 5700,
+            "ioctl_other_ns": 8050,
+            "submit_other_ns": 2070
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3848430,
+            "ioctl_ns": 3856480,
+            "submit_ns": 3873030,
+            "input_prep_ns": 14480,
+            "input_cpu_ns": 9950
+          }
+        },
+        {
+          "first": 16,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235966,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1465471,
+            "stage_ns": 0,
+            "pack_ns": 3560,
+            "init_ns": 160,
+            "device_ns": 1892425,
+            "return_ns": 2950,
+            "out_copy_ns": 1944965,
+            "prep_other_ns": 7810,
+            "kernel_other_ns": 6600,
+            "ioctl_other_ns": 10860,
+            "submit_other_ns": 2720
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3846940,
+            "ioctl_ns": 3857800,
+            "submit_ns": 3872050,
+            "input_prep_ns": 11530,
+            "input_cpu_ns": 8680
+          }
+        },
+        {
+          "first": 24,
+          "batch": 4,
+          "input_bytes": 2788032,
+          "output_bytes": 131072,
+          "cycles": 205049,
+          "pio_words": 0,
+          "dma_written_bytes": 131072,
+          "write_responses": 512,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 717096,
+            "stage_ns": 0,
+            "pack_ns": 2341,
+            "init_ns": 100,
+            "device_ns": 1644752,
+            "return_ns": 3100,
+            "out_copy_ns": 968258,
+            "prep_other_ns": 9900,
+            "kernel_other_ns": 6040,
+            "ioctl_other_ns": 10880,
+            "submit_other_ns": 2080
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 2622150,
+            "ioctl_ns": 2633030,
+            "submit_ns": 2647451,
+            "input_prep_ns": 12341,
+            "input_cpu_ns": 7960
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 13,
+      "round": 2,
+      "prompt": "storage",
+      "arm": "mmio",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174522,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 115321,
+            "audit_ns": 0,
+            "convert_ns": 1593382,
+            "stage_ns": 2723751,
+            "pack_ns": 6280,
+            "init_ns": 337573,
+            "device_ns": 1401500,
+            "return_ns": 15841273,
+            "out_copy_ns": 494434,
+            "prep_other_ns": 20170,
+            "kernel_other_ns": 59651,
+            "ioctl_other_ns": 20150,
+            "submit_other_ns": 12960
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17796858,
+            "ioctl_ns": 17817008,
+            "submit_ns": 20917742,
+            "input_prep_ns": 3087774,
+            "input_cpu_ns": 3047531
+          }
+        },
+        {
+          "first": 8,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174522,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1619463,
+            "stage_ns": 0,
+            "pack_ns": 4180,
+            "init_ns": 210,
+            "device_ns": 1400581,
+            "return_ns": 15827432,
+            "out_copy_ns": 120691,
+            "prep_other_ns": 8980,
+            "kernel_other_ns": 60301,
+            "ioctl_other_ns": 21650,
+            "submit_other_ns": 2280
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17409005,
+            "ioctl_ns": 17430655,
+            "submit_ns": 17446305,
+            "input_prep_ns": 13370,
+            "input_cpu_ns": 9640
+          }
+        },
+        {
+          "first": 16,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174523,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1551902,
+            "stage_ns": 0,
+            "pack_ns": 4400,
+            "init_ns": 210,
+            "device_ns": 1415781,
+            "return_ns": 15837703,
+            "out_copy_ns": 122290,
+            "prep_other_ns": 110201,
+            "kernel_other_ns": 59492,
+            "ioctl_other_ns": 1631342,
+            "submit_other_ns": 3050
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17435266,
+            "ioctl_ns": 19066608,
+            "submit_ns": 19184469,
+            "input_prep_ns": 114811,
+            "input_cpu_ns": 22040
+          }
+        },
+        {
+          "first": 24,
+          "batch": 4,
+          "input_bytes": 2788032,
+          "output_bytes": 131072,
+          "cycles": 174326,
+          "pio_words": 32768,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 733056,
+            "stage_ns": 0,
+            "pack_ns": 2750,
+            "init_ns": 190,
+            "device_ns": 1401291,
+            "return_ns": 7916921,
+            "out_copy_ns": 60371,
+            "prep_other_ns": 9230,
+            "kernel_other_ns": 40410,
+            "ioctl_other_ns": 54660,
+            "submit_other_ns": 2290
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 9418993,
+            "ioctl_ns": 9473653,
+            "submit_ns": 9488113,
+            "input_prep_ns": 12170,
+            "input_cpu_ns": 8870
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 14,
+      "round": 3,
+      "prompt": "short",
+      "arm": "dma",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 6,
+          "input_bytes": 2789408,
+          "output_bytes": 196608,
+          "cycles": 220515,
+          "pio_words": 0,
+          "dma_written_bytes": 196608,
+          "write_responses": 768,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 42880,
+            "audit_ns": 0,
+            "convert_ns": 1051088,
+            "stage_ns": 2323088,
+            "pack_ns": 4580,
+            "init_ns": 332083,
+            "device_ns": 1780074,
+            "return_ns": 2900,
+            "out_copy_ns": 1565462,
+            "prep_other_ns": 16740,
+            "kernel_other_ns": 6880,
+            "ioctl_other_ns": 14820,
+            "submit_other_ns": 9040
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3355316,
+            "ioctl_ns": 3370136,
+            "submit_ns": 6055667,
+            "input_prep_ns": 2676491,
+            "input_cpu_ns": 2675117
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 16,
+      "round": 3,
+      "prompt": "short",
+      "arm": "mmio",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 6,
+          "input_bytes": 2789408,
+          "output_bytes": 196608,
+          "cycles": 174465,
+          "pio_words": 49152,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 44491,
+            "audit_ns": 0,
+            "convert_ns": 1058088,
+            "stage_ns": 2517770,
+            "pack_ns": 4120,
+            "init_ns": 324852,
+            "device_ns": 1406690,
+            "return_ns": 11854023,
+            "out_copy_ns": 281542,
+            "prep_other_ns": 16430,
+            "kernel_other_ns": 56331,
+            "ioctl_other_ns": 12310,
+            "submit_other_ns": 10570
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 13598586,
+            "ioctl_ns": 13610896,
+            "submit_ns": 16484638,
+            "input_prep_ns": 2863172,
+            "input_cpu_ns": 2825048
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 18,
+      "round": 3,
+      "prompt": "storage",
+      "arm": "mmio",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174520,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 105101,
+            "audit_ns": 0,
+            "convert_ns": 1395551,
+            "stage_ns": 2410629,
+            "pack_ns": 5030,
+            "init_ns": 328762,
+            "device_ns": 1408301,
+            "return_ns": 15774412,
+            "out_copy_ns": 369093,
+            "prep_other_ns": 12410,
+            "kernel_other_ns": 58171,
+            "ioctl_other_ns": 11310,
+            "submit_other_ns": 14970
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17609977,
+            "ioctl_ns": 17621287,
+            "submit_ns": 20393088,
+            "input_prep_ns": 2756831,
+            "input_cpu_ns": 2758727
+          }
+        },
+        {
+          "first": 8,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174522,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1392990,
+            "stage_ns": 0,
+            "pack_ns": 2920,
+            "init_ns": 180,
+            "device_ns": 1405991,
+            "return_ns": 15759103,
+            "out_copy_ns": 56990,
+            "prep_other_ns": 6980,
+            "kernel_other_ns": 39810,
+            "ioctl_other_ns": 6610,
+            "submit_other_ns": 2180
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17261894,
+            "ioctl_ns": 17268504,
+            "submit_ns": 17280764,
+            "input_prep_ns": 10080,
+            "input_cpu_ns": 6560
+          }
+        },
+        {
+          "first": 16,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174522,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1401771,
+            "stage_ns": 0,
+            "pack_ns": 3610,
+            "init_ns": 180,
+            "device_ns": 1399721,
+            "return_ns": 15764282,
+            "out_copy_ns": 55531,
+            "prep_other_ns": 5480,
+            "kernel_other_ns": 36850,
+            "ioctl_other_ns": 5990,
+            "submit_other_ns": 1970
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17256384,
+            "ioctl_ns": 17262374,
+            "submit_ns": 17273614,
+            "input_prep_ns": 9270,
+            "input_cpu_ns": 7870
+          }
+        },
+        {
+          "first": 24,
+          "batch": 4,
+          "input_bytes": 2788032,
+          "output_bytes": 131072,
+          "cycles": 174327,
+          "pio_words": 32768,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 722305,
+            "stage_ns": 0,
+            "pack_ns": 2040,
+            "init_ns": 180,
+            "device_ns": 1401381,
+            "return_ns": 7904301,
+            "out_copy_ns": 32490,
+            "prep_other_ns": 5060,
+            "kernel_other_ns": 28891,
+            "ioctl_other_ns": 33031,
+            "submit_other_ns": 2020
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 9367063,
+            "ioctl_ns": 9400094,
+            "submit_ns": 9409394,
+            "input_prep_ns": 7280,
+            "input_cpu_ns": 5640
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 19,
+      "round": 3,
+      "prompt": "storage",
+      "arm": "dma",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235964,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 104081,
+            "audit_ns": 0,
+            "convert_ns": 1440241,
+            "stage_ns": 2445379,
+            "pack_ns": 4570,
+            "init_ns": 330033,
+            "device_ns": 1892595,
+            "return_ns": 2870,
+            "out_copy_ns": 2233817,
+            "prep_other_ns": 14220,
+            "kernel_other_ns": 5680,
+            "ioctl_other_ns": 10340,
+            "submit_other_ns": 7030
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 4134962,
+            "ioctl_ns": 4145302,
+            "submit_ns": 6946534,
+            "input_prep_ns": 2794202,
+            "input_cpu_ns": 2792768
+          }
+        },
+        {
+          "first": 8,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235969,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1417601,
+            "stage_ns": 0,
+            "pack_ns": 4140,
+            "init_ns": 220,
+            "device_ns": 1902304,
+            "return_ns": 2990,
+            "out_copy_ns": 2087727,
+            "prep_other_ns": 11720,
+            "kernel_other_ns": 5711,
+            "ioctl_other_ns": 35540,
+            "submit_other_ns": 2260
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3998732,
+            "ioctl_ns": 4034272,
+            "submit_ns": 4052612,
+            "input_prep_ns": 16080,
+            "input_cpu_ns": 13170
+          }
+        },
+        {
+          "first": 16,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235967,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1697853,
+            "stage_ns": 0,
+            "pack_ns": 3970,
+            "init_ns": 80,
+            "device_ns": 1906085,
+            "return_ns": 3410,
+            "out_copy_ns": 2108016,
+            "prep_other_ns": 8650,
+            "kernel_other_ns": 6050,
+            "ioctl_other_ns": 13570,
+            "submit_other_ns": 2280
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 4023561,
+            "ioctl_ns": 4037131,
+            "submit_ns": 4052111,
+            "input_prep_ns": 12700,
+            "input_cpu_ns": 9520
+          }
+        },
+        {
+          "first": 24,
+          "batch": 4,
+          "input_bytes": 2788032,
+          "output_bytes": 131072,
+          "cycles": 205049,
+          "pio_words": 0,
+          "dma_written_bytes": 131072,
+          "write_responses": 512,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 740236,
+            "stage_ns": 0,
+            "pack_ns": 3210,
+            "init_ns": 210,
+            "device_ns": 1656953,
+            "return_ns": 2930,
+            "out_copy_ns": 917747,
+            "prep_other_ns": 8271,
+            "kernel_other_ns": 5580,
+            "ioctl_other_ns": 10010,
+            "submit_other_ns": 2180
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 2583210,
+            "ioctl_ns": 2593220,
+            "submit_ns": 2607091,
+            "input_prep_ns": 11691,
+            "input_cpu_ns": 8240
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 20,
+      "round": 4,
+      "prompt": "short",
+      "arm": "dma",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 6,
+          "input_bytes": 2789408,
+          "output_bytes": 196608,
+          "cycles": 220516,
+          "pio_words": 0,
+          "dma_written_bytes": 196608,
+          "write_responses": 768,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 42050,
+            "audit_ns": 0,
+            "convert_ns": 1247870,
+            "stage_ns": 2384918,
+            "pack_ns": 4700,
+            "init_ns": 321613,
+            "device_ns": 2390518,
+            "return_ns": 3070,
+            "out_copy_ns": 1912845,
+            "prep_other_ns": 11870,
+            "kernel_other_ns": 7020,
+            "ioctl_other_ns": 12440,
+            "submit_other_ns": 12301
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 4313453,
+            "ioctl_ns": 4325893,
+            "submit_ns": 7061295,
+            "input_prep_ns": 2723101,
+            "input_cpu_ns": 2724617
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 21,
+      "round": 4,
+      "prompt": "short",
+      "arm": "mmio",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 6,
+          "input_bytes": 2789408,
+          "output_bytes": 196608,
+          "cycles": 174437,
+          "pio_words": 49152,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 45380,
+            "audit_ns": 0,
+            "convert_ns": 7006874,
+            "stage_ns": 2601980,
+            "pack_ns": 4660,
+            "init_ns": 340013,
+            "device_ns": 1413841,
+            "return_ns": 11844472,
+            "out_copy_ns": 343373,
+            "prep_other_ns": 15810,
+            "kernel_other_ns": 96961,
+            "ioctl_other_ns": 17480,
+            "submit_other_ns": 15840
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 13698647,
+            "ioctl_ns": 13716127,
+            "submit_ns": 16694430,
+            "input_prep_ns": 2962463,
+            "input_cpu_ns": 2963620
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 24,
+      "round": 4,
+      "prompt": "storage",
+      "arm": "dma",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235962,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 110951,
+            "audit_ns": 0,
+            "convert_ns": 1386981,
+            "stage_ns": 2349629,
+            "pack_ns": 5510,
+            "init_ns": 335552,
+            "device_ns": 1906875,
+            "return_ns": 2860,
+            "out_copy_ns": 2109216,
+            "prep_other_ns": 16810,
+            "kernel_other_ns": 6860,
+            "ioctl_other_ns": 9130,
+            "submit_other_ns": 10040
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 4025811,
+            "ioctl_ns": 4034941,
+            "submit_ns": 6752482,
+            "input_prep_ns": 2707501,
+            "input_cpu_ns": 2705577
+          }
+        },
+        {
+          "first": 8,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235962,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1377431,
+            "stage_ns": 0,
+            "pack_ns": 2840,
+            "init_ns": 160,
+            "device_ns": 1902895,
+            "return_ns": 2480,
+            "out_copy_ns": 1794154,
+            "prep_other_ns": 4830,
+            "kernel_other_ns": 3500,
+            "ioctl_other_ns": 4180,
+            "submit_other_ns": 1950
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3703029,
+            "ioctl_ns": 3707209,
+            "submit_ns": 3716989,
+            "input_prep_ns": 7830,
+            "input_cpu_ns": 6710
+          }
+        },
+        {
+          "first": 16,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235962,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1382171,
+            "stage_ns": 0,
+            "pack_ns": 2500,
+            "init_ns": 90,
+            "device_ns": 1901025,
+            "return_ns": 2530,
+            "out_copy_ns": 1793964,
+            "prep_other_ns": 3790,
+            "kernel_other_ns": 2670,
+            "ioctl_other_ns": 3810,
+            "submit_other_ns": 1960
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3700189,
+            "ioctl_ns": 3703999,
+            "submit_ns": 3712339,
+            "input_prep_ns": 6380,
+            "input_cpu_ns": 5690
+          }
+        },
+        {
+          "first": 24,
+          "batch": 4,
+          "input_bytes": 2788032,
+          "output_bytes": 131072,
+          "cycles": 205046,
+          "pio_words": 0,
+          "dma_written_bytes": 131072,
+          "write_responses": 512,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 715635,
+            "stage_ns": 0,
+            "pack_ns": 1360,
+            "init_ns": 80,
+            "device_ns": 1655343,
+            "return_ns": 2540,
+            "out_copy_ns": 897217,
+            "prep_other_ns": 4360,
+            "kernel_other_ns": 2870,
+            "ioctl_other_ns": 7260,
+            "submit_other_ns": 1960
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 2557970,
+            "ioctl_ns": 2565230,
+            "submit_ns": 2572990,
+            "input_prep_ns": 5800,
+            "input_cpu_ns": 5120
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 25,
+      "round": 4,
+      "prompt": "storage",
+      "arm": "mmio",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174522,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 106521,
+            "audit_ns": 0,
+            "convert_ns": 1373761,
+            "stage_ns": 2356058,
+            "pack_ns": 4590,
+            "init_ns": 331093,
+            "device_ns": 1414731,
+            "return_ns": 15757702,
+            "out_copy_ns": 320793,
+            "prep_other_ns": 14650,
+            "kernel_other_ns": 56821,
+            "ioctl_other_ns": 12240,
+            "submit_other_ns": 13660
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17550047,
+            "ioctl_ns": 17562287,
+            "submit_ns": 20282338,
+            "input_prep_ns": 2706391,
+            "input_cpu_ns": 2707698
+          }
+        },
+        {
+          "first": 8,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174523,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1409961,
+            "stage_ns": 0,
+            "pack_ns": 2610,
+            "init_ns": 190,
+            "device_ns": 1416941,
+            "return_ns": 15758073,
+            "out_copy_ns": 55380,
+            "prep_other_ns": 5540,
+            "kernel_other_ns": 40141,
+            "ioctl_other_ns": 7060,
+            "submit_other_ns": 2000
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17270535,
+            "ioctl_ns": 17277595,
+            "submit_ns": 17287935,
+            "input_prep_ns": 8340,
+            "input_cpu_ns": 6280
+          }
+        },
+        {
+          "first": 16,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174520,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1398551,
+            "stage_ns": 0,
+            "pack_ns": 2970,
+            "init_ns": 170,
+            "device_ns": 1410821,
+            "return_ns": 15760142,
+            "out_copy_ns": 54321,
+            "prep_other_ns": 9700,
+            "kernel_other_ns": 38831,
+            "ioctl_other_ns": 6490,
+            "submit_other_ns": 2250
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17264115,
+            "ioctl_ns": 17270605,
+            "submit_ns": 17285695,
+            "input_prep_ns": 12840,
+            "input_cpu_ns": 10940
+          }
+        },
+        {
+          "first": 24,
+          "batch": 4,
+          "input_bytes": 2788032,
+          "output_bytes": 131072,
+          "cycles": 174324,
+          "pio_words": 32768,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 705006,
+            "stage_ns": 0,
+            "pack_ns": 1720,
+            "init_ns": 110,
+            "device_ns": 1396220,
+            "return_ns": 7882712,
+            "out_copy_ns": 32730,
+            "prep_other_ns": 5010,
+            "kernel_other_ns": 30031,
+            "ioctl_other_ns": 6310,
+            "submit_other_ns": 1990
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 9341693,
+            "ioctl_ns": 9348003,
+            "submit_ns": 9356833,
+            "input_prep_ns": 6840,
+            "input_cpu_ns": 5450
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 27,
+      "round": 5,
+      "prompt": "short",
+      "arm": "dma",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 6,
+          "input_bytes": 2789408,
+          "output_bytes": 196608,
+          "cycles": 220518,
+          "pio_words": 0,
+          "dma_written_bytes": 196608,
+          "write_responses": 768,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 42471,
+            "audit_ns": 0,
+            "convert_ns": 1073429,
+            "stage_ns": 2609581,
+            "pack_ns": 4940,
+            "init_ns": 314552,
+            "device_ns": 1767794,
+            "return_ns": 3210,
+            "out_copy_ns": 1632952,
+            "prep_other_ns": 13310,
+            "kernel_other_ns": 5970,
+            "ioctl_other_ns": 12740,
+            "submit_other_ns": 12850
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3409926,
+            "ioctl_ns": 3422666,
+            "submit_ns": 6377899,
+            "input_prep_ns": 2942383,
+            "input_cpu_ns": 2943229
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 28,
+      "round": 5,
+      "prompt": "short",
+      "arm": "mmio",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 6,
+          "input_bytes": 2789408,
+          "output_bytes": 196608,
+          "cycles": 174435,
+          "pio_words": 49152,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 46650,
+            "audit_ns": 0,
+            "convert_ns": 1051598,
+            "stage_ns": 2423019,
+            "pack_ns": 4330,
+            "init_ns": 323152,
+            "device_ns": 1402460,
+            "return_ns": 11863023,
+            "out_copy_ns": 273332,
+            "prep_other_ns": 11951,
+            "kernel_other_ns": 55401,
+            "ioctl_other_ns": 13910,
+            "submit_other_ns": 9860
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 13594216,
+            "ioctl_ns": 13608126,
+            "submit_ns": 16380438,
+            "input_prep_ns": 2762452,
+            "input_cpu_ns": 2763428
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 29,
+      "round": 5,
+      "prompt": "storage",
+      "arm": "mmio",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174522,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 114701,
+            "audit_ns": 0,
+            "convert_ns": 1398571,
+            "stage_ns": 2457619,
+            "pack_ns": 4390,
+            "init_ns": 344283,
+            "device_ns": 1414201,
+            "return_ns": 15764043,
+            "out_copy_ns": 367083,
+            "prep_other_ns": 14840,
+            "kernel_other_ns": 57420,
+            "ioctl_other_ns": 10650,
+            "submit_other_ns": 9130
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17602747,
+            "ioctl_ns": 17613397,
+            "submit_ns": 20443659,
+            "input_prep_ns": 2821132,
+            "input_cpu_ns": 2771308
+          }
+        },
+        {
+          "first": 8,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174520,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1398611,
+            "stage_ns": 0,
+            "pack_ns": 2870,
+            "init_ns": 190,
+            "device_ns": 1400631,
+            "return_ns": 15760763,
+            "out_copy_ns": 55250,
+            "prep_other_ns": 5340,
+            "kernel_other_ns": 36881,
+            "ioctl_other_ns": 5300,
+            "submit_other_ns": 2040
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17253525,
+            "ioctl_ns": 17258825,
+            "submit_ns": 17269265,
+            "input_prep_ns": 8400,
+            "input_cpu_ns": 7220
+          }
+        },
+        {
+          "first": 16,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174523,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1434321,
+            "stage_ns": 0,
+            "pack_ns": 4050,
+            "init_ns": 230,
+            "device_ns": 1402241,
+            "return_ns": 15757643,
+            "out_copy_ns": 54910,
+            "prep_other_ns": 6320,
+            "kernel_other_ns": 41600,
+            "ioctl_other_ns": 5990,
+            "submit_other_ns": 2360
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17256394,
+            "ioctl_ns": 17262384,
+            "submit_ns": 17275344,
+            "input_prep_ns": 10600,
+            "input_cpu_ns": 8400
+          }
+        },
+        {
+          "first": 24,
+          "batch": 4,
+          "input_bytes": 2788032,
+          "output_bytes": 131072,
+          "cycles": 174335,
+          "pio_words": 32768,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 728456,
+            "stage_ns": 0,
+            "pack_ns": 2380,
+            "init_ns": 100,
+            "device_ns": 1398971,
+            "return_ns": 7913582,
+            "out_copy_ns": 55150,
+            "prep_other_ns": 6160,
+            "kernel_other_ns": 32561,
+            "ioctl_other_ns": 8930,
+            "submit_other_ns": 2270
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 9400264,
+            "ioctl_ns": 9409194,
+            "submit_ns": 9420104,
+            "input_prep_ns": 8640,
+            "input_cpu_ns": 6920
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 31,
+      "round": 5,
+      "prompt": "storage",
+      "arm": "dma",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 236007,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 120431,
+            "audit_ns": 0,
+            "convert_ns": 1568002,
+            "stage_ns": 2490569,
+            "pack_ns": 6561,
+            "init_ns": 343433,
+            "device_ns": 1891995,
+            "return_ns": 2910,
+            "out_copy_ns": 2210657,
+            "prep_other_ns": 19270,
+            "kernel_other_ns": 8030,
+            "ioctl_other_ns": 13610,
+            "submit_other_ns": 12840
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 4113592,
+            "ioctl_ns": 4127202,
+            "submit_ns": 6999875,
+            "input_prep_ns": 2859833,
+            "input_cpu_ns": 2858248
+          }
+        },
+        {
+          "first": 8,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235962,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1494132,
+            "stage_ns": 0,
+            "pack_ns": 3700,
+            "init_ns": 210,
+            "device_ns": 1889735,
+            "return_ns": 2930,
+            "out_copy_ns": 2012025,
+            "prep_other_ns": 8340,
+            "kernel_other_ns": 6840,
+            "ioctl_other_ns": 17180,
+            "submit_other_ns": 2410
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3911530,
+            "ioctl_ns": 3928710,
+            "submit_ns": 3943370,
+            "input_prep_ns": 12250,
+            "input_cpu_ns": 9280
+          }
+        },
+        {
+          "first": 16,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235965,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1484501,
+            "stage_ns": 0,
+            "pack_ns": 3390,
+            "init_ns": 200,
+            "device_ns": 1889354,
+            "return_ns": 3030,
+            "out_copy_ns": 1995586,
+            "prep_other_ns": 16841,
+            "kernel_other_ns": 7170,
+            "ioctl_other_ns": 18630,
+            "submit_other_ns": 2530
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3895140,
+            "ioctl_ns": 3913770,
+            "submit_ns": 3936731,
+            "input_prep_ns": 20431,
+            "input_cpu_ns": 15150
+          }
+        },
+        {
+          "first": 24,
+          "batch": 4,
+          "input_bytes": 2788032,
+          "output_bytes": 131072,
+          "cycles": 205048,
+          "pio_words": 0,
+          "dma_written_bytes": 131072,
+          "write_responses": 512,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 756485,
+            "stage_ns": 0,
+            "pack_ns": 2540,
+            "init_ns": 190,
+            "device_ns": 1654023,
+            "return_ns": 3020,
+            "out_copy_ns": 972448,
+            "prep_other_ns": 13780,
+            "kernel_other_ns": 7470,
+            "ioctl_other_ns": 17250,
+            "submit_other_ns": 2450
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 2636961,
+            "ioctl_ns": 2654211,
+            "submit_ns": 2673171,
+            "input_prep_ns": 16510,
+            "input_cpu_ns": 11000
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 32,
+      "round": 6,
+      "prompt": "short",
+      "arm": "mmio",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 6,
+          "input_bytes": 2789408,
+          "output_bytes": 196608,
+          "cycles": 174435,
+          "pio_words": 49152,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 63231,
+            "audit_ns": 0,
+            "convert_ns": 1058079,
+            "stage_ns": 2374528,
+            "pack_ns": 5520,
+            "init_ns": 342723,
+            "device_ns": 1403101,
+            "return_ns": 11841112,
+            "out_copy_ns": 295093,
+            "prep_other_ns": 15410,
+            "kernel_other_ns": 57371,
+            "ioctl_other_ns": 11540,
+            "submit_other_ns": 10260
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 13596677,
+            "ioctl_ns": 13608217,
+            "submit_ns": 16356658,
+            "input_prep_ns": 2738181,
+            "input_cpu_ns": 2736747
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 34,
+      "round": 6,
+      "prompt": "short",
+      "arm": "dma",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 6,
+          "input_bytes": 2789408,
+          "output_bytes": 196608,
+          "cycles": 220517,
+          "pio_words": 0,
+          "dma_written_bytes": 196608,
+          "write_responses": 768,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 53180,
+            "audit_ns": 0,
+            "convert_ns": 1049318,
+            "stage_ns": 2313818,
+            "pack_ns": 4540,
+            "init_ns": 333082,
+            "device_ns": 1777884,
+            "return_ns": 2900,
+            "out_copy_ns": 1565213,
+            "prep_other_ns": 16001,
+            "kernel_other_ns": 7640,
+            "ioctl_other_ns": 14710,
+            "submit_other_ns": 14220
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3353637,
+            "ioctl_ns": 3368347,
+            "submit_ns": 6050008,
+            "input_prep_ns": 2667441,
+            "input_cpu_ns": 2667687
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 35,
+      "round": 6,
+      "prompt": "storage",
+      "arm": "dma",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235975,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 106551,
+            "audit_ns": 0,
+            "convert_ns": 1464461,
+            "stage_ns": 2630841,
+            "pack_ns": 5160,
+            "init_ns": 344643,
+            "device_ns": 1893415,
+            "return_ns": 2690,
+            "out_copy_ns": 2261907,
+            "prep_other_ns": 16190,
+            "kernel_other_ns": 7090,
+            "ioctl_other_ns": 19881,
+            "submit_other_ns": 12990
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 4165102,
+            "ioctl_ns": 4184983,
+            "submit_ns": 7194807,
+            "input_prep_ns": 2996834,
+            "input_cpu_ns": 2997010
+          }
+        },
+        {
+          "first": 8,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235962,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1513462,
+            "stage_ns": 0,
+            "pack_ns": 3630,
+            "init_ns": 220,
+            "device_ns": 1906975,
+            "return_ns": 2720,
+            "out_copy_ns": 1949335,
+            "prep_other_ns": 13101,
+            "kernel_other_ns": 7430,
+            "ioctl_other_ns": 16090,
+            "submit_other_ns": 2870
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3866460,
+            "ioctl_ns": 3882550,
+            "submit_ns": 3902371,
+            "input_prep_ns": 16951,
+            "input_cpu_ns": 11750
+          }
+        },
+        {
+          "first": 16,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235965,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1481231,
+            "stage_ns": 0,
+            "pack_ns": 3600,
+            "init_ns": 220,
+            "device_ns": 1893065,
+            "return_ns": 2910,
+            "out_copy_ns": 1996396,
+            "prep_other_ns": 10920,
+            "kernel_other_ns": 7660,
+            "ioctl_other_ns": 16610,
+            "submit_other_ns": 2790
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3900031,
+            "ioctl_ns": 3916641,
+            "submit_ns": 3934171,
+            "input_prep_ns": 14740,
+            "input_cpu_ns": 10770
+          }
+        },
+        {
+          "first": 24,
+          "batch": 4,
+          "input_bytes": 2788032,
+          "output_bytes": 131072,
+          "cycles": 205082,
+          "pio_words": 0,
+          "dma_written_bytes": 131072,
+          "write_responses": 512,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 731166,
+            "stage_ns": 0,
+            "pack_ns": 1820,
+            "init_ns": 200,
+            "device_ns": 1653393,
+            "return_ns": 2740,
+            "out_copy_ns": 972787,
+            "prep_other_ns": 12950,
+            "kernel_other_ns": 6490,
+            "ioctl_other_ns": 14831,
+            "submit_other_ns": 2440
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 2635410,
+            "ioctl_ns": 2650241,
+            "submit_ns": 2667651,
+            "input_prep_ns": 14970,
+            "input_cpu_ns": 9980
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 36,
+      "round": 6,
+      "prompt": "storage",
+      "arm": "mmio",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174522,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 111241,
+            "audit_ns": 0,
+            "convert_ns": 1402851,
+            "stage_ns": 2485900,
+            "pack_ns": 4610,
+            "init_ns": 333012,
+            "device_ns": 1399341,
+            "return_ns": 15770584,
+            "out_copy_ns": 334902,
+            "prep_other_ns": 15590,
+            "kernel_other_ns": 58020,
+            "ioctl_other_ns": 15580,
+            "submit_other_ns": 11880
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17562847,
+            "ioctl_ns": 17578427,
+            "submit_ns": 20429419,
+            "input_prep_ns": 2839112,
+            "input_cpu_ns": 2838919
+          }
+        },
+        {
+          "first": 8,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174522,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1506792,
+            "stage_ns": 0,
+            "pack_ns": 3010,
+            "init_ns": 190,
+            "device_ns": 1409941,
+            "return_ns": 15835504,
+            "out_copy_ns": 155581,
+            "prep_other_ns": 7660,
+            "kernel_other_ns": 47590,
+            "ioctl_other_ns": 57840,
+            "submit_other_ns": 2770
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17448616,
+            "ioctl_ns": 17506456,
+            "submit_ns": 17520086,
+            "input_prep_ns": 10860,
+            "input_cpu_ns": 8330
+          }
+        },
+        {
+          "first": 16,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174523,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1465172,
+            "stage_ns": 0,
+            "pack_ns": 3390,
+            "init_ns": 200,
+            "device_ns": 1412201,
+            "return_ns": 15800263,
+            "out_copy_ns": 122271,
+            "prep_other_ns": 8441,
+            "kernel_other_ns": 50661,
+            "ioctl_other_ns": 36330,
+            "submit_other_ns": 2460
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17385396,
+            "ioctl_ns": 17421726,
+            "submit_ns": 17436217,
+            "input_prep_ns": 12031,
+            "input_cpu_ns": 8961
+          }
+        },
+        {
+          "first": 24,
+          "batch": 4,
+          "input_bytes": 2788032,
+          "output_bytes": 131072,
+          "cycles": 174326,
+          "pio_words": 32768,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 736026,
+            "stage_ns": 0,
+            "pack_ns": 2080,
+            "init_ns": 190,
+            "device_ns": 1399841,
+            "return_ns": 7914811,
+            "out_copy_ns": 56331,
+            "prep_other_ns": 8310,
+            "kernel_other_ns": 37911,
+            "ioctl_other_ns": 41800,
+            "submit_other_ns": 2590
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 9408894,
+            "ioctl_ns": 9450694,
+            "submit_ns": 9463864,
+            "input_prep_ns": 10580,
+            "input_cpu_ns": 7030
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 38,
+      "round": 0,
+      "prompt": "storage",
+      "arm": "dma",
+      "qualification": true,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235964,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 118360,
+            "audit_ns": 39461519,
+            "convert_ns": 1421881,
+            "stage_ns": 2485530,
+            "pack_ns": 4370,
+            "init_ns": 339622,
+            "device_ns": 1896185,
+            "return_ns": 3120,
+            "out_copy_ns": 2068326,
+            "prep_other_ns": 19330,
+            "kernel_other_ns": 7460,
+            "ioctl_other_ns": 14310,
+            "submit_other_ns": 10500
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3975091,
+            "ioctl_ns": 3989401,
+            "submit_ns": 6848753,
+            "input_prep_ns": 2848852,
+            "input_cpu_ns": 2848268
+          }
+        },
+        {
+          "first": 8,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235962,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 39266347,
+            "convert_ns": 1408791,
+            "stage_ns": 0,
+            "pack_ns": 3190,
+            "init_ns": 90,
+            "device_ns": 1898545,
+            "return_ns": 2840,
+            "out_copy_ns": 1847485,
+            "prep_other_ns": 8980,
+            "kernel_other_ns": 5250,
+            "ioctl_other_ns": 7060,
+            "submit_other_ns": 2320
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3754120,
+            "ioctl_ns": 3761180,
+            "submit_ns": 3775760,
+            "input_prep_ns": 12260,
+            "input_cpu_ns": 9020
+          }
+        },
+        {
+          "first": 16,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235964,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 39164266,
+            "convert_ns": 1406581,
+            "stage_ns": 0,
+            "pack_ns": 3640,
+            "init_ns": 160,
+            "device_ns": 1906564,
+            "return_ns": 2961,
+            "out_copy_ns": 1800804,
+            "prep_other_ns": 13660,
+            "kernel_other_ns": 6990,
+            "ioctl_other_ns": 10391,
+            "submit_other_ns": 2150
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3717319,
+            "ioctl_ns": 3727710,
+            "submit_ns": 3747320,
+            "input_prep_ns": 17460,
+            "input_cpu_ns": 13350
+          }
+        },
+        {
+          "first": 24,
+          "batch": 4,
+          "input_bytes": 2788032,
+          "output_bytes": 131072,
+          "cycles": 205067,
+          "pio_words": 0,
+          "dma_written_bytes": 131072,
+          "write_responses": 512,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 646190175,
+            "convert_ns": 729875,
+            "stage_ns": 0,
+            "pack_ns": 1750,
+            "init_ns": 170,
+            "device_ns": 1659613,
+            "return_ns": 2790,
+            "out_copy_ns": 902457,
+            "prep_other_ns": 9540,
+            "kernel_other_ns": 6090,
+            "ioctl_other_ns": 8330,
+            "submit_other_ns": 2300
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 2570950,
+            "ioctl_ns": 2579280,
+            "submit_ns": 2593040,
+            "input_prep_ns": 11460,
+            "input_cpu_ns": 7730
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 39,
+      "round": 0,
+      "prompt": "holdout",
+      "arm": "dma",
+      "qualification": true,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235990,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 69060,
+            "audit_ns": 39605570,
+            "convert_ns": 1432321,
+            "stage_ns": 2507470,
+            "pack_ns": 4940,
+            "init_ns": 336573,
+            "device_ns": 1897995,
+            "return_ns": 2900,
+            "out_copy_ns": 2126976,
+            "prep_other_ns": 16260,
+            "kernel_other_ns": 7120,
+            "ioctl_other_ns": 12890,
+            "submit_other_ns": 8290
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 4034991,
+            "ioctl_ns": 4047881,
+            "submit_ns": 6921414,
+            "input_prep_ns": 2865243,
+            "input_cpu_ns": 2828659
+          }
+        },
+        {
+          "first": 8,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235965,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 39645350,
+            "convert_ns": 1405721,
+            "stage_ns": 0,
+            "pack_ns": 3300,
+            "init_ns": 180,
+            "device_ns": 1906825,
+            "return_ns": 2760,
+            "out_copy_ns": 1836044,
+            "prep_other_ns": 10170,
+            "kernel_other_ns": 6270,
+            "ioctl_other_ns": 11870,
+            "submit_other_ns": 5750
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3751899,
+            "ioctl_ns": 3763769,
+            "submit_ns": 3783169,
+            "input_prep_ns": 13650,
+            "input_cpu_ns": 10030
+          }
+        },
+        {
+          "first": 16,
+          "batch": 3,
+          "input_bytes": 2787344,
+          "output_bytes": 98304,
+          "cycles": 197347,
+          "pio_words": 0,
+          "dma_written_bytes": 98304,
+          "write_responses": 384,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 14941967,
+            "convert_ns": 544684,
+            "stage_ns": 0,
+            "pack_ns": 2000,
+            "init_ns": 80,
+            "device_ns": 1592583,
+            "return_ns": 2800,
+            "out_copy_ns": 713675,
+            "prep_other_ns": 12870,
+            "kernel_other_ns": 6390,
+            "ioctl_other_ns": 7870,
+            "submit_other_ns": 2210
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 2315448,
+            "ioctl_ns": 2323318,
+            "submit_ns": 2340478,
+            "input_prep_ns": 14950,
+            "input_cpu_ns": 8950
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 41,
+      "round": 0,
+      "prompt": "holdout",
+      "arm": "mmio",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174522,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 83081,
+            "audit_ns": 0,
+            "convert_ns": 1379391,
+            "stage_ns": 2335148,
+            "pack_ns": 4680,
+            "init_ns": 323603,
+            "device_ns": 1403471,
+            "return_ns": 15770934,
+            "out_copy_ns": 316692,
+            "prep_other_ns": 12950,
+            "kernel_other_ns": 55500,
+            "ioctl_other_ns": 10690,
+            "submit_other_ns": 10860
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17546597,
+            "ioctl_ns": 17557287,
+            "submit_ns": 20244528,
+            "input_prep_ns": 2676381,
+            "input_cpu_ns": 2676497
+          }
+        },
+        {
+          "first": 8,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 174522,
+          "pio_words": 65536,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1377481,
+            "stage_ns": 0,
+            "pack_ns": 3200,
+            "init_ns": 180,
+            "device_ns": 1406151,
+            "return_ns": 15760243,
+            "out_copy_ns": 56200,
+            "prep_other_ns": 6780,
+            "kernel_other_ns": 38761,
+            "ioctl_other_ns": 5441,
+            "submit_other_ns": 2280
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 17261355,
+            "ioctl_ns": 17266796,
+            "submit_ns": 17279236,
+            "input_prep_ns": 10160,
+            "input_cpu_ns": 7500
+          }
+        },
+        {
+          "first": 16,
+          "batch": 3,
+          "input_bytes": 2787344,
+          "output_bytes": 98304,
+          "cycles": 174306,
+          "pio_words": 24576,
+          "dma_written_bytes": 0,
+          "write_responses": 0,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 557504,
+            "stage_ns": 0,
+            "pack_ns": 1970,
+            "init_ns": 100,
+            "device_ns": 1400741,
+            "return_ns": 5939657,
+            "out_copy_ns": 54180,
+            "prep_other_ns": 5180,
+            "kernel_other_ns": 31950,
+            "ioctl_other_ns": 43810,
+            "submit_other_ns": 2200
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 7426528,
+            "ioctl_ns": 7470338,
+            "submit_ns": 7479788,
+            "input_prep_ns": 7250,
+            "input_cpu_ns": 5950
+          }
+        }
+      ]
+    },
+    {
+      "raw_line": 42,
+      "round": 0,
+      "prompt": "holdout",
+      "arm": "dma",
+      "qualification": false,
+      "tiles": [
+        {
+          "first": 0,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235967,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 78520,
+            "audit_ns": 0,
+            "convert_ns": 1415531,
+            "stage_ns": 2472270,
+            "pack_ns": 5380,
+            "init_ns": 335172,
+            "device_ns": 1901185,
+            "return_ns": 2730,
+            "out_copy_ns": 2173377,
+            "prep_other_ns": 15531,
+            "kernel_other_ns": 6970,
+            "ioctl_other_ns": 12290,
+            "submit_other_ns": 7940
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 4084262,
+            "ioctl_ns": 4096552,
+            "submit_ns": 6932845,
+            "input_prep_ns": 2828353,
+            "input_cpu_ns": 2826848
+          }
+        },
+        {
+          "first": 8,
+          "batch": 8,
+          "input_bytes": 2790784,
+          "output_bytes": 262144,
+          "cycles": 235966,
+          "pio_words": 0,
+          "dma_written_bytes": 262144,
+          "write_responses": 1024,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 1421872,
+            "stage_ns": 0,
+            "pack_ns": 3210,
+            "init_ns": 220,
+            "device_ns": 1905195,
+            "return_ns": 2930,
+            "out_copy_ns": 1905155,
+            "prep_other_ns": 6790,
+            "kernel_other_ns": 4410,
+            "ioctl_other_ns": 7650,
+            "submit_other_ns": 2490
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 3817690,
+            "ioctl_ns": 3825340,
+            "submit_ns": 3838050,
+            "input_prep_ns": 10220,
+            "input_cpu_ns": 7290
+          }
+        },
+        {
+          "first": 16,
+          "batch": 3,
+          "input_bytes": 2787344,
+          "output_bytes": 98304,
+          "cycles": 197325,
+          "pio_words": 0,
+          "dma_written_bytes": 98304,
+          "write_responses": 384,
+          "nonoverlap_wall_ns": {
+            "quant_ns": 0,
+            "audit_ns": 0,
+            "convert_ns": 552235,
+            "stage_ns": 0,
+            "pack_ns": 1750,
+            "init_ns": 230,
+            "device_ns": 1585372,
+            "return_ns": 2910,
+            "out_copy_ns": 723266,
+            "prep_other_ns": 7890,
+            "kernel_other_ns": 4640,
+            "ioctl_other_ns": 8090,
+            "submit_other_ns": 2200
+          },
+          "inclusive_and_cpu_ns": {
+            "kernel_ns": 2316188,
+            "ioctl_ns": 2324278,
+            "submit_ns": 2336348,
+            "input_prep_ns": 9870,
+            "input_cpu_ns": 6690
+          }
+        }
+      ]
+    }
+  ],
+  "outside_timing": [
+    {
+      "prompt": "short",
+      "arm": "dma",
+      "qualification": true,
+      "exact": true,
+      "application": {
+        "app_tps": 11.373208154165173,
+        "tail_tps": 13.382995106221442,
+        "ttft_s": 0.285989678,
+        "prefill_s": 0.285282693,
+        "elapsed_s": 1.406815015
+      },
+      "physical_totals": {
+        "bytes": 2789408,
+        "result_bytes": 196608,
+        "cycles": 220518,
+        "outputs": 24576,
+        "checked": 24576,
+        "write_bytes": 196608,
+        "b_responses": 768,
+        "pio_words": 0,
+        "write_fault": 0,
+        "launches": 1
+      }
+    },
+    {
+      "prompt": "storage",
+      "arm": "dma",
+      "qualification": true,
+      "exact": true,
+      "application": {
+        "app_tps": 5.5287533915645275,
+        "tail_tps": 13.516796012627356,
+        "ttft_s": 1.784231157,
+        "prefill_s": 1.783015977,
+        "elapsed_s": 2.893961598
+      },
+      "physical_totals": {
+        "bytes": 11160384,
+        "result_bytes": 917504,
+        "cycles": 912957,
+        "outputs": 114688,
+        "checked": 114688,
+        "write_bytes": 917504,
+        "b_responses": 3584,
+        "pio_words": 0,
+        "write_fault": 0,
+        "launches": 4
+      }
+    },
+    {
+      "prompt": "holdout",
+      "arm": "dma",
+      "qualification": true,
+      "exact": true,
+      "application": {
+        "app_tps": 8.193161689125585,
+        "tail_tps": 13.154615510438946,
+        "ttft_s": 0.812563888,
+        "prefill_s": 0.81151463,
+        "elapsed_s": 1.952848071
+      },
+      "physical_totals": {
+        "bytes": 8368912,
+        "result_bytes": 622592,
+        "cycles": 669302,
+        "outputs": 77824,
+        "checked": 77824,
+        "write_bytes": 622592,
+        "b_responses": 2432,
+        "pio_words": 0,
+        "write_fault": 0,
+        "launches": 3
+      }
+    },
+    {
+      "prompt": "holdout",
+      "arm": "native",
+      "qualification": false,
+      "exact": true,
+      "application": {
+        "app_tps": 8.81328646604591,
+        "tail_tps": 13.533057259867434,
+        "ttft_s": 0.707043824,
+        "prefill_s": 0.706029295,
+        "elapsed_s": 1.815440819
+      },
+      "physical_totals": {}
+    },
+    {
+      "prompt": "holdout",
+      "arm": "mmio",
+      "qualification": false,
+      "exact": true,
+      "application": {
+        "app_tps": 8.56123061239166,
+        "tail_tps": 13.388528691301461,
+        "ttft_s": 0.74852811,
+        "prefill_s": 0.747540612,
+        "elapsed_s": 1.868890201
+      },
+      "physical_totals": {
+        "bytes": 8368912,
+        "result_bytes": 622592,
+        "cycles": 523350,
+        "outputs": 77824,
+        "checked": 0,
+        "write_bytes": 0,
+        "b_responses": 0,
+        "pio_words": 155648,
+        "write_fault": 0,
+        "launches": 3
+      }
+    },
+    {
+      "prompt": "holdout",
+      "arm": "dma",
+      "qualification": false,
+      "exact": true,
+      "application": {
+        "app_tps": 8.648840250848023,
+        "tail_tps": 13.217698608407913,
+        "ttft_s": 0.71511698,
+        "prefill_s": 0.714078661,
+        "elapsed_s": 1.849959016
+      },
+      "physical_totals": {
+        "bytes": 8368912,
+        "result_bytes": 622592,
+        "cycles": 669258,
+        "outputs": 77824,
+        "checked": 0,
+        "write_bytes": 622592,
+        "b_responses": 2432,
+        "pio_words": 0,
+        "write_fault": 0,
+        "launches": 3
+      }
+    }
+  ],
+  "scope": "Rate gate assumes both in-cohort controls eligible. Signed fixture, independent trace, image, clock and host environment attestations require external artifacts.",
+  "counter_sources": {
+    "physical": "PFL_LAUNCH bytes=input read, result_bytes=payload, outputs, checked, cycles; PFL_RETURN pio_words=32-bit reads, write_bytes=DMA writes, b_responses, write_fault. Each tile counted once.",
+    "time": "PFL_LAUNCH + PFL_RETURN by first token. return_ns is driver result/counter readback. device_ns includes DMA writes. out_copy_ns is kernel copy to user. Adjacent scopes are subtracted; each publish_ns counted once per role. The measured parts do not exhaust application wall time.",
+    "inclusive_and_cpu_ns": "Parent envelopes and input preparation thread CPU time overlap nonoverlap_wall_ns. Never add these. Each prompt/arm column is the median of six request totals."
+  },
+  "raw_sha256": "7af0e7e3f84ed79149c6e0d5afff835144ded66e604fffc560715f0967364f22"
+}
