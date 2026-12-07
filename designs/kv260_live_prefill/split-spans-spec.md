@@ -70,3 +70,16 @@ two 128-bit ports and 13.32 ms on four at 125 MHz. The same pinned model
 and DDR setup must verify physical throughput. Use the 11.996 GB/s measured
 on four 200 MHz head ports as a calibration point for shared interconnect
 and DDR traffic.
+
+## Projection worker for a four-port body
+
+A PFL instance with `DECODE_ONLY=1` accepts one token and up to 1,024 rows.
+It uses one Q40 lane and one inferred 1,024×64 result RAM. The compact DMA
+layout is one signed 64-bit word per local row. Read `0x6c` for maximum rows
+at bit 8 and maximum batch in bits 7:0. `RESULTS_IN_URAM=1` requests UltraRAM
+for the result banks with the same one-cycle read interface. The selected
+fpga tool must separately verify UltraRAM mapping and timing.
+
+Each worker has its own AXI read and write interface. The collective
+controller uses nonoverlapping output spans and compares each worker's
+observed byte, row and response counters before publishing success.

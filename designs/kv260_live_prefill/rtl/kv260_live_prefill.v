@@ -1,6 +1,9 @@
 `timescale 1ns/1ps
 `default_nettype none
-module kv260_live_prefill (
+module kv260_live_prefill #(
+    parameter integer DECODE_ONLY = 0,
+    parameter integer RESULTS_IN_URAM = 0
+) (
     (* X_INTERFACE_INFO="xilinx.com:signal:clock:1.0 clk CLK", X_INTERFACE_PARAMETER="XIL_INTERFACENAME clk, ASSOCIATED_BUSIF S_AXI:M_AXI, ASSOCIATED_RESET resetn" *)
     input wire clk,
     (* X_INTERFACE_INFO="xilinx.com:signal:reset:1.0 resetn RST", X_INTERFACE_PARAMETER="XIL_INTERFACENAME resetn, POLARITY ACTIVE_LOW" *)
@@ -112,6 +115,11 @@ module kv260_live_prefill (
     (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI BRESP" *)
     input wire [1:0] m_axi_bresp
 );
+    localparam integer MAX_JOB_ROWS  = DECODE_ONLY != 0 ? 1024 : 4096;
+    localparam integer MAX_JOB_BATCH = DECODE_ONLY != 0 ? 1 : 8;
+    localparam integer TOKEN_LANES   = DECODE_ONLY != 0 ? 1 : 4;
+    localparam integer RESULT_ADDR_W = DECODE_ONLY != 0 ? 10 : 13;
+    localparam [31:0]  WORKER_LIMITS = (MAX_JOB_ROWS << 8) | MAX_JOB_BATCH;
     localparam [1:0] OKAY = 2'b00, SLVERR = 2'b10;
     localparam [2:0] IDLE = 0, CLEAR = 1, LAUNCH = 2, RUN = 3, WRITEBACK = 4;
     reg [2:0] state;
@@ -163,7 +171,7 @@ module kv260_live_prefill (
     wire split_input_ok = weight_base_addr[3:0] == 0 &&
                           activation_end <= 33'h080000000 && weight_end <= 33'h080000000 &&
                           (activation_end <= {1'b0,weight_base_addr} || weight_end <= {1'b0,base_addr});
-    wire input_ok = rows > 0 && rows <= 4096 && batch > 0 && batch <= 8 &&
+    wire input_ok = rows > 0 && rows <= MAX_JOB_ROWS && batch > 0 && batch <= MAX_JOB_BATCH &&
                     config_blocks > 0 && config_blocks <= 64 &&
                     base_addr[3:0] == 0 && length == {8'd0,expected_length} &&
                     (config_split ? split_input_ok : end_exclusive <= 33'h080000000);
@@ -219,18 +227,26 @@ module kv260_live_prefill (
     wire feed = state == RUN && !kernel_done && !kernel_finished;
     assign stream_ready = feed ? kernel_ready : 1'b1;
     wire delivered = feed && stream_valid && kernel_ready;
-    prefill_ws_proj #(.MAX_BATCH(8),.TOK_LANES(4)) projection (
+    prefill_ws_proj #(.MAX_BATCH(MAX_JOB_BATCH),.TOK_LANES(TOKEN_LANES)) projection (
         .clk(clk), .resetn(resetn && state != CLEAR), .start(launch),
         .batch_len({2'b00,job_batch}), .rows({19'd0,job_rows}), .row_base(32'd0),
         .blocks(config_blocks[6:0]), .activation_row_beats(config_act_row_beats),
         .total_weight_beats(expected_weight_beats),
         .s_valid(feed && stream_valid), .s_ready(kernel_ready), .s_data(stream_data),
         .busy(), .done(kernel_done), .err_cfg(kernel_err_cfg),
-        .m_valid(m_valid), .m_row_index(m_row_index), .m_tok_index(m_tok_index),
-        .m_value(m_value), .flags(flags), .rows_done(core_rows), .outputs_emitted(core_outputs),
+        .m_valid(m_valid[TOKEN_LANES-1:0]), .m_row_index(m_row_index[TOKEN_LANES*32-1:0]),
+        .m_tok_index(m_tok_index[TOKEN_LANES*6-1:0]),
+        .m_value(m_value[TOKEN_LANES*64-1:0]), .flags(flags), .rows_done(core_rows), .outputs_emitted(core_outputs),
         .beats_in(), .act_beats_in(core_act_beats), .weight_beats_in(core_weight_beats),
         .busy_cycles(), .stall_source_cycles(), .stall_wbuf_backpressure_cycles(), .compute_active_cycles()
     );
+
+    generate if (DECODE_ONLY != 0) begin : unused_projection_lanes
+        assign m_valid[3:1] = 0;
+        assign m_row_index[127:32] = 0;
+        assign m_tok_index[23:6] = 0;
+        assign m_value[255:64] = 0;
+    end endgenerate
 
     // PFL-4. The engine's physical lane is token modulo four. Token bit 2
     // selects the other row group in that lane's 8192 x 64 result RAM.
@@ -247,7 +263,9 @@ module kv260_live_prefill (
     wire [11:0] wb_row;
     wire [2:0] wb_token;
     wire [31:0] wb_bytes, wb_responses;
-    wire [12:0] bank_rd_addr = wb_active ? {wb_row, wb_token[2]} : rd_location;
+    wire [12:0] multi_bank_addr = wb_active ? {wb_row, wb_token[2]} : rd_location;
+    wire [12:0] single_bank_addr = wb_active ? {1'b0,wb_row} : {1'b0,rd_row};
+    wire [12:0] bank_rd_addr = DECODE_ONLY != 0 ? single_bank_addr : multi_bank_addr;
     reg ram_pending;
     reg [1:0] selected_lane;
     reg selected_high;
@@ -255,19 +273,27 @@ module kv260_live_prefill (
     wire read_request = s_axi_arvalid && s_axi_arready;
     wire read_ram = read_request && result_allowed;
     wire [63:0] bank_q [0:3];
+    localparam RESULT_MEMORY_STYLE = RESULTS_IN_URAM ? "ultra" : "block";
     genvar lane;
     generate for (lane=0; lane<4; lane=lane+1) begin : results
-        (* ram_style = "block" *) reg [63:0] ram [0:8191];
-        reg [63:0] q;
-        wire [12:0] write_addr = {m_row_index[lane*32 +: 12], m_tok_index[lane*6+2]};
-        always @(posedge clk) begin
-            if (state == RUN && m_valid[lane])
-                ram[write_addr] <= m_value[lane*64 +: 64];
-            if (read_ram || wb_rd_en)
-                q <= ram[bank_rd_addr];
+        if (lane < TOKEN_LANES) begin : active_bank
+            (* ram_style = RESULT_MEMORY_STYLE *) reg [63:0] ram [0:(1 << RESULT_ADDR_W)-1];
+            reg [63:0] q;
+            wire [11:0] output_row = m_row_index[lane*32 +: 12];
+            wire [12:0] write_addr = DECODE_ONLY != 0 ?
+                {1'b0,output_row} : {output_row,m_tok_index[lane*6+2]};
+            always @(posedge clk) begin
+                if (state == RUN && m_valid[lane])
+                    ram[write_addr[RESULT_ADDR_W-1:0]] <= m_value[lane*64 +: 64];
+                if (read_ram || wb_rd_en)
+                    q <= ram[bank_rd_addr[RESULT_ADDR_W-1:0]];
+            end
+            assign bank_q[lane] = q;
+        end else begin : unused_bank
+            assign bank_q[lane] = 0;
         end
-        assign bank_q[lane] = q;
     end endgenerate
+
     wire [63:0] result_word = bank_q[selected_lane];
 
     assign m_axi_awsize = 3'b100;
@@ -491,6 +517,7 @@ module kv260_live_prefill (
                         'h60: s_axi_rdata <= 32'h53504e01;
                         'h64: s_axi_rdata <= weight_base_addr;
                         'h68: s_axi_rdata <= {31'd0,config_split};
+                        'h6c: s_axi_rdata <= WORKER_LIMITS;
                         default: begin s_axi_rdata <= 0; s_axi_rresp <= SLVERR; end
                     endcase
                 end
