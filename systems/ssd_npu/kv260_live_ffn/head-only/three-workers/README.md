@@ -1,0 +1,5 @@
+# Three-worker KHH1 baseline
+
+All 15 exact requests shared the same affinity client, patched runtime libraries, 213⅓ MHz bitstream, four-A53 KV260 and three batch/decode workers. The worker mask was checked on each request as CPUs 0, 1 and 2 with poll=0. Three primary short/storage pairs per arm produced median delivered rates 9.284651 for the physical head and 6.977669 for CPU. Their median paired gain was +33.1424%. Post-first-token rate aggregated over all six timed requests was 13.808380 versus 9.299807 tokens/s. Taking the median of the three per-round post-first-token rates yields 13.78866 versus 9.30361. The physical verifier counts 96 timed head calls with zero fallback. The device returned to its starter firmware. The combined FFN experiment used its own four-worker paired cohorts.
+
+Recompute with `python3 check_head_retry.py head-only/three-workers/runs.jsonl --threads 3` in the live FFN evidence directory. [Exact per-case worker masks](affinity.json), [operator measurements](result.json).

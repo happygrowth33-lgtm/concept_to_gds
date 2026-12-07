@@ -1,0 +1,152 @@
+[
+  {
+    "record": "1-head-short",
+    "worker_cpus": [
+      0,
+      1,
+      2
+    ],
+    "members": 3,
+    "poll": 0
+  },
+  {
+    "record": "1-cpu-short",
+    "worker_cpus": [
+      0,
+      1,
+      2
+    ],
+    "members": 3,
+    "poll": 0
+  },
+  {
+    "record": "1-cpu-storage",
+    "worker_cpus": [
+      0,
+      1,
+      2
+    ],
+    "members": 3,
+    "poll": 0
+  },
+  {
+    "record": "1-head-storage",
+    "worker_cpus": [
+      0,
+      1,
+      2
+    ],
+    "members": 3,
+    "poll": 0
+  },
+  {
+    "record": "2-cpu-short",
+    "worker_cpus": [
+      0,
+      1,
+      2
+    ],
+    "members": 3,
+    "poll": 0
+  },
+  {
+    "record": "2-head-short",
+    "worker_cpus": [
+      0,
+      1,
+      2
+    ],
+    "members": 3,
+    "poll": 0
+  },
+  {
+    "record": "2-head-storage",
+    "worker_cpus": [
+      0,
+      1,
+      2
+    ],
+    "members": 3,
+    "poll": 0
+  },
+  {
+    "record": "2-cpu-storage",
+    "worker_cpus": [
+      0,
+      1,
+      2
+    ],
+    "members": 3,
+    "poll": 0
+  },
+  {
+    "record": "3-head-short",
+    "worker_cpus": [
+      0,
+      1,
+      2
+    ],
+    "members": 3,
+    "poll": 0
+  },
+  {
+    "record": "3-cpu-short",
+    "worker_cpus": [
+      0,
+      1,
+      2
+    ],
+    "members": 3,
+    "poll": 0
+  },
+  {
+    "record": "3-cpu-storage",
+    "worker_cpus": [
+      0,
+      1,
+      2
+    ],
+    "members": 3,
+    "poll": 0
+  },
+  {
+    "record": "3-head-storage",
+    "worker_cpus": [
+      0,
+      1,
+      2
+    ],
+    "members": 3,
+    "poll": 0
+  },
+  {
+    "record": "0-head-holdout",
+    "worker_cpus": [
+      0,
+      1,
+      2
+    ],
+    "members": 3,
+    "poll": 0
+  },
+  {
+    "record": "0-cpu-holdout",
+    "worker_cpus": [
+      0,
+      1,
+      2
+    ],
+    "members": 3,
+    "poll": 0
+  },
+  {
+    "record": "-1-head-short",
+    "worker_cpus": [
+      0,
+      1,
+      2
+    ],
+    "members": 3,
+    "poll": 0
+  }
+]

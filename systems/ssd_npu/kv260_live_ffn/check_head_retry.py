@@ -6,7 +6,7 @@ from statistics import median, mean
 from check import check_reference, read_rows, validate_tokens
 from check_cpu import check
 
-def verify(path):
+def verify(path,threads):
     rows=read_rows(path)
     layout=[]
     for rnd in (1,2,3):
@@ -20,7 +20,9 @@ def verify(path):
     for row,(rnd,arm,name,shadow) in zip(rows,layout):
         check((row['round'],row['arm'],row['prompt'],row['shadow'])==(rnd,arm,name,shadow),'plan mismatch')
         check(row['pinned'] is True,'unmatched thread-pool configuration')
-        validate_tokens(row,oracle)
+        validate_tokens(row,oracle,threads)
+        if threads==3:
+            check(row.get("batch_threads")==3,"batch/decode team mismatch")
         check(0<row['prefill_s']<=row['ttft_s']<row['elapsed_s'],'application timer')
         dev=row['device']
         if arm=='cpu':
@@ -56,4 +58,6 @@ def verify(path):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('runs',type=Path)
-    print(json.dumps(verify(parser.parse_args().runs),indent=2))
+    parser.add_argument('--threads',type=int,choices=(3,4),default=4)
+    a=parser.parse_args()
+    print(json.dumps(verify(a.runs,a.threads),indent=2))

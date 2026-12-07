@@ -31,12 +31,12 @@ def check_reference():
     oracle['holdout'] = {k:old[k] for k in ('prompt_ids','output_ids','delivered_hex','eog')}
     return oracle
 
-def validate_tokens(row,oracle):
+def validate_tokens(row,oracle,threads=4):
     expected = oracle[row['prompt']]
     for field in ('prompt_ids','output_ids','delivered_hex','eog'):
         if row[field] != expected[field]:
             raise ValueError(f"{row['arm']} round {row['round']} {row['prompt']} {field}")
-    if row['threads']!=4 or len(row['output_ids'])!=16 or row.get('oracle_pass') is False:
+    if row['threads']!=threads or len(row['output_ids'])!=16 or row.get('oracle_pass') is False:
         raise ValueError('runtime or output contract mismatch')
 
 def read_head(base,oracle):

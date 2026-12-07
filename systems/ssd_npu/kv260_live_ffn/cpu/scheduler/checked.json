@@ -1,0 +1,47 @@
+{
+  "default-4": {
+    "matched_worker_count": 4,
+    "completed": false,
+    "app_s": null,
+    "delivered_output_tok_s": null,
+    "process_s": 45.12451323000005,
+    "sum_sampled_thread_cpu_s": 125.418657622,
+    "sum_sampled_thread_runnable_wait_s": 41.962951952
+  },
+  "pinned-1": {
+    "matched_worker_count": 1,
+    "completed": true,
+    "app_s": 5.209140929,
+    "delivered_output_tok_s": 3.0715237345424486,
+    "process_s": 9.068275549999726,
+    "sum_sampled_thread_cpu_s": 8.801878209,
+    "sum_sampled_thread_runnable_wait_s": 0.00613309
+  },
+  "pinned-3": {
+    "matched_worker_count": 3,
+    "completed": true,
+    "app_s": 1.89781569,
+    "delivered_output_tok_s": 8.430744926552904,
+    "process_s": 5.590333356999963,
+    "sum_sampled_thread_cpu_s": 8.855076197,
+    "sum_sampled_thread_runnable_wait_s": 0.024161487
+  },
+  "pinned-2": {
+    "matched_worker_count": 2,
+    "completed": true,
+    "app_s": 2.714553671,
+    "delivered_output_tok_s": 5.894154965853317,
+    "process_s": 6.563994434000051,
+    "sum_sampled_thread_cpu_s": 8.793097017,
+    "sum_sampled_thread_runnable_wait_s": 0.005081634
+  },
+  "pinned-4": {
+    "matched_worker_count": 4,
+    "completed": true,
+    "app_s": 4.42350421,
+    "delivered_output_tok_s": 3.6170418836336995,
+    "process_s": 8.3797434600001,
+    "sum_sampled_thread_cpu_s": 17.429371042,
+    "sum_sampled_thread_runnable_wait_s": 3.646736574
+  }
+}
