@@ -1,0 +1,7 @@
+{
+  "integer_oracle_words": 1033632,
+  "real_scores": 315392,
+  "trace_tiles": 16,
+  "both_modes": true,
+  "canaries": true
+}

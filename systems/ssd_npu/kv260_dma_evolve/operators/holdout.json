@@ -1,0 +1,9 @@
+{
+  "prompt_positions": 19,
+  "native_workers_requested": 3,
+  "outputs": 16,
+  "token_and_bytes_match": true,
+  "qkv_tile_commands": 54,
+  "qkv_rows_checked": 525312,
+  "backend": "software model"
+}
