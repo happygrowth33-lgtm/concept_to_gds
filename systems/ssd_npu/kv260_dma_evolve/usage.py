@@ -47,6 +47,7 @@ def collect():
             if len(report['modelUsage']) != 1:
                 raise ValueError('multi-model call needs explicit deduplication')
             jobs.append(job(path.stem,'Claude',model,usage,report['duration_ms']/1000,v['costUSD'],path))
+            jobs[-1]['external_elapsed_s'] = report.get('external_elapsed_s')
     path = ROOT/'peers/agy-sw.json'
     for i, d in enumerate(load(path), 1):
         jobs.append(job(f"agy-transport-{i}-{d['status']}", 'Antigravity', d['model'], agy_usage(d['reported_tokens']),

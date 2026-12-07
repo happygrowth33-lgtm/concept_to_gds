@@ -23,5 +23,8 @@
       "costBasis": "list"
     }
   },
-  "native_receipt_sha256": "3f2b1067796d214c0a818fb11de437d74200c8dd6d0537b8c63587382f53af41"
+  "native_receipt_sha256": "3f2b1067796d214c0a818fb11de437d74200c8dd6d0537b8c63587382f53af41",
+  "started_at": "2026-12-07T19:51:01Z",
+  "finished_at": "2026-12-07T19:52:19Z",
+  "external_elapsed_s": 78.0
 }

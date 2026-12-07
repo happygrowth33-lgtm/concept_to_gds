@@ -117,7 +117,8 @@
       "seconds": 28.147,
       "provider_list_usd": 0.7501796000000001,
       "billed_usd": null,
-      "receipt": "peers/claude-formal.json"
+      "receipt": "peers/claude-formal.json",
+      "external_elapsed_s": 2748.0
     },
     {
       "job": "claude-four-body-bd",
@@ -134,7 +135,8 @@
       "seconds": 81.193,
       "provider_list_usd": 0.2743109,
       "billed_usd": null,
-      "receipt": "peers/claude-four-body-bd.json"
+      "receipt": "peers/claude-four-body-bd.json",
+      "external_elapsed_s": 92.0
     },
     {
       "job": "claude-four-prefill-bd",
@@ -151,7 +153,8 @@
       "seconds": 67.792,
       "provider_list_usd": 0.1957336,
       "billed_usd": null,
-      "receipt": "peers/claude-four-prefill-bd.json"
+      "receipt": "peers/claude-four-prefill-bd.json",
+      "external_elapsed_s": 73.0
     },
     {
       "job": "claude-fused",
@@ -168,7 +171,8 @@
       "seconds": 52.051,
       "provider_list_usd": 0.088204,
       "billed_usd": null,
-      "receipt": "peers/claude-fused.json"
+      "receipt": "peers/claude-fused.json",
+      "external_elapsed_s": null
     },
     {
       "job": "claude-head4-bd",
@@ -185,7 +189,8 @@
       "seconds": 70.841,
       "provider_list_usd": 0.29701479999999997,
       "billed_usd": null,
-      "receipt": "peers/claude-head4-bd.json"
+      "receipt": "peers/claude-head4-bd.json",
+      "external_elapsed_s": 78.0
     },
     {
       "job": "claude-host",
@@ -202,7 +207,8 @@
       "seconds": 37.5,
       "provider_list_usd": 0.10447400000000001,
       "billed_usd": null,
-      "receipt": "peers/claude-host.json"
+      "receipt": "peers/claude-host.json",
+      "external_elapsed_s": null
     },
     {
       "job": "claude-rtl",
@@ -219,7 +225,8 @@
       "seconds": 168.358,
       "provider_list_usd": 0.5773495,
       "billed_usd": null,
-      "receipt": "peers/claude-rtl.json"
+      "receipt": "peers/claude-rtl.json",
+      "external_elapsed_s": 169.0
     },
     {
       "job": "agy-transport-1-permission_denied",

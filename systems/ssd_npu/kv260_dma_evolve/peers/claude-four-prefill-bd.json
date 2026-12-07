@@ -24,5 +24,7 @@
     }
   },
   "native_receipt_sha256": "47300618e3cc34572cfa9eddb6cf35515815d51a2daa95bdda1c7c82401bda05",
-  "external_elapsed_s": 73.0
+  "external_elapsed_s": 73.0,
+  "started_at": "2026-12-07T20:07:20Z",
+  "finished_at": "2026-12-07T20:08:33Z"
 }
