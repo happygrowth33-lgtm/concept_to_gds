@@ -1,0 +1,41 @@
+{
+  "profile_id": 17301511,
+  "inputs": {
+    "physical/resident-ffn4-rope-img01-stage/deck.json": "ee8505a7c1101c64a64fa0fd006c3b6c666645c4a9d732cbea044e999e940b43",
+    "ffn4-runtime/experiments/kv260-full-runtime/resident4/profile.json": "f7097f5dca68f0db99613956a8b3f3cc49cd00df4e414838fbe8eabed331651a",
+    "ffn4-runtime/experiments/kv260-full-runtime/resident4/driver/gde1_ffn4.c": "bd0fb302178ceaf401bf6cb8daf6003a20804df0e99106662c94db57be022bd7",
+    "ffn4-runtime/experiments/kv260-full-runtime/resident4/driver/geometry.h": "c88d1689b77874420db9c30daea74f6e3afc2f4d31640557ff8dc6bf1c3a162d",
+    "ffn4-runtime/experiments/kv260-full-runtime/resident4/cma_plan.h": "03b83ff4ade57903fd08a93f255084837e9b785a5cf94c64d0fcda6692f4d41d"
+  },
+  "order": [
+    [
+      "head",
+      178257920
+    ],
+    [
+      "cache",
+      108527616
+    ],
+    [
+      "projections",
+      106536960
+    ],
+    [
+      "rope",
+      4194304
+    ],
+    [
+      "vectors",
+      225280
+    ],
+    [
+      "scratch",
+      90112
+    ],
+    [
+      "reserved",
+      4096
+    ]
+  ],
+  "total_bytes": 397836288
+}

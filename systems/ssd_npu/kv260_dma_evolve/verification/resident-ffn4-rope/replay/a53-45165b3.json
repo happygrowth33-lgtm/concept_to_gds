@@ -1,0 +1,15 @@
+{
+ "run": "/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-gemma-dma-evolve/integ-ffn4-rope-run/sys-45165b3-normal",
+ "revision": "45165b397e5f185daa53e842737ba80e8979da01",
+ "ffn_commands_available": 126,
+ "complete": true,
+ "totals": {
+  "cases": 121,
+  "input_equal": 121,
+  "output_equal": 121,
+  "output_equal_given_input": 121,
+  "input_equal_output_differs": 0
+ },
+ "first_input_mismatch": null,
+ "mismatching": []
+}

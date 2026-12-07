@@ -1,0 +1,25 @@
+{
+  "prompt_ids": [
+    2,
+    818,
+    5279,
+    529,
+    7001,
+    563
+  ],
+  "expected_ids": [
+    9079,
+    236761
+  ],
+  "expected_prefix_hex": "2050617269732e",
+  "pieces_hex": {
+    "9079": "205061726973",
+    "236761": "2e"
+  },
+  "warmup_last": 542,
+  "gather_last": 545,
+  "prefix_next_index": 5,
+  "native_source_sha256": "9fdf14588bd3f4559262f316c86076f56b36a32ab601d649899bd0f070a455c4",
+  "ollama_source_sha256": "7b613736c5a13d3abbb8983e87661b55bb9f404a45558d3c5c19fea908593957",
+  "scope": "Fresh resident epoch, first prefill output and one generated input"
+}

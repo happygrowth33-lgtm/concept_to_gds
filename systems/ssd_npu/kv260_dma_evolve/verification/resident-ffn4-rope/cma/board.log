@@ -1,0 +1,9 @@
+plan geometry=6b2e86f054120c85dc7f04e8c508eebe3802088d8853476832a671c04327da9e regions=7 bytes=397836288 page=4096
+held slot=0 arena=head bytes=178257920
+held slot=1 arena=cache bytes=108527616
+held slot=2 arena=projections bytes=106536960
+held slot=3 arena=rope bytes=4194304
+held slot=4 arena=vectors bytes=225280
+held slot=5 arena=scratch bytes=90112
+held slot=6 arena=reserved bytes=4096
+result held=7 requested=7 concurrent_bytes=397836288 expected=397836288 verified=7 released=7

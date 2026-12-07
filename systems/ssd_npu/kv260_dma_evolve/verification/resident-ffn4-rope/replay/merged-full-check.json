@@ -1,0 +1,147 @@
+{
+  "commands": 3801,
+  "cycles": 29590016,
+  "delivered_byte_count": 7,
+  "engine": {
+    "1": {
+      "ar": 0,
+      "b": 0,
+      "commands": 1,
+      "cycles": 3,
+      "r_bytes": 0,
+      "w_bytes": 0
+    },
+    "2": {
+      "ar": 301,
+      "b": 1120,
+      "commands": 7,
+      "cycles": 10192,
+      "r_bytes": 4816,
+      "w_bytes": 17920
+    },
+    "3": {
+      "ar": 1120,
+      "b": 1120,
+      "commands": 7,
+      "cycles": 24668,
+      "r_bytes": 17920,
+      "w_bytes": 17920
+    },
+    "4": {
+      "ar": 242560,
+      "b": 121280,
+      "commands": 1136,
+      "cycles": 4011225,
+      "r_bytes": 3880960,
+      "w_bytes": 1940480
+    },
+    "5": {
+      "ar": 72896,
+      "b": 19490,
+      "commands": 380,
+      "cycles": 2130186,
+      "r_bytes": 1166336,
+      "w_bytes": 311840
+    },
+    "8": {
+      "ar": 80640,
+      "b": 40320,
+      "commands": 630,
+      "cycles": 1172430,
+      "r_bytes": 1290240,
+      "w_bytes": 645120
+    },
+    "9": {
+      "ar": 32256,
+      "b": 32256,
+      "commands": 504,
+      "cycles": 711648,
+      "r_bytes": 516096,
+      "w_bytes": 516096
+    },
+    "10": {
+      "ar": 16128,
+      "b": 8064,
+      "commands": 126,
+      "cycles": 129402,
+      "r_bytes": 258048,
+      "w_bytes": 129024
+    },
+    "11": {
+      "ar": 64512,
+      "b": 32256,
+      "commands": 126,
+      "cycles": 748872,
+      "r_bytes": 1032192,
+      "w_bytes": 516096
+    },
+    "12": {
+      "ar": 80640,
+      "b": 40320,
+      "commands": 252,
+      "cycles": 1049328,
+      "r_bytes": 1290240,
+      "w_bytes": 645120
+    },
+    "14": {
+      "ar": 1392646,
+      "b": 2,
+      "commands": 2,
+      "cycles": 6291584,
+      "r_bytes": 356517216,
+      "w_bytes": 8
+    },
+    "16": {
+      "ar": 858564,
+      "b": 4284,
+      "commands": 504,
+      "cycles": 4043214,
+      "r_bytes": 219737952,
+      "w_bytes": 1096704
+    },
+    "17": {
+      "ar": 2056698,
+      "b": 1260,
+      "commands": 126,
+      "cycles": 9254952,
+      "r_bytes": 526504608,
+      "w_bytes": 322560
+    }
+  },
+  "exact_delivered_token_count": 2,
+  "exact_f32_words": 13440,
+  "exact_native_projection_f32_words": 2048,
+  "exact_q8_bytes": 4816,
+  "hp_ports": {
+    "0": {
+      "ar": 1669641,
+      "b": 301772,
+      "r_bytes": 285510704,
+      "w_bytes": 6158888
+    },
+    "1": {
+      "ar": 1076440,
+      "b": 0,
+      "r_bytes": 275568640,
+      "w_bytes": 0
+    },
+    "2": {
+      "ar": 1076440,
+      "b": 0,
+      "r_bytes": 275568640,
+      "w_bytes": 0
+    },
+    "3": {
+      "ar": 1076440,
+      "b": 0,
+      "r_bytes": 275568640,
+      "w_bytes": 0
+    }
+  },
+  "mode": "full",
+  "trace_sha256": "fc5057842883a687b62cc373a55b5210863904e39fee6d160f8c6738fd21c717",
+  "scorer_sha256": "57f02df89468ae1b706170a8806ad3aac022c8e5729d7e5ee9123478b86e0771",
+  "ffn_dma_ledgers_verified": 126,
+  "scope": "Seven decoder positions, two generated tokens, full functional RTL simulation under nominal modeled DDR timings. FFN telemetry independently verified before feeding all remaining rows to frozen scorer.",
+  "revision": "45165b397e5f185daa53e842737ba80e8979da01"
+}

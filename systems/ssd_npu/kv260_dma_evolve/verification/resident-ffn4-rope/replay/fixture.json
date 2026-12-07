@@ -1,0 +1,105 @@
+{
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "base_fixture_rom_sha256": "c71d25822c35f940976d87d25ef349f394ca938bb8b294bbbe7fcd4b412dbdf9",
+  "rom_sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+  "request_sha256": "7567b6f9656d435834916db80f6eb9436947258b8f5d13b43b63128286c0263c",
+  "expectations_sha256": "1af85cc6e04cf50eed06d50121afc1edfaf92a982e343a7523deebf9066c8441",
+  "rebound_ffn_descriptors": 126,
+  "arenas": [
+    {
+      "name": "proj",
+      "base": 16777216,
+      "bytes": 106536960,
+      "path": "/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-gemma-dma-evolve/full-runtime-data/segments/projections.bin",
+      "sha256": "f32668d690a946517d499483e16e8ce6fab60181ab737def5b4a87342bdc09d1"
+    },
+    {
+      "name": "coeff",
+      "base": 150994944,
+      "bytes": 223744,
+      "path": "/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-gemma-dma-evolve/full-runtime-data/segments/vectors.bin",
+      "sha256": "dfaf60911b5c0ba738d7ecfda228cf7bf77cc6a4133a9cfa6b3035f7c106c445"
+    },
+    {
+      "name": "head",
+      "base": 268435456,
+      "bytes": 178257920,
+      "path": "/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-gemma-dma-evolve/full-runtime-data/segments/head.bin",
+      "sha256": "f04e39f80b7a3c7a79a1d49782d7d271a0a625758f6d18693fa742fa6906701b"
+    },
+    {
+      "name": "scratch",
+      "base": 536870912,
+      "bytes": 90112,
+      "path": null,
+      "sha256": null
+    },
+    {
+      "name": "cache",
+      "base": 805306368,
+      "bytes": 108527616,
+      "path": null,
+      "sha256": null
+    },
+    {
+      "name": "rope",
+      "base": 939524096,
+      "bytes": 4194304,
+      "path": "/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-gemma-dma-evolve/full-acceptance/build/resident/gde-d2d2de6/fixture/rope.bin",
+      "sha256": "8525680202f4a2a4af1c7db6a52c952793e35719b802357d062bcc017da7a0bf"
+    },
+    {
+      "name": "reserved",
+      "base": 1073741824,
+      "bytes": 16,
+      "path": null,
+      "sha256": null
+    }
+  ],
+  "ffn_weight_arena_bytes_before": 75202560,
+  "ffn_weight_arena_bytes_after": 0,
+  "reserved_region_seven_bytes": 16,
+  "fixture_files_sha256": {
+    "arenas.tsv": "620664a69111918e3b251d5eab1a84d921fb3ccea96a738a441b3002aa9ed16e",
+    "deck.hex": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+    "deck.vh": "eba37171b227944d68e5f97ee344367ec6e7e6933008df7d1f835764c48fa856",
+    "expected.tsv": "1af85cc6e04cf50eed06d50121afc1edfaf92a982e343a7523deebf9066c8441",
+    "request.json": "7567b6f9656d435834916db80f6eb9436947258b8f5d13b43b63128286c0263c",
+    "request.tsv": "467115fd30bb039cc5325ce507850fb5d944f2d53187fe9240e5dec9457d15a6",
+    "watch-2-1.bin": "5f58a4810e7ba9ac081191f76716d9cf8847a7f05390d9d180706b047993731c",
+    "watch-2-2.bin": "aa2b70e7cedaaa578e2473234205c748c2f2f1af39e42fe5eb4dfc3c40fc525d",
+    "watch-2-3.bin": "6ccfbfdb390e77766d3ca7886c5ed4578add84b018efc863daa18b90a6fb54b9",
+    "watch-2-4.bin": "314cd518964d75eba639e7db88cb8bb0e74b26fa5f760edc506705a9677f582c",
+    "watch-2-5.bin": "28f76cdef9ecf7a79dd550e313ca3f8f624142f6d875f5a18753e45df0843039",
+    "watch-236761-1.bin": "9e6a68ba3ef11ec5caa732d32955c1fc9e89d9c63f0eeed7b628714e92149f6c",
+    "watch-236761-2.bin": "9320bfe468ef4ff238d6649ee3859e741dec3706ddb3883bb304c162b15f1965",
+    "watch-236761-3.bin": "489f15b70ed8f11a9e9d7c6897f35124f48dbca94091962346f058845d0a7ee5",
+    "watch-236761-4.bin": "b4c529f818abbb5e53907d1684ceb725005206440df1ab467323cee5be8869ac",
+    "watch-5279-1.bin": "489c653efaadc4ee40cd5ea43a7ed4ec78d85089eb7e88b42485254ba5f641db",
+    "watch-5279-2.bin": "2ae727ad1550a7aaee169fd8ec239ca7074c8b207d592b36c61e58b8fa0add90",
+    "watch-5279-3.bin": "ba80316b3e005cd662d31612e1967eff34d352c6163c7d801a7932de6d62cf81",
+    "watch-5279-4.bin": "7bf89a3708c82a8d61cdeb422dad08bd4cecee5e3077d863a5bd10a0895aa211",
+    "watch-529-1.bin": "31563785ba019999cc3c26ac07408a180edc4f48b02c375efd1e3640b27fefac",
+    "watch-529-2.bin": "4ea4e870d5af568127f247c3a822c485d5254c9a33aa15af8c0dd99a9e81bccf",
+    "watch-529-3.bin": "c15e65b9ff22b6568bb39d4a0e10eafe4db0d2f18fdb5cee7055cbdffc7677c7",
+    "watch-529-4.bin": "32728f1b8cd0d8093c645f5f8ce389b8274f83f6904f0f9d711009a9ec3642b3",
+    "watch-563-1.bin": "f7d4c9c2820849590efa902eee6c29e86a7bb0b3aca0f6ddfe80304915725946",
+    "watch-563-2.bin": "bb6da46be473cf87cbaa0bcc29dfdeffb7823020ea5804bcc4b2400d61a3dffe",
+    "watch-563-3.bin": "3de29090fedfc1020aa6b0cf44ad383b36d00799678423423e7cfd11dae83d5a",
+    "watch-563-4.bin": "95943ccd9bff037b3a2ef4128dce313e8c8feb43cfb42a169bba538df23c55f5",
+    "watch-7001-1.bin": "5156232bc137b6cb85146f77172905b093923770359d60ddd4830b7e5eef5ea6",
+    "watch-7001-2.bin": "ff3c6c57c72a8ae6378d407e85e4b20738a9839248165e21dc3ed5a5d8a91542",
+    "watch-7001-3.bin": "00ff55147b746f447cd31fd7cce374e9cb35699b38f015efde2659c59c917cc9",
+    "watch-7001-4.bin": "ffcbb6fde2bddd6edfd1f81dde2a713fa3ed43d9e11442e3f60f421da1476c4b",
+    "watch-818-1.bin": "704ddcd54f0004b2760bb18276514e421b7e098f7bd9d4c26f4b337660fbb858",
+    "watch-818-2.bin": "02ca95735242900fa1d377bfa396c3f9edd2452cde4823628d5b0b8eca32b90f",
+    "watch-818-3.bin": "b0d425b924d8f410b6ba6acddd4f99daeca22c8e71f491083968e115a3506d5a",
+    "watch-818-4.bin": "e3042de5fa76bd715a20251a7f3a58050583573a5a105d3b950bdcc39b85da98",
+    "watch-9079-1.bin": "0407a0a0e3c291486bd0a6cc6a8dab6aef460baaddb4269078ab6e161f2b25f8",
+    "watch-9079-2.bin": "b1a9ae8175dfafba8b17bd0042ba790f02f8fa9aff3deac30fca54a9dd6dcb5f",
+    "watch-9079-3.bin": "50666df89ab890660c6f1a8d259572906abe674d380fc0e20ac4aa9a063daafb",
+    "watch-9079-4.bin": "71d7a6836e96ef76cd081586290e3f277c453680929527dda0af69591a254303",
+    "watch-9079-5.bin": "c5870b17f9c814ba0cf8bcc594835f508a8e42e306c27d6970a5d9690213e9a0",
+    "watched.tsv": "d12af87868adcfd1ee3bcf5303a1315113de9499a337145b14231e2fbfe2bc08"
+  }
+}

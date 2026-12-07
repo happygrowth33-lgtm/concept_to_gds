@@ -1,0 +1,7 @@
+probe.c: OK
+cma_plan.h: OK
+11.4.0
+probe: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=371493e3fdb1548f40537cfb5dbaa01d04d918a2, for GNU/Linux 3.7.0, not stripped
+d8fa3c7b085c0fd22dacff69966843ed7f6ed96d8a089b6b4eae1149380a717e  probe.c
+03b83ff4ade57903fd08a93f255084837e9b785a5cf94c64d0fcda6692f4d41d  cma_plan.h
+c82a5d1ab8d7d27cef2ce64832f595a0c37889d3604fea6b284a2e9a32f26618  probe
