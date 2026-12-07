@@ -4,8 +4,10 @@ The intended measurement is warm, complete Gemma 3 270M Q8_0 inference with an F
 
 | Scope | Existing reference | Current campaign |
 |---|---|---|
-| Full model with output-head acceleration | Earlier two-HP KV260 measurement, 11.383 delivered output tokens/s | Awaiting new run |
+| Full model with output-head acceleration | Earlier two-HP KV260 measurement, 11.383 delivered output tokens/s | First attempt stopped before the deploy wrapper; no board state change |
 | Layer-0 FFN gate/up, B8/L4 | [Standalone RTL and physical route](../kv260_ffn_fixes/README.md) | Awaiting board qualification |
 | Full model with FFN acceleration | Independently checked prefill scores and cycle counts from the earlier experiment | Awaiting timed execution, hardware counters and evidence of consumption |
 
 Within a round, the primary rate is 32 delivered tokens divided by the sum of the elapsed times for the short and storage prompts. Compare the control and candidate within each round. Prefill time, time to first token, post-first-token rate and raw FFN kernel measurements each have their own denominator.
+
+The hardware operator supplied the [acquisition procedure and measurement settings](board-setup/acquisition.md). The [staged hashes](board-setup/staged-hashes.txt) identify transfer inputs. The [first attempt](board-setup/first-attempt.json) ended before image loading.

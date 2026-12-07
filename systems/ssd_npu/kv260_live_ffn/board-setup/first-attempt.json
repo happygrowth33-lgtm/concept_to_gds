@@ -1,0 +1,11 @@
+{
+  "attempt": "head213-first-load",
+  "scope": "initial attempted privilege transition before the KHH1 deploy wrapper",
+  "status": "stopped_before_deployment",
+  "wrapper_executed": false,
+  "board_state_changed": false,
+  "initial_firmware": "k26-starter-kits.bit.bin",
+  "clock_changed": false,
+  "timed_model_runs_in_this_attempt": 0,
+  "provenance": "Reported by exclusive board operator/coordinator. Staged SHA records indicate local payload identity; they do not prove an active programmed image."
+}
