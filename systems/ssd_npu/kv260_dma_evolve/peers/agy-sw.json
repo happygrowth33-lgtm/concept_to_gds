@@ -1,6 +1,5 @@
 [
   {
-    "id": "051727ba-8b9c-49db-9038-56ce50b0329d",
     "model": "gemini-4-neon-high",
     "status": "permission_denied",
     "elapsed_s": 4.798874,
@@ -14,7 +13,6 @@
     "billed_usd": null
   },
   {
-    "id": "8eef0e0e-9da8-4192-ac87-5c3de5a55c7b",
     "model": "gemini-4-neon-high",
     "status": "print_timeout",
     "elapsed_s": null,
@@ -23,7 +21,6 @@
     "wall_timeout_s": 350
   },
   {
-    "id": "11b70705-c089-4010-a632-52b3170e3dce",
     "model": "gemini-4-carbon-low",
     "status": "SUCCESS",
     "elapsed_s": 5.521854,

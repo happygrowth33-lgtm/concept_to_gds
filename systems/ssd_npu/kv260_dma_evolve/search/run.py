@@ -1,5 +1,6 @@
 """A metered offline hardware design search. Every mutation is independently replayed."""
 import argparse
+import csv
 import fcntl
 import hashlib
 import itertools
@@ -81,6 +82,9 @@ def verify_result(path,decoder,config,split):
         raise ValueError('evaluator source/data drift')
     if x['raw_sha256']!=sha(path.with_name('cases.csv')) or 'PASS ' not in path.with_name('negative.log').read_text():
         raise ValueError('raw data or negative controls missing')
+    with path.with_name('cases.csv').open() as f:
+        raw=[{k:int(v) for k,v in item.items()} for item in csv.DictReader(f)]
+    if raw!=rows:raise ValueError('normalized result differs from raw replay')
     if x['config']!=dict(config,split=split):raise ValueError('wrong evaluated configuration')
     captures=(decoder/'cases.bin').read_bytes()
     cases=read(decoder/'inputs.json')['cases']

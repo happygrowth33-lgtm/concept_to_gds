@@ -1,4 +1,5 @@
 """Check the released lineage, certificate data and score from a clean checkout without a provider."""
+import csv
 import json
 from pathlib import Path
 import tempfile
@@ -29,6 +30,9 @@ with tempfile.TemporaryDirectory() as tmp:
     for field in ('first_q40','second','certified','ideal_dual_port_cycles','scan_coverage'):
         result=json.loads(json.dumps(org))
         result['records'][0][field]+=1
+        with (test/'cases.csv').open('w') as f:
+            w=csv.DictWriter(f,fieldnames=result['records'][0].keys());w.writeheader();w.writerows(result['records'])
+        result['raw_sha256']=sha(test/'cases.csv')
         (test/'result.json').write_text(json.dumps(result))
         try:verify_result(test/'result.json',engine,c,'short')
         except ValueError:controls.append(field)
