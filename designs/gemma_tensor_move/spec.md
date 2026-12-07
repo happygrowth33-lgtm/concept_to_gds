@@ -1,0 +1,35 @@
+# Gemma tensor movement
+
+TM-1 On a single rising-edge clock accept one command at a time, echo its tag, and hold completion and output until transfer. Synchronous reset discards internal work and empties all layer lengths. The external transport must flush outstanding responses on system reset. Each 128-bit aligned memory command has exactly one subsequent acknowledged response, including writes. Report any bus error. Streams and responses preserve order.
+
+TM-2 EMBED reads the tied Q8_0 tensor at base + token ID × 680, for IDs below 262144. Twenty 34-byte blocks each contain a little-endian finite binary16 scale followed by 32 signed bytes. Emit exactly 640 unscaled, unpadded binary32 elements to the vector engine. Read only 43 aligned beats per row. The base is 16-byte aligned and its full allocation fits 32-bit addressing.
+
+TM-3 GATHER reads a chosen binary32 row of 640 elements from a contiguous batch. The scheduler runs the operation on the final pre-FFN attention and residual buffers independently. The row index must be below the declared number of rows. A one-row decode selects row zero.
+
+TM-4 BEGIN binds a 16-byte-aligned external cache region and a generation ID, invalidating all 18 layer lengths without clearing DDR. Persistent storage uses a 512-position ring on 15 local layers and 32768 positions on global layers 5, 11 and 17. Each position packs 256 little-endian {V_half,K_half} words in dimension order. Each adjacent group of six layers reserves five local regions followed by one global region. Require the entire 108,527,616-byte cache span to fit before BEGIN. One active request per cache endpoint. Only a new BEGIN or system reset recovers an invalid cache generation.
+
+TM-5 APPEND requires the active generation and the exact next absolute position for the given layer. Accept 256 pairs of FP32 K and V, convert each to binary16 with round-to-nearest ties-to-even, and commit length only after all 64 writes acknowledge. A failed write invalidates the entire generation including any partially overwritten ring row. REPLAY accepts an already committed query position only when its entire causal window remains in DDR. It emits every causal row from max(0,position-511) for local layers or position zero for global layers through position inclusive. Each transfer carries the absolute key position. Commands are serialized across all layers. Older queries must issue attention before advancing a local layer far enough to overwrite its rows.
+
+TM-6 An independent streaming packer groups 32 finite FP32 numbers per native Q8_0 activation block, uses the pinned GGML max-absolute/127 scale and float reciprocal, rounds codes ties-to-even and emits scale in the low halfword. A separate Q40 converter emits FP32 for compatibility with legacy projection units. Projection kernels returning native FP32 bypass that converter. NaN and infinity activation inputs are outside the calibrated Gemma contract.
+
+Tests use the pinned GGUF, captured layer tensors and independently generated long-position and reset/error witnesses. Compare every transferred word under legal stalls. Separate the RTL checks from physical integration and board measurements.
+
+The packer exposes a per-block error bit for malformed last, non-finite values, a nonzero block maximum below 2^-100, or a half scale overflowing to infinity. The shared divider is qualified for normal positive operands. Downstream invalidates results marked erroneous. A row of 20 blocks transfers as 43 aligned 16-byte words, with eight zero bytes in the last word. Rows of 32 and 64 blocks are naturally aligned. The packer marks the last output block from scalar_last on scalar 32.
+
+## Integration
+
+| cmd_op | Inputs | Data or result |
+| --- | --- | --- |
+| 0 BEGIN | cmd_src = cache region physical byte address; cmd_epoch = request generation | Resets all committed depths; zero memory transactions |
+| 1 EMBED | cmd_src = tied head segment base; cmd_index = token ID | 640 unscaled FP32 words on out_data, then completion after 688 bus bytes |
+| 2 GATHER | cmd_src = contiguous batch base; cmd_rows = B; cmd_index = selected row | 640 FP32 words, 2,560 bus bytes. Run on both final residual and attention operands |
+| 3 APPEND | cmd_epoch, cmd_layer, cmd_index = absolute position | 256 pair_k/pair_v binary32 handshakes, 64 aligned writes, 1,024 bytes |
+| 4 REPLAY | cmd_epoch, cmd_layer, cmd_index = query position | One packed native word per dimension, {V_half,K_half}, plus absolute out_position; out_last is final dimension of final key |
+
+Connect mover mem_* and rsp_* one-for-one to gemma_tensor_axi. This is a synthesizable 128-bit AXI4 master with independent AW/W handshakes, one outstanding aligned single-beat transaction and full write strobe. Tie fabric IDs to zero. Static AXI sidebands can use the interconnect's normal memory attributes. Move completion is held valid with echoed tag, error and number of acknowledged bytes. Rejected commands cause zero bus traffic; errored reads may have emitted a partial stream and the consumer discards that command. A shared synchronous reset flushes the endpoint and fabric responses. The scheduler submits a new generation before reusing KV pages and assigns distinct generation tags across outstanding request lifetimes. Keep the one shared physical cache allocation pinned through the request. The 32-bit base/span check handles the last legal aligned allocation at 4 GiB exactly.
+
+For an 18-layer batch, write a layer's K/V in position order. During long prefill, run each local query before overwriting any required key. Up to 512 committed positions support arbitrary earlier local prefixes. Global queries can revisit any committed prefix. Set out_ready to the vector buffer or attention input's actual acceptance. The operator consumes only the indicated sources; destination storage/backpressure and command op translation belong to the scheduler. For embedding the subsequent Gemma scale (sqrt 640) is a separate vector op.
+
+gemma_tensor_pack accepts FP32 scalars in token/channel order. A high scalar_last accompanies the final scalar in a row. block_data[15:0] is the half scale and block_data[16+8*i+:8] the signed code. The optional gemma_q8_to_dma module packs consecutive blocks into 128-bit words with trailing zeros on the last word. An error invalidates the row. gemma_q40_to_float exposes a combinational signed Q23.40 conversion for legacy PFL output. ffn_numeric.svh and ffn_div.sv are byte copies from gemma_fused_ffn; compile ffn_div only once when combining the IP.
+
+The scanner uses individual AXI beats to avoid speculation across tensor and ring boundaries. Burst prefetch and requests in flight are throughput alternatives; this baseline fixes their count at one to keep the single-token lifetime and bus-error behavior directly testable. The logical cache is 103.5 MiB at the model's 32,768-token limit. The project uses a 125 MHz integration target in constraints.xdc. Board timing and end-to-end throughput require the integrated image.
