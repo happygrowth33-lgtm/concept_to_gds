@@ -1,0 +1,650 @@
+{
+  "schema": "kv260-gen23-checker-validation-v1",
+  "offline_only": true,
+  "board_or_vivado_used": false,
+  "pinned_artifacts_verified": {
+    "gguf_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+    "independent_scores_c_sha256": "191271d5d28f73edffc0271e194f5836ab549ac1f52ac13a6fcde4389355974d",
+    "weights_json_sha256": "5cc755a590d4da185eb45f4c2e472fdd0162b3982d1ccf13caed905c94a631b3",
+    "qkv_weights_json_sha256": "aa524786a233b946736b1efc29c99af257e2a40e307af5b41d58e8cde840c465",
+    "ollama_json_sha256": "7b613736c5a13d3abbb8983e87661b55bb9f404a45558d3c5c19fea908593957",
+    "holdout_json_sha256": "9d7d80868ab35f613b1b18cc8c60abf6de61f40c37f6ca6ed209fe8ac6992ecd",
+    "baseline_runs_sha256": "c061ee9da771d5d2f600c38f38512ea4eb5897d0f0ae0b7513de770926c94940"
+  },
+  "archived_real_host_trace_checks": {
+    "gen2_mac_qa_real_traces_via_check_tile": {
+      "directory": "/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-gemma-dma-evolve/gen2-qa",
+      "independent_scores_sha256": "0145e4e55aa1931e68286d1f459192929cea21948042785d33282f29e436b5e8",
+      "trace_file_count": 42,
+      "signed_q40_checked": {
+        "layer": 2924544,
+        "qkv": 0
+      },
+      "pass": true
+    },
+    "gen3_dual_mac_neon_real_traces": {
+      "directory": "/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-gemma-dma-evolve/gen3-qkv/build/dual-mac-neon",
+      "trace_file_count": 70,
+      "signed_q40_checked": {
+        "layer": 2367488,
+        "qkv": 940032
+      },
+      "pass": true
+    }
+  },
+  "synthetic_positive_cohorts": {
+    "gen2_ffn_0_1_4_17": {
+      "synthetic": true,
+      "evidence_class": "synthetic",
+      "promotable": false,
+      "receipt_count": 32,
+      "timed_count": 24,
+      "actual_executed_ffn_layers": [
+        0,
+        1,
+        4,
+        17
+      ],
+      "trace_file_count": 55,
+      "signed_q40_checked": {
+        "layer": 3788800,
+        "qkv": 0
+      },
+      "median_app_tps_by_arm": {
+        "L0": 9.131898864220078,
+        "L1": 9.142334723730073,
+        "L4": 9.173785906771402,
+        "L18": 9.31261276992026
+      },
+      "median_tail_tps_by_arm": {
+        "L0": 13.5013501350135,
+        "L1": 13.501350135013501,
+        "L4": 13.501350135013501,
+        "L18": 13.501350135013501
+      },
+      "median_pair_ttft_s_by_arm": {
+        "L0": 1.2822,
+        "L1": 1.2782,
+        "L4": 1.2662,
+        "L18": 1.2142
+      },
+      "median_pair_cold_stage_ms_by_arm": {
+        "L0": 0.0,
+        "L1": 5.0,
+        "L4": 20.0,
+        "L18": 85.0
+      }
+    },
+    "gen3_qkv_0_18_x_converter": {
+      "synthetic": true,
+      "evidence_class": "synthetic",
+      "promotable": false,
+      "receipt_count": 42,
+      "timed_count": 32,
+      "trace_file_count": 210,
+      "signed_q40_checked": {
+        "layer": 7380992,
+        "qkv": 2930688
+      },
+      "median_app_tps_by_arm": {
+        "q0-scalar": 9.298541322740334,
+        "q18-scalar": 9.372071259897684,
+        "q0-neon": 9.435631335521883,
+        "q18-neon": 9.511354212662681
+      },
+      "median_tail_tps_by_arm": {
+        "q0-scalar": 13.501350135013503,
+        "q18-scalar": 13.5013501350135,
+        "q0-neon": 13.5013501350135,
+        "q18-neon": 13.5013501350135
+      },
+      "median_pair_ttft_s_by_arm": {
+        "q0-scalar": 1.2193999999999998,
+        "q18-scalar": 1.1924000000000001,
+        "q0-neon": 1.1694,
+        "q18-neon": 1.1423999999999999
+      },
+      "median_pair_cold_stage_ms_by_arm": {
+        "q0-scalar": 85.0,
+        "q18-scalar": 119.56,
+        "q0-neon": 85.0,
+        "q18-neon": 119.56
+      },
+      "in_cohort_full_native_body_present": false
+    },
+    "gen2_contended_diagnostic": {
+      "synthetic": true,
+      "cohort_quiet": false,
+      "removed": 0,
+      "promotable": false
+    }
+  },
+  "recorded_runner_gaps_closed_by_checker": [
+    "gen2_trial.py labels requested depth 18 as L18 while Gemma block 17 gathers 1 logit position before FFN, so only 17 actual FFN pairs (layers 0..16) execute; checker enforces actual_layers == 0/1/4/17 and rejects any layer-17 FFN event.",
+    "gen2_trial.py checked Q40 trace headers on-board without offline independent_scores.c + GGUF tensor verification, KHH1 2*radius_q40 certificate margin, GEMMA_POOL pinned=3/poll=0, single-port cycle lower bounds, or cold-staging/nested-time boundaries; checker enforces all of them offline.",
+    "gen3_trial.py fixes PFL_LAYERS=18 (17 actual FFN layers) across all four arms and has no in-cohort FFN=0,QKV=0 full-native-body control; checker separates within-cohort factorial contrasts (vs q0-scalar/q0-neon) from full-native-body references (prior accepted baseline and same-queue Gen2 L0) and blocks standalone native-body promotion claims unless native-body reference gates are satisfied.",
+    "gen3_trial.py --audit omitted cold-staging verification (first==0 stage_ns>0, tail first>0 stage_ns==0), single-port cycle lower bounds, nested PFL timing intervals, and host_before 0.75s CPU noise validation; checker enforces all of them."
+  ],
+  "negative_counterexamples_count": 16,
+  "negative_counterexamples": [
+    {
+      "case": "gen2_synthetic_rejected_default_mode",
+      "expected_stage": "manifest",
+      "exit_code": 1,
+      "receipt": {
+        "status": "rejected",
+        "generation": "gen2",
+        "target": "<tmpdir>/pos_gen2/model",
+        "stage": "manifest",
+        "reason": "synthetic Gen2 manifest rejected without --allow-synthetic",
+        "counterexample": {
+          "synthetic": true
+        }
+      }
+    },
+    {
+      "case": "gen3_synthetic_rejected_default_mode",
+      "expected_stage": "manifest",
+      "exit_code": 1,
+      "receipt": {
+        "status": "rejected",
+        "generation": "gen3",
+        "target": "<tmpdir>/pos_gen3/model",
+        "stage": "manifest",
+        "reason": "synthetic Gen3 manifest rejected without --allow-synthetic",
+        "counterexample": {
+          "synthetic": true
+        }
+      }
+    },
+    {
+      "case": "gen2_schedule_order_swap",
+      "expected_stage": "schedule",
+      "exit_code": 1,
+      "receipt": {
+        "status": "rejected",
+        "generation": "gen2",
+        "target": "<tmpdir>/neg_g2_sched/model",
+        "stage": "schedule",
+        "reason": "Gen2 record out of schedule or altered configuration",
+        "counterexample": {
+          "observed_case": [
+            "short",
+            18,
+            1,
+            false
+          ],
+          "observed_arm": "L18",
+          "line": 6,
+          "label": "1-short-L1",
+          "expected_case": [
+            "short",
+            1,
+            1,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "case": "gen2_illegal_18th_ffn_layer",
+      "expected_stage": "actual_layers",
+      "exit_code": 1,
+      "receipt": {
+        "status": "rejected",
+        "generation": "gen2",
+        "target": "<tmpdir>/neg_g2_layer17/model",
+        "stage": "actual_layers",
+        "reason": "Gen2 actual_layers violates 0/1/4/17 executed FFN layer contract",
+        "counterexample": {
+          "expected_actual_layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "observed_actual_layers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "line": 2,
+          "label": "0-short-L18-qualify",
+          "expected_case": [
+            "short",
+            18,
+            0,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "case": "gen2_output_token_mismatch",
+      "expected_stage": "application_oracle",
+      "exit_code": 1,
+      "receipt": {
+        "status": "rejected",
+        "generation": "gen2",
+        "target": "<tmpdir>/neg_g2_tok/model",
+        "stage": "application_oracle",
+        "reason": "prompt IDs, 16 output IDs, or delivered bytes diverge from frozen oracle",
+        "counterexample": {
+          "expected_canonical_sha256": "f63860a98d2bf3d80260a9a8d27d24c091192a78d0c0261aca76b03ab0124568",
+          "observed_canonical_sha256": "ae9d0a079b30c3959b1ca0f0ffb5932451ee719cdde991652ff746c1c6834f16",
+          "expected_output_ids": [
+            9079,
+            236761,
+            1030,
+            563,
+            506,
+            1346,
+            13896,
+            3207,
+            528,
+            506,
+            1902,
+            236761,
+            1030,
+            563,
+            506,
+            1346
+          ],
+          "observed_output_ids": [
+            9078,
+            236761,
+            1030,
+            563,
+            506,
+            1346,
+            13896,
+            3207,
+            528,
+            506,
+            1902,
+            236761,
+            1030,
+            563,
+            506,
+            1346
+          ],
+          "line": 5,
+          "label": "1-short-L0",
+          "expected_case": [
+            "short",
+            0,
+            1,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "case": "gen3_delivered_bytes_mismatch",
+      "expected_stage": "application_oracle",
+      "exit_code": 1,
+      "receipt": {
+        "status": "rejected",
+        "generation": "gen3",
+        "target": "<tmpdir>/neg_g3_bytes/model",
+        "stage": "application_oracle",
+        "reason": "prompt IDs, 16 output IDs, or delivered bytes diverge from frozen oracle",
+        "counterexample": {
+          "expected_canonical_sha256": "5ad5baa4e4d842e7637e499e96e9a335ec66462f7af615b86d759eb3a20eee7e",
+          "observed_canonical_sha256": "272300b056f7cdd2b2e35f436aacc46001c4c21cb2cbde5a7ccd15d223042afb",
+          "expected_output_ids": [
+            577,
+            2735,
+            531,
+            1676,
+            506,
+            18441,
+            699,
+            6571,
+            532,
+            16333,
+            506,
+            5700,
+            236761,
+            108,
+            818,
+            54534
+          ],
+          "observed_output_ids": [
+            577,
+            2735,
+            531,
+            1676,
+            506,
+            18441,
+            699,
+            6571,
+            532,
+            16333,
+            506,
+            5700,
+            236761,
+            108,
+            818,
+            54534
+          ],
+          "line": 11,
+          "label": "1-storage-q0-neon",
+          "expected_case": [
+            1,
+            "storage",
+            0,
+            "neon",
+            false
+          ]
+        }
+      }
+    },
+    {
+      "case": "gen2_q40_1lsb_arithmetic_mismatch",
+      "expected_stage": "q40_trace_arithmetic",
+      "exit_code": 1,
+      "receipt": {
+        "status": "rejected",
+        "generation": "gen2",
+        "target": "<tmpdir>/neg_g2_q40/model",
+        "stage": "q40_trace_arithmetic",
+        "reason": "signed Q40 mismatch against independent_scores.c in 0-short-L4-qualify.trace.layer02",
+        "counterexample": {
+          "trace_file": "0-short-L4-qualify.trace.layer02",
+          "group": "layer",
+          "layer": 2,
+          "tensor": "blk.2.ffn_gate.weight",
+          "tile_first": 0,
+          "batch": 6,
+          "c_return_code": -1,
+          "row": 13,
+          "token": 4,
+          "expected_q40": -5503138136064,
+          "observed_q40": -5503138136063,
+          "delta_q40": 1
+        }
+      }
+    },
+    {
+      "case": "gen3_qkv_q40_1lsb_arithmetic_mismatch",
+      "expected_stage": "q40_trace_arithmetic",
+      "exit_code": 1,
+      "receipt": {
+        "status": "rejected",
+        "generation": "gen3",
+        "target": "<tmpdir>/neg_g3_qkv_q40/model",
+        "stage": "q40_trace_arithmetic",
+        "reason": "signed Q40 mismatch against independent_scores.c in 0-short-q18-neon-qualify.trace.qkv11",
+        "counterexample": {
+          "trace_file": "0-short-q18-neon-qualify.trace.qkv11",
+          "group": "qkv",
+          "layer": 11,
+          "tensor": "blk.11.attn_k.weight",
+          "tile_first": 0,
+          "batch": 6,
+          "c_return_code": -1,
+          "row": 7,
+          "token": 2,
+          "expected_q40": 479193038848,
+          "observed_q40": 479193038849,
+          "delta_q40": 1
+        }
+      }
+    },
+    {
+      "case": "gen2_trace_sha256_mismatch",
+      "expected_stage": "trace_sha256",
+      "exit_code": 1,
+      "receipt": {
+        "status": "rejected",
+        "generation": "gen2",
+        "target": "<tmpdir>/neg_g2_tracesha/model",
+        "stage": "trace_sha256",
+        "reason": "trace file SHA-256 differs from runs.jsonl receipt for 0-short-L4-qualify.trace.layer00",
+        "counterexample": {
+          "trace_file": "0-short-L4-qualify.trace.layer00",
+          "expected": "29dce7e4f8851f4a799b5c7da80760b948d21b381efa6ae1172eb6ee3343e5c9",
+          "observed": "5fa17d24ddd4c763fa254e77876b5f7050cc0f492a99c0017a6ffe9ebd612dbe"
+        }
+      }
+    },
+    {
+      "case": "gen3_stderr_sha256_mismatch",
+      "expected_stage": "raw_receipt_sha256",
+      "exit_code": 1,
+      "receipt": {
+        "status": "rejected",
+        "generation": "gen3",
+        "target": "<tmpdir>/neg_g3_stderrsha/model",
+        "stage": "raw_receipt_sha256",
+        "reason": "Gen3 raw stdout or stderr SHA-256 differs from runs.jsonl receipt",
+        "counterexample": {
+          "expected_stdout_sha256": "b3d7b1f71f6fce90984077205d6e9e5560add0ea26a46e4636ee5b58683c9781",
+          "observed_stdout_sha256": "b3d7b1f71f6fce90984077205d6e9e5560add0ea26a46e4636ee5b58683c9781",
+          "expected_stderr_sha256": "956dc884ee965bb3f94c9d7676fee0276e543e36e757dcaa149ad49f82f14393",
+          "observed_stderr_sha256": "1c3c3699acef9755303d1c6bb872c1e895935795449640d0ac70821ca7360a1c",
+          "line": 7,
+          "label": "1-short-q0-scalar",
+          "expected_case": [
+            1,
+            "short",
+            0,
+            "scalar",
+            false
+          ]
+        }
+      }
+    },
+    {
+      "case": "gen2_missing_cold_staging_tile0",
+      "expected_stage": "cold_staging",
+      "exit_code": 1,
+      "receipt": {
+        "status": "rejected",
+        "generation": "gen2",
+        "target": "<tmpdir>/neg_g2_nostage/model",
+        "stage": "cold_staging",
+        "reason": "missing cold weight staging or quantization on first tile of FFN layer",
+        "counterexample": {
+          "stage_ns": 0,
+          "quant_ns": 36000,
+          "line": 6,
+          "label": "1-short-L1",
+          "expected_case": [
+            "short",
+            1,
+            1,
+            false
+          ],
+          "pfl_layer": 0,
+          "tile_first": 0,
+          "batch": 6
+        }
+      }
+    },
+    {
+      "case": "gen3_duplicate_tail_tile_staging",
+      "expected_stage": "cold_staging",
+      "exit_code": 1,
+      "receipt": {
+        "status": "rejected",
+        "generation": "gen3",
+        "target": "<tmpdir>/neg_g3_tailstage/model",
+        "stage": "cold_staging",
+        "reason": "unexpected duplicate weight staging or quantization on QKV tail tile",
+        "counterexample": {
+          "stage_ns": 40000,
+          "quant_ns": 0,
+          "line": 12,
+          "label": "1-storage-q18-neon",
+          "expected_case": [
+            1,
+            "storage",
+            18,
+            "neon",
+            false
+          ],
+          "qkv_layer": 0,
+          "tile_first": 8,
+          "batch": 8
+        }
+      }
+    },
+    {
+      "case": "gen3_converter_mismatch",
+      "expected_stage": "qkv",
+      "exit_code": 1,
+      "receipt": {
+        "status": "rejected",
+        "generation": "gen3",
+        "target": "<tmpdir>/neg_g3_conv/model",
+        "stage": "qkv",
+        "reason": "QKV_LAUNCH geometry, converter, byte count, or AXI B-response mismatch",
+        "counterexample": {
+          "launch": {
+            "layer": 0,
+            "backend": "physical",
+            "first": 0,
+            "batch": 6,
+            "rows": 1536,
+            "bytes": 1048608,
+            "cycles": 77538,
+            "flags": 0,
+            "write_bytes": 73728,
+            "b_responses": 288,
+            "stage_ns": 960000,
+            "ioctl_ns": 1350000,
+            "quant_ns": 32000,
+            "convert_ns": 510000,
+            "converter": "scalar"
+          },
+          "line": 9,
+          "label": "1-short-q18-neon",
+          "expected_case": [
+            1,
+            "short",
+            18,
+            "neon",
+            false
+          ],
+          "qkv_layer": 0,
+          "tile_first": 0,
+          "batch": 6
+        }
+      }
+    },
+    {
+      "case": "gen2_ttft_below_prefill",
+      "expected_stage": "timing_boundary",
+      "exit_code": 1,
+      "receipt": {
+        "status": "rejected",
+        "generation": "gen2",
+        "target": "<tmpdir>/neg_g2_ttft/model",
+        "stage": "timing_boundary",
+        "reason": "invalid timing boundary (require 0 < prefill_s <= ttft_s < elapsed_s < inf)",
+        "counterexample": {
+          "prefill_s": 0.2552,
+          "ttft_s": 0.2542,
+          "elapsed_s": 1.3669,
+          "line": 5,
+          "label": "1-short-L0",
+          "expected_case": [
+            "short",
+            0,
+            1,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "case": "gen3_noise_quiet_falsification",
+      "expected_stage": "noise",
+      "exit_code": 1,
+      "receipt": {
+        "status": "rejected",
+        "generation": "gen3",
+        "target": "<tmpdir>/neg_g3_noise/model",
+        "stage": "noise",
+        "reason": "quiet boolean disagrees with 0.15 core-equivalent / 15% per-core contract",
+        "counterexample": {
+          "expected_quiet": false,
+          "observed_quiet": true,
+          "busy_cores_0_2": 0.6,
+          "max_core_busy": 0.3,
+          "line": 9,
+          "label": "1-short-q18-neon",
+          "expected_case": [
+            1,
+            "short",
+            18,
+            "neon",
+            false
+          ]
+        }
+      }
+    },
+    {
+      "case": "gen2_khh1_certificate_margin_violation",
+      "expected_stage": "khh1_head",
+      "exit_code": 1,
+      "receipt": {
+        "status": "rejected",
+        "generation": "gen2",
+        "target": "<tmpdir>/neg_g2_khhcert/model",
+        "stage": "khh1_head",
+        "reason": "KHH1 Q40 certificate separation failed at decision 0",
+        "counterexample": {
+          "decision_index": 0,
+          "decision": {
+            "phase": "warmup",
+            "first": 184,
+            "second": 185,
+            "lead_q40": 20005000000000,
+            "runner_q40": 20000000000000,
+            "radius_q40": 2500000000,
+            "token": 184
+          },
+          "line": 5,
+          "label": "1-short-L0",
+          "expected_case": [
+            "short",
+            0,
+            1,
+            false
+          ]
+        }
+      }
+    }
+  ]
+}
