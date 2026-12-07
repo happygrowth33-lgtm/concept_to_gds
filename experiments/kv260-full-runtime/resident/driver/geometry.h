@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#ifndef GDE_GEOMETRY_H
+#define GDE_GEOMETRY_H
+#define IMMUTABLE_MASK 0xceU
+#define Q40_2048 0x01080000U
+#define EXACT_2048 0x01080003U
+#define GDE_VOCAB 262144U
+static const u32 arena_size[GDE_ARENAS] = {
+    106536960, 223744, 178257920, 90112, 108527616, 4194304, 75202560
+};
+static const char *const arena_sha[GDE_ARENAS] = {
+    "f32668d690a946517d499483e16e8ce6fab60181ab737def5b4a87342bdc09d1",
+    "dfaf60911b5c0ba738d7ecfda228cf7bf77cc6a4133a9cfa6b3035f7c106c445",
+    "f04e39f80b7a3c7a79a1d49782d7d271a0a625758f6d18693fa742fa6906701b",
+    NULL, NULL,
+    "8525680202f4a2a4af1c7db6a52c952793e35719b802357d062bcc017da7a0bf",
+    "b31631c8968952836d9c394a3e510dd2c25d7825c94f8c46baff6523be90ad72"
+};
+#endif
