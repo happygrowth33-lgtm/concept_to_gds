@@ -11,8 +11,13 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CONTRACT = json.loads((HERE / 'arena-contract.json').read_text())
-ROM_HASH = 'a7bb6e424bcb7de9326faf38167a1b84664a66a9310c79f08b95c5b900f0fe78'
-PROFILE = 0x01080000
+Q40_PROFILE = 0x01080000
+NATIVE_PROFILE = 0x01080007
+NATIVE_MASK = 0x00035ffe
+PROFILES = {
+    Q40_PROFILE: ('a7bb6e424bcb7de9326faf38167a1b84664a66a9310c79f08b95c5b900f0fe78', 632, 636),
+    NATIVE_PROFILE: ('c71d25822c35f940976d87d25ef349f394ca938bb8b294bbbe7fcd4b412dbdf9', 542, 545),
+}
 CONTEXT = 2048
 VOCAB = 262144
 
@@ -79,15 +84,17 @@ class Vocabulary:
 def read_deck(path):
     deck = json.loads(path.read_text())
     ops = deck['ops']
+    require(deck['profile_id'] in PROFILES, 'unapproved descriptor profile')
+    checksum, warm, gathered = PROFILES[deck['profile_id']]
     binary = ''.join(''.join(f'{word:08x}' for word in reversed(op['words'])) + '\n' for op in ops).encode()
     require(deck['model_sha256'] == CONTRACT['model_sha256'] and
             deck['arena_bytes'] == [a['bytes'] for a in CONTRACT['arenas']] and
-            deck['profile_id'] == PROFILE and deck['rope_positions'] == CONTEXT and
-            len(ops) == 637 and [o['id'] for o in ops] == list(range(637)) and
-            (deck['warmup_last_command'], deck['last_command']) == (632, 636) and
-            hashlib.sha256(binary).hexdigest() == ROM_HASH == deck['rom_sha256'],
+            deck['rope_positions'] == CONTEXT and len(ops) == gathered + 1 and
+            [o['id'] for o in ops] == list(range(gathered+1)) and
+            (deck['warmup_last_command'], deck['last_command']) == (warm, gathered) and
+            hashlib.sha256(binary).hexdigest() == checksum == deck['rom_sha256'],
             'unrecognized descriptor ROM/geometry')
-    return ops
+    return deck
 
 
 class ReferenceBackend:
@@ -100,7 +107,7 @@ class ReferenceBackend:
     def _audit(self, ops):
         if self.deck is None:
             return {}
-        stages = [self.deck[k] for k in ops]
+        stages = [self.deck['ops'][k] for k in ops]
         return {'rom_first_pc': stages[0]['id'], 'rom_last_pc': stages[-1]['id'],
                 'simulated_descriptors': len(stages),
                 'simulated_opcode_counts': dict(collections.Counter(s['words'][0] for s in stages))}
@@ -115,7 +122,8 @@ class ReferenceBackend:
                 'bad reference token sequence')
         value = self.vocab.winner(token, pos, gather)
         self.next_pos += 1
-        return value, {'cycles': None, **self._audit(range(1, 637 if gather else 633))}
+        end = self.deck['last_command' if gather else 'warmup_last_command'] if self.deck is not None else 0
+        return value, {'cycles': None, **self._audit(range(1, end+1))}
 
 
 class PhysicalBackend:
@@ -126,8 +134,8 @@ class PhysicalBackend:
         self.fd = os.open('/dev/kv260-gemma-decoder', os.O_RDWR | os.O_CLOEXEC)
         stack.callback(os.close, self.fd)
         info = self._info()
-        require(info[0:8] == (1, 0x47444501, PROFILE, 0xfffe, 0, 1, CONTEXT, 1048576) and
-                info[8:15] == (632, 636, 90112, 108527616, 4194304, 0xfffe, 0xce) and
+        require(info[0:8] == (1, 0x47444501, NATIVE_PROFILE, NATIVE_MASK, 0, 1, CONTEXT, 1048576) and
+                info[8:15] == (542, 545, 90112, 108527616, 4194304, NATIVE_MASK, 0xce) and
                 info[15] == 0 and list(info[16:23]) == [x['bytes'] for x in CONTRACT['arenas']],
                 'physical image, operation mask, profile or clean starting state rejected')
         # The trusted kernel validates the exact approved DT image digest and per-arena hashes.
@@ -170,7 +178,7 @@ class PhysicalBackend:
     def _command(self, args, ident, begin, gather):
         data = self._call(3, ident, struct.pack('<' + 'I'*len(args), *args) + bytes(32))
         status, has_token, result, issued, retired, stale, cycles, pc = struct.unpack_from('<8I', data, 4*len(args))
-        count = 1 if begin else 636 if gather else 632
+        count = 1 if begin else 545 if gather else 542
         require(status == (18 if begin else 10 if gather else 2) and has_token == int(gather)
                 and issued == retired == count and not stale and cycles > 0 and (not gather or result < VOCAB),
                 'command receipt failed')
@@ -227,17 +235,20 @@ def main():
             require(digest(a.model) == CONTRACT['model_sha256'], 'checkpoint digest mismatch')
             physical = a.backend == 'physical'
             if physical:
-                require(a.arenas, 'physical mode requires arena sources')
+                require(a.arenas and a.deck, 'physical mode requires native descriptor ROM and arena sources')
+                profile=read_deck(a.deck)
+                require(profile['profile_id']==NATIVE_PROFILE,'physical requires native all-engine profile')
                 engine = PhysicalBackend(a.arenas, stack)
             vocab = Vocabulary(a.library, a.model, not physical)
             stack.callback(vocab.close)
             if not physical:
                 if a.backend == 'descriptor-model':
                     require(a.deck, 'descriptor model needs its frozen ROM')
-                ops = read_deck(a.deck) if a.backend == 'descriptor-model' else None
-                engine = ReferenceBackend(vocab, ops)
+                profile = read_deck(a.deck) if a.backend == 'descriptor-model' else None
+                engine = ReferenceBackend(vocab, profile)
             start = time.monotonic_ns()
             emit({'event':'initialized','backend':a.backend,'native_math':not physical,'checkpoint':CONTRACT['model_sha256'],
+                  'profile_id':profile['profile_id'] if profile else None, 'rom_sha256':profile['rom_sha256'] if profile else None,
                   'cold_start_ns':start-cold,'immutable_stage_bytes':getattr(engine,'loaded_bytes',None)})
             ids, out, raw, first, eog = deliver(vocab, engine, a.prompt, a.max_tokens, a.epoch, emit)
             end = time.monotonic_ns()

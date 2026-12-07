@@ -6,15 +6,16 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
-from runtime import ROM_HASH, read_deck
+from runtime import read_deck
 
 p = argparse.ArgumentParser()
 for name in ('controller', 'deck', 'trace', 'oracle', 'receipt'):
     p.add_argument('--'+name, type=Path, required=True)
 p.add_argument('--workload', required=True)
 a = p.parse_args()
-read_deck(a.deck / 'deck.json')
-assert hashlib.sha256((a.deck / 'deck.hex').read_bytes()).hexdigest() == ROM_HASH
+deck=read_deck(a.deck / 'deck.json')
+rom_hash=deck['rom_sha256']
+assert hashlib.sha256((a.deck / 'deck.hex').read_bytes()).hexdigest() == rom_hash
 trace = [json.loads(line) for line in a.trace.read_text().splitlines()]
 args = trace[-1]
 oracle = json.loads(a.oracle.read_text())[a.workload]
@@ -33,12 +34,12 @@ with tempfile.TemporaryDirectory() as tmp:
     (path/'token-trace.txt').write_text('\n'.join(lines)+'\n')
     subprocess.run(['iverilog','-g2012','-I.', '-s','trace_tb','-o','sim',str(a.controller.resolve()),str(tb)], cwd=tmp, check=True)
     out = subprocess.check_output(['vvp','sim'],cwd=tmp,text=True)
-    expected=1 + sum(636 if r['gather'] else 632 for r in tokens)
+    expected=1 + sum(deck['last_command' if r['gather'] else 'warmup_last_command'] for r in tokens)
     marker=f'PASS real controller positions={len(tokens)} issued={expected} retired={expected} stale=0'
     if marker not in out:
         raise ValueError(out)
 r={'workload':a.workload,'evidence':'Icarus RTL controller, arithmetic endpoint return values supplied by independently checked native reference',
-   'rtl_sha256':hashlib.sha256(a.controller.read_bytes()).hexdigest(),'rom_sha256':ROM_HASH,'receipt':marker,
+   'rtl_sha256':hashlib.sha256(a.controller.read_bytes()).hexdigest(),'rom_sha256':rom_hash,'receipt':marker,
    'source_rows':len(tokens),'physical_token_s':None}
 a.receipt.write_text(json.dumps(r,indent=2)+'\n')
 print(marker)

@@ -1,8 +1,11 @@
 """Directed checks of the actual finite-delivery loop and Linux receipt parser."""
 import struct
+from contextlib import ExitStack
+from unittest.mock import patch
+from pathlib import Path
 import unittest
 from unittest.mock import Mock
-from runtime import PhysicalBackend, deliver
+from runtime import CONTRACT, NATIVE_MASK, NATIVE_PROFILE, PhysicalBackend, deliver
 
 
 class TestResident(unittest.TestCase):
@@ -38,9 +41,9 @@ class TestResident(unittest.TestCase):
     def test_driver_result_and_fence(self):
         d = PhysicalBackend.__new__(PhysicalBackend)
         d._quiet = Mock()
-        good = [10, 1, 22, 636, 636, 0, 17, 636]
-        for idx, bad in [(0, 14), (0, 11), (1, 0), (2, 262144), (3, 635),
-                         (4, 635), (5, 1), (6, 0)]:
+        good = [10, 1, 22, 545, 545, 0, 17, 545]
+        for idx, bad in [(0, 14), (0, 11), (1, 0), (2, 262144), (3, 544),
+                         (4, 544), (5, 1), (6, 0)]:
             values = good.copy()
             values[idx] = bad
             d._call = lambda dr, c, b: bytes(16) + struct.pack('<8I', *values)
@@ -50,6 +53,23 @@ class TestResident(unittest.TestCase):
         got, receipt = d.token(7, 2, 0, True)
         self.assertEqual((got, receipt['cycles']), (22, 17))
         d._quiet.assert_called_once()
+
+    def test_reject_partial_and_prior_profiles_before_arena_loading(self):
+        fields=[1,0x47444501,NATIVE_PROFILE,NATIVE_MASK,0,1,2048,1048576,
+                542,545,90112,108527616,4194304,NATIVE_MASK,0xce,0,
+                *[x["bytes"] for x in CONTRACT["arenas"]],0]
+        mutations=[(2,0x01080000),(3,0x171e),(4,1),(5,0),(8,632),(9,636),(13,0xfffe),(15,0xce)]
+        mutations.extend((3,NATIVE_MASK^(1<<bit)) for bit in range(18) if (NATIVE_MASK>>bit)&1)
+        for index,value in mutations:
+            changed=fields.copy()
+            changed[index]=value
+            with ExitStack() as stack, patch('os.open',return_value=21), patch('os.close') as close, \
+                    patch.object(PhysicalBackend,'_info',return_value=tuple(changed)), \
+                    patch.object(Path,'read_text',side_effect=AssertionError('staged an invalid candidate')):
+                # Close while the mocked os.close is still active.
+                with ExitStack() as handles, self.assertRaisesRegex(ValueError,'physical image'):
+                    PhysicalBackend(Path('unused'),handles)
+                close.assert_called_once_with(21)
 
     def test_partial_busy_fence(self):
         d = PhysicalBackend.__new__(PhysicalBackend)
