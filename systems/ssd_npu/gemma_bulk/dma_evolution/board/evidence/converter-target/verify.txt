@@ -1,0 +1,11 @@
+/home/ubuntu/gemma-kv260/dma-evolve-v1/converter.nzxGXVUd/dual/libggml-cpu.so: OK
+bench: OK
+cases/short-18.trace.layer00-000-b6.bin: OK
+cases/sliced-1-b1.bin: OK
+cases/sliced-2-b2.bin: OK
+cases/sliced-3-b3.bin: OK
+cases/sliced-5-b5.bin: OK
+cases/sliced-7-b7.bin: OK
+cases/storage-18.trace.layer00-000-b8.bin: OK
+cases/storage-18.trace.layer00-024-b4.bin: OK
+verified_both_modes edge_and_random_words=1916928 replay_or_slice_words=147456 cases=8

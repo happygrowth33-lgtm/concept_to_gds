@@ -1,0 +1,18 @@
+/home/ubuntu/gemma-kv260/dma-evolve-v1/expf.JVYEJflX
+cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+glibc 2.35
+c8ec6c3377d46be8e40b4c3180446e4c6a8125ff9f5f76f4c957ad3ffdab9e06  board_probe.c
+5f4e1374a320b7f5b80cf9a8d441e28b2805a158dbb3b6e2e5516e283ac0cd4c  expf_model.h
+7ea73b113b374042a9a69eb0725fa13f5222b2c3d888a968ac3ffe0df74def57  table.inc
+                 U expf@GLIBC_2.27
+	linux-vdso.so.1 (0x0000ffffbe187000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffffbe080000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffffbded0000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ffffbe14e000)
+3e7991dc2b20f5f85cf466b9018480634e07dbe765644fd4fea3ed5f15497caa  ./board_probe
+bef4f59cfd4875e401d732ac93fc9bc17c6ddeeca1edb1247f8b82d91ac49bd6  /lib/aarch64-linux-gnu/libm.so.6
+2026-12-07T19:50:17Z
+2026-12-07T19:51:39Z
+{"glibc":"2.35","inputs":1120927745,"differences":0,"first_differing_input_bits":"0x00000000"}
+elapsed_s=82.66 user_s=82.63 sys_s=0.00
+benchmark_exit=0
