@@ -1,0 +1,11 @@
+{
+  "source": "gguf",
+  "weight_mib": 64,
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "commands": 252,
+  "checked_q40_scores": 756,
+  "all_q40_sha256": "7c0735f30e1dad88114e99df9b87fbdfc393a76b84e0054725407ef9204d8365",
+  "dma_input_bytes": 213900864,
+  "dma_output_bytes": 6777856,
+  "physical": false
+}

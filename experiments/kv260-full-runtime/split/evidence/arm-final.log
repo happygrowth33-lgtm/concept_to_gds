@@ -1,0 +1,9 @@
+Skipping BTF generation for /var/tmp/fc-spn/driver/spn1.ko due to unavailability of vmlinux
+release/spn1.ko:        ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), BuildID[sha1]=ae7999ad55887fa66b670f9378a5a3119e078d14, with debug_info, not stripped
+release/libfc_spn.so:   ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=8fef9d535800cbb2c4f4a0c9378639bbbc00571d, not stripped
+release/libggml-cpu.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=40f25db23e457a0539e54c6a7b663ede2cb1e687, not stripped
+3c00e12fcef9920b92f015e4452d37cbd8b5ac811c03368237ce039887478f3a  release/spn1.ko
+f146ec3b344fb84a27542a7dd8f92c3b21e48c6558d85b6dff342d97cf44470a  release/libfc_spn.so
+f50a5b0b2da0eaa920cd4e071e3b59fbcbb6282f2d101f12fc2505d691823fbe  release/libggml-cpu.so
+5.15.0-198-generic SMP mod_unload modversions aarch64
+edge tests passed, including forked fd, failed user copies, short-read protocol, stale handles, streaming replacement, timeout/drain and invalid AXI counters

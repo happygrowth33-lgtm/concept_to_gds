@@ -1,0 +1,70 @@
+Skipping BTF generation for /var/tmp/fc-spn/driver/spn1.ko due to unavailability of vmlinux
+In file included from /var/tmp/fc-spn/release/ggml-cpu.c:1205:
+/var/tmp/pfl1-live-sw-1208/work/src/ggml/src/ggml-cpu/khh_cpu.inc: In function ‘khh_prepare’:
+/var/tmp/pfl1-live-sw-1208/work/src/ggml/src/ggml-cpu/khh_cpu.inc:33:20: warning: ISO C forbids conversion of object pointer to function pointer type [-Wpedantic]
+   33 |         khh_submit=(int (*)(const void *,uint32_t,uint32_t,const void *,struct khh_reply *))dlsym(RTLD_DEFAULT,"khh_head_raw");
+      |                    ^
+In file included from /var/tmp/pfl1-live-sw-1208/work/src/ggml/src/ggml-cpu/pfl_cpu.inc:2,
+                 from /var/tmp/fc-spn/release/ggml-cpu.c:1206:
+/var/tmp/pfl1-live-sw-1208/work/src/ggml/src/ggml-cpu/oracle.h: In function ‘pfl_exact_q40’:
+/var/tmp/pfl1-live-sw-1208/work/src/ggml/src/ggml-cpu/oracle.h:7:5: warning: ISO C does not support ‘__int128’ types [-Wpedantic]
+    7 |     __int128 sum=0;
+      |     ^~~~~~~~
+/var/tmp/pfl1-live-sw-1208/work/src/ggml/src/ggml-cpu/oracle.h:16:9: warning: ISO C does not support ‘__int128’ types [-Wpedantic]
+   16 |         __int128 n=(__int128)dot*mw*ma;
+      |         ^~~~~~~~
+/var/tmp/pfl1-live-sw-1208/work/src/ggml/src/ggml-cpu/oracle.h:16:21: warning: ISO C does not support ‘__int128’ types [-Wpedantic]
+   16 |         __int128 n=(__int128)dot*mw*ma;
+      |                     ^~~~~~~~
+/var/tmp/pfl1-live-sw-1208/work/src/ggml/src/ggml-cpu/oracle.h:19:28: warning: ISO C does not support ‘__int128’ types [-Wpedantic]
+   19 |         if (shift>=0) n*=((__int128)1<<shift);
+      |                            ^~~~~~~~
+/var/tmp/pfl1-live-sw-1208/work/src/ggml/src/ggml-cpu/oracle.h:21:13: warning: ISO C does not support ‘__int128’ types [-Wpedantic]
+   21 |             __int128 d=(__int128)1<<-shift;
+      |             ^~~~~~~~
+/var/tmp/pfl1-live-sw-1208/work/src/ggml/src/ggml-cpu/oracle.h:21:25: warning: ISO C does not support ‘__int128’ types [-Wpedantic]
+   21 |             __int128 d=(__int128)1<<-shift;
+      |                         ^~~~~~~~
+In file included from /var/tmp/fc-spn/release/ggml-cpu.c:1206:
+/var/tmp/pfl1-live-sw-1208/work/src/ggml/src/ggml-cpu/pfl_cpu.inc: In function ‘pfl_matmul’:
+/var/tmp/pfl1-live-sw-1208/work/src/ggml/src/ggml-cpu/pfl_cpu.inc:68:36: warning: ISO C forbids conversion of object pointer to function pointer type [-Wpedantic]
+   68 |             pfl_project_fn project=(pfl_project_fn)dlsym(RTLD_DEFAULT,"pfl_project");
+      |                                    ^
+/var/tmp/pfl1-live-sw-1208/work/src/ggml/src/ggml-cpu/pfl_cpu.inc:69:42: warning: ISO C forbids conversion of object pointer to function pointer type [-Wpedantic]
+   69 |             const char *(*backend)(void)=(const char *(*)(void))dlsym(RTLD_DEFAULT,"pfl_backend");
+      |                                          ^
+In file included from /var/tmp/fc-spn/release/projection_hook.inc:2,
+                 from /var/tmp/fc-spn/release/ggml-cpu.c:1207:
+/var/tmp/fc-spn/release/fixed_model.h: In function ‘fc_q40’:
+/var/tmp/fc-spn/release/fixed_model.h:6:5: warning: ISO C does not support ‘__int128’ types [-Wpedantic]
+    6 |     __int128 sum=0;
+      |     ^~~~~~~~
+/var/tmp/fc-spn/release/fixed_model.h:13:9: warning: ISO C does not support ‘__int128’ types [-Wpedantic]
+   13 |         __int128 term=(__int128)dot*mw*mx;
+      |         ^~~~~~~~
+/var/tmp/fc-spn/release/fixed_model.h:13:24: warning: ISO C does not support ‘__int128’ types [-Wpedantic]
+   13 |         __int128 term=(__int128)dot*mw*mx;
+      |                        ^~~~~~~~
+/var/tmp/fc-spn/release/fixed_model.h:16:29: warning: ISO C does not support ‘__int128’ types [-Wpedantic]
+   16 |         if(shift>=0)term*=((__int128)1)<<shift;
+      |                             ^~~~~~~~
+/var/tmp/fc-spn/release/fixed_model.h:18:13: warning: ISO C does not support ‘__int128’ types [-Wpedantic]
+   18 |             __int128 divisor=((__int128)1)<<-shift;
+      |             ^~~~~~~~
+/var/tmp/fc-spn/release/fixed_model.h:18:32: warning: ISO C does not support ‘__int128’ types [-Wpedantic]
+   18 |             __int128 divisor=((__int128)1)<<-shift;
+      |                                ^~~~~~~~
+In file included from /var/tmp/fc-spn/release/ggml-cpu.c:1207:
+/var/tmp/fc-spn/release/projection_hook.inc: In function ‘fc_matmul’:
+/var/tmp/fc-spn/release/projection_hook.inc:32:36: warning: ISO C forbids conversion of object pointer to function pointer type [-Wpedantic]
+   32 |     fc_submit_fn submit=model?NULL:(fc_submit_fn)dlsym(RTLD_DEFAULT,"fc_submit_projection");
+      |                                    ^
+/var/tmp/fc-spn/release/projection_hook.inc:34:22: warning: ISO C forbids conversion of object pointer to function pointer type [-Wpedantic]
+   34 |     spn_fn spn=split?(spn_fn)dlsym(RTLD_DEFAULT,"fc_submit_projection_spn"):NULL;
+      |                      ^
+release/spn1.ko:        ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), BuildID[sha1]=48364ca88fe088e87b7aaa84db51adb1a8a39189, with debug_info, not stripped
+release/libfc_spn.so:   ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=8fef9d535800cbb2c4f4a0c9378639bbbc00571d, not stripped
+release/libggml-cpu.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=40f25db23e457a0539e54c6a7b663ede2cb1e687, not stripped
+7e5f0e1aa21279fb9e93775059e7a1aa82e5fe806d39cf06860de3bd9433d2e1  release/spn1.ko
+f146ec3b344fb84a27542a7dd8f92c3b21e48c6558d85b6dff342d97cf44470a  release/libfc_spn.so
+f50a5b0b2da0eaa920cd4e071e3b59fbcbb6282f2d101f12fc2505d691823fbe  release/libggml-cpu.so

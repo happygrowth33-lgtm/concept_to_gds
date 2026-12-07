@@ -1,0 +1,101 @@
+{
+  "gguf": {
+    "source": "gguf",
+    "weight_mib": 64,
+    "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+    "commands": 252,
+    "checked_q40_scores": 756,
+    "all_q40_sha256": "7c0735f30e1dad88114e99df9b87fbdfc393a76b84e0054725407ef9204d8365",
+    "dma_input_bytes": 213900864,
+    "dma_output_bytes": 6777856,
+    "physical": false,
+    "stage": [
+      {
+        "source": "gguf",
+        "tensors": "126",
+        "resident": "72",
+        "host_weight_bytes": "57620480",
+        "bank_bytes": "67108864",
+        "resident_capacity": "57671680"
+      }
+    ],
+    "additional_short_read_retry": {
+      "seq": "2",
+      "tensor": "blk.0.attn_q.weight",
+      "hit": "1",
+      "miss": "0",
+      "resident": "1",
+      "host_weight_bytes": "0",
+      "act_bytes": "4128",
+      "weight_dma_bytes": "696320",
+      "output_bytes": "49152"
+    },
+    "hits": 144,
+    "misses": 108,
+    "streamed_or_first_upload_bytes": 97832960,
+    "commands_sha256": "084faffd906bec73d16fbde28766f3764848cf3b477aeb0f9b37125e27a82b45"
+  },
+  "packed": {
+    "source": "packed",
+    "weight_mib": 102,
+    "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+    "commands": 252,
+    "checked_q40_scores": 756,
+    "all_q40_sha256": "7c0735f30e1dad88114e99df9b87fbdfc393a76b84e0054725407ef9204d8365",
+    "dma_input_bytes": 213900864,
+    "dma_output_bytes": 6777856,
+    "physical": false,
+    "stage": [
+      {
+        "source": "packed",
+        "tensors": "126",
+        "resident": "126",
+        "host_weight_bytes": "106536960",
+        "bank_bytes": "106954752",
+        "resident_capacity": "106954752"
+      }
+    ],
+    "additional_short_read_retry": {
+      "seq": "2",
+      "tensor": "blk.0.attn_q.weight",
+      "hit": "1",
+      "miss": "0",
+      "resident": "1",
+      "host_weight_bytes": "0",
+      "act_bytes": "4128",
+      "weight_dma_bytes": "696320",
+      "output_bytes": "49152"
+    },
+    "hits": 252,
+    "misses": 0,
+    "streamed_or_first_upload_bytes": 0,
+    "commands_sha256": "3d1cda1644ed392f25add2e0f1f80fd51a5587e50d21716b84149756ef268897"
+  },
+  "demand": {
+    "source": "demand",
+    "weight_mib": 64,
+    "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+    "commands": 252,
+    "checked_q40_scores": 756,
+    "all_q40_sha256": "7c0735f30e1dad88114e99df9b87fbdfc393a76b84e0054725407ef9204d8365",
+    "dma_input_bytes": 213900864,
+    "dma_output_bytes": 6777856,
+    "physical": false,
+    "stage": [],
+    "additional_short_read_retry": {
+      "seq": "2",
+      "tensor": "blk.0.attn_q.weight",
+      "hit": "1",
+      "miss": "0",
+      "resident": "1",
+      "host_weight_bytes": "0",
+      "act_bytes": "4128",
+      "weight_dma_bytes": "696320",
+      "output_bytes": "49152"
+    },
+    "hits": 72,
+    "misses": 180,
+    "streamed_or_first_upload_bytes": 155453440,
+    "commands_sha256": "8162113d2dca3d7410484dd3d59883a1750152443f22abba905753a3f1f86427"
+  }
+}

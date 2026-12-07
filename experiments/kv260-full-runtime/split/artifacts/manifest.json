@@ -1,0 +1,29 @@
+{
+  "spn-aarch64-pre-audit.tgz": {
+    "sha256": "7b06cfd237ff8ef613132123b2b9fd22497e434e1fbee617b5aa797bf8ad7756",
+    "members": {
+      "spn1.ko": "3c00e12fcef9920b92f015e4452d37cbd8b5ac811c03368237ce039887478f3a",
+      "libfc_spn.so": "f146ec3b344fb84a27542a7dd8f92c3b21e48c6558d85b6dff342d97cf44470a",
+      "libggml-cpu.so": "f50a5b0b2da0eaa920cd4e071e3b59fbcbb6282f2d101f12fc2505d691823fbe"
+    }
+  },
+  "spn-aarch64.tgz": {
+    "sha256": "3736b7e83fe09cad378108f2c3e2cd9ff3fc8bb61d4d3169d9f9aadab237a54f",
+    "members": {
+      "spn1.ko": "3c00e12fcef9920b92f015e4452d37cbd8b5ac811c03368237ce039887478f3a",
+      "libfc_spn.so": "f146ec3b344fb84a27542a7dd8f92c3b21e48c6558d85b6dff342d97cf44470a",
+      "libggml-cpu.so": "9763c0e8bbd94fe2b57bb7907115216bc7e21247482a29549c386366a3a0b877"
+    }
+  },
+  "spn-driver-src.tgz": {
+    "sha256": "9c3c5e11bb290929dc6d6d92cfe772788d825eb977b06432ee37829a8f1c1ee3",
+    "members": {
+      "driver/Makefile": "7339255d3bd97de35d34e7216b94a8ed94ab4e69c34a1d0a492b5626579c6e72",
+      "driver/spn1.h": "0b45fd3562907e1b9e86caa871354e97a9fb90a480e8c9f80e9af31fb9ed548b",
+      "driver/spn_file.inc": "3087225d532cc18554356e3f3d5361bfcada3de0f16fd5253c751d62b6433bc4",
+      "driver/pfl_dma_valid.inc": "912fcc0ca9eabbf923667d257876a32bc5b80bd184ee45396e279035a8342f49",
+      "driver/spn1.c": "82456d8bb18fe3f86668e8b09a3ca04900bff635b9a8b99b0f47522783773643",
+      "driver/spn_command.inc": "84fafd317bbe676449387cbf49e30aeb6c5f81fd8080174bb404d456b34b951a"
+    }
+  }
+}
