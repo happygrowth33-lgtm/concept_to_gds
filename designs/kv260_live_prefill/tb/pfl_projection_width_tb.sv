@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-module pfl_projection_width_tb;
+module pfl_projection_width_tb #(parameter integer DECODE_ONLY=0);
     localparam integer MAX_N=4096*136+8*136, MAX_WORDS=4096*8, MAX_WB=(MAX_WORDS+1)/2;
     integer ROWS, BATCH, BLOCKS, ACT, LENGTH, N, WORDS, BYTES, WB, case_id;
     localparam [31:0] DEST=32'h01008ff0; // Independent 4KiB boundary after first beat.
@@ -127,7 +127,7 @@ module pfl_projection_width_tb;
     wire [127:0] m_axi_wdata;
     reg m_axi_awready=0,m_axi_wready=0,m_axi_bvalid=0;
     reg [1:0] m_axi_bresp=0;
-    kv260_live_prefill dut(.*);
+    kv260_live_prefill #(.DECODE_ONLY(DECODE_ONLY)) dut(.*);
 
     reg [7:0] dest_bytes[0:MAX_WB*16+31];
     reg [127:0] data_fifo[0:MAX_WB];
@@ -341,7 +341,7 @@ module pfl_projection_width_tb;
         repeat(5) @(negedge clk); resetn=1;
         rd(0,32'h50464c31); rd(8,0); rd('h38,32'h444d4101);
         rd('h50,32'h50524701); rd('h54,20);
-        rd('h60,32'h53504e01); rd('h68,0);
+        rd('h60,32'h53504e01); rd('h68,0); rd('h6c,DECODE_ONLY ? 32'h00040001 : 32'h00100008);
         case_id=0;
         parsed=$fscanf(jobs,"%d %d %d %h",BLOCKS,ROWS,BATCH,weight_source);
         while(parsed==4) begin
@@ -357,6 +357,14 @@ module pfl_projection_width_tb;
             wr('h3c,DEST,0);wr('h40,BYTES,0);
             wr('h64,weight_source,0);wr('h68,split_span,0);
             if(case_id==0) begin
+                if (DECODE_ONLY) begin
+                    wr('h54,BLOCKS,0);
+                    wr('h18,2,0);wr('h10,LENGTH+16*ACT,0);wr('h40,16*ROWS,0);wr(4,3,2);
+                    wr('h18,BATCH,0);
+                    wr('h14,1025,0);wr('h10,16*(ACT+(34*BLOCKS*1025+15)/16),0);
+                    wr('h40,8200,0);wr(4,3,2);
+                    wr('h14,ROWS,0);wr('h40,BYTES,0);wr('h10,LENGTH,0);
+                end
                 wr('h54,0,0);wr(4,3,2);
                 wr('h54,65,0);wr(4,3,2);
                 wr('h54,32'h10000014,0);wr(4,3,2);
