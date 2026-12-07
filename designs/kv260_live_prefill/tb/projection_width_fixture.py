@@ -1,6 +1,7 @@
 """Freeze mixed-width RTL jobs from the native graph capture and direct GGUF bytes."""
 
 import argparse
+from contextlib import ExitStack
 from fractions import Fraction
 import hashlib
 import json
@@ -14,6 +15,7 @@ MODEL_SHA256 = "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881
 BLOCK = struct.Struct("<e32b")
 Q40 = 1 << 40
 UNIT_ROUNDOFF = 2 ** -24
+PACKED_WEIGHTS_BASE = 0x1000_0000
 
 
 def sha(data):
@@ -43,7 +45,8 @@ def hex_lines(data, word_size):
     )
 
 
-def add_case(out, cases, job, activations, weights, natives, blocks, row_start):
+def add_case(out, cases, job, activations, weights, natives, blocks, row_start,
+             weight_address, packed_padding):
     result = []
     equal_f32 = 0
     max_error = 0.0
@@ -64,7 +67,10 @@ def add_case(out, cases, job, activations, weights, natives, blocks, row_start):
     # Nonzero padding distinguishes a width/stride bug from zero-valued data.
     payload = b"".join(row + b"\xce" * (-len(row) % 16) for row in activations)
     payload += b"".join(weights)
-    payload += b"\xa5" * (-len(payload) % 16)
+    if packed_padding is None:
+        payload += b"\xa5" * (-len(payload) % 16)
+    else:
+        payload += packed_padding
     expected = struct.pack(f"<{len(result)}q", *result)
     case_id = len(cases)
     (out / f"{case_id}.input.hex").write_text(hex_lines(payload, 16))
@@ -73,20 +79,25 @@ def add_case(out, cases, job, activations, weights, natives, blocks, row_start):
         "case": case_id, "tensor": job["tensor"], "phase": job["phase"],
         "graph": job["graph"], "graph_step": job["step"], "blocks": blocks,
         "row_start": row_start, "rows": len(weights), "batch": len(activations),
-        "input_bytes": len(payload), "result_words": len(result), "input_sha256": sha(payload),
+        "input_bytes": len(payload), "weight_address": weight_address,
+        "result_words": len(result), "input_sha256": sha(payload),
         "result_sha256": sha(expected), "native_compared": len(result) if natives is not None else 0,
         "native_float32_bit_equal": equal_f32, "native_max_abs_error": max_error,
         "native_max_bound_ratio": max_ratio,
     })
 
 
-def case_from_capture(out, cases, gguf, capture, job, tensor, sampled_rows, full, synthetic_width=None):
+def case_from_capture(out, cases, gguf, capture, job, tensor, sampled_rows, full,
+                      synthetic_width=None, packed=None, batch_limit=None):
     k, total_rows, batch = job["K"], job["rows"], job["batch"]
     if tensor["shape"] != [k, total_rows] or tensor["type"] != "Q8_0" or k % 32:
         raise ValueError(f"Unexpected GGUF tensor: {tensor['name']}")
     width = k // 32 * BLOCK.size
     selected_rows = total_rows if full else min(sampled_rows, total_rows)
     row_start = total_rows - selected_rows
+    if packed is not None and row_start * width % 16:
+        row_start -= 1
+    row_end = row_start + selected_rows
     input_offset = job["input_offset"]
     source = tensor["source_offset"]
     if tensor["length"] != width * total_rows or job["input_bytes"] != batch * width:
@@ -102,7 +113,7 @@ def case_from_capture(out, cases, gguf, capture, job, tensor, sampled_rows, full
     activations = [act[t * width:t * width + active_width] for t in range(batch)]
     weights = [
         gguf[source + r * width:source + r * width + active_width]
-        for r in range(row_start, total_rows)
+        for r in range(row_start, row_end)
     ]
     native_rows = None
     if synthetic_width is None:
@@ -114,7 +125,24 @@ def case_from_capture(out, cases, gguf, capture, job, tensor, sampled_rows, full
         # Exercise odd widths and an odd batch with truncated actual native rows.
         activations = activations[:3]
         job = {**job, "phase": "directed_truncated"}
-    add_case(out, cases, job, activations, weights, native_rows, blocks, row_start)
+    if batch_limit is not None:
+        activations = activations[:batch_limit]
+        native_rows = native_rows[:batch_limit]
+    weight_address = 0
+    padding = None
+    if packed is not None:
+        start = tensor["offset"] + row_start * width
+        raw_length = selected_rows * width
+        end = start + raw_length
+        pad_end = (end + 15) & ~15
+        if start % 16 or pad_end > len(packed):
+            raise ValueError("unaligned or out-of-range direct model weight span")
+        if packed[start:end] != b"".join(weights):
+            raise ValueError("packed weight bytes differ from the independent GGUF source")
+        weight_address = PACKED_WEIGHTS_BASE + start
+        padding = packed[end:pad_end]
+        weights = [packed[i:i + width] for i in range(start, end, width)]
+    add_case(out, cases, job, activations, weights, native_rows, blocks, row_start, weight_address, padding)
 
 
 def main():
@@ -124,6 +152,7 @@ def main():
     parser.add_argument("capture_index", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--full-example", action="store_true", help="Check all rows in one prefill command per width")
+    parser.add_argument("--packed-weights", type=Path, help="verified read-only projection segment")
     parser.add_argument("--rows", type=int, default=3, help="Retain this many contiguous tail rows per job")
     args = parser.parse_args()
     if not 2 <= args.rows <= 8:
@@ -142,9 +171,16 @@ def main():
         args.output.mkdir(parents=True)
         full_widths = set()
         directed = None
-        with mmap.mmap(model_fd.fileno(), 0, access=mmap.ACCESS_READ) as gguf, mmap.mmap(
-            capture_fd.fileno(), 0, access=mmap.ACCESS_READ
-        ) as capture:
+        with ExitStack() as stack:
+            gguf = stack.enter_context(mmap.mmap(model_fd.fileno(), 0, access=mmap.ACCESS_READ))
+            capture = stack.enter_context(mmap.mmap(capture_fd.fileno(), 0, access=mmap.ACCESS_READ))
+            packed = None
+            if args.packed_weights is not None:
+                segment = next(item for item in tensors["segments"] if item["name"] == "projections")
+                packed_fd = stack.enter_context(args.packed_weights.open("rb"))
+                packed = stack.enter_context(mmap.mmap(packed_fd.fileno(), 0, access=mmap.ACCESS_READ))
+                if len(packed) != segment["length"] or sha(packed) != segment["sha256"]:
+                    raise ValueError("packed body image hash mismatch")
             for job in index["jobs"]:
                 tensor = entries[job["tensor_id"]]
                 if tensor["segment"] != "projections":
@@ -156,18 +192,22 @@ def main():
                 full = args.full_example and prefill and k not in full_widths
                 if full:
                     full_widths.add(k)
-                case_from_capture(args.output, cases, gguf, capture, job, tensor, args.rows, full)
+                case_from_capture(args.output, cases, gguf, capture, job, tensor, args.rows, full, packed=packed)
                 if prefill and k == 2048 and directed is None:
                     directed = job, tensor
             if not directed:
                 raise ValueError("missing native FFN down capture")
+            if packed is not None:
+                for batch in (3, 5):
+                    case_from_capture(args.output, cases, gguf, capture, *directed, args.rows, False,
+                                      packed=packed, batch_limit=batch)
             for blocks in (1, 63, 31, 33):
                 case_from_capture(
                     args.output, cases, gguf, capture, *directed, args.rows, False, synthetic_width=blocks
                 )
 
     (args.output / "jobs.txt").write_text(
-        "".join(f"{case['blocks']} {case['rows']} {case['batch']}\n" for case in cases)
+        "".join(f"{case['blocks']} {case['rows']} {case['batch']} {case['weight_address']:08x}\n" for case in cases)
     )
     manifest = {
         "model_sha256": MODEL_SHA256,
