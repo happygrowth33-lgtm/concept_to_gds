@@ -5,7 +5,6 @@ static size_t copy_weight_from_user(struct prj4_dev *d, void *dst,
                                     const void __user *src, size_t bytes)
 {
     size_t left = copy_from_user(dst, src, bytes);
-    d->weight_copy_total += bytes - left;
     if (d->r.state.epoch) {
         if (d->r.state.sealed)
             d->r.state.warm_weight_user_bytes += bytes - left;

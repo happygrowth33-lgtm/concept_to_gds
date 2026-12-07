@@ -26,7 +26,4 @@ struct prj4_r_run {
 #define PRJ4_R_SEAL  _IOWR('4',0x15,struct prj4_r_state)
 #define PRJ4_R_RUN   _IOWR('4',0x16,struct prj4_r_run)
 #define PRJ4_R_STATE _IOR('4',0x17,struct prj4_r_state)
-/* Owner-file cumulative bytes actually copied from userspace for all weights.
- * Includes partial faults; brackets around a serialized request give its delta. */
-#define PRJ4_GET_COPY_TOTAL _IOR('4',0x18,__u64)
 #endif

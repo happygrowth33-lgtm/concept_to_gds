@@ -63,20 +63,20 @@ static int hex2bin(u8 *dst,const char *hex,size_t n)
     }
     return 0;
 }
-struct prj4_mem { void *cpu; size_t bytes; u32 dma; };
+struct prj4_mem { void *cpu; size_t bytes; };
 struct prj4_residency {
     struct prj4_r_state state;
     struct prj4_mem ext[R_LAYERS][PRJ4_WORKERS];
     bool loaded[PRJ4_R_SLOTS], poisoned;
 };
-struct prj4_dev { struct prj4_residency r; uint64_t weight_copy_total; unsigned int ready,pending; struct prj4_mem mem[6]; int *reader; };
+struct prj4_dev { struct prj4_residency r; unsigned int ready,pending; };
 static int live_extents, fail_after=-1;
 static int alloc_extent(struct prj4_dev *d,unsigned g,unsigned p,size_t n)
 {
     struct prj4_mem *m=&d->r.ext[g][p];
     if (live_extents==fail_after) return -ENOMEM;
     m->cpu=malloc(n); if(!m->cpu)return -ENOMEM;
-    m->bytes=n;m->dma=0x10000000+0x200000*(g*4+p);live_extents++;return 0;
+    m->bytes=n;live_extents++;return 0;
 }
 static void free_extent(struct prj4_dev *d,struct prj4_mem *m)
 {

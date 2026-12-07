@@ -41,7 +41,6 @@ struct prj4_dev {
     bool opened, removing;
     u32 pending, ready;
     struct prj4_residency r;
-    u64 weight_copy_total;
 };
 static inline void reg_write(struct prj4_dev *d, u32 p, u32 reg, u32 value)
 {
@@ -155,8 +154,6 @@ static long prj4_ioctl(struct file *f, unsigned int cmd, unsigned long value)
     } else if (cmd == PRJ4_QUIET) {
         inspect(d, &q);
         ret = copy_to_user(arg, &q, sizeof(q)) ? -EFAULT : 0;
-    } else if (cmd == PRJ4_GET_COPY_TOTAL) {
-        ret = copy_to_user(arg, &d->weight_copy_total, sizeof(d->weight_copy_total)) ? -EFAULT : 0;
     } else if (cmd == PRJ4_R_STATE || cmd == PRJ4_R_BEGIN || cmd == PRJ4_R_LOAD ||
                cmd == PRJ4_R_SEAL || cmd == PRJ4_R_RUN) {
         ret = (f->f_mode & (FMODE_READ | FMODE_WRITE)) == (FMODE_READ | FMODE_WRITE)
@@ -191,7 +188,6 @@ static int prj4_open(struct inode *inode, struct file *f)
         else {
             if (q.quiescent && d->r.state.epoch)
                 release_resident(d);
-            d->weight_copy_total = 0;
             f->private_data = d;
             d->owner = get_task_pid(current, PIDTYPE_TGID);
             d->opened = true;
