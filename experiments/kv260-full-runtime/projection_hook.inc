@@ -1,5 +1,6 @@
 #include "projection_iface.h"
 #include "fixed_model.h"
+#include "sample_oracle.h"
 static void fc_abort(const char *reason) { GGML_ABORT("FC_FAIL reason=%s native_fallback=0",reason); }
 /* Benchmark client owns one computation graph at a time. Shared result scratch
  * is reused only after every worker has crossed the publishing barrier. */
@@ -30,6 +31,11 @@ static int fc_matmul(const struct ggml_compute_params *p,struct ggml_tensor *y){
         fc_abort("projection_shape");
     fc_submit_fn submit=model?NULL:(fc_submit_fn)dlsym(RTLD_DEFAULT,"fc_submit_projection");
     if(!model && !submit) fc_abort("prg_provider_missing");
+    const char *audit_opt=getenv("FC_VERIFY");
+    if(audit_opt && strcmp(audit_opt,"0") && strcmp(audit_opt,"1"))fc_abort("invalid_verify_flag");
+    const int audit=audit_opt && !strcmp(audit_opt,"1");
+    const int picked[]={0,R/2,R-1};
+    unsigned checked=0;
     const unsigned blocks=K/32,step=34*blocks;
     for(int t0=0;t0<B;t0+=8){
         int bt=B-t0<8?B-t0:8;
@@ -52,12 +58,27 @@ static int fc_matmul(const struct ggml_compute_params *p,struct ggml_tensor *y){
                         (unsigned long long)st.pack_ns,(unsigned long long)st.ioctl_ns,(unsigned long long)st.return_ns);
             }
             ggml_barrier(p->threadpool);
+            if(audit && !p->ith) {
+                for(unsigned i=0;i<3;i++){
+                    const int row=picked[i]-r0;
+                    if(row<0 || row>=rows)continue;
+                    for(int t=0;t<bt;t++){
+                        if(!fc_sample_oracle(weight+row*step,fc_act+t*step,blocks,fc_scores[row*bt+t]))
+                            fc_abort("sample_q40_mismatch");
+                        checked++;
+                    }
+                }
+            }
             for(int t=p->ith;t<bt;t+=p->nth){
                 float *dest=(float*)((char*)y->data+(t0+t)*y->nb[1])+r0;
                 for(int r=0;r<rows;r++)dest[r]=ldexpf((float)fc_scores[r*bt+t],-40);
             }
             ggml_barrier(p->threadpool);
         }
+    }
+    if(audit && !p->ith){
+        if(checked!=3u*B)fc_abort("missing_samples");
+        fprintf(stderr,"FC_CHECK tensor=%s rows_checked=3 positions=%d samples=%u errors=0\n",w->name,B,checked);
     }
     if(!p->ith)fprintf(stderr,"FC_PROJECTION tensor=%s K=%d rows=%d positions=%d transport=%s commands=%d native_fallback=0\n",w->name,K,R,B,
             model?"software_q40":"physical_prg",((R+4095)/4096)*((B+7)/8));

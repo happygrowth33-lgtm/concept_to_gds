@@ -5,9 +5,32 @@ static unsigned seq;
 static void dims(FILE *fp,const ggml_tensor *t) {
     fprintf(fp,"%" PRId64 ",%" PRId64 ",%" PRId64 ",%" PRId64,t->ne[0],t->ne[1],t->ne[2],t->ne[3]);
 }
+static void dump_bytes(const std::string& path,const void *data,size_t size) {
+    FILE *f=fopen(path.c_str(),"wb");
+    if(!f || fwrite(data,1,size,f)!=size || fclose(f))throw std::runtime_error("gather capture");
+}
+static void gather(const ggml_tensor *t, unsigned id){
+    const char *prefix=getenv("FC_CAPTURE_GATHER");
+    if(!prefix || t->op!=GGML_OP_GET_ROWS)return;
+    const auto *src=t->src[0],*indices=t->src[1];
+    if(!src || !indices || indices->type!=GGML_TYPE_I32 || t->type!=GGML_TYPE_F32 ||
+       !ggml_is_contiguous(indices) || !ggml_is_contiguous(t))throw std::runtime_error("gather geometry");
+    const std::string base=std::string(prefix)+".g"+std::to_string(graph_index)+".s"+std::to_string(id);
+    dump_bytes(base+".i32",indices->data,ggml_nbytes(indices));dump_bytes(base+".out.f32",t->data,ggml_nbytes(t));
+    if(src->type==GGML_TYPE_F32) {
+        if(!ggml_is_contiguous(src))throw std::runtime_error("strided source");
+        dump_bytes(base+".in.f32",src->data,ggml_nbytes(src));
+    } else if(src->type==GGML_TYPE_Q8_0) {
+        const int32_t *idx=(const int32_t*)indices->data;
+        for(int64_t i=0;i<ggml_nelements(indices);i++){
+            if(idx[i]<0 || idx[i]>=src->ne[1])throw std::runtime_error("embedded token");
+            dump_bytes(base+".vocab"+std::to_string(idx[i])+".q8",(const char*)src->data+idx[i]*src->nb[1],ggml_row_size(src->type,src->ne[0]));
+        }
+    } else throw std::runtime_error("gather source");
+}
 static bool observe(ggml_tensor *t,bool ask,void*) {
     if(ask) return true;
-    const unsigned id=seq++;
+    const unsigned id=seq++;gather(t,id);
     fprintf(nodes,"%d\t%u\t%s\t%s\t%s\t",graph_index,id,ggml_op_name(t->op),t->name,ggml_type_name(t->type));
     dims(nodes,t);
     fprintf(nodes,"\t%zu,%zu,%zu,%zu",t->nb[0],t->nb[1],t->nb[2],t->nb[3]);

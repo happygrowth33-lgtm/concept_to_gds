@@ -11,7 +11,7 @@ s=s.replace(needle,needle+'\n#include "projection_hook.inc"')
 needle='    if (pfl_matmul(params, dst)) return;';assert s.count(needle)==1
 s=s.replace(needle,'    if (fc_matmul(params, dst)) return;\n'+needle)
 tu.write_text(s)
-for name in ['projection_hook.inc','projection_iface.h','fixed_model.h']:shutil.copyfile(here/name,out/name)
+for name in ['projection_hook.inc','projection_iface.h','fixed_model.h','sample_oracle.h']:shutil.copyfile(here/name,out/name)
 build=base/'build';target='libggml-cpu.'+('dylib' if mac else 'so')
 item,=[i for i in json.loads((build/'compile_commands.json').read_text()) if i['file'].endswith('ggml-cpu/ggml-cpu.c')]
 argv=shlex.split(item['command'].replace(str(orig),str(base)))
