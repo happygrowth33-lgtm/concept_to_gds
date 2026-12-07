@@ -1,0 +1,27 @@
+/home/ubuntu/gemma-kv260/dma-evolve-v1/modules-future.sUgA4eNO
+5.15.0-1070-xilinx-zynqmp
+k26-starter-kits.bit.bin
+make: Entering directory '/usr/src/linux-headers-5.15.0-1070-xilinx-zynqmp'
+  CC [M]  /home/ubuntu/gemma-kv260/dma-evolve-v1/modules-future.sUgA4eNO/body4-src/prj4.o
+  MODPOST /home/ubuntu/gemma-kv260/dma-evolve-v1/modules-future.sUgA4eNO/body4-src/Module.symvers
+  CC [M]  /home/ubuntu/gemma-kv260/dma-evolve-v1/modules-future.sUgA4eNO/body4-src/prj4.mod.o
+  LD [M]  /home/ubuntu/gemma-kv260/dma-evolve-v1/modules-future.sUgA4eNO/body4-src/prj4.ko
+  BTF [M] /home/ubuntu/gemma-kv260/dma-evolve-v1/modules-future.sUgA4eNO/body4-src/prj4.ko
+make: Leaving directory '/usr/src/linux-headers-5.15.0-1070-xilinx-zynqmp'
+prg-driver.tgz: OK
+make: Entering directory '/home/ubuntu/gemma-kv260/dma-evolve-v1/modules-future.sUgA4eNO/prg-src/driver'
+make -C /lib/modules/5.15.0-1070-xilinx-zynqmp/build M=/home/ubuntu/gemma-kv260/dma-evolve-v1/modules-future.sUgA4eNO/prg-src/driver W=1 modules
+make[1]: Entering directory '/usr/src/linux-headers-5.15.0-1070-xilinx-zynqmp'
+  CC [M]  /home/ubuntu/gemma-kv260/dma-evolve-v1/modules-future.sUgA4eNO/prg-src/driver/pfl1.o
+  MODPOST /home/ubuntu/gemma-kv260/dma-evolve-v1/modules-future.sUgA4eNO/prg-src/driver/Module.symvers
+  CC [M]  /home/ubuntu/gemma-kv260/dma-evolve-v1/modules-future.sUgA4eNO/prg-src/driver/pfl1.mod.o
+  LD [M]  /home/ubuntu/gemma-kv260/dma-evolve-v1/modules-future.sUgA4eNO/prg-src/driver/pfl1.ko
+  BTF [M] /home/ubuntu/gemma-kv260/dma-evolve-v1/modules-future.sUgA4eNO/prg-src/driver/pfl1.ko
+make[1]: Leaving directory '/usr/src/linux-headers-5.15.0-1070-xilinx-zynqmp'
+cc -O2 -std=gnu11 -Wall -Wextra -Werror -shared -fPIC -o libpfl1_user.so pfl1_user.c
+cc -O2 -std=gnu11 -Wall -Wextra -Werror -o pfl1_quiescent pfl1_quiescent.c
+make: Leaving directory '/home/ubuntu/gemma-kv260/dma-evolve-v1/modules-future.sUgA4eNO/prg-src/driver'
+da96778e4c3a52f3a8358c2154ee44214c094aa5b9a88c86b836c8a45c1cca92  body4-src/prj4.ko
+94461ec27d1cb049ae62299e4fbb9569053c5e8a05915aafb703e2efd5c1278f  prg-src/driver/pfl1.ko
+5.15.0-1070-xilinx-zynqmp SMP mod_unload modversions aarch64
+5.15.0-1070-xilinx-zynqmp SMP mod_unload modversions aarch64

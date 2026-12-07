@@ -1,0 +1,18 @@
+/home/ubuntu/gemma-kv260/dma-evolve-v1/fifth-driver.kXkxygKU
+source.tgz: OK
+make: Entering directory '/home/ubuntu/gemma-kv260/dma-evolve-v1/fifth-driver.kXkxygKU/driver'
+make -C /lib/modules/5.15.0-1070-xilinx-zynqmp/build M=/home/ubuntu/gemma-kv260/dma-evolve-v1/fifth-driver.kXkxygKU/driver W=1 modules
+make[1]: Entering directory '/usr/src/linux-headers-5.15.0-1070-xilinx-zynqmp'
+  CC [M]  /home/ubuntu/gemma-kv260/dma-evolve-v1/fifth-driver.kXkxygKU/driver/pfl1.o
+  MODPOST /home/ubuntu/gemma-kv260/dma-evolve-v1/fifth-driver.kXkxygKU/driver/Module.symvers
+  CC [M]  /home/ubuntu/gemma-kv260/dma-evolve-v1/fifth-driver.kXkxygKU/driver/pfl1.mod.o
+  LD [M]  /home/ubuntu/gemma-kv260/dma-evolve-v1/fifth-driver.kXkxygKU/driver/pfl1.ko
+  BTF [M] /home/ubuntu/gemma-kv260/dma-evolve-v1/fifth-driver.kXkxygKU/driver/pfl1.ko
+make[1]: Leaving directory '/usr/src/linux-headers-5.15.0-1070-xilinx-zynqmp'
+cc -O2 -std=gnu11 -Wall -Wextra -Werror -shared -fPIC -o libpfl1_user.so pfl1_user.c
+cc -O2 -std=gnu11 -Wall -Wextra -Werror -o pfl1_quiescent pfl1_quiescent.c
+make: Leaving directory '/home/ubuntu/gemma-kv260/dma-evolve-v1/fifth-driver.kXkxygKU/driver'
+b4267e91dc01ba8a97b47a8fcbe0db395ff623c4a604114ea68eb75618935a22  driver/pfl1.ko
+b72db74e50c8e9dd273053a756650e159e1bc950e37b22d6c96921e4a7e7c3c2  driver/pfl1_quiescent
+5.15.0-1070-xilinx-zynqmp SMP mod_unload modversions aarch64
+k26-starter-kits.bit.bin
