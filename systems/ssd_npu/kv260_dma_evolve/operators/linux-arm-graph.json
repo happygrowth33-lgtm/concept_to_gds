@@ -1,0 +1,66 @@
+{
+  "target": "AArch64 Linux guest on Apple ARM; 3 workers, native output head, software Q40 projection device",
+  "runtime_sha256": {
+    "libggml-cpu.so": "615b92685fc966d2cb362a09fa9461d0ac5e6518d2a220adc40b171fa1833190",
+    "libllama.so": "f14f6a4f972a3fb527d7e677bfda17ed6ac447fbb169df98918c19a2bd603eca",
+    "libpfl_project.so": "dac92b0dfdca27a12d793b6c47e88c46a6790a6e5d92d3a172730b63706f36d2"
+  },
+  "runs": [
+    {
+      "prompt": "short",
+      "mode": "scalar",
+      "workers": 3,
+      "native_head": true,
+      "software_projection_device": true,
+      "positions": 6,
+      "outputs": 16,
+      "exact_rows": {
+        "QKV": 165888,
+        "PFL": 417792
+      },
+      "oracle_match": true
+    },
+    {
+      "prompt": "short",
+      "mode": "neon",
+      "workers": 3,
+      "native_head": true,
+      "software_projection_device": true,
+      "positions": 6,
+      "outputs": 16,
+      "exact_rows": {
+        "QKV": 165888,
+        "PFL": 417792
+      },
+      "oracle_match": true
+    },
+    {
+      "prompt": "storage",
+      "mode": "scalar",
+      "workers": 3,
+      "native_head": true,
+      "software_projection_device": true,
+      "positions": 28,
+      "outputs": 16,
+      "exact_rows": {
+        "QKV": 774144,
+        "PFL": 1949696
+      },
+      "oracle_match": true
+    },
+    {
+      "prompt": "storage",
+      "mode": "neon",
+      "workers": 3,
+      "native_head": true,
+      "software_projection_device": true,
+      "positions": 28,
+      "outputs": 16,
+      "exact_rows": {
+        "QKV": 774144,
+        "PFL": 1949696
+      },
+      "oracle_match": true
+    }
+  ]
+}

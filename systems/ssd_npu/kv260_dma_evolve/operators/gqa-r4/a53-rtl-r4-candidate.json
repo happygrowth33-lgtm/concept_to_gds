@@ -1,0 +1,66 @@
+{
+  "scope": "Candidate RTL against privately captured native Cortex-A53 Flash values",
+  "input_profile_sha256": "647a6f0812649dd41db3509b7929955376b17c2de447dc44b675cbcb372fe4f5",
+  "qualified": true,
+  "passing_rows": 42,
+  "number_rows": 42,
+  "exact_scalar_bits": 43008,
+  "scalars": 43008,
+  "score": {
+    "samples": 43008,
+    "max_abs_error": 0.0,
+    "gate": "AT-2"
+  },
+  "fused_rtl_sha256": "e0fe8e24ecca0c22bfeb8baa82db3d8c354d64b7e776247b555a2f8023b787f8",
+  "regular_and_stalled_are_bit_exact_to_native_and_fused_c": true,
+  "regular": {
+    "counter_ranges": {
+      "total_cycles": [
+        3732,
+        14022.0,
+        441308
+      ],
+      "kv_cycles": [
+        259,
+        5050.5,
+        204092
+      ],
+      "pv_cycles": [
+        261,
+        5089.5,
+        205668
+      ],
+      "cache_beats": [
+        256,
+        4992.0,
+        201728
+      ]
+    },
+    "transcript_sha256": "daf2688cde0b29d2f640fb1678ccc1cedafadfd6ab6a35ea038c0e5398b56616"
+  },
+  "stalled": {
+    "counter_ranges": {
+      "total_cycles": [
+        4243,
+        15544.5,
+        484862
+      ],
+      "kv_cycles": [
+        314,
+        6117.5,
+        247190
+      ],
+      "pv_cycles": [
+        261,
+        5089.5,
+        205668
+      ],
+      "cache_beats": [
+        256,
+        4992.0,
+        201728
+      ]
+    },
+    "transcript_sha256": "f8e7629dc243ce8868971732a3a737356c70b237ee6261dc53315b45106b15d1"
+  }
+}

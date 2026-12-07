@@ -1,0 +1,22 @@
+{
+  "tool": "Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)",
+  "success": true,
+  "part_family": "xcup",
+  "counts": {
+    "LUT2": 11481,
+    "LUT3": 11339,
+    "LUT4": 4848,
+    "LUT1": 12279,
+    "LUT5": 4764,
+    "LUT6": 19141,
+    "MUXF9": 2422,
+    "FDRE": 4961,
+    "MUXF7": 21473,
+    "MUXF8": 8314,
+    "DSP48E2": 88,
+    "RAMB18E2": 9,
+    "FDSE": 1,
+    "LUT1_to_LUT6_cell_sum": 63852,
+    "estimated_LCs": 41497
+  }
+}

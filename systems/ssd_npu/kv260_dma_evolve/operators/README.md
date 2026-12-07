@@ -11,3 +11,11 @@ These isolated evaluations cover different tensor boundaries and use different s
 ### Grouped Q/K/V and multi-layer runtime
 
 Runtime candidate `241c722aff7c36df6baec5e341cd80a3c33f8e46` adds grouped Q/K/V to Gen2 `c9e67194ca643f0ce190de332088387fd52e2093`. Its three Linux ARM runtime libraries are archived together with SHA-256 `7d49c660341e9144ffa4f9abd6b23a41a773a2710a27e63990061534ace891a1`. The ARM converter checked 1,033,632 integer-oracle words and 315,392 real saved scores across two modes. A 19-position software-model trial qualified 54 Q/K/V tile commands, 525,312 rows, all 16 generated token IDs and delivered bytes. Exact physical outputs and speed require a new hardware acquisition. [Converter check](elf-converter.json) · [Software-model holdout](holdout.json).
+
+### GQA revision 4, independent target checks
+
+Revision `c4f058e4e7defbfeb67e0eff13d2fe8f6a7a046e` changes the GQA RTL. Both regular and stalled RTL simulations reproduced all 43,008 physically captured Cortex-A53 auto-Flash output words across 42 independently sampled rows. The 1,032,192-value and separate 147,456-value replays matched the updated A53-compatible **C model**, with source digests and counts in their reports. These three checks cover different domains. The prior Apple-host failure belongs to the earlier revision and different oracle. The component simulation cannot establish bit equality of the whole integrated accelerator or physical tokens/s. [Independent native-capture gate](gqa-r4/a53-rtl-r4-candidate.json) · [1,008-case C replay](gqa-r4/r4-physicalcases.json) · [144-case peer replay](gqa-r4/r4-claudephysical.json).
+
+The R4 Yosys mapping reports 63,852 LUT1–6 primitive cells, 41,497 estimated logic cells, 88 DSP48E2s, 9 RAMB18E2s and 21,473 MUXF7s. This excludes top-level place, route and loading. [Native mapping report](gqa-r4/r4-mapping.json).
+
+The fused FFN at source `5e780899` and grouped-Q/K/V runtime at `79dc6ee281f89c487ef0adc9a15e386f4e838de1` also have fresh independent component evidence. [A53 FFN layer coverage](a53-all-layers.json) · [Four ARM ELF graph runs](linux-arm-graph.json).
