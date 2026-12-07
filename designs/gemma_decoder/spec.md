@@ -94,3 +94,14 @@ verilator --lint-only --top-module gemma_decoder_kv260 -Wno-fatal \
 The source list uses Verilator-style `+incdir+` and `+define+` lines. Use
 `deck.vh`, `deck.hex`, `gelu_groups.hex` and `gelu_shapes.hex` from the
 same release. The package's source manifest pins their byte hashes.
+
+The integrated control/fault test uses the fully linked RTL and its real
+AXI transports. It verifies capability and profile registers, rejects aliased
+arenas before any transfer, checks the GDE1 busy and publication bits while
+a deliberately failed DDR read waits for its final response, rejects protected
+writes, and opens a fresh epoch after the failure.
+
+```sh
+BUILD=/absolute/path/to/new/control-check \
+  designs/gemma_decoder/check_system_control.sh /path/to/tensor-manifest.json
+```
