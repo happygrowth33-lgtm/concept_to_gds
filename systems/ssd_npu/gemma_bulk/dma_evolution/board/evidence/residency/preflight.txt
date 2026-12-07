@@ -1,0 +1,20 @@
+Mon Dec  7 20:25:30 UTC 2026
+5.15.0-1070-xilinx-zynqmp
+MemTotal:        4004540 kB
+MemAvailable:    3090876 kB
+CmaTotal:        1024000 kB
+CmaFree:          217856 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+/dev/dma_heap/:
+total 0
+crw------- 1 root root 248, 1 Dec  7 18:05 reserved
+crw------- 1 root root 248, 0 Dec  7 18:05 system
+
+/sys/kernel/mm/cma/:
+total 0
+drwxr-xr-x 2 root root 0 Dec  7 20:25 reserved
+crw-rw---- 1 root kvm 10, 125 Dec  7 18:05 /dev/udmabuf
+k26-starter-kits.bit.bin

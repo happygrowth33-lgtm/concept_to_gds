@@ -1,0 +1,56 @@
+memory before MemAvailable:    3114276 kB
+memory before CmaTotal:        1024000 kB
+memory before CmaFree:          287748 kB
+allocate role=head bytes=184549376 allocation_init_ns=1188817170 success=1
+allocate role=body0 bytes=26636288 allocation_init_ns=26212832 success=1
+allocate role=body1 bytes=26636288 allocation_init_ns=29047901 success=1
+allocate role=body2 bytes=26636288 allocation_init_ns=53032431 success=1
+allocate role=body3 bytes=26636288 allocation_init_ns=22355144 success=1
+allocate role=fifth_input bytes=67108864 allocation_init_ns=53822849 success=1
+allocate role=fifth_output bytes=262144 allocation_init_ns=1005390 success=1
+allocate role=body_activation bytes=4096 allocation_init_ns=153501 success=1
+allocate role=body_output bytes=32768 allocation_init_ns=347224 success=1
+allocate role=legacy_stage0 bytes=2228224 allocation_init_ns=2306873 success=1
+allocate role=legacy_stage1 bytes=2228224 allocation_init_ns=2004650 success=1
+allocate role=legacy_stage2 bytes=2228224 allocation_init_ns=6939249 success=1
+allocate role=legacy_stage3 bytes=2228224 allocation_init_ns=2804299 success=1
+memory all_held MemAvailable:    2734628 kB
+memory all_held CmaTotal:        1024000 kB
+memory all_held CmaFree:          176132 kB
+plan regions=13 allocated=13 concurrent_bytes=367415296
+copy traversal=1 dest=ordinary bytes=106536960 copy_ns=177408865 with_sync_ns=177412495
+copy traversal=1 dest=cma_dmabuf bytes=106536960 copy_ns=50608507 with_sync_ns=50703447
+copy traversal=2 dest=cma_dmabuf bytes=106536960 copy_ns=49744537 with_sync_ns=49798718
+copy traversal=2 dest=ordinary bytes=106536960 copy_ns=52394074 with_sync_ns=52396534
+copy traversal=3 dest=ordinary bytes=106536960 copy_ns=52757528 with_sync_ns=52760118
+copy traversal=3 dest=cma_dmabuf bytes=106536960 copy_ns=49554875 with_sync_ns=49614786
+copy traversal=4 dest=cma_dmabuf bytes=106536960 copy_ns=48800638 with_sync_ns=48860209
+copy traversal=4 dest=ordinary bytes=106536960 copy_ns=51915089 with_sync_ns=51917599
+copy traversal=5 dest=ordinary bytes=106536960 copy_ns=51396674 with_sync_ns=51399214
+copy traversal=5 dest=cma_dmabuf bytes=106536960 copy_ns=49029341 with_sync_ns=49086741
+copy traversal=6 dest=cma_dmabuf bytes=106536960 copy_ns=48975199 with_sync_ns=49031821
+copy traversal=6 dest=ordinary bytes=106536960 copy_ns=51499516 with_sync_ns=51502326
+copy traversal=7 dest=ordinary bytes=106536960 copy_ns=51430465 with_sync_ns=51432655
+copy traversal=7 dest=cma_dmabuf bytes=106536960 copy_ns=48929230 with_sync_ns=48986630
+copy traversal=8 dest=cma_dmabuf bytes=106536960 copy_ns=49095251 with_sync_ns=49152431
+copy traversal=8 dest=ordinary bytes=106536960 copy_ns=51514595 with_sync_ns=51517385
+copy traversal=9 dest=ordinary bytes=106536960 copy_ns=51481765 with_sync_ns=51484255
+copy traversal=9 dest=cma_dmabuf bytes=106536960 copy_ns=48969000 with_sync_ns=49025200
+copy traversal=10 dest=cma_dmabuf bytes=106536960 copy_ns=49187492 with_sync_ns=49242543
+copy traversal=10 dest=ordinary bytes=106536960 copy_ns=51486025 with_sync_ns=51488405
+copy traversal=11 dest=ordinary bytes=106536960 copy_ns=51933079 with_sync_ns=51935609
+copy traversal=11 dest=cma_dmabuf bytes=106536960 copy_ns=49244423 with_sync_ns=49305263
+copy traversal=12 dest=cma_dmabuf bytes=106536960 copy_ns=48720068 with_sync_ns=48772528
+copy traversal=12 dest=ordinary bytes=106536960 copy_ns=51524345 with_sync_ns=51526875
+copy traversal=13 dest=ordinary bytes=106536960 copy_ns=51502915 with_sync_ns=51505275
+copy traversal=13 dest=cma_dmabuf bytes=106536960 copy_ns=48941060 with_sync_ns=48996480
+copy traversal=14 dest=cma_dmabuf bytes=106536960 copy_ns=49272961 with_sync_ns=49327123
+copy traversal=14 dest=ordinary bytes=106536960 copy_ns=51443734 with_sync_ns=51446484
+copy traversal=15 dest=ordinary bytes=106536960 copy_ns=51474635 with_sync_ns=51477015
+copy traversal=15 dest=cma_dmabuf bytes=106536960 copy_ns=49072370 with_sync_ns=49127182
+copy traversal=16 dest=cma_dmabuf bytes=106536960 copy_ns=49469894 with_sync_ns=49527235
+copy traversal=16 dest=ordinary bytes=106536960 copy_ns=51746658 with_sync_ns=51749388
+all_bytes_verified=1
+memory released MemAvailable:    3108060 kB
+memory released CmaTotal:        1024000 kB
+memory released CmaFree:          534724 kB

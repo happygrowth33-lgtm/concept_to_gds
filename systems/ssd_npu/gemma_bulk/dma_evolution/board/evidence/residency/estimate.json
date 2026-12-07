@@ -1,0 +1,57 @@
+{
+  "reserved_concurrent_bytes": 367415296,
+  "regions": 13,
+  "all_data_verified": true,
+  "ordinary": {
+    "first": {
+      "bytes": 106536960,
+      "copy_s": 0.177408865,
+      "sync_inclusive_s": 0.177412495,
+      "median_copy_ms": 177.408865,
+      "copy_GBps": 0.6005165525409342,
+      "with_sync_GBps": 0.6005042654971963
+    },
+    "after_first_15": {
+      "bytes": 1598054400,
+      "copy_s": 0.775501097,
+      "sync_inclusive_s": 0.775539137,
+      "median_copy_ms": 51.502915,
+      "copy_GBps": 2.0606732939283,
+      "with_sync_GBps": 2.060572218420487
+    },
+    "all16": {
+      "bytes": 1704591360,
+      "copy_s": 0.952909962,
+      "sync_inclusive_s": 0.952951632,
+      "median_copy_ms": 51.508755,
+      "copy_GBps": 1.7888273058058344,
+      "with_sync_GBps": 1.7887490852211478
+    }
+  },
+  "cma_dmabuf": {
+    "first": {
+      "bytes": 106536960,
+      "copy_s": 0.050608507,
+      "sync_inclusive_s": 0.050703447,
+      "median_copy_ms": 50.608507,
+      "copy_GBps": 2.105119599754247,
+      "with_sync_GBps": 2.1011778548310533
+    },
+    "after_first_15": {
+      "bytes": 1598054400,
+      "copy_s": 0.737006339,
+      "sync_inclusive_s": 0.73785489,
+      "median_copy_ms": 49.07237,
+      "copy_GBps": 2.1683048237662446,
+      "with_sync_GBps": 2.1658112206859537
+    },
+    "all16": {
+      "bytes": 1704591360,
+      "copy_s": 0.787614846,
+      "sync_inclusive_s": 0.788558337,
+      "median_copy_ms": 49.0838105,
+      "copy_GBps": 2.164244831921312,
+      "with_sync_GBps": 2.161655365264371
+    }
+  }
+}
