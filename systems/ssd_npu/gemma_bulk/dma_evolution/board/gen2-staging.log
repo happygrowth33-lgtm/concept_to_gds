@@ -1,0 +1,4 @@
+downloads/gen2-runtime.tgz: OK
+libggml-cpu.so: OK
+libllama.so: OK
+libpfl_project.so: OK
