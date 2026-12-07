@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 module gemma_decoder_tb #(parameter integer LONG_CONTEXT=0);
-    `include "deck.vh" 
+    `include "deck.vh"
     localparam [223:0] BASES={
         32'h40000000,32'h38000000,32'h30000000,32'h20000000,
         32'h10000000,32'h09000000,32'h01000000

@@ -37,3 +37,31 @@ the exact model shape and completion profile before translating it into the
 PFL, vector, tensor-movement, GQA and KHH endpoint interfaces. Only an
 integrated end-to-end replay and the paired KV260 campaign establish model
 arithmetic, operation residency and hardware token/s.
+
+## Executed schedule and connected endpoints
+
+The 2048-context exact-body and exact-head profile contains 564 descriptors,
+including cache BEGIN. Warm-up retires 560 operations and a gathered
+position retires 563. The controller tests all local/global causal ranges
+from positions 0–787 and validates the byte counts of 14,184 attention
+commands in that range. The control test supplies a protocol responder.
+It does not measure the numeric attention core.
+
+The integrated memory-client top connects ops 1–5 and 7–12, mask
+`0x00001fbe`. The same AXI transport serves the selected active actor.
+Application-visible production acceptance still requires connecting PFL body,
+FFN mode, and the vocabulary head. The compiled graph exports those typed
+commands to an external endpoint interface and waits for matching quiescent
+success before advancing.
+
+Two real tied embedding rows with token IDs 2 and 9079 passed the entire
+resident embedding, embedding-scale, learned RMS and Q8_0 quantization
+prefix. Each case used 683 accepted reads, wrote 1,920 exact FP32 words and
+a 688-byte packed activation row, and left the projection handoff pending.
+The packed rows match the independent target-native A53 quantization capture.
+
+```sh
+BUILD=/absolute/path/to/new/decoder LONG_CONTEXT=1 \
+  designs/gemma_decoder/check.sh /path/to/tensor-manifest.json /path/to/model.gguf \
+  --context 2048 --exact-body --exact-head
+```

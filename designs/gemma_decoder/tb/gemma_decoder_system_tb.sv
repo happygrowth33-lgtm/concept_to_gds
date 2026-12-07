@@ -31,7 +31,7 @@ module gemma_decoder_system_tb;
     reg result_ready=0;
     wire [1:0] result_status;
     wire [31:0] result_token_id,issued_commands,retired_commands,stale_completions;
-    
+
 
     wire m_axi_arvalid,m_axi_rready,m_axi_awvalid,m_axi_wvalid,m_axi_bready;
     wire [31:0] m_axi_araddr,m_axi_awaddr;
@@ -45,9 +45,9 @@ module gemma_decoder_system_tb;
     reg [127:0] m_axi_rdata;
     reg [1:0] m_axi_rresp=0,m_axi_bresp=0;
     reg [31:0] source;
-    localparam [31:0] NORM=32'h20002000, RESIDUAL=32'h20000000;
+    localparam [31:0] NORM=32'h20002000, RESIDUAL=32'h20000000, Q8=32'h20003000;
     reg [31:0] gamma_base[0:0];
-    reg [127:0] embedding[0:42], oracle[0:479], gamma[0:159];
+    reg [127:0] embedding[0:42], oracle[0:522], gamma[0:159];
     reg [127:0] observed_norm[0:159], observed_residual[0:159];
     integer cycle=0, reads=0,writes=0, embed_reads=0,gamma_reads=0,scratch_reads=0;
     reg aw_pending=0,w_pending=0;
@@ -73,7 +73,11 @@ module gemma_decoder_system_tb;
                 m_axi_rdata<=observed_norm[scratch_reads]; scratch_reads<=scratch_reads+1;
             end else if (m_axi_araddr==gamma_base[0]+16*gamma_reads && gamma_reads<160)
                 begin m_axi_rdata<=gamma[gamma_reads]; gamma_reads<=gamma_reads+1; end
-            else begin
+            else if (scratch_reads>=320) begin
+                if (scratch_reads>=480 || m_axi_araddr!==NORM+16*(scratch_reads-320))
+                    $fatal(1,"quantization did not read real norm output");
+                m_axi_rdata<=observed_norm[scratch_reads-320]; scratch_reads<=scratch_reads+1;
+            end else begin
                 if (scratch_reads>=320 || m_axi_araddr!==RESIDUAL+16*(scratch_reads-160))
                     $fatal(1,"RMS read outside scaled residual");
                 m_axi_rdata<=observed_residual[scratch_reads-160]; scratch_reads<=scratch_reads+1;
@@ -98,8 +102,11 @@ module gemma_decoder_system_tb;
                 if(saved_aw!==RESIDUAL+16*(writes-160)) $fatal(1,"bad scaled write address");
                 observed_residual[writes-160]<=saved_w;
             end else begin
-                if(writes>=480 || saved_aw!==NORM+16*(writes-320)) $fatal(1,"bad norm write address");
-                observed_norm[writes-320]<=saved_w;
+                if(writes<480) begin
+                    if(saved_aw!==NORM+16*(writes-320)) $fatal(1,"bad norm write address");
+                    observed_norm[writes-320]<=saved_w;
+                end else if(writes>=523 || saved_aw!==Q8+16*(writes-480))
+                    $fatal(1,"bad quantized row write address");
             end
             if(saved_w!==oracle[writes])
                 $fatal(1,"GGUF chain FP32 mismatch at output beat %d expected %h got %h",writes,oracle[writes],saved_w);
@@ -152,15 +159,16 @@ module gemma_decoder_system_tb;
             $readmemh($sformatf("fp32-%0d.hex",i),oracle,0,159);
             $readmemh($sformatf("scaled-%0d.hex",i),oracle,160,319);
             $readmemh($sformatf("normalized-%0d.hex",i),oracle,320,479);
+            $readmemh($sformatf("packed-%0d.hex",i),oracle,480,522);
             init(3+i,BASES);
             response(0,1,0,0);
             if(reads || writes || cmd_valid) $fatal(1,"cache BEGIN touched DDR");
             token(3+i,0,selected,0);
             do @(negedge clk); while (!cmd_valid);
-            if(reads!==523 || writes!==480 || cmd_op!==5 || cmd_src0!==NORM ||
-               cmd_index!==4 || cmd_token_id!==selected)
-                $fatal(1,"numeric and DDR effects not retired before quantize %d %d op=%d pc=%d",reads,writes,cmd_op,cmd_index);
-            $display("PASS exact embedding/norm chain token=%0d DDR reads=%0d exact FP32 words=%0d",selected,reads,writes*4);
+            if(reads!==683 || writes!==523 || (cmd_op!==6 && cmd_op!==16) || cmd_src0!==Q8 ||
+               cmd_index!==5 || cmd_token_id!==selected)
+                $fatal(1,"numeric and DDR effects not retired before projection %d %d op=%d pc=%d",reads,writes,cmd_op,cmd_index);
+            $display("PASS exact embedding/norm/Q8 chain token=%0d DDR reads=%0d exact FP32 words=1920 packed bytes=688",selected,reads);
             cmd_ready=1;
             @(negedge clk); cmd_ready=0;
             external_retire_epoch=cmd_epoch; external_retire_index=cmd_index;
@@ -170,7 +178,7 @@ module gemma_decoder_system_tb;
             response(2,0,0,0);
             if(cmd_valid) $fatal(1,"faulty vector command advanced");
         end
-        $display("PASS resident AXI embedding, scale and RMS on even/odd real Gemma rows with cache initialization");
+        $display("PASS resident AXI embedding, scale, RMS and target-native Q8 packing on even/odd real Gemma rows");
         $finish;
     end
     initial begin repeat(40000) @(posedge clk); $fatal(1,"decoder embedding deadline"); end

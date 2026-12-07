@@ -51,6 +51,14 @@ def main():
             for label, values in (("scaled",scaled),("normalized",normalized)):
                 bits = struct.pack("<640f", *values)
                 write_words(args.out/f"{label}-{i}.hex", [bits[j:j+16] for j in range(0,2560,16)])
+            packed = bytearray()
+            for start in range(0,640,32):
+                group = normalized[start:start+32]
+                scale = f32(max(map(abs, group))/127)
+                inverse = f32(1/scale) if scale else 0
+                packed.extend(struct.pack("<e32b", scale, *(round(f32(x*inverse)) for x in group)))
+            packed.extend(b"\x00" * 8)
+            write_words(args.out/f"packed-{i}.hex", [packed[j:j+16] for j in range(0,688,16)])
 
 
 if __name__ == "__main__":
