@@ -1,0 +1,8 @@
+make: Entering directory '/usr/src/linux-headers-5.15.0-198-generic'
+  CC [M]  /var/tmp/prj4-kernel-01/prj4.o
+  MODPOST /var/tmp/prj4-kernel-01/Module.symvers
+  CC [M]  /var/tmp/prj4-kernel-01/prj4.mod.o
+  LD [M]  /var/tmp/prj4-kernel-01/prj4.ko
+  BTF [M] /var/tmp/prj4-kernel-01/prj4.ko
+Skipping BTF generation for /var/tmp/prj4-kernel-01/prj4.ko due to unavailability of vmlinux
+make: Leaving directory '/usr/src/linux-headers-5.15.0-198-generic'

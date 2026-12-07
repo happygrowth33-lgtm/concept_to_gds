@@ -1,0 +1,10 @@
+filename:       /var/tmp/prj4-kernel-01/prj4.ko
+description:    KV260 four-port B1 split projection collective
+license:        GPL
+srcversion:     8394A5C7F69927EF0AC520A
+alias:          of:N*T*Cnexus,kv260-projection4-1.0C*
+alias:          of:N*T*Cnexus,kv260-projection4-1.0
+depends:        
+name:           prj4
+vermagic:       5.15.0-198-generic SMP mod_unload modversions aarch64
+/var/tmp/prj4-kernel-01/prj4.ko: ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), BuildID[sha1]=d88e05f1d8c64aa11f93cdfd55faa82200efb7f2, with debug_info, not stripped
