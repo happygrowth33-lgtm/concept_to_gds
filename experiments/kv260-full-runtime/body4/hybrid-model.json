@@ -1,0 +1,30 @@
+[
+  {
+    "backend": "KHH2 and both projection software models",
+    "prompt": "short",
+    "returned_tokens": 16,
+    "token_ids_match": true,
+    "delivered_bytes_match": true,
+    "sampled_q40": 8271,
+    "tensor_checks": 2142,
+    "KHH2_certified": 17,
+    "route_counts": {
+      "fifth_b8": 123,
+      "four_b1": 2019
+    }
+  },
+  {
+    "backend": "KHH2 and both projection software models",
+    "prompt": "storage",
+    "returned_tokens": 16,
+    "token_ids_match": true,
+    "delivered_bytes_match": true,
+    "sampled_q40": 16389,
+    "tensor_checks": 2142,
+    "KHH2_certified": 17,
+    "route_counts": {
+      "fifth_b8": 492,
+      "four_b1": 2019
+    }
+  }
+]
