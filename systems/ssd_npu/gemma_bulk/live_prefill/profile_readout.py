@@ -1,6 +1,6 @@
 from pathlib import Path
-import json
-p=Path('build/kv260-gemma-live-ffn/board/prefill-live');out={}
+import json,sys
+p=Path(sys.argv[1]);out={}
 for n in ('short','storage'):
  raw=json.loads((p/(n+'-summary.json')).read_text())
  base=json.loads((p/(n+'-off.json')).read_text())
