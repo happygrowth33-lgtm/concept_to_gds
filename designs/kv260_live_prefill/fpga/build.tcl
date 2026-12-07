@@ -40,6 +40,7 @@ set_property -dict {
     CONFIG.PSU__USE__S_AXI_GP2 1 CONFIG.PSU__SAXIGP2__DATA_WIDTH 128
     CONFIG.PSU__USE__S_AXI_GP3 1 CONFIG.PSU__SAXIGP3__DATA_WIDTH 128
     CONFIG.PSU__USE__S_AXI_GP4 1 CONFIG.PSU__SAXIGP4__DATA_WIDTH 128
+    CONFIG.PSU__USE__S_AXI_GP5 1 CONFIG.PSU__SAXIGP5__DATA_WIDTH 128
     CONFIG.PSU__FPGA_PL0_ENABLE 1 CONFIG.PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ 100
 } [get_bd_cells ps]
 create_bd_cell -type module -reference kv260_hp_bench probe
@@ -81,20 +82,65 @@ foreach {cell offset span} {probe 0xA0020000 4K prefill 0xA0100000 512K} {
     if {[llength $seg] != 1} {error "missing $cell CSR segment"}
     assign_bd_address -target_address_space [get_bd_addr_spaces ps/Data] -offset $offset -range $span $seg
 }
-foreach {i cell bus clock reset} [list 0 probe M0_AXI $head_clk rst 1 probe M1_AXI $head_clk rst \
-                                      2 prefill M_AXI $prefill_clk rst_prefill] {
-    set master [interface $cell $bus]
+# K4-2: head Mn uses HPn at 200 MHz. HP2 also carries the 125 MHz body
+# reader/writer; its SmartConnect owns arbitration, CDC and response routing.
+foreach i {0 1 2 3} {
+    set shared [expr {$i == 2}]
     create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 dma$i
-    set_property -dict {CONFIG.NUM_SI 1 CONFIG.NUM_MI 1 CONFIG.NUM_CLKS 1} [get_bd_cells dma$i]
-    connect_bd_intf_net $master [get_bd_intf_pins dma$i/S00_AXI]
+    set_property -dict [list CONFIG.NUM_SI [expr {1 + $shared}] CONFIG.NUM_MI 1 \
+        CONFIG.NUM_CLKS [expr {1 + $shared}]] [get_bd_cells dma$i]
+    connect_bd_intf_net [interface probe M${i}_AXI] [get_bd_intf_pins dma$i/S00_AXI]
     connect_bd_intf_net [get_bd_intf_pins dma$i/M00_AXI] [get_bd_intf_pins ps/S_AXI_HP${i}_FPD]
-    connect_bd_net $clock [get_bd_pins ps/saxihp${i}_fpd_aclk] [get_bd_pins dma$i/aclk]
-    connect_bd_net [get_bd_pins $reset/interconnect_aresetn] [get_bd_pins dma$i/aresetn]
+    connect_bd_net $head_clk [get_bd_pins ps/saxihp${i}_fpd_aclk] [get_bd_pins dma$i/aclk]
+    connect_bd_net [get_bd_pins rst/interconnect_aresetn] [get_bd_pins dma$i/aresetn]
+}
+connect_bd_intf_net [interface prefill M_AXI] [get_bd_intf_pins dma2/S01_AXI]
+connect_bd_net $prefill_clk [get_bd_pins dma2/aclk1]
+set dma_masters {probe M0_AXI 0 probe M1_AXI 1 probe M2_AXI 2 probe M3_AXI 3 prefill M_AXI 2}
+foreach {cell bus i} $dma_masters {
     set gp [expr {$i + 2}]
-    assign_bd_address -target_address_space [get_bd_addr_spaces -of_objects $master] -offset 0 -range 0x80000000 \
-        [get_bd_addr_segs ps/SAXIGP${gp}/HP${i}_DDR_LOW]
+    assign_bd_address -target_address_space [get_bd_addr_spaces -of_objects [interface $cell $bus]] \
+        -offset 0 -range 0x80000000 [get_bd_addr_segs ps/SAXIGP${gp}/HP${i}_DDR_LOW]
 }
 validate_bd_design
+
+# K4-4: check what propagation and address assignment actually produced.
+proc require_hz {pin expected} {
+    set actual [get_property CONFIG.FREQ_HZ $pin]
+    if {$actual eq "" || abs($actual - $expected) > 0.001 * $expected} {
+        error "$pin FREQ_HZ '$actual', expected $expected"
+    }
+    puts "CLOCK $pin $actual Hz"
+}
+proc bytes {value} {
+    if {[regexp {^([0-9]+)([KMG])$} $value -> n unit]} {
+        return [expr {wide($n) << [dict get {K 10 M 20 G 30} $unit]}]
+    }
+    return [expr {wide($value)}]
+}
+set head_hz [expr {2.0 * $ps_hz}]
+set body_hz [expr {1.25 * $ps_hz}]
+foreach {cell bus i} $dma_masters {
+    set master [interface $cell $bus]
+    require_hz $master [expr {$cell eq "probe" ? $head_hz : $body_hz}]
+    require_hz [get_bd_intf_pins ps/S_AXI_HP${i}_FPD] $head_hz
+    set mapped {}
+    foreach seg [get_bd_addr_segs -of_objects [get_bd_addr_spaces -of_objects $master]] {
+        if {[string match SEG_*HP${i}_DDR_LOW [file tail $seg]]} {lappend mapped $seg}
+    }
+    if {[llength $mapped] != 1 || [bytes [get_property OFFSET $mapped]] != 0 ||
+        [bytes [get_property RANGE $mapped]] != 0x80000000} {
+        error "$cell/$bus lacks the 2 GiB HP${i}_DDR_LOW aperture at 0: '$mapped'"
+    }
+}
+set apertures {}
+foreach seg [get_bd_addr_segs -of_objects [get_bd_addr_spaces ps/Data]] {
+    lappend apertures [list [bytes [get_property OFFSET $seg]] [bytes [get_property RANGE $seg]]]
+}
+set expected_apertures [list [list [bytes 0xA0020000] [bytes 4K]] [list [bytes 0xA0100000] [bytes 512K]]]
+if {[lsort -integer -index 0 $apertures] ne $expected_apertures} {
+    error "unexpected control apertures: $apertures"
+}
 save_bd_design
 set bd [get_files hp_bench.bd]
 set_property synth_checkpoint_mode None $bd

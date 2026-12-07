@@ -1,5 +1,5 @@
 module kv260_hp_bench (
-    (* X_INTERFACE_INFO="xilinx.com:signal:clock:1.0 clk CLK", X_INTERFACE_PARAMETER="XIL_INTERFACENAME clk, ASSOCIATED_BUSIF S_AXI:M0_AXI:M1_AXI, ASSOCIATED_RESET resetn" *)
+    (* X_INTERFACE_INFO="xilinx.com:signal:clock:1.0 clk CLK", X_INTERFACE_PARAMETER="XIL_INTERFACENAME clk, ASSOCIATED_BUSIF S_AXI:M0_AXI:M1_AXI:M2_AXI:M3_AXI, ASSOCIATED_RESET resetn" *)
     input wire clk,
     (* X_INTERFACE_INFO="xilinx.com:signal:reset:1.0 resetn RST", X_INTERFACE_PARAMETER="XIL_INTERFACENAME resetn, POLARITY ACTIVE_LOW" *)
     input wire resetn,
@@ -104,18 +104,82 @@ module kv260_hp_bench (
     (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M1_AXI ARLOCK" *)
     output wire m1_axi_arlock,
     (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M1_AXI ARQOS" *)
-    output wire [3:0] m1_axi_arqos
+    output wire [3:0] m1_axi_arqos,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M2_AXI ARADDR", X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M2_AXI, PROTOCOL AXI4, DATA_WIDTH 128, ADDR_WIDTH 32, READ_WRITE_MODE READ_ONLY, ARUSER_WIDTH 1, MAX_BURST_LENGTH 16" *)
+    output wire [31:0] m2_axi_araddr,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M2_AXI ARLEN" *)
+    output wire [7:0] m2_axi_arlen,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M2_AXI ARSIZE" *)
+    output wire [2:0] m2_axi_arsize,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M2_AXI ARBURST" *)
+    output wire [1:0] m2_axi_arburst,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M2_AXI ARVALID" *)
+    output wire m2_axi_arvalid,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M2_AXI ARREADY" *)
+    input wire m2_axi_arready,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M2_AXI RDATA" *)
+    input wire [127:0] m2_axi_rdata,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M2_AXI RRESP" *)
+    input wire [1:0] m2_axi_rresp,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M2_AXI RLAST" *)
+    input wire m2_axi_rlast,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M2_AXI RVALID" *)
+    input wire m2_axi_rvalid,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M2_AXI RREADY" *)
+    output wire m2_axi_rready,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M2_AXI ARPROT" *)
+    output wire [2:0] m2_axi_arprot,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M2_AXI ARCACHE" *)
+    output wire [3:0] m2_axi_arcache,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M2_AXI ARUSER" *)
+    output wire m2_axi_aruser,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M2_AXI ARLOCK" *)
+    output wire m2_axi_arlock,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M2_AXI ARQOS" *)
+    output wire [3:0] m2_axi_arqos,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M3_AXI ARADDR", X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M3_AXI, PROTOCOL AXI4, DATA_WIDTH 128, ADDR_WIDTH 32, READ_WRITE_MODE READ_ONLY, ARUSER_WIDTH 1, MAX_BURST_LENGTH 16" *)
+    output wire [31:0] m3_axi_araddr,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M3_AXI ARLEN" *)
+    output wire [7:0] m3_axi_arlen,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M3_AXI ARSIZE" *)
+    output wire [2:0] m3_axi_arsize,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M3_AXI ARBURST" *)
+    output wire [1:0] m3_axi_arburst,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M3_AXI ARVALID" *)
+    output wire m3_axi_arvalid,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M3_AXI ARREADY" *)
+    input wire m3_axi_arready,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M3_AXI RDATA" *)
+    input wire [127:0] m3_axi_rdata,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M3_AXI RRESP" *)
+    input wire [1:0] m3_axi_rresp,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M3_AXI RLAST" *)
+    input wire m3_axi_rlast,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M3_AXI RVALID" *)
+    input wire m3_axi_rvalid,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M3_AXI RREADY" *)
+    output wire m3_axi_rready,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M3_AXI ARPROT" *)
+    output wire [2:0] m3_axi_arprot,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M3_AXI ARCACHE" *)
+    output wire [3:0] m3_axi_arcache,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M3_AXI ARUSER" *)
+    output wire m3_axi_aruser,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M3_AXI ARLOCK" *)
+    output wire m3_axi_arlock,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M3_AXI ARQOS" *)
+    output wire [3:0] m3_axi_arqos
 );
 
     wire start, mode_dual, head_mode;
     wire [31:0] rows;
-    wire [5:0] result_word;
+    wire [6:0] result_word;
     reg [31:0] result_data;
-    wire [31:0] base0, base1, len0, len1;
+    wire [31:0] base0, base1, len0, len1, base2, base3, len2, len3;
     reg busy, done, fault;
     reg [31:0] cycles;
-    reg [31:0] bytes_seen [0:1];
-    reg [127:0] checksum [0:1];
+    reg [31:0] bytes_seen [0:3];
+    reg [127:0] checksum [0:3];
     function [31:0] fold(input [127:0] data);
         fold = data[31:0] ^ data[63:32] ^ data[95:64] ^ data[127:96];
     endfunction
@@ -142,29 +206,31 @@ module kv260_hp_bench (
         .clk(clk), .resetn(resetn), .start(start), .mode_dual(mode_dual),
         .head_mode(head_mode), .rows(rows), .result_data(result_data), .result_word(result_word),
         .base0(base0), .len0(len0), .base1(base1), .len1(len1),
+        .base2(base2), .len2(len2), .base3(base3), .len3(len3),
         .busy(busy), .done(done), .fault(fault), .cycles(cycles),
-        .bytes0(bytes_seen[0]), .bytes1(bytes_seen[1]),
-        .check0(fold(checksum[0])), .check1(fold(checksum[1]))
+        .bytes0(bytes_seen[0]), .bytes1(bytes_seen[1]), .bytes2(bytes_seen[2]), .bytes3(bytes_seen[3]),
+        .check0(fold(checksum[0])), .check1(fold(checksum[1])),
+        .check2(fold(checksum[2])), .check3(fold(checksum[3]))
     );
 
-    wire [1:0] stream_valid, stream_ready, reader_done, reader_fault;
-    wire [127:0] stream_data [0:1];
-    reg [1:0] finished;
+    wire [3:0] stream_valid, stream_ready, reader_done, reader_fault;
+    wire [127:0] stream_data [0:3];
+    reg [3:0] finished;
     reg had_fault;
-    wire [1:0] tile_ready, tile_done;
-    wire [1:0] flags [0:1];
-    wire [3:0] top_valid [0:1];
-    wire [127:0] top_index [0:1];
-    wire [255:0] top_value [0:1];
-    wire [31:0] rows_done [0:1], beats_in [0:1];
-    wire [63:0] row_checksum [0:1];
-    reg [1:0] tile_finished;
+    wire [3:0] tile_ready, tile_done;
+    wire [1:0] flags [0:3];
+    wire [3:0] top_valid [0:3];
+    wire [127:0] top_index [0:3];
+    wire [255:0] top_value [0:3];
+    wire [31:0] rows_done [0:3], beats_in [0:3];
+    wire [63:0] row_checksum [0:3];
+    reg [3:0] tile_finished;
     genvar h;
-    generate for (h=0; h<2; h=h+1) begin : heads
+    generate for (h=0; h<4; h=h+1) begin : heads
         assign stream_ready[h] = !head_mode || had_fault || tile_ready[h];
         kv_q8_head_tile tile (
             .clk(clk), .resetn(resetn && !(busy && had_fault)), .start(start && head_mode),
-            .rows(rows), .row_base(h==0 ? 32'b0 : rows),
+            .rows(rows), .row_base(h * rows),
             .s_valid(stream_valid[h] && head_mode && busy && !had_fault),
             .s_ready(tile_ready[h]), .s_data(stream_data[h]),
             .busy(), .done(tile_done[h]), .top_valid(top_valid[h]),
@@ -174,7 +240,7 @@ module kv260_hp_bench (
     end endgenerate
 
     // All result registers are synchronous tile outputs and hold through terminal status.
-    wire port = result_word[5];
+    wire [1:0] port = result_word[6:5];
     always @* begin
         case (result_word[4:0])
             0: result_data = {20'b0, top_valid[port], 6'b0, flags[port]};
@@ -244,8 +310,54 @@ module kv260_hp_bench (
         .m_axi_rready(m1_axi_rready)
     );
 
+    assign m2_axi_arprot = 3'b010;
+    assign m2_axi_arcache = 4'b0011;
+    assign m2_axi_aruser = 1'b0;
+    assign m2_axi_arlock = 1'b0;
+    assign m2_axi_arqos = 4'b0000;
+    kv_hp_reader hp2 (
+        .clk(clk), .resetn(resetn), .start(start && head_mode),
+        .base_addr(base2), .length_bytes(len2),
+        .busy(), .done(reader_done[2]), .fault(reader_fault[2]),
+        .stream_valid(stream_valid[2]), .stream_ready(stream_ready[2]), .stream_data(stream_data[2]),
+        .m_axi_araddr(m2_axi_araddr),
+        .m_axi_arlen(m2_axi_arlen),
+        .m_axi_arsize(m2_axi_arsize),
+        .m_axi_arburst(m2_axi_arburst),
+        .m_axi_arvalid(m2_axi_arvalid),
+        .m_axi_arready(m2_axi_arready),
+        .m_axi_rdata(m2_axi_rdata),
+        .m_axi_rresp(m2_axi_rresp),
+        .m_axi_rlast(m2_axi_rlast),
+        .m_axi_rvalid(m2_axi_rvalid),
+        .m_axi_rready(m2_axi_rready)
+    );
+
+    assign m3_axi_arprot = 3'b010;
+    assign m3_axi_arcache = 4'b0011;
+    assign m3_axi_aruser = 1'b0;
+    assign m3_axi_arlock = 1'b0;
+    assign m3_axi_arqos = 4'b0000;
+    kv_hp_reader hp3 (
+        .clk(clk), .resetn(resetn), .start(start && head_mode),
+        .base_addr(base3), .length_bytes(len3),
+        .busy(), .done(reader_done[3]), .fault(reader_fault[3]),
+        .stream_valid(stream_valid[3]), .stream_ready(stream_ready[3]), .stream_data(stream_data[3]),
+        .m_axi_araddr(m3_axi_araddr),
+        .m_axi_arlen(m3_axi_arlen),
+        .m_axi_arsize(m3_axi_arsize),
+        .m_axi_arburst(m3_axi_arburst),
+        .m_axi_arvalid(m3_axi_arvalid),
+        .m_axi_arready(m3_axi_arready),
+        .m_axi_rdata(m3_axi_rdata),
+        .m_axi_rresp(m3_axi_rresp),
+        .m_axi_rlast(m3_axi_rlast),
+        .m_axi_rvalid(m3_axi_rvalid),
+        .m_axi_rready(m3_axi_rready)
+    );
+
     genvar i;
-    generate for (i = 0; i < 2; i = i + 1) begin : meters
+    generate for (i = 0; i < 4; i = i + 1) begin : meters
         always @(posedge clk) begin
             if (!resetn || start) begin
                 bytes_seen[i] <= 0;
@@ -272,7 +384,7 @@ module kv260_hp_bench (
             fault <= 0;
             cycles <= 0;
             tile_finished <= 0;
-            finished <= {~mode_dual, 1'b0};
+            finished <= {~head_mode, ~head_mode, ~mode_dual, 1'b0};
             had_fault <= 0;
         end else if (busy) begin
             cycles <= cycles + 1'b1;
@@ -286,7 +398,10 @@ module kv260_hp_bench (
                 fault <= had_fault || bytes_seen[0] != len0 ||
                          (mode_dual && bytes_seen[1] != len1) ||
                          (head_mode && (rows_done[0] != rows || rows_done[1] != rows ||
-                                        beats_in[0] != (len0 >> 4) || beats_in[1] != (len1 >> 4)));
+                                        rows_done[2] != rows || rows_done[3] != rows ||
+                                        bytes_seen[2] != len2 || bytes_seen[3] != len3 ||
+                                        beats_in[0] != (len0 >> 4) || beats_in[1] != (len1 >> 4) ||
+                                        beats_in[2] != (len2 >> 4) || beats_in[3] != (len3 >> 4)));
             end
         end
     end

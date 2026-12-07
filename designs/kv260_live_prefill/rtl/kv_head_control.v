@@ -1,4 +1,4 @@
-// Bulk DDR KHB1 control ABI, with optional KHC1 live projection support.
+// Four-port Gemma head and legacy bandwidth controls (KHH2).
 module kv_head_control (
     (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK CLK", X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK, ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET resetn" *)
     input wire clk,
@@ -27,12 +27,12 @@ module kv_head_control (
 
     output reg start,
     output reg mode_dual,
-    output reg [31:0] base0, len0, base1, len1,
+    output reg [31:0] base0, len0, base1, len1, base2, len2, base3, len3,
     input wire busy, done, fault,
-    input wire [31:0] cycles, bytes0, bytes1, check0, check1,
+    input wire [31:0] cycles, bytes0, bytes1, bytes2, bytes3, check0, check1, check2, check3,
     output reg head_mode,
     output reg [31:0] rows,
-    output wire [5:0] result_word,
+    output wire [6:0] result_word,
     input wire [31:0] result_data
 
 );
@@ -50,9 +50,9 @@ module kv_head_control (
 
     // Command validation takes one extra cycle to register the 33-bit sums.
     // No further writes are accepted during validation or an outstanding B.
-    reg validating;
-    reg [32:0] end0, end1;
-    wire idle_write = resetn && !s_axi_bvalid && !validating;
+    reg validating, deciding, can_issue;
+    reg [32:0] end0, end1, end2, end3;
+    wire idle_write = resetn && !s_axi_bvalid && !validating && !deciding;
     assign s_axi_awready = idle_write && !have_aw;
     assign s_axi_wready = idle_write && !have_w;
     assign s_axi_arready = resetn && !s_axi_rvalid;
@@ -67,10 +67,10 @@ module kv_head_control (
     // Results describe the last accepted command. Editing the next descriptor
     // must neither expose a stale result nor hide a previously completed row.
     reg last_was_head;
-    wire in_window = s_axi_araddr[11:8] == 4'h1 && s_axi_araddr[1:0] == 0 &&
+    wire in_window = s_axi_araddr >= 12'h100 && s_axi_araddr < 12'h300 && s_axi_araddr[1:0] == 0 &&
                      (s_axi_araddr[6:2] <= 5'd4 ||
                       (s_axi_araddr[6:2] >= 5'd8 && s_axi_araddr[6:2] < 5'd20));
-    assign result_word = s_axi_araddr[7:2];
+    assign result_word = s_axi_araddr[8:2] - 7'h40;
     wire head_ready = last_was_head && !active && done && !fault;
     reg [31:0] expected_length;
     function legal_range(input [31:0] addr, input [31:0] length, input [32:0] end_exclusive);
@@ -79,11 +79,19 @@ module kv_head_control (
                           length != 0 && end_exclusive <= 33'h080000000;
         end
     endfunction
-    wire disjoint = end0 <= {1'b0,base1} || end1 <= {1'b0,base0};
-    wire legal = legal_range(base0, len0, end0) && (!head_mode ||
-                 (len0 == expected_length && len1 == expected_length &&
-                  rows >= 2 && rows <= 131072 && !rows[0])) &&
-                 (!mode_dual || (legal_range(base1, len1, end1) && disjoint));
+    wire apart01 = end0 <= {1'b0,base1} || end1 <= {1'b0,base0};
+    wire apart02 = end0 <= {1'b0,base2} || end2 <= {1'b0,base0};
+    wire apart03 = end0 <= {1'b0,base3} || end3 <= {1'b0,base0};
+    wire apart12 = end1 <= {1'b0,base2} || end2 <= {1'b0,base1};
+    wire apart13 = end1 <= {1'b0,base3} || end3 <= {1'b0,base1};
+    wire apart23 = end2 <= {1'b0,base3} || end3 <= {1'b0,base2};
+    wire legal = legal_range(base0, len0, end0) &&
+                 (!mode_dual || (legal_range(base1, len1, end1) && apart01)) &&
+                 (!head_mode || (legal_range(base2, len2, end2) && legal_range(base3, len3, end3) &&
+                                 apart02 && apart03 && apart12 && apart13 && apart23 &&
+                                 len0 == expected_length && len1 == expected_length &&
+                                 len2 == expected_length && len3 == expected_length &&
+                                 rows >= 2 && rows <= 65536 && !rows[0]));
 
     always @(posedge clk) begin
         if (!resetn) begin
@@ -96,9 +104,15 @@ module kv_head_control (
             len0 <= 0;
             base1 <= 0;
             len1 <= 0;
+            base2 <= 0;
+            len2 <= 0;
+            base3 <= 0;
+            len3 <= 0;
             have_aw <= 0;
             have_w <= 0;
             validating <= 0;
+            deciding <= 0;
+            can_issue <= 0;
             s_axi_bvalid <= 0;
             s_axi_bresp <= OKAY;
             s_axi_rvalid <= 0;
@@ -125,32 +139,43 @@ module kv_head_control (
                 if (!active && wr_strb == 4'hf) begin
                     case (wr_addr)
                         CMD: if (wr_data == 1) begin
-                            expected_length <= 32'd688 + rows * 32'd680;
+                            expected_length <= 32'd688 + {15'd0,rows[16:0]} * 32'd680;
                             end0 <= {1'b0,base0} + {1'b0,len0};
                             end1 <= {1'b0,base1} + {1'b0,len1};
+                            end2 <= {1'b0,base2} + {1'b0,len2};
+                            end3 <= {1'b0,base3} + {1'b0,len3};
                             validating <= 1;
                             s_axi_bvalid <= 0;
                         end
-                        MODE: if (wr_data <= 1 || wr_data == 3) begin
-                            mode_dual <= wr_data[0];
-                            head_mode <= wr_data[1];
+                        MODE: if (wr_data <= 1 || wr_data == 4) begin
+                            mode_dual <= wr_data != 0;
+                            head_mode <= wr_data == 4;
                             s_axi_bresp <= OKAY;
                         end
                         ROWS: begin rows <= wr_data; s_axi_bresp <= OKAY; end
-                        BASE0: begin base0 <= wr_data; s_axi_bresp <= OKAY; end
-                        LEN0:  begin len0 <= wr_data;  s_axi_bresp <= OKAY; end
-                        BASE1: begin base1 <= wr_data; s_axi_bresp <= OKAY; end
-                        LEN1:  begin len1 <= wr_data;  s_axi_bresp <= OKAY; end
+                        BASE0, 12'h040: begin base0 <= wr_data; s_axi_bresp <= OKAY; end
+                        LEN0, 12'h044:  begin len0 <= wr_data;  s_axi_bresp <= OKAY; end
+                        BASE1, 12'h048: begin base1 <= wr_data; s_axi_bresp <= OKAY; end
+                        LEN1, 12'h04c:  begin len1 <= wr_data;  s_axi_bresp <= OKAY; end
+                        12'h050: begin base2 <= wr_data; s_axi_bresp <= OKAY; end
+                        12'h054: begin len2 <= wr_data; s_axi_bresp <= OKAY; end
+                        12'h058: begin base3 <= wr_data; s_axi_bresp <= OKAY; end
+                        12'h05c: begin len3 <= wr_data; s_axi_bresp <= OKAY; end
                         default: s_axi_bresp <= SLVERR;
                     endcase
                 end
             end
             if (validating) begin
                 validating <= 0;
+                can_issue <= legal;
+                deciding <= 1;
+            end
+            if (deciding) begin
+                deciding <= 0;
                 s_axi_bvalid <= 1;
-                s_axi_bresp <= legal && !active ? OKAY : SLVERR;
-                start <= legal && !active;
-                if (legal && !active) last_was_head <= head_mode;
+                s_axi_bresp <= can_issue && !active ? OKAY : SLVERR;
+                start <= can_issue && !active;
+                if (can_issue && !active) last_was_head <= head_mode;
             end
 
             if (s_axi_rvalid && s_axi_rready)
@@ -160,18 +185,26 @@ module kv_head_control (
                 s_axi_rresp <= OKAY;
                 case (s_axi_araddr)
                     CMD:      s_axi_rdata <= {29'd0, fault && !start, done && !start, active};
-                    ID:       s_axi_rdata <= 32'h4b484831;
-                    MODE:     s_axi_rdata <= {30'd0,head_mode,mode_dual};
-                    BASE0:    s_axi_rdata <= base0;
-                    LEN0:     s_axi_rdata <= len0;
-                    BASE1:    s_axi_rdata <= base1;
-                    LEN1:     s_axi_rdata <= len1;
+                    ID:       s_axi_rdata <= 32'h4b484832;
+                    MODE:     s_axi_rdata <= head_mode ? 32'd4 : {31'd0,mode_dual};
+                    BASE0, 12'h040:    s_axi_rdata <= base0;
+                    LEN0, 12'h044:     s_axi_rdata <= len0;
+                    BASE1, 12'h048:    s_axi_rdata <= base1;
+                    LEN1, 12'h04c:     s_axi_rdata <= len1;
+                    12'h050: s_axi_rdata <= base2;
+                    12'h054: s_axi_rdata <= len2;
+                    12'h058: s_axi_rdata <= base3;
+                    12'h05c: s_axi_rdata <= len3;
                     CYCLES:   s_axi_rdata <= cycles;
-                    BYTES0:   s_axi_rdata <= bytes0;
-                    BYTES1:   s_axi_rdata <= bytes1;
-                    CHECK0:   s_axi_rdata <= check0;
-                    CHECK1:   s_axi_rdata <= check1;
-                    FEATURES: s_axi_rdata <= 5;
+                    BYTES0, 12'h060:   s_axi_rdata <= bytes0;
+                    BYTES1, 12'h068:   s_axi_rdata <= bytes1;
+                    CHECK0, 12'h064:   s_axi_rdata <= check0;
+                    CHECK1, 12'h06c:   s_axi_rdata <= check1;
+                    12'h070: s_axi_rdata <= bytes2;
+                    12'h074: s_axi_rdata <= check2;
+                    12'h078: s_axi_rdata <= bytes3;
+                    12'h07c: s_axi_rdata <= check3;
+                    FEATURES: s_axi_rdata <= 9;
                     ROWS:     s_axi_rdata <= rows;
                     default: begin
                         if (in_window && head_ready)

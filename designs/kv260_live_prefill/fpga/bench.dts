@@ -10,10 +10,13 @@
         __overlay__ {
             #address-cells = <2>;
             #size-cells = <2>;
-            /* AFIFM4_RDCTRL and WRCTRL, HP2 read and write data width 128 bits. */
+            /*
+             * 128-bit data width (value 0): AFIFM2..5_RDCTRL (IDs 4 6 8 10) for
+             * HP0..HP3 reads, and AFIFM4_WRCTRL (ID 9) for HP2 body writes.
+             */
             afi-prefill {
                 compatible = "xlnx,afi-fpga";
-                config-afi = <8 0 9 0>;
+                config-afi = <4 0>, <6 0>, <8 0>, <9 0>, <10 0>;
             };
             hp-bench@a0020000 {
                 compatible = "nexus,kv260-hp-bench-1.0";
