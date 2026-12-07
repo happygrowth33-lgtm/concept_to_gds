@@ -1,0 +1,24 @@
+{
+  "short": {
+    "input_positions": 6,
+    "outputs": 1,
+    "observed_layer0_gate_plus_up_ms": 26.99739,
+    "observed_all_54_prefill_op_envelopes_ms": 526.073193,
+    "application_prefill_ms_profile_on_off": {
+      "on": 842.349614,
+      "off": 493.190741
+    },
+    "four_worker_events": 108
+  },
+  "storage": {
+    "input_positions": 28,
+    "outputs": 1,
+    "observed_layer0_gate_plus_up_ms": 39.760627,
+    "observed_all_54_prefill_op_envelopes_ms": 1013.237203,
+    "application_prefill_ms_profile_on_off": {
+      "on": 2365.7002700000003,
+      "off": 2152.378003
+    },
+    "four_worker_events": 108
+  }
+}

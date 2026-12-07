@@ -4,7 +4,7 @@ The intended measurement is warm, complete Gemma 3 270M Q8_0 inference with an F
 
 | Scope | Existing reference | Current campaign |
 |---|---|---|
-| Full model with output-head acceleration | Earlier two-HP KV260 measurement, 11.383 delivered output tokens/s | 213⅓ MHz image reached physical fixtures after an initial setup failure. Application timing is pending. |
+| Full model with output-head acceleration | Earlier two-HP KV260 measurement, 11.383 delivered output tokens/s | [15 exact cases, 3.475 delivered output tokens/s vs matched CPU 3.131](head-only/pinned/independent.json). Paired gain 10.52%. |
 | Layer-0 FFN gate/up, B8/L4 | [Standalone RTL and physical route](../kv260_ffn_fixes/README.md) | Awaiting board qualification |
 | Full model with FFN acceleration | Independently checked prefill scores and cycle counts from the earlier experiment | Awaiting timed execution, hardware counters and evidence of consumption |
 

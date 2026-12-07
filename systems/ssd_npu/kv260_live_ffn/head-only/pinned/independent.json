@@ -1,0 +1,39 @@
+{
+  "verified_rows": 15,
+  "arm_metrics": {
+    "cpu": {
+      "round_e2e_output_tok_s": [
+        3.131319308463173,
+        3.061486694221158,
+        3.1519489803285285
+      ],
+      "median_e2e_output_tok_s": 3.131319308463173,
+      "mean_prefill_ms": 1555.2011883333332,
+      "mean_ttft_ms": 1556.6433686666667,
+      "pooled_after_first_tok_s": 4.189093617603465
+    },
+    "head": {
+      "round_e2e_output_tok_s": [
+        3.474509877452587,
+        3.364019501173531,
+        3.4835601335621296
+      ],
+      "median_e2e_output_tok_s": 3.474509877452587,
+      "mean_prefill_ms": 1514.0525678333331,
+      "mean_ttft_ms": 1514.9914233333332,
+      "pooled_after_first_tok_s": 4.78254859317917
+    }
+  },
+  "head_to_cpu_ratios": [
+    1.1095993525993517,
+    1.098818919423505,
+    1.105208287095763
+  ],
+  "paired_head_gain_pct": 10.520828709576291,
+  "timed_head_work": {
+    "calls": 96,
+    "rows": 25165824,
+    "bytes": 17112892416,
+    "cycles": 541434005
+  }
+}
