@@ -1,0 +1,34 @@
+/dts-v1/;
+/plugin/;
+/ {
+    fragment@0 {
+        target = <&fpga_full>;
+        __overlay__ { firmware-name = "APPNAME.bit.bin"; };
+    };
+    fragment@1 {
+        target = <&amba>;
+        __overlay__ {
+            #address-cells = <2>;
+            #size-cells = <2>;
+            /* AFIFM4_RDCTRL, HP2 read data width 128 bits. */
+            afi-prefill {
+                compatible = "xlnx,afi-fpga";
+                config-afi = <8 0>;
+            };
+            hp-bench@a0020000 {
+                compatible = "nexus,kv260-hp-bench-1.0";
+                reg = <0 0xa0020000 0 0x1000>;
+                clocks = <&zynqmp_clk 71>;
+                clock-names = "pl0_ref";
+                status = "okay";
+            };
+            prefill@a0100000 {
+                compatible = "nexus,kv260-prefill-1.0";
+                reg = <0 0xa0100000 0 0x80000>;
+                clocks = <&zynqmp_clk 71>;
+                clock-names = "pl0_ref";
+                status = "okay";
+            };
+        };
+    };
+};
