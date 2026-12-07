@@ -1,0 +1,25 @@
+PFL_NATIVE role=gate positions=28 native_skipped=0
+PFL_NATIVE role=up positions=28 native_skipped=0
+KHH_DECISION phase=warmup first=184 second=198 lead_q40=16202464166368 runner_q40=16083799295928 radius_q40=1897154792 token=184
+KHH_DECISION phase=prefill first=577 second=1171 lead_q40=15120587019392 runner_q40=14816494702912 radius_q40=3586548884 token=577
+KHH_DECISION phase=decode first=2735 second=7039 lead_q40=17990907606960 runner_q40=15016007944656 radius_q40=3373074772 token=2735
+KHH_DECISION phase=decode first=531 second=16333 lead_q40=22102158091712 runner_q40=13107468386304 radius_q40=3984516596 token=531
+KHH_DECISION phase=decode first=1676 second=16333 lead_q40=15142018222752 runner_q40=14333783716160 radius_q40=3989570996 token=1676
+KHH_DECISION phase=decode first=506 second=532 lead_q40=17174119378320 runner_q40=16339091893856 radius_q40=4097883604 token=506
+KHH_DECISION phase=decode first=18441 second=102372 lead_q40=15566563447440 runner_q40=15185156090896 radius_q40=4039494772 token=18441
+KHH_DECISION phase=decode first=699 second=532 lead_q40=17280230854512 runner_q40=16646120432144 radius_q40=4260325572 token=699
+KHH_DECISION phase=decode first=6571 second=506 lead_q40=14800253276896 runner_q40=14365385683784 radius_q40=4061690020 token=6571
+KHH_DECISION phase=decode first=532 second=236761 lead_q40=15884269407008 runner_q40=15459438017768 radius_q40=4125060980 token=532
+KHH_DECISION phase=decode first=16333 second=1299 lead_q40=16543002747584 runner_q40=15345974379536 radius_q40=3985254852 token=16333
+KHH_DECISION phase=decode first=506 second=5700 lead_q40=17826672409280 runner_q40=16673893227056 radius_q40=3799106740 token=506
+KHH_DECISION phase=decode first=5700 second=7041 lead_q40=16354733952960 runner_q40=14361697860608 radius_q40=3992332612 token=5700
+KHH_DECISION phase=decode first=236761 second=573 lead_q40=15900832141904 runner_q40=14601244841152 radius_q40=3774202900 token=236761
+KHH_DECISION phase=decode first=108 second=669 lead_q40=18850925292544 runner_q40=18664467106464 radius_q40=3924690580 token=108
+KHH_DECISION phase=decode first=818 second=902 lead_q40=16739908658272 runner_q40=15181861929808 radius_q40=3430107060 token=818
+KHH_DECISION phase=decode first=54534 second=2269 lead_q40=16430706393504 runner_q40=14152174736928 radius_q40=3803789460 token=54534
+KHH_HOOK phase=warmup calls=1 certified=1 fallback=0 checked=0 errors=0
+KHH_HOOK phase=prefill calls=1 certified=1 fallback=0 checked=0 errors=0
+KHH_HOOK phase=decode calls=15 certified=15 fallback=0 checked=0 errors=0
+KHH_DMA phase=warmup calls=1 bytes=178259296 rows=262144 macs=167772160 ops=335544320 cycles=5595822 ioctl_ns=33555486 driver_ns=33517076 flagged_calls=0
+KHH_DMA phase=prefill calls=1 bytes=178259296 rows=262144 macs=167772160 ops=335544320 cycles=5616651 ioctl_ns=34400624 driver_ns=34378244 flagged_calls=0
+KHH_DMA phase=decode calls=15 bytes=2673889440 rows=3932160 macs=2516582400 ops=5033164800 cycles=84051831 ioctl_ns=502350959 driver_ns=501985387 flagged_calls=0

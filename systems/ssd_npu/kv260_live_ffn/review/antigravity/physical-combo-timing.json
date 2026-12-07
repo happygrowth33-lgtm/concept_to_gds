@@ -1,0 +1,188 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "per_prompt": {
+        "short": {
+          "first_arm": "head",
+          "head_elapsed_ms": 3984.608928,
+          "combined_elapsed_ms": 3754.916208,
+          "combined_minus_head_ms": {
+            "prefill": -41.099526,
+            "ttft": -41.131287000000015,
+            "post_ttft": -188.56143299999982,
+            "elapsed": -229.69272000000007
+          },
+          "pfl_commands": 1,
+          "pfl_component_ms": {
+            "stage": 2.467221,
+            "pack": 0.00463,
+            "device": 1.411222,
+            "readback": 11.828232,
+            "other_kernel": 0.337282,
+            "ioctl_outside_kernel": 0.034431,
+            "other_submit": 0.338844,
+            "activation_quantization": 0.04003,
+            "q40_to_float": 1.049029
+          },
+          "equal_head_fallback": true
+        },
+        "storage": {
+          "first_arm": "prefill",
+          "head_elapsed_ms": 5358.975071,
+          "combined_elapsed_ms": 5570.778572,
+          "combined_minus_head_ms": {
+            "prefill": 143.804512,
+            "ttft": 143.82169199999996,
+            "post_ttft": 67.9818090000004,
+            "elapsed": 211.80350100000032
+          },
+          "pfl_commands": 4,
+          "pfl_component_ms": {
+            "stage": 2.31997,
+            "pack": 0.0139,
+            "device": 67.543974,
+            "readback": 55.204316,
+            "other_kernel": 28.955057,
+            "ioctl_outside_kernel": 116.407094,
+            "other_submit": 0.338364,
+            "activation_quantization": 0.115651,
+            "q40_to_float": 5.172296
+          },
+          "equal_head_fallback": true
+        }
+      },
+      "two_request_rates": {
+        "head": 3.4248100090313107,
+        "prefill": 3.431379726111946
+      },
+      "paired_rate_gain_pct": 0.1918271981018016
+    },
+    {
+      "round": 2,
+      "per_prompt": {
+        "short": {
+          "first_arm": "prefill",
+          "head_elapsed_ms": 3790.936458,
+          "combined_elapsed_ms": 3786.974248,
+          "combined_minus_head_ms": {
+            "prefill": 32.005013999999996,
+            "ttft": 32.00055299999993,
+            "post_ttft": -35.96276300000012,
+            "elapsed": -3.962210000000077
+          },
+          "pfl_commands": 1,
+          "pfl_component_ms": {
+            "stage": 2.39624,
+            "pack": 0.004481,
+            "device": 1.409092,
+            "readback": 11.842003,
+            "other_kernel": 0.348843,
+            "ioctl_outside_kernel": 0.029378,
+            "other_submit": 0.352715,
+            "activation_quantization": 0.040031,
+            "q40_to_float": 1.043639
+          },
+          "equal_head_fallback": true
+        },
+        "storage": {
+          "first_arm": "head",
+          "head_elapsed_ms": 5390.958749,
+          "combined_elapsed_ms": 5407.021938,
+          "combined_minus_head_ms": {
+            "prefill": 32.14576600000019,
+            "ttft": 32.13709399999986,
+            "post_ttft": -16.073905000000277,
+            "elapsed": 16.06318899999959
+          },
+          "pfl_commands": 4,
+          "pfl_component_ms": {
+            "stage": 2.376031,
+            "pack": 0.01417,
+            "device": 5.634888,
+            "readback": 55.202553,
+            "other_kernel": 0.763058,
+            "ioctl_outside_kernel": 0.059007,
+            "other_submit": 0.320816,
+            "activation_quantization": 0.105351,
+            "q40_to_float": 4.999045
+          },
+          "equal_head_fallback": true
+        }
+      },
+      "two_request_rates": {
+        "head": 3.4851192785999303,
+        "prefill": 3.4805322247933335
+      },
+      "paired_rate_gain_pct": -0.13161827300325335
+    },
+    {
+      "round": 3,
+      "per_prompt": {
+        "short": {
+          "first_arm": "head",
+          "head_elapsed_ms": 3835.930269,
+          "combined_elapsed_ms": 3886.89713,
+          "combined_minus_head_ms": {
+            "prefill": 8.004235000000026,
+            "ttft": 7.992693999999911,
+            "post_ttft": 42.97416700000012,
+            "elapsed": 50.96686100000003
+          },
+          "pfl_commands": 1,
+          "pfl_component_ms": {
+            "stage": 2.388151,
+            "pack": 0.00457,
+            "device": 18.015538,
+            "readback": 11.836104,
+            "other_kernel": 0.508095,
+            "ioctl_outside_kernel": 0.030757,
+            "other_submit": 0.342756,
+            "activation_quantization": 0.03932,
+            "q40_to_float": 1.037109
+          },
+          "equal_head_fallback": true
+        },
+        "storage": {
+          "first_arm": "prefill",
+          "head_elapsed_ms": 5530.901134,
+          "combined_elapsed_ms": 5493.345982,
+          "combined_minus_head_ms": {
+            "prefill": 236.10738999999992,
+            "ttft": 236.09967900000007,
+            "post_ttft": -273.65483099999955,
+            "elapsed": -37.55515199999948
+          },
+          "pfl_commands": 4,
+          "pfl_component_ms": {
+            "stage": 2.381521,
+            "pack": 0.01629,
+            "device": 67.660155,
+            "readback": 55.153686,
+            "other_kernel": 45.058556,
+            "ioctl_outside_kernel": 128.407065,
+            "other_submit": 0.34425,
+            "activation_quantization": 0.106681,
+            "q40_to_float": 5.005273
+          },
+          "equal_head_fallback": true
+        }
+      },
+      "two_request_rates": {
+        "head": 3.4163100223786533,
+        "prefill": 3.4114254415285776
+      },
+      "paired_rate_gain_pct": -0.14297826655306212
+    }
+  ],
+  "median_two_request_tokens_s": {
+    "head": 3.4248100090313107,
+    "prefill": 3.431379726111946
+  },
+  "ratio_of_median_rate_gain_pct": 0.1918271981018016,
+  "paired_gain_pct": {
+    "min": -0.14297826655306212,
+    "median": -0.13161827300325335,
+    "max": 0.1918271981018016
+  }
+}

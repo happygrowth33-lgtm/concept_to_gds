@@ -1,0 +1,29 @@
+PFL_LAUNCH backend=physical first=0 batch=8 rows=4096 outputs=32768 cycles=174522 bytes=2790784 act_beats=344 weight_beats=174080 result_bytes=262144 result_words=65536 flags=0 checked=0 stage_ns=2381521 pack_ns=6270 device_ns=16783668 return_ns=15771089 kernel_ns=77223539 ioctl_ns=77261162 submit_ns=79988585 quant_ns=106681 audit_ns=0 convert_ns=1384562
+PFL_LAUNCH backend=physical first=8 batch=8 rows=4096 outputs=32768 cycles=174523 bytes=2790784 act_beats=344 weight_beats=174080 result_bytes=262144 result_words=65536 flags=0 checked=0 stage_ns=0 pack_ns=4300 device_ns=18053769 return_ns=15752449 kernel_ns=33925058 ioctl_ns=86099701 submit_ns=86105338 quant_ns=0 audit_ns=0 convert_ns=1450712
+PFL_LAUNCH backend=physical first=16 batch=8 rows=4096 outputs=32768 cycles=174545 bytes=2790784 act_beats=344 weight_beats=174080 result_bytes=262144 result_words=65536 flags=0 checked=0 stage_ns=0 pack_ns=3650 device_ns=18394301 return_ns=15754619 kernel_ns=34352313 ioctl_ns=86448194 submit_ns=86453351 quant_ns=0 audit_ns=0 convert_ns=1436813
+PFL_LAUNCH backend=physical first=24 batch=4 rows=4096 outputs=16384 cycles=174326 bytes=2788032 act_beats=172 weight_beats=174080 result_bytes=131072 result_words=32768 flags=0 checked=0 stage_ns=0 pack_ns=2070 device_ns=14428417 return_ns=7875529 kernel_ns=22371487 ioctl_ns=46470405 submit_ns=46474249 quant_ns=0 audit_ns=0 convert_ns=733186
+PFL_APPLY role=gate positions=28 native_skipped=1 returned=57344 act_stride=2560 dst_stride=8192 same_pair=0
+PFL_APPLY role=up positions=28 native_skipped=1 returned=57344 act_stride=2560 dst_stride=8192 same_pair=1
+KHH_DECISION phase=warmup first=184 second=198 lead_q40=16202464166368 runner_q40=16083799295928 radius_q40=1897154792 token=184
+KHH_DECISION phase=prefill first=577 second=1171 lead_q40=15120587019392 runner_q40=14816494702912 radius_q40=3586548884 token=577
+KHH_DECISION phase=decode first=2735 second=7039 lead_q40=17990907606960 runner_q40=15016007944656 radius_q40=3373074772 token=2735
+KHH_DECISION phase=decode first=531 second=16333 lead_q40=22102158091712 runner_q40=13107468386304 radius_q40=3984516596 token=531
+KHH_DECISION phase=decode first=1676 second=16333 lead_q40=15142018222752 runner_q40=14333783716160 radius_q40=3989570996 token=1676
+KHH_DECISION phase=decode first=506 second=532 lead_q40=17174119378320 runner_q40=16339091893856 radius_q40=4097883604 token=506
+KHH_DECISION phase=decode first=18441 second=102372 lead_q40=15566563447440 runner_q40=15185156090896 radius_q40=4039494772 token=18441
+KHH_DECISION phase=decode first=699 second=532 lead_q40=17280230854512 runner_q40=16646120432144 radius_q40=4260325572 token=699
+KHH_DECISION phase=decode first=6571 second=506 lead_q40=14800253276896 runner_q40=14365385683784 radius_q40=4061690020 token=6571
+KHH_DECISION phase=decode first=532 second=236761 lead_q40=15884269407008 runner_q40=15459438017768 radius_q40=4125060980 token=532
+KHH_DECISION phase=decode first=16333 second=1299 lead_q40=16543002747584 runner_q40=15345974379536 radius_q40=3985254852 token=16333
+KHH_DECISION phase=decode first=506 second=5700 lead_q40=17826672409280 runner_q40=16673893227056 radius_q40=3799106740 token=506
+KHH_DECISION phase=decode first=5700 second=7041 lead_q40=16354733952960 runner_q40=14361697860608 radius_q40=3992332612 token=5700
+KHH_DECISION phase=decode first=236761 second=573 lead_q40=15900832141904 runner_q40=14601244841152 radius_q40=3774202900 token=236761
+KHH_DECISION phase=decode first=108 second=669 lead_q40=18850925292544 runner_q40=18664467106464 radius_q40=3924690580 token=108
+KHH_DECISION phase=decode first=818 second=902 lead_q40=16739908658272 runner_q40=15181861929808 radius_q40=3430107060 token=818
+KHH_DECISION phase=decode first=54534 second=2269 lead_q40=16430706393504 runner_q40=14152174736928 radius_q40=3803789460 token=54534
+KHH_HOOK phase=warmup calls=1 certified=1 fallback=0 checked=0 errors=0
+KHH_HOOK phase=prefill calls=1 certified=1 fallback=0 checked=0 errors=0
+KHH_HOOK phase=decode calls=15 certified=15 fallback=0 checked=0 errors=0
+KHH_DMA phase=warmup calls=1 bytes=178259296 rows=262144 macs=167772160 ops=335544320 cycles=5591899 ioctl_ns=33231672 driver_ns=33194832 flagged_calls=0
+KHH_DMA phase=prefill calls=1 bytes=178259296 rows=262144 macs=167772160 ops=335544320 cycles=5598025 ioctl_ns=28030867 driver_ns=28007687 flagged_calls=0
+KHH_DMA phase=decode calls=15 bytes=2673889440 rows=3932160 macs=2516582400 ops=5033164800 cycles=83914896 ioctl_ns=430627044 driver_ns=430291683 flagged_calls=0

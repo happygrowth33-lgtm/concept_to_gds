@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "workload_exit": 0,
+  "restored": "k26-starter-kits.bit.bin",
+  "quiescence": {
+    "khh": {
+      "status": 2,
+      "pending": 0,
+      "quiescent": 1,
+      "pl0_ref_hz": 99999999
+    },
+    "pfl1": {
+      "device_id": 1346784305,
+      "pl0_ref_hz": 99999999,
+      "buffer_bytes": 67108864,
+      "status": 2,
+      "pending": 0,
+      "quiescent": 1
+    }
+  },
+  "transcript_sha256": "1dbe6131ff2393186ac09db42db23fd38f0b518d6de5535aa876e240c8008bde",
+  "filename": "combo-launch.log"
+}

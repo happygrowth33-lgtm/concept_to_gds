@@ -1,12 +1,12 @@
 # KV260 live Gemma FFN experiment
 
-The intended measurement is warm, complete Gemma 3 270M Q8_0 inference with an FFN operation carried out by the programmable logic and its result consumed by the running model. The [frozen comparison contract](contract.json) pins the model, prompts, reference token IDs, output bytes, request timing boundary and evidence needed for hardware attribution.
+The KV260 executed Gemma 3 270M Q8_0 with a real layer-zero prefill FFN and output head in programmable logic. The same-image A/B reached 3.4314 versus 3.4248 median delivered output tokens/s. The three paired changes had a median of −0.1316%, below the +3% promotion threshold. The [measured experiment](combined/README.md) records the scope, timing, bitstream and hardware return values. The [frozen comparison contract](contract.json) pins the model, prompts, reference token IDs, output bytes, request timing boundary and evidence needed for hardware attribution.
 
 | Scope | Existing reference | Current campaign |
 |---|---|---|
 | Full model with output-head acceleration | Earlier two-HP KV260 measurement, 11.383 delivered output tokens/s | [15 exact cases, 3.475 delivered output tokens/s vs matched CPU 3.131](head-only/pinned/independent.json). Paired gain 10.52%. |
-| Layer-0 FFN gate/up, B8/L4 | [Standalone RTL and physical route](../kv260_ffn_fixes/README.md) | Awaiting board qualification |
-| Full model with FFN acceleration | Independently checked prefill scores and cycle counts from the earlier experiment | Awaiting timed execution, hardware counters and evidence of consumption |
+| Layer-0 FFN gate/up, B8/L4 | [Standalone RTL and physical route](../kv260_ffn_fixes/README.md) | 139,264 actual Q40 readback words were independently recalculated on the two search prompts. |
+| Full model with FFN acceleration | Independently checked prefill scores and cycle counts from the earlier experiment | 17 exact requests on the combined image, 6 scored accelerated requests, both native projections bypassed during prefill. |
 
 Within a round, the primary rate is 32 delivered tokens divided by the sum of the elapsed times for the short and storage prompts. Compare the control and candidate within each round. Prefill time, time to first token, post-first-token rate and raw FFN kernel measurements each have their own denominator.
 
