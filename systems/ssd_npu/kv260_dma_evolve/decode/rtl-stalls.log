@@ -1,0 +1,2 @@
+PASS mode=1 inputs=5145 outputs=5145 cycles=7131 output_stalls=1379
+coarse_tb.sv:39: $finish called at 14268 (1s)

@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Evaluate one head candidate on the pinned GGUF. Model data or oracle mismatches fail closed."""
+import argparse, csv, hashlib, json, os, subprocess, tempfile, time
+from pathlib import Path
+here=Path(__file__).resolve().parent
+p=argparse.ArgumentParser(description=__doc__)
+p.add_argument('--bits',type=int,choices=range(3,8),required=True)
+p.add_argument('--group',type=int,choices=(8,16,32,64,128,256),required=True)
+p.add_argument('--seed',type=int,choices=(0,2),required=True)
+p.add_argument('--split',choices=('short','storage','all'),required=True)
+p.add_argument('--model',type=Path)
+p.add_argument('--out',type=Path,required=True)
+a=p.parse_args()
+def sha(path):
+    with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def find_model():
+    if a.model: return a.model
+    if os.getenv('GEMMA_HEAD_GGUF'): return Path(os.environ['GEMMA_HEAD_GGUF'])
+    rel=Path('build/kv260-gemma-board/build/local/model.gguf')
+    found=next((d/rel for d in here.parents if (d/rel).is_file()),None)
+    if not found:raise SystemExit('Set --model or GEMMA_HEAD_GGUF to the pinned GGUF.')
+    return found
+expected={
+    'cases.bin':'f305a696a0c9bc527a3a9504edd4f4e1084de08501ec4bd1992b9e4c1c9b8c41',
+    'q40_gate.c':'f847008dd7a0c6a258773118717f6223c770aa536c348841efe1e912d07468ba',
+    'q40_gate.h':'93fa6c9a33544d92c06aa8d69f18106a3fbc8fa166e01e64b2b4f29e80ab0d82'}
+for k,digest in expected.items():
+    if sha(here/k)!=digest: raise SystemExit(f'frozen input mismatch: {k}')
+model=find_model()
+model_sha=sha(model)
+if model_sha!='e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881':raise SystemExit('wrong model')
+out=a.out.resolve()
+out.mkdir(parents=True,exist_ok=True)
+if any((out/n).exists() for n in ('cases.csv','result.json','negative.log')):raise SystemExit('output already exists')
+start=time.monotonic()
+with tempfile.TemporaryDirectory(dir=out) as tmp:
+    d=Path(tmp)
+    subprocess.run(['clang','-O2','-c',str(here/'q40_gate.c'),'-o',str(d/'gate.o')],check=True)
+    subprocess.run(['clang++','-O3','-std=c++17','-march=native',str(here/'head_screen.cpp'),str(d/'gate.o'),'-o',str(d/'replay')],check=True)
+    with (d/'negative.log').open('w') as log:subprocess.run([str(d/'replay'),'--selftest'],stdout=log,check=True)
+    with (d/'cases.csv').open('w') as f:
+        subprocess.run([str(d/'replay'),str(model),str(here/'cases.bin'),str(a.bits),str(a.group),str(a.seed),a.split],stdout=f,check=True)
+    with (d/'cases.csv').open() as f:records=[{k:int(v) for k,v in r.items()} for r in csv.DictReader(f)]
+    if len(records)!=(32 if a.split=='all' else 16):raise SystemExit('wrong number of model cases')
+    result={'config':{'bits':a.bits,'group':a.group,'seed':a.seed,'split':a.split},'records':records,
+        'score_kind':'full GGUF offline replay; modeled AXI beat cycles','model_sha256':model_sha,
+        'frozen_sha256':expected,'scorer_sha256':sha(here/'head_screen.cpp'),'raw_sha256':sha(d/'cases.csv'),
+        'host_run_seconds':time.monotonic()-start}
+    (d/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+    for name in ('cases.csv','negative.log','result.json'):(d/name).rename(out/name)
+print(out/'result.json')

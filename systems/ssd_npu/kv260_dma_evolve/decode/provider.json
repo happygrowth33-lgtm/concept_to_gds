@@ -1,0 +1,15 @@
+{
+  "model": "gemini-4-neon-low",
+  "session": "5eae3b5e-9832-4d85-8b8e-fa2f0c9f8ef6",
+  "duration_s": 31.758413,
+  "usage": {
+    "input_tokens": 12168,
+    "output_tokens": 3725,
+    "thinking_tokens": 3066,
+    "cache_read_tokens": 0,
+    "total_tokens": 15893
+  },
+  "native_sha256": "84da4925402b62956916fc250f64ca16871f892c48250bb34f5df543ace7140b",
+  "usd": null,
+  "response": "**Equations (Floor-Binned Q40 Intervals)**\nUse two\u2019s-complement floor binning (not symmetric): with $\\Delta=2^{8-B}$, $q=\\lfloor w/\\Delta\\rfloor \\Rightarrow w\\in[q\\Delta,\\, q\\Delta+\\Delta-1]$. For block $k$, scale $s_k$, and signed activations $a_{k,j}$, exact Q40 block bounds are:\n$$[l_k,u_k]=\\text{sort}\\!\\left(s_k\\!\\sum_j(a_{k,j}q_{k,j}\\Delta+\\min(0,a_{k,j})(\\Delta{-}1)),\\; s_k\\!\\sum_j(a_{k,j}q_{k,j}\\Delta+\\max(0,a_{k,j})(\\Delta{-}1))\\right)$$\nRow bounds are $[L_i,U_i]=[\\sum_k l_k,\\sum_k u_k]$. Stage 1 keeps global top-2 lower bounds $L_{(1)}\\ge L_{(2)}$ and per-group max $U_g=\\max_{i\\in g} U_i$ (group size $G$ amortizes DDR bursts). Stage 2 rescans full rows of every group with $U_g\\ge L_{(2)}$ (inclusive for ties).\n\n**Traffic & DDR Lower Bound (Model Only, No RTL)**\n16B-aligned Stage-1 row: $R_1=16\\lceil(40+80B)/16\\rceil$ B (e.g., $B{=}4\\Rightarrow 368$ B). Off-chip traffic: $T=262144 R_1 + f_{\\text{rescan}}\\cdot 178{,}259{,}296$ B. Across two 16B/beat DDR ports (32B/cycle), the ideal beat floor is $\\lceil T/32\\rceil$ cycles\u2014a transaction bound only, not RTL timing.\n\n**Dangerous Counterexample**\nPruning on $U_g<L_{(1)}$ drops the true runner-up. Using symmetric $\\pm\\Delta/2$ bounds on floor-binned weights when $a_{k,j}>0, w_{k,j}=q\\Delta+\\Delta-1$ underestimates $U_i$ by $\\approx\\frac{\\Delta}{2}\\sum|s_k a_{k,j}|$, falsely pruning the true top-1.\n\n**Exact QA Checks**\n1. Assert $L_i\\le S_i^{\\text{Q40}}\\le U_i$ across all $262{,}144\\times 32$ rows.\n2. Certify bit-exact top-2 (IDs, Q40 scores, tie-break) against archived golden on all 32 tokens.\n3. Verify native-fallback triggers on high $f_{\\text{rescan}}$ or edge cases and reproduces full KHH1 scan.\n"
+}

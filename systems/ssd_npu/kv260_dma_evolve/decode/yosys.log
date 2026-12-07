@@ -1,0 +1,2045 @@
+
+-- Running command `read_verilog -sv coarse5_dot.v ../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v; synth_xilinx -family xcup -top coarse5_dot -flatten -nolutram -noiopad; stat' --
+
+1. Executing Verilog-2005 frontend: coarse5_dot.v
+Parsing SystemVerilog input from `coarse5_dot.v' to AST representation.
+Generating RTLIL representation for module `\coarse5_dot'.
+Warning: Replacing memory \high with list of registers. See coarse5_dot.v:21
+Warning: Replacing memory \low with list of registers. See coarse5_dot.v:20
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: ../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v
+Parsing SystemVerilog input from `../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v' to AST representation.
+Generating RTLIL representation for module `\kv_q8_block'.
+Warning: Replacing memory \partial with list of registers. See ../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43
+Warning: Replacing memory \pair with list of registers. See ../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40
+Warning: Replacing memory \product with list of registers. See ../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37
+Successfully finished Verilog frontend.
+
+3. Executing SYNTH_XILINX pass.
+
+3.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/xilinx/cells_sim.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/xilinx/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\VCC'.
+Generating RTLIL representation for module `\GND'.
+Generating RTLIL representation for module `\IBUF'.
+Generating RTLIL representation for module `\IBUFG'.
+Generating RTLIL representation for module `\OBUF'.
+Generating RTLIL representation for module `\IOBUF'.
+Generating RTLIL representation for module `\OBUFT'.
+Generating RTLIL representation for module `\BUFG'.
+Generating RTLIL representation for module `\BUFGCTRL'.
+Generating RTLIL representation for module `\BUFHCE'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\LUT1'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\LUT3'.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\LUT5'.
+Generating RTLIL representation for module `\LUT6'.
+Generating RTLIL representation for module `\LUT6_2'.
+Generating RTLIL representation for module `\$__ABC9_LUT7'.
+Generating RTLIL representation for module `\$__ABC9_LUT8'.
+Generating RTLIL representation for module `\MUXCY'.
+Generating RTLIL representation for module `\MUXF5'.
+Generating RTLIL representation for module `\MUXF6'.
+Generating RTLIL representation for module `\MUXF7'.
+Generating RTLIL representation for module `\MUXF8'.
+Generating RTLIL representation for module `\MUXF9'.
+Generating RTLIL representation for module `\XORCY'.
+Generating RTLIL representation for module `\CARRY4'.
+Generating RTLIL representation for module `\CARRY8'.
+Generating RTLIL representation for module `\ORCY'.
+Generating RTLIL representation for module `\MULT_AND'.
+Generating RTLIL representation for module `\FDRE'.
+Generating RTLIL representation for module `\FDRE_1'.
+Generating RTLIL representation for module `\FDSE'.
+Generating RTLIL representation for module `\FDSE_1'.
+Generating RTLIL representation for module `\FDRSE'.
+Generating RTLIL representation for module `\FDRSE_1'.
+Generating RTLIL representation for module `\FDCE'.
+Generating RTLIL representation for module `\FDCE_1'.
+Generating RTLIL representation for module `\FDPE'.
+Generating RTLIL representation for module `\FDPE_1'.
+Generating RTLIL representation for module `\FDCPE'.
+Generating RTLIL representation for module `\FDCPE_1'.
+Generating RTLIL representation for module `\LDCE'.
+Generating RTLIL representation for module `\LDPE'.
+Generating RTLIL representation for module `\LDCPE'.
+Generating RTLIL representation for module `\AND2B1L'.
+Generating RTLIL representation for module `\OR2L'.
+Generating RTLIL representation for module `\RAM16X1S'.
+Generating RTLIL representation for module `\RAM16X1S_1'.
+Generating RTLIL representation for module `\RAM32X1S'.
+Generating RTLIL representation for module `\RAM32X1S_1'.
+Generating RTLIL representation for module `\RAM64X1S'.
+Generating RTLIL representation for module `\RAM64X1S_1'.
+Generating RTLIL representation for module `\RAM128X1S'.
+Generating RTLIL representation for module `\RAM128X1S_1'.
+Generating RTLIL representation for module `\RAM256X1S'.
+Generating RTLIL representation for module `\RAM512X1S'.
+Generating RTLIL representation for module `\RAM16X2S'.
+Generating RTLIL representation for module `\RAM32X2S'.
+Generating RTLIL representation for module `\RAM64X2S'.
+Generating RTLIL representation for module `\RAM16X4S'.
+Generating RTLIL representation for module `\RAM32X4S'.
+Generating RTLIL representation for module `\RAM16X8S'.
+Generating RTLIL representation for module `\RAM32X8S'.
+Generating RTLIL representation for module `\RAM16X1D'.
+Generating RTLIL representation for module `\RAM16X1D_1'.
+Generating RTLIL representation for module `\RAM32X1D'.
+Generating RTLIL representation for module `\RAM32X1D_1'.
+Generating RTLIL representation for module `\RAM64X1D'.
+Generating RTLIL representation for module `\RAM64X1D_1'.
+Generating RTLIL representation for module `\RAM128X1D'.
+Generating RTLIL representation for module `\RAM256X1D'.
+Generating RTLIL representation for module `\RAM32M'.
+Generating RTLIL representation for module `\RAM32M16'.
+Generating RTLIL representation for module `\RAM64M'.
+Generating RTLIL representation for module `\RAM64M8'.
+Generating RTLIL representation for module `\RAM32X16DR8'.
+Generating RTLIL representation for module `\RAM64X8SW'.
+Generating RTLIL representation for module `\ROM16X1'.
+Generating RTLIL representation for module `\ROM32X1'.
+Generating RTLIL representation for module `\ROM64X1'.
+Generating RTLIL representation for module `\ROM128X1'.
+Generating RTLIL representation for module `\ROM256X1'.
+Generating RTLIL representation for module `\SRL16'.
+Generating RTLIL representation for module `\SRL16E'.
+Generating RTLIL representation for module `\SRLC16'.
+Generating RTLIL representation for module `\SRLC16E'.
+Generating RTLIL representation for module `\SRLC32E'.
+Generating RTLIL representation for module `\CFGLUT5'.
+Generating RTLIL representation for module `\MULT18X18'.
+Generating RTLIL representation for module `\MULT18X18S'.
+Generating RTLIL representation for module `\MULT18X18SIO'.
+Generating RTLIL representation for module `\DSP48A'.
+Generating RTLIL representation for module `\DSP48A1'.
+Generating RTLIL representation for module `\DSP48'.
+Generating RTLIL representation for module `\DSP48E1'.
+Generating RTLIL representation for module `\RAMB18E1'.
+Generating RTLIL representation for module `\RAMB36E1'.
+Successfully finished Verilog frontend.
+
+3.2. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/xilinx/cells_xtra.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/xilinx/cells_xtra.v' to AST representation.
+Generating RTLIL representation for module `\RAMB4_S1'.
+Generating RTLIL representation for module `\RAMB4_S2'.
+Generating RTLIL representation for module `\RAMB4_S4'.
+Generating RTLIL representation for module `\RAMB4_S8'.
+Generating RTLIL representation for module `\RAMB4_S16'.
+Generating RTLIL representation for module `\RAMB4_S1_S1'.
+Generating RTLIL representation for module `\RAMB4_S1_S2'.
+Generating RTLIL representation for module `\RAMB4_S1_S4'.
+Generating RTLIL representation for module `\RAMB4_S1_S8'.
+Generating RTLIL representation for module `\RAMB4_S1_S16'.
+Generating RTLIL representation for module `\RAMB4_S2_S2'.
+Generating RTLIL representation for module `\RAMB4_S2_S4'.
+Generating RTLIL representation for module `\RAMB4_S2_S8'.
+Generating RTLIL representation for module `\RAMB4_S2_S16'.
+Generating RTLIL representation for module `\RAMB4_S4_S4'.
+Generating RTLIL representation for module `\RAMB4_S4_S8'.
+Generating RTLIL representation for module `\RAMB4_S4_S16'.
+Generating RTLIL representation for module `\RAMB4_S8_S8'.
+Generating RTLIL representation for module `\RAMB4_S8_S16'.
+Generating RTLIL representation for module `\RAMB4_S16_S16'.
+Generating RTLIL representation for module `\RAMB16_S1'.
+Generating RTLIL representation for module `\RAMB16_S2'.
+Generating RTLIL representation for module `\RAMB16_S4'.
+Generating RTLIL representation for module `\RAMB16_S9'.
+Generating RTLIL representation for module `\RAMB16_S18'.
+Generating RTLIL representation for module `\RAMB16_S36'.
+Generating RTLIL representation for module `\RAMB16_S1_S1'.
+Generating RTLIL representation for module `\RAMB16_S1_S2'.
+Generating RTLIL representation for module `\RAMB16_S1_S4'.
+Generating RTLIL representation for module `\RAMB16_S1_S9'.
+Generating RTLIL representation for module `\RAMB16_S1_S18'.
+Generating RTLIL representation for module `\RAMB16_S1_S36'.
+Generating RTLIL representation for module `\RAMB16_S2_S2'.
+Generating RTLIL representation for module `\RAMB16_S2_S4'.
+Generating RTLIL representation for module `\RAMB16_S2_S9'.
+Generating RTLIL representation for module `\RAMB16_S2_S18'.
+Generating RTLIL representation for module `\RAMB16_S2_S36'.
+Generating RTLIL representation for module `\RAMB16_S4_S4'.
+Generating RTLIL representation for module `\RAMB16_S4_S9'.
+Generating RTLIL representation for module `\RAMB16_S4_S18'.
+Generating RTLIL representation for module `\RAMB16_S4_S36'.
+Generating RTLIL representation for module `\RAMB16_S9_S9'.
+Generating RTLIL representation for module `\RAMB16_S9_S18'.
+Generating RTLIL representation for module `\RAMB16_S9_S36'.
+Generating RTLIL representation for module `\RAMB16_S18_S18'.
+Generating RTLIL representation for module `\RAMB16_S18_S36'.
+Generating RTLIL representation for module `\RAMB16_S36_S36'.
+Generating RTLIL representation for module `\RAMB16BWE_S18'.
+Generating RTLIL representation for module `\RAMB16BWE_S36'.
+Generating RTLIL representation for module `\RAMB16BWE_S18_S9'.
+Generating RTLIL representation for module `\RAMB16BWE_S18_S18'.
+Generating RTLIL representation for module `\RAMB16BWE_S36_S9'.
+Generating RTLIL representation for module `\RAMB16BWE_S36_S18'.
+Generating RTLIL representation for module `\RAMB16BWE_S36_S36'.
+Generating RTLIL representation for module `\RAMB16BWER'.
+Generating RTLIL representation for module `\RAMB8BWER'.
+Generating RTLIL representation for module `\FIFO16'.
+Generating RTLIL representation for module `\RAMB16'.
+Generating RTLIL representation for module `\RAMB32_S64_ECC'.
+Generating RTLIL representation for module `\FIFO18'.
+Generating RTLIL representation for module `\FIFO18_36'.
+Generating RTLIL representation for module `\FIFO36'.
+Generating RTLIL representation for module `\FIFO36_72'.
+Generating RTLIL representation for module `\RAMB18'.
+Generating RTLIL representation for module `\RAMB36'.
+Generating RTLIL representation for module `\RAMB18SDP'.
+Generating RTLIL representation for module `\RAMB36SDP'.
+Generating RTLIL representation for module `\FIFO18E1'.
+Generating RTLIL representation for module `\FIFO36E1'.
+Generating RTLIL representation for module `\FIFO18E2'.
+Generating RTLIL representation for module `\FIFO36E2'.
+Generating RTLIL representation for module `\RAMB18E2'.
+Generating RTLIL representation for module `\RAMB36E2'.
+Generating RTLIL representation for module `\URAM288'.
+Generating RTLIL representation for module `\URAM288_BASE'.
+Generating RTLIL representation for module `\DSP48E'.
+Generating RTLIL representation for module `\DSP48E2'.
+Generating RTLIL representation for module `\FDDRCPE'.
+Generating RTLIL representation for module `\FDDRRSE'.
+Generating RTLIL representation for module `\IFDDRCPE'.
+Generating RTLIL representation for module `\IFDDRRSE'.
+Generating RTLIL representation for module `\OFDDRCPE'.
+Generating RTLIL representation for module `\OFDDRRSE'.
+Generating RTLIL representation for module `\OFDDRTCPE'.
+Generating RTLIL representation for module `\OFDDRTRSE'.
+Generating RTLIL representation for module `\IDDR2'.
+Generating RTLIL representation for module `\ODDR2'.
+Generating RTLIL representation for module `\IDDR'.
+Generating RTLIL representation for module `\IDDR_2CLK'.
+Generating RTLIL representation for module `\ODDR'.
+Generating RTLIL representation for module `\IDELAYCTRL'.
+Generating RTLIL representation for module `\IDELAY'.
+Generating RTLIL representation for module `\ISERDES'.
+Generating RTLIL representation for module `\OSERDES'.
+Generating RTLIL representation for module `\IODELAY'.
+Generating RTLIL representation for module `\ISERDES_NODELAY'.
+Generating RTLIL representation for module `\IODELAYE1'.
+Generating RTLIL representation for module `\ISERDESE1'.
+Generating RTLIL representation for module `\OSERDESE1'.
+Generating RTLIL representation for module `\IDELAYE2'.
+Generating RTLIL representation for module `\ODELAYE2'.
+Generating RTLIL representation for module `\ISERDESE2'.
+Generating RTLIL representation for module `\OSERDESE2'.
+Generating RTLIL representation for module `\PHASER_IN'.
+Generating RTLIL representation for module `\PHASER_IN_PHY'.
+Generating RTLIL representation for module `\PHASER_OUT'.
+Generating RTLIL representation for module `\PHASER_OUT_PHY'.
+Generating RTLIL representation for module `\PHASER_REF'.
+Generating RTLIL representation for module `\PHY_CONTROL'.
+Generating RTLIL representation for module `\IDDRE1'.
+Generating RTLIL representation for module `\ODDRE1'.
+Generating RTLIL representation for module `\IDELAYE3'.
+Generating RTLIL representation for module `\ODELAYE3'.
+Generating RTLIL representation for module `\ISERDESE3'.
+Generating RTLIL representation for module `\OSERDESE3'.
+Generating RTLIL representation for module `\BITSLICE_CONTROL'.
+Generating RTLIL representation for module `\RIU_OR'.
+Generating RTLIL representation for module `\RX_BITSLICE'.
+Generating RTLIL representation for module `\RXTX_BITSLICE'.
+Generating RTLIL representation for module `\TX_BITSLICE'.
+Generating RTLIL representation for module `\TX_BITSLICE_TRI'.
+Generating RTLIL representation for module `\IODELAY2'.
+Generating RTLIL representation for module `\IODRP2'.
+Generating RTLIL representation for module `\IODRP2_MCB'.
+Generating RTLIL representation for module `\ISERDES2'.
+Generating RTLIL representation for module `\OSERDES2'.
+Generating RTLIL representation for module `\IBUF_DLY_ADJ'.
+Generating RTLIL representation for module `\IBUF_IBUFDISABLE'.
+Generating RTLIL representation for module `\IBUF_INTERMDISABLE'.
+Generating RTLIL representation for module `\IBUF_ANALOG'.
+Generating RTLIL representation for module `\IBUFE3'.
+Generating RTLIL representation for module `\IBUFDS'.
+Generating RTLIL representation for module `\IBUFDS_DLY_ADJ'.
+Generating RTLIL representation for module `\IBUFDS_IBUFDISABLE'.
+Generating RTLIL representation for module `\IBUFDS_INTERMDISABLE'.
+Generating RTLIL representation for module `\IBUFDS_DIFF_OUT'.
+Generating RTLIL representation for module `\IBUFDS_DIFF_OUT_IBUFDISABLE'.
+Generating RTLIL representation for module `\IBUFDS_DIFF_OUT_INTERMDISABLE'.
+Generating RTLIL representation for module `\IBUFDSE3'.
+Generating RTLIL representation for module `\IBUFDS_DPHY'.
+Generating RTLIL representation for module `\IBUFGDS'.
+Generating RTLIL representation for module `\IBUFGDS_DIFF_OUT'.
+Generating RTLIL representation for module `\IOBUF_DCIEN'.
+Generating RTLIL representation for module `\IOBUF_INTERMDISABLE'.
+Generating RTLIL representation for module `\IOBUFE3'.
+Generating RTLIL representation for module `\IOBUFDS'.
+Generating RTLIL representation for module `\IOBUFDS_DCIEN'.
+Generating RTLIL representation for module `\IOBUFDS_INTERMDISABLE'.
+Generating RTLIL representation for module `\IOBUFDS_DIFF_OUT'.
+Generating RTLIL representation for module `\IOBUFDS_DIFF_OUT_DCIEN'.
+Generating RTLIL representation for module `\IOBUFDS_DIFF_OUT_INTERMDISABLE'.
+Generating RTLIL representation for module `\IOBUFDSE3'.
+Generating RTLIL representation for module `\OBUFDS'.
+Generating RTLIL representation for module `\OBUFDS_DPHY'.
+Generating RTLIL representation for module `\OBUFTDS'.
+Generating RTLIL representation for module `\KEEPER'.
+Generating RTLIL representation for module `\PULLDOWN'.
+Generating RTLIL representation for module `\PULLUP'.
+Generating RTLIL representation for module `\DCIRESET'.
+Generating RTLIL representation for module `\HPIO_VREF'.
+Generating RTLIL representation for module `\BUFGCE'.
+Generating RTLIL representation for module `\BUFGCE_1'.
+Generating RTLIL representation for module `\BUFGMUX'.
+Generating RTLIL representation for module `\BUFGMUX_1'.
+Generating RTLIL representation for module `\BUFGMUX_CTRL'.
+Generating RTLIL representation for module `\BUFGMUX_VIRTEX4'.
+Generating RTLIL representation for module `\BUFG_GT'.
+Generating RTLIL representation for module `\BUFG_GT_SYNC'.
+Generating RTLIL representation for module `\BUFG_PS'.
+Generating RTLIL representation for module `\BUFGCE_DIV'.
+Generating RTLIL representation for module `\BUFH'.
+Generating RTLIL representation for module `\BUFIO2'.
+Generating RTLIL representation for module `\BUFIO2_2CLK'.
+Generating RTLIL representation for module `\BUFIO2FB'.
+Generating RTLIL representation for module `\BUFPLL'.
+Generating RTLIL representation for module `\BUFPLL_MCB'.
+Generating RTLIL representation for module `\BUFIO'.
+Generating RTLIL representation for module `\BUFIODQS'.
+Generating RTLIL representation for module `\BUFR'.
+Generating RTLIL representation for module `\BUFMR'.
+Generating RTLIL representation for module `\BUFMRCE'.
+Generating RTLIL representation for module `\DCM'.
+Generating RTLIL representation for module `\DCM_SP'.
+Generating RTLIL representation for module `\DCM_CLKGEN'.
+Generating RTLIL representation for module `\DCM_ADV'.
+Generating RTLIL representation for module `\DCM_BASE'.
+Generating RTLIL representation for module `\DCM_PS'.
+Generating RTLIL representation for module `\PMCD'.
+Generating RTLIL representation for module `\PLL_ADV'.
+Generating RTLIL representation for module `\PLL_BASE'.
+Generating RTLIL representation for module `\MMCM_ADV'.
+Generating RTLIL representation for module `\MMCM_BASE'.
+Generating RTLIL representation for module `\MMCME2_ADV'.
+Generating RTLIL representation for module `\MMCME2_BASE'.
+Generating RTLIL representation for module `\PLLE2_ADV'.
+Generating RTLIL representation for module `\PLLE2_BASE'.
+Generating RTLIL representation for module `\MMCME3_ADV'.
+Generating RTLIL representation for module `\MMCME3_BASE'.
+Generating RTLIL representation for module `\PLLE3_ADV'.
+Generating RTLIL representation for module `\PLLE3_BASE'.
+Generating RTLIL representation for module `\MMCME4_ADV'.
+Generating RTLIL representation for module `\MMCME4_BASE'.
+Generating RTLIL representation for module `\PLLE4_ADV'.
+Generating RTLIL representation for module `\PLLE4_BASE'.
+Generating RTLIL representation for module `\BUFT'.
+Generating RTLIL representation for module `\IN_FIFO'.
+Generating RTLIL representation for module `\OUT_FIFO'.
+Generating RTLIL representation for module `\HARD_SYNC'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN3'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN3E'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN3A'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN6'.
+Generating RTLIL representation for module `\STARTUP_VIRTEX4'.
+Generating RTLIL representation for module `\STARTUP_VIRTEX5'.
+Generating RTLIL representation for module `\STARTUP_VIRTEX6'.
+Generating RTLIL representation for module `\STARTUPE2'.
+Generating RTLIL representation for module `\STARTUPE3'.
+Generating RTLIL representation for module `\CAPTURE_SPARTAN3'.
+Generating RTLIL representation for module `\CAPTURE_SPARTAN3A'.
+Generating RTLIL representation for module `\CAPTURE_VIRTEX4'.
+Generating RTLIL representation for module `\CAPTURE_VIRTEX5'.
+Generating RTLIL representation for module `\CAPTURE_VIRTEX6'.
+Generating RTLIL representation for module `\CAPTUREE2'.
+Generating RTLIL representation for module `\ICAP_SPARTAN3A'.
+Generating RTLIL representation for module `\ICAP_SPARTAN6'.
+Generating RTLIL representation for module `\ICAP_VIRTEX4'.
+Generating RTLIL representation for module `\ICAP_VIRTEX5'.
+Generating RTLIL representation for module `\ICAP_VIRTEX6'.
+Generating RTLIL representation for module `\ICAPE2'.
+Generating RTLIL representation for module `\ICAPE3'.
+Generating RTLIL representation for module `\BSCAN_SPARTAN3'.
+Generating RTLIL representation for module `\BSCAN_SPARTAN3A'.
+Generating RTLIL representation for module `\BSCAN_SPARTAN6'.
+Generating RTLIL representation for module `\BSCAN_VIRTEX4'.
+Generating RTLIL representation for module `\BSCAN_VIRTEX5'.
+Generating RTLIL representation for module `\BSCAN_VIRTEX6'.
+Generating RTLIL representation for module `\BSCANE2'.
+Generating RTLIL representation for module `\DNA_PORT'.
+Generating RTLIL representation for module `\DNA_PORTE2'.
+Generating RTLIL representation for module `\FRAME_ECC_VIRTEX4'.
+Generating RTLIL representation for module `\FRAME_ECC_VIRTEX5'.
+Generating RTLIL representation for module `\FRAME_ECC_VIRTEX6'.
+Generating RTLIL representation for module `\FRAME_ECCE2'.
+Generating RTLIL representation for module `\FRAME_ECCE3'.
+Generating RTLIL representation for module `\FRAME_ECCE4'.
+Generating RTLIL representation for module `\USR_ACCESS_VIRTEX4'.
+Generating RTLIL representation for module `\USR_ACCESS_VIRTEX5'.
+Generating RTLIL representation for module `\USR_ACCESS_VIRTEX6'.
+Generating RTLIL representation for module `\USR_ACCESSE2'.
+Generating RTLIL representation for module `\POST_CRC_INTERNAL'.
+Generating RTLIL representation for module `\SUSPEND_SYNC'.
+Generating RTLIL representation for module `\KEY_CLEAR'.
+Generating RTLIL representation for module `\MASTER_JTAG'.
+Generating RTLIL representation for module `\SPI_ACCESS'.
+Generating RTLIL representation for module `\EFUSE_USR'.
+Generating RTLIL representation for module `\SYSMON'.
+Generating RTLIL representation for module `\XADC'.
+Generating RTLIL representation for module `\SYSMONE1'.
+Generating RTLIL representation for module `\SYSMONE4'.
+Generating RTLIL representation for module `\GTPA1_DUAL'.
+Generating RTLIL representation for module `\GT11_CUSTOM'.
+Generating RTLIL representation for module `\GT11_DUAL'.
+Generating RTLIL representation for module `\GT11CLK'.
+Generating RTLIL representation for module `\GT11CLK_MGT'.
+Generating RTLIL representation for module `\GTP_DUAL'.
+Generating RTLIL representation for module `\GTX_DUAL'.
+Generating RTLIL representation for module `\CRC32'.
+Generating RTLIL representation for module `\CRC64'.
+Generating RTLIL representation for module `\GTHE1_QUAD'.
+Generating RTLIL representation for module `\GTXE1'.
+Generating RTLIL representation for module `\IBUFDS_GTXE1'.
+Generating RTLIL representation for module `\IBUFDS_GTHE1'.
+Generating RTLIL representation for module `\GTHE2_CHANNEL'.
+Generating RTLIL representation for module `\GTHE2_COMMON'.
+Generating RTLIL representation for module `\GTPE2_CHANNEL'.
+Generating RTLIL representation for module `\GTPE2_COMMON'.
+Generating RTLIL representation for module `\GTXE2_CHANNEL'.
+Generating RTLIL representation for module `\GTXE2_COMMON'.
+Generating RTLIL representation for module `\IBUFDS_GTE2'.
+Generating RTLIL representation for module `\GTHE3_CHANNEL'.
+Generating RTLIL representation for module `\GTHE3_COMMON'.
+Generating RTLIL representation for module `\GTYE3_CHANNEL'.
+Generating RTLIL representation for module `\GTYE3_COMMON'.
+Generating RTLIL representation for module `\IBUFDS_GTE3'.
+Generating RTLIL representation for module `\OBUFDS_GTE3'.
+Generating RTLIL representation for module `\OBUFDS_GTE3_ADV'.
+Generating RTLIL representation for module `\GTHE4_CHANNEL'.
+Generating RTLIL representation for module `\GTHE4_COMMON'.
+Generating RTLIL representation for module `\GTYE4_CHANNEL'.
+Generating RTLIL representation for module `\GTYE4_COMMON'.
+Generating RTLIL representation for module `\IBUFDS_GTE4'.
+Generating RTLIL representation for module `\OBUFDS_GTE4'.
+Generating RTLIL representation for module `\OBUFDS_GTE4_ADV'.
+Generating RTLIL representation for module `\GTM_DUAL'.
+Generating RTLIL representation for module `\IBUFDS_GTM'.
+Generating RTLIL representation for module `\OBUFDS_GTM'.
+Generating RTLIL representation for module `\OBUFDS_GTM_ADV'.
+Generating RTLIL representation for module `\HSDAC'.
+Generating RTLIL representation for module `\HSADC'.
+Generating RTLIL representation for module `\RFDAC'.
+Generating RTLIL representation for module `\RFADC'.
+Generating RTLIL representation for module `\PCIE_A1'.
+Generating RTLIL representation for module `\PCIE_EP'.
+Generating RTLIL representation for module `\PCIE_2_0'.
+Generating RTLIL representation for module `\PCIE_2_1'.
+Generating RTLIL representation for module `\PCIE_3_0'.
+Generating RTLIL representation for module `\PCIE_3_1'.
+Generating RTLIL representation for module `\PCIE40E4'.
+Generating RTLIL representation for module `\PCIE4CE4'.
+Generating RTLIL representation for module `\EMAC'.
+Generating RTLIL representation for module `\TEMAC'.
+Generating RTLIL representation for module `\TEMAC_SINGLE'.
+Generating RTLIL representation for module `\CMAC'.
+Generating RTLIL representation for module `\CMACE4'.
+Generating RTLIL representation for module `\MCB'.
+Generating RTLIL representation for module `\HBM_REF_CLK'.
+Generating RTLIL representation for module `\HBM_SNGLBLI_INTF_APB'.
+Generating RTLIL representation for module `\HBM_SNGLBLI_INTF_AXI'.
+Generating RTLIL representation for module `\HBM_ONE_STACK_INTF'.
+Generating RTLIL representation for module `\HBM_TWO_STACK_INTF'.
+Generating RTLIL representation for module `\PPC405_ADV'.
+Generating RTLIL representation for module `\PPC440'.
+Generating RTLIL representation for module `\PS7'.
+Generating RTLIL representation for module `\PS8'.
+Generating RTLIL representation for module `\ILKN'.
+Generating RTLIL representation for module `\ILKNE4'.
+Generating RTLIL representation for module `\VCU'.
+Generating RTLIL representation for module `\FE'.
+Successfully finished Verilog frontend.
+
+3.3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.3.1. Analyzing design hierarchy..
+Top module:  \coarse5_dot
+Used module:     \kv_q8_block
+
+3.3.2. Analyzing design hierarchy..
+Top module:  \coarse5_dot
+Used module:     \kv_q8_block
+Removed 0 unused modules.
+
+3.4. Executing PROC pass (convert processes to netlists).
+
+3.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33 in module kv_q8_block.
+Marked 1 switch rules as full_case in process $proc$coarse5_dot.v:19$4 in module coarse5_dot.
+Removed a total of 0 dead cases.
+
+3.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 34 assignments to connections.
+
+3.4.4. Executing PROC_INIT pass (extract init attributes).
+
+3.4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~4 debug messages>
+
+3.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+     1/86: $1\i[31:0]
+     2/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$30.$result[31:0]$97
+     3/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$30.value[16:0]$98
+     4/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$29.$result[31:0]$95
+     5/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$29.value[16:0]$96
+     6/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$28.$result[31:0]$93
+     7/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$28.value[16:0]$94
+     8/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$27.$result[31:0]$91
+     9/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$27.value[16:0]$92
+    10/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$26.$result[31:0]$89
+    11/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$26.value[16:0]$90
+    12/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$25.$result[31:0]$87
+    13/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$25.value[16:0]$88
+    14/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$24.$result[31:0]$85
+    15/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$24.value[16:0]$86
+    16/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$23.$result[31:0]$83
+    17/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$23.value[16:0]$84
+    18/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$22.$result[31:0]$81
+    19/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$22.value[16:0]$82
+    20/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$21.$result[31:0]$79
+    21/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$21.value[16:0]$80
+    22/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$20.$result[31:0]$77
+    23/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$20.value[16:0]$78
+    24/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$19.$result[31:0]$75
+    25/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$19.value[16:0]$76
+    26/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$18.$result[31:0]$73
+    27/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$18.value[16:0]$74
+    28/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$17.$result[31:0]$71
+    29/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$17.value[16:0]$72
+    30/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$16.$result[31:0]$69
+    31/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$16.value[16:0]$70
+    32/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$15.$result[31:0]$67
+    33/86: $1\extend$func$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$15.value[16:0]$68
+    34/86: $0\partial[3][31:0]
+    35/86: $0\partial[2][31:0]
+    36/86: $0\partial[1][31:0]
+    37/86: $0\partial[0][31:0]
+    38/86: $0\pair[15][16:0]
+    39/86: $0\pair[14][16:0]
+    40/86: $0\pair[13][16:0]
+    41/86: $0\pair[12][16:0]
+    42/86: $0\pair[11][16:0]
+    43/86: $0\pair[10][16:0]
+    44/86: $0\pair[9][16:0]
+    45/86: $0\pair[8][16:0]
+    46/86: $0\pair[7][16:0]
+    47/86: $0\pair[6][16:0]
+    48/86: $0\pair[5][16:0]
+    49/86: $0\pair[4][16:0]
+    50/86: $0\pair[3][16:0]
+    51/86: $0\pair[2][16:0]
+    52/86: $0\pair[1][16:0]
+    53/86: $0\pair[0][16:0]
+    54/86: $0\product[31][15:0]
+    55/86: $0\product[30][15:0]
+    56/86: $0\product[29][15:0]
+    57/86: $0\product[28][15:0]
+    58/86: $0\product[27][15:0]
+    59/86: $0\product[26][15:0]
+    60/86: $0\product[25][15:0]
+    61/86: $0\product[24][15:0]
+    62/86: $0\product[23][15:0]
+    63/86: $0\product[22][15:0]
+    64/86: $0\product[21][15:0]
+    65/86: $0\product[20][15:0]
+    66/86: $0\product[19][15:0]
+    67/86: $0\product[18][15:0]
+    68/86: $0\product[17][15:0]
+    69/86: $0\product[16][15:0]
+    70/86: $0\product[15][15:0]
+    71/86: $0\product[14][15:0]
+    72/86: $0\product[13][15:0]
+    73/86: $0\product[12][15:0]
+    74/86: $0\product[11][15:0]
+    75/86: $0\product[10][15:0]
+    76/86: $0\product[9][15:0]
+    77/86: $0\product[8][15:0]
+    78/86: $0\product[7][15:0]
+    79/86: $0\product[6][15:0]
+    80/86: $0\product[5][15:0]
+    81/86: $0\product[4][15:0]
+    82/86: $0\product[3][15:0]
+    83/86: $0\product[2][15:0]
+    84/86: $0\product[1][15:0]
+    85/86: $0\product[0][15:0]
+    86/86: $0\valid[2:0]
+Creating decoders for process `\coarse5_dot.$proc$coarse5_dot.v:19$4'.
+     1/7: $1$fordecl_block$2.j[31:0]$6
+     2/7: $0\high[2][15:0]
+     3/7: $0\high[1][15:0]
+     4/7: $0\high[0][15:0]
+     5/7: $0\low[2][15:0]
+     6/7: $0\low[1][15:0]
+     7/7: $0\low[0][15:0]
+
+3.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\kv_q8_block.\i' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1536' with positive edge clock.
+Creating register for signal `\kv_q8_block.\valid' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1537' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[0]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1538' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[1]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1539' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[2]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1540' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[3]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1541' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[4]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1542' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[5]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1543' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[6]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1544' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[7]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1545' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[8]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1546' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[9]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1547' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[10]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1548' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[11]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1549' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[12]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1550' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[13]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1551' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[14]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1552' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[15]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1553' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[16]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1554' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[17]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1555' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[18]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1556' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[19]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1557' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[20]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1558' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[21]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1559' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[22]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1560' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[23]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1561' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[24]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1562' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[25]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1563' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[26]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1564' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[27]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1565' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[28]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1566' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[29]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1567' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[30]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1568' with positive edge clock.
+Creating register for signal `\kv_q8_block.\product[31]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1569' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[0]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1570' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[1]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1571' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[2]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1572' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[3]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1573' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[4]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1574' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[5]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1575' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[6]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1576' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[7]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1577' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[8]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1578' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[9]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1579' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[10]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1580' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[11]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1581' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[12]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1582' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[13]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1583' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[14]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1584' with positive edge clock.
+Creating register for signal `\kv_q8_block.\pair[15]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1585' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[0]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1586' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[1]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1587' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[2]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1588' with positive edge clock.
+Creating register for signal `\kv_q8_block.\partial[3]' using process `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+  created $dff cell `$procdff$1589' with positive edge clock.
+Creating register for signal `\coarse5_dot.$fordecl_block$2.j' using process `\coarse5_dot.$proc$coarse5_dot.v:19$4'.
+  created $dff cell `$procdff$1590' with positive edge clock.
+Creating register for signal `\coarse5_dot.\low[0]' using process `\coarse5_dot.$proc$coarse5_dot.v:19$4'.
+  created $dff cell `$procdff$1591' with positive edge clock.
+Creating register for signal `\coarse5_dot.\low[1]' using process `\coarse5_dot.$proc$coarse5_dot.v:19$4'.
+  created $dff cell `$procdff$1592' with positive edge clock.
+Creating register for signal `\coarse5_dot.\low[2]' using process `\coarse5_dot.$proc$coarse5_dot.v:19$4'.
+  created $dff cell `$procdff$1593' with positive edge clock.
+Creating register for signal `\coarse5_dot.\high[0]' using process `\coarse5_dot.$proc$coarse5_dot.v:19$4'.
+  created $dff cell `$procdff$1594' with positive edge clock.
+Creating register for signal `\coarse5_dot.\high[1]' using process `\coarse5_dot.$proc$coarse5_dot.v:19$4'.
+  created $dff cell `$procdff$1595' with positive edge clock.
+Creating register for signal `\coarse5_dot.\high[2]' using process `\coarse5_dot.$proc$coarse5_dot.v:19$4'.
+  created $dff cell `$procdff$1596' with positive edge clock.
+
+3.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+Removing empty process `kv_q8_block.$proc$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:30$33'.
+Found and cleaned up 1 empty switch in `\coarse5_dot.$proc$coarse5_dot.v:19$4'.
+Removing empty process `coarse5_dot.$proc$coarse5_dot.v:19$4'.
+Cleaned up 4 empty switches.
+
+3.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module kv_q8_block.
+<suppressed ~1 debug messages>
+Optimizing module coarse5_dot.
+
+3.5. Executing FLATTEN pass (flatten design).
+Deleting now unused module kv_q8_block.
+<suppressed ~1 debug messages>
+
+3.6. Executing TRIBUF pass.
+
+3.7. Executing DEMINOUT pass (demote inout ports to input or output).
+
+3.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module coarse5_dot.
+<suppressed ~32 debug messages>
+
+3.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \coarse5_dot..
+Removed 37 unused cells and 294 unused wires.
+<suppressed ~55 debug messages>
+
+3.10. Executing CHECK pass (checking for obvious problems).
+Checking module coarse5_dot...
+Found and reported 0 problems.
+
+3.11. Executing OPT pass (performing simple optimizations).
+
+3.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module coarse5_dot.
+
+3.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\coarse5_dot'.
+Computing hashes of 187 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Removed a total of 0 cells.
+
+3.11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \coarse5_dot..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~119 debug messages>
+
+3.11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \coarse5_dot.
+Performed a total of 0 changes.
+
+3.11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\coarse5_dot'.
+Computing hashes of 187 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Removed a total of 0 cells.
+
+3.11.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \coarse5_dot..
+
+3.11.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module coarse5_dot.
+
+3.11.9. Finished fast OPT passes. (There is nothing left to do.)
+
+3.12. Executing FSM pass (extract and optimize FSM).
+
+3.12.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+3.12.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+3.12.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.12.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \coarse5_dot..
+
+3.12.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.12.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+3.12.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+3.12.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+3.13. Executing OPT pass (performing simple optimizations).
+
+3.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module coarse5_dot.
+
+3.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\coarse5_dot'.
+Computing hashes of 187 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Removed a total of 0 cells.
+
+3.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \coarse5_dot..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~119 debug messages>
+
+3.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \coarse5_dot.
+Performed a total of 0 changes.
+
+3.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\coarse5_dot'.
+Computing hashes of 187 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Removed a total of 0 cells.
+
+3.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$1591 ($dff) from module coarse5_dot (D = \negative_tail, Q = \low[0]).
+Adding EN signal on $procdff$1592 ($dff) from module coarse5_dot (D = \low[0], Q = \low[1]).
+Adding EN signal on $procdff$1593 ($dff) from module coarse5_dot (D = \low[1], Q = \low[2]).
+Adding EN signal on $procdff$1594 ($dff) from module coarse5_dot (D = \positive_tail, Q = \high[0]).
+Adding EN signal on $procdff$1595 ($dff) from module coarse5_dot (D = \high[0], Q = \high[1]).
+Adding EN signal on $procdff$1596 ($dff) from module coarse5_dot (D = \high[1], Q = \high[2]).
+Adding EN signal on $flatten\core.$procdff$1589 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$158_Y, Q = \core.partial[3]).
+Adding EN signal on $flatten\core.$procdff$1588 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$155_Y, Q = \core.partial[2]).
+Adding EN signal on $flatten\core.$procdff$1587 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$152_Y, Q = \core.partial[1]).
+Adding EN signal on $flatten\core.$procdff$1586 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$149_Y, Q = \core.partial[0]).
+Adding EN signal on $flatten\core.$procdff$1585 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$146_Y, Q = \core.pair[15]).
+Adding EN signal on $flatten\core.$procdff$1584 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$145_Y, Q = \core.pair[14]).
+Adding EN signal on $flatten\core.$procdff$1583 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$144_Y, Q = \core.pair[13]).
+Adding EN signal on $flatten\core.$procdff$1582 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$143_Y, Q = \core.pair[12]).
+Adding EN signal on $flatten\core.$procdff$1581 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$142_Y, Q = \core.pair[11]).
+Adding EN signal on $flatten\core.$procdff$1580 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$141_Y, Q = \core.pair[10]).
+Adding EN signal on $flatten\core.$procdff$1579 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$140_Y, Q = \core.pair[9]).
+Adding EN signal on $flatten\core.$procdff$1578 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$139_Y, Q = \core.pair[8]).
+Adding EN signal on $flatten\core.$procdff$1577 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$138_Y, Q = \core.pair[7]).
+Adding EN signal on $flatten\core.$procdff$1576 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$137_Y, Q = \core.pair[6]).
+Adding EN signal on $flatten\core.$procdff$1575 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$136_Y, Q = \core.pair[5]).
+Adding EN signal on $flatten\core.$procdff$1574 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$135_Y, Q = \core.pair[4]).
+Adding EN signal on $flatten\core.$procdff$1573 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$134_Y, Q = \core.pair[3]).
+Adding EN signal on $flatten\core.$procdff$1572 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$133_Y, Q = \core.pair[2]).
+Adding EN signal on $flatten\core.$procdff$1571 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$132_Y, Q = \core.pair[1]).
+Adding EN signal on $flatten\core.$procdff$1570 ($dff) from module coarse5_dot (D = $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$131_Y, Q = \core.pair[0]).
+Adding EN signal on $flatten\core.$procdff$1569 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$130_Y [15:3] 3'000 }, Q = \core.product[31]).
+Adding EN signal on $flatten\core.$procdff$1568 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$129_Y [15:3] 3'000 }, Q = \core.product[30]).
+Adding EN signal on $flatten\core.$procdff$1567 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$128_Y [15:3] 3'000 }, Q = \core.product[29]).
+Adding EN signal on $flatten\core.$procdff$1566 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$127_Y [15:3] 3'000 }, Q = \core.product[28]).
+Adding EN signal on $flatten\core.$procdff$1565 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$126_Y [15:3] 3'000 }, Q = \core.product[27]).
+Adding EN signal on $flatten\core.$procdff$1564 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$125_Y [15:3] 3'000 }, Q = \core.product[26]).
+Adding EN signal on $flatten\core.$procdff$1563 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$124_Y [15:3] 3'000 }, Q = \core.product[25]).
+Adding EN signal on $flatten\core.$procdff$1562 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$123_Y [15:3] 3'000 }, Q = \core.product[24]).
+Adding EN signal on $flatten\core.$procdff$1561 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$122_Y [15:3] 3'000 }, Q = \core.product[23]).
+Adding EN signal on $flatten\core.$procdff$1560 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$121_Y [15:3] 3'000 }, Q = \core.product[22]).
+Adding EN signal on $flatten\core.$procdff$1559 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$120_Y [15:3] 3'000 }, Q = \core.product[21]).
+Adding EN signal on $flatten\core.$procdff$1558 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$119_Y [15:3] 3'000 }, Q = \core.product[20]).
+Adding EN signal on $flatten\core.$procdff$1557 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$118_Y [15:3] 3'000 }, Q = \core.product[19]).
+Adding EN signal on $flatten\core.$procdff$1556 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$117_Y [15:3] 3'000 }, Q = \core.product[18]).
+Adding EN signal on $flatten\core.$procdff$1555 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$116_Y [15:3] 3'000 }, Q = \core.product[17]).
+Adding EN signal on $flatten\core.$procdff$1554 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$115_Y [15:3] 3'000 }, Q = \core.product[16]).
+Adding EN signal on $flatten\core.$procdff$1553 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$114_Y [15:3] 3'000 }, Q = \core.product[15]).
+Adding EN signal on $flatten\core.$procdff$1552 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$113_Y [15:3] 3'000 }, Q = \core.product[14]).
+Adding EN signal on $flatten\core.$procdff$1551 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$112_Y [15:3] 3'000 }, Q = \core.product[13]).
+Adding EN signal on $flatten\core.$procdff$1550 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$111_Y [15:3] 3'000 }, Q = \core.product[12]).
+Adding EN signal on $flatten\core.$procdff$1549 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$110_Y [15:3] 3'000 }, Q = \core.product[11]).
+Adding EN signal on $flatten\core.$procdff$1548 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$109_Y [15:3] 3'000 }, Q = \core.product[10]).
+Adding EN signal on $flatten\core.$procdff$1547 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$108_Y [15:3] 3'000 }, Q = \core.product[9]).
+Adding EN signal on $flatten\core.$procdff$1546 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$107_Y [15:3] 3'000 }, Q = \core.product[8]).
+Adding EN signal on $flatten\core.$procdff$1545 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$106_Y [15:3] 3'000 }, Q = \core.product[7]).
+Adding EN signal on $flatten\core.$procdff$1544 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$105_Y [15:3] 3'000 }, Q = \core.product[6]).
+Adding EN signal on $flatten\core.$procdff$1543 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$104_Y [15:3] 3'000 }, Q = \core.product[5]).
+Adding EN signal on $flatten\core.$procdff$1542 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$103_Y [15:3] 3'000 }, Q = \core.product[4]).
+Adding EN signal on $flatten\core.$procdff$1541 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$102_Y [15:3] 3'000 }, Q = \core.product[3]).
+Adding EN signal on $flatten\core.$procdff$1540 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$101_Y [15:3] 3'000 }, Q = \core.product[2]).
+Adding EN signal on $flatten\core.$procdff$1539 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$100_Y [15:3] 3'000 }, Q = \core.product[1]).
+Adding EN signal on $flatten\core.$procdff$1538 ($dff) from module coarse5_dot (D = { $flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$99_Y [15:3] 3'000 }, Q = \core.product[0]).
+Adding SRST signal on $flatten\core.$procdff$1537 ($dff) from module coarse5_dot (D = $flatten\core.$procmux$1510_Y, Q = \core.valid, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$1656 ($sdff) from module coarse5_dot (D = { \core.valid [1:0] \valid_in }, Q = \core.valid).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1655 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1655 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1655 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1654 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1654 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1654 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1653 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1653 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1653 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1652 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1652 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1652 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1651 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1651 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1651 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1650 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1650 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1650 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1649 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1649 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1649 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1648 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1648 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1648 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1647 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1647 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1647 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1646 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1646 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1646 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1645 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1645 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1645 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1644 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1644 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1644 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1643 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1643 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1643 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1642 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1642 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1642 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1641 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1641 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1641 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1640 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1640 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1640 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1639 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1639 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1639 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1638 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1638 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1638 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1637 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1637 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1637 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1636 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1636 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1636 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1635 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1635 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1635 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1634 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1634 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1634 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1633 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1633 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1633 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1632 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1632 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1632 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1631 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1631 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1631 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1630 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1630 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1630 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1629 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1629 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1629 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1628 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1628 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1628 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1627 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1627 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1627 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1626 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1626 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1626 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1625 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1625 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1625 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1624 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1624 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1624 ($dffe) from module coarse5_dot.
+
+3.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \coarse5_dot..
+Removed 60 unused cells and 60 unused wires.
+<suppressed ~61 debug messages>
+
+3.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module coarse5_dot.
+
+3.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \coarse5_dot..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \coarse5_dot.
+Performed a total of 0 changes.
+
+3.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\coarse5_dot'.
+Computing hashes of 127 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Removed a total of 0 cells.
+
+3.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \coarse5_dot..
+
+3.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module coarse5_dot.
+
+3.13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.14. Executing WREDUCE pass (reducing word size of cells).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$157 ($add) from unsigned to signed.
+Removed top 15 bits (of 32) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$157 ($add).
+Removed top 15 bits (of 32) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$157 ($add).
+Removed top 14 bits (of 32) from port Y of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$157 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$156 ($add) from unsigned to signed.
+Removed top 15 bits (of 32) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$156 ($add).
+Removed top 15 bits (of 32) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$156 ($add).
+Removed top 14 bits (of 32) from port Y of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$156 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$154 ($add) from unsigned to signed.
+Removed top 15 bits (of 32) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$154 ($add).
+Removed top 15 bits (of 32) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$154 ($add).
+Removed top 14 bits (of 32) from port Y of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$154 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$153 ($add) from unsigned to signed.
+Removed top 15 bits (of 32) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$153 ($add).
+Removed top 15 bits (of 32) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$153 ($add).
+Removed top 14 bits (of 32) from port Y of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$153 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$151 ($add) from unsigned to signed.
+Removed top 15 bits (of 32) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$151 ($add).
+Removed top 15 bits (of 32) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$151 ($add).
+Removed top 14 bits (of 32) from port Y of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$151 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$150 ($add) from unsigned to signed.
+Removed top 15 bits (of 32) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$150 ($add).
+Removed top 15 bits (of 32) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$150 ($add).
+Removed top 14 bits (of 32) from port Y of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$150 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$148 ($add) from unsigned to signed.
+Removed top 15 bits (of 32) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$148 ($add).
+Removed top 15 bits (of 32) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$148 ($add).
+Removed top 14 bits (of 32) from port Y of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$148 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$147 ($add) from unsigned to signed.
+Removed top 15 bits (of 32) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$147 ($add).
+Removed top 15 bits (of 32) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$147 ($add).
+Removed top 14 bits (of 32) from port Y of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$147 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$146 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$146 ($add).
+Removed top 1 bits (of 17) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$146 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$145 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$145 ($add).
+Removed top 1 bits (of 17) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$145 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$144 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$144 ($add).
+Removed top 1 bits (of 17) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$144 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$143 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$143 ($add).
+Removed top 1 bits (of 17) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$143 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$142 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$142 ($add).
+Removed top 1 bits (of 17) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$142 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$141 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$141 ($add).
+Removed top 1 bits (of 17) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$141 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$140 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$140 ($add).
+Removed top 1 bits (of 17) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$140 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$139 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$139 ($add).
+Removed top 1 bits (of 17) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$139 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$138 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$138 ($add).
+Removed top 1 bits (of 17) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$138 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$137 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$137 ($add).
+Removed top 1 bits (of 17) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$137 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$136 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$136 ($add).
+Removed top 1 bits (of 17) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$136 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$135 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$135 ($add).
+Removed top 1 bits (of 17) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$135 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$134 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$134 ($add).
+Removed top 1 bits (of 17) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$134 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$133 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$133 ($add).
+Removed top 1 bits (of 17) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$133 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$132 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$132 ($add).
+Removed top 1 bits (of 17) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$132 ($add).
+Converting cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$131 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$131 ($add).
+Removed top 1 bits (of 17) from port B of cell coarse5_dot.$flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$131 ($add).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$130 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$130 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$129 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$129 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$128 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$128 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$127 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$127 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$126 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$126 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$125 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$125 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$124 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$124 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$123 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$123 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$122 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$122 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$121 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$121 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$120 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$120 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$119 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$119 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$118 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$118 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$117 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$117 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$116 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$116 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$115 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$115 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$114 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$114 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$113 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$113 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$112 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$112 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$111 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$111 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$110 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$110 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$109 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$109 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$108 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$108 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$107 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$107 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$106 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$106 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$105 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$105 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$104 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$104 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$103 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$103 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$102 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$102 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$101 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$101 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$100 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$100 ($mul).
+Removed top 8 bits (of 13) from port A of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$99 ($mul).
+Removed top 8 bits (of 16) from port B of cell coarse5_dot.$flatten\core.$mul$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:37$99 ($mul).
+
+3.15. Executing PEEPOPT pass (run peephole optimizers).
+
+3.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \coarse5_dot..
+
+3.17. Executing PMUX2SHIFTX pass.
+
+3.18. Executing SORT pass.
+
+3.19. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+3.20. Executing TECHMAP pass (map to technology primitives).
+
+3.20.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/mul2dsp.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+3.20.2. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/xilinx/xcu_dsp_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/xilinx/xcu_dsp_map.v' to AST representation.
+Generating RTLIL representation for module `$__MUL27X18'.
+Successfully finished Verilog frontend.
+
+3.20.3. Continuing TECHMAP pass.
+Using template $paramod$c9f538d0b1c02d914ef7681ca0ee60f1ed485e2c\_80_mul for cells of type $mul.
+Using template $paramod$119713eb7afc086ce8ab819d5f5ff0245e46e00a\_80_mul for cells of type $mul.
+Using template $paramod$b9d8f8002cf14aa8b34c50a7a59392649ec49ef9$__MUL27X18 for cells of type $__MUL27X18.
+No more expansions possible.
+<suppressed ~221 debug messages>
+
+3.21. Executing OPT_EXPR pass (perform const folding).
+
+3.22. Executing WREDUCE pass (reducing word size of cells).
+
+3.23. Executing XILINX_DSP pass (pack resources into DSPs).
+
+3.24. Executing TECHMAP pass (map to technology primitives).
+
+3.24.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/cmp2lut.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+3.24.2. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/cmp2lcu.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/cmp2lcu.v' to AST representation.
+Generating RTLIL representation for module `\_80_lcu_cmp_'.
+Generating RTLIL representation for module `$__CMP2LCU'.
+Successfully finished Verilog frontend.
+
+3.24.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~7 debug messages>
+
+3.25. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module coarse5_dot:
+  creating $macc model for $add$coarse5_dot.v:27$9 ($add).
+  creating $macc model for $add$coarse5_dot.v:28$8 ($add).
+  creating $macc model for $add$coarse5_dot.v:29$10 ($add).
+  creating $macc model for $add$coarse5_dot.v:30$11 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$131 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$132 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$133 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$134 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$135 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$136 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$137 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$138 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$139 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$140 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$141 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$142 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$143 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$144 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$145 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$146 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$147 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$149 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$150 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$152 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$153 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$155 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$156 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$158 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$148 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$151 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$154 ($add).
+  creating $macc model for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$157 ($add).
+  creating $macc model for $add$coarse5_dot.v:27$7 ($add).
+  merging $macc model for $add$coarse5_dot.v:27$7 into $add$coarse5_dot.v:27$9.
+  merging $macc model for $add$coarse5_dot.v:28$8 into $add$coarse5_dot.v:27$9.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$154.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$151.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$148.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$158.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$156.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$155.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$153.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$152.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$150.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$149.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$147.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$146.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$145.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$144.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$143.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$142.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$141.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$140.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$139.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$138.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$137.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$136.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$135.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$134.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$133.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$132.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$131.
+  creating $alu model for $macc $add$coarse5_dot.v:30$11.
+  creating $alu model for $macc $add$coarse5_dot.v:29$10.
+  creating $alu model for $macc $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$157.
+  creating $macc cell for $add$coarse5_dot.v:27$9: $auto$alumacc.cc:382:replace_macc$1788
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$157: $auto$alumacc.cc:512:replace_alu$1789
+  creating $alu cell for $add$coarse5_dot.v:29$10: $auto$alumacc.cc:512:replace_alu$1792
+  creating $alu cell for $add$coarse5_dot.v:30$11: $auto$alumacc.cc:512:replace_alu$1795
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$131: $auto$alumacc.cc:512:replace_alu$1798
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$132: $auto$alumacc.cc:512:replace_alu$1801
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$133: $auto$alumacc.cc:512:replace_alu$1804
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$134: $auto$alumacc.cc:512:replace_alu$1807
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$135: $auto$alumacc.cc:512:replace_alu$1810
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$136: $auto$alumacc.cc:512:replace_alu$1813
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$137: $auto$alumacc.cc:512:replace_alu$1816
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$138: $auto$alumacc.cc:512:replace_alu$1819
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$139: $auto$alumacc.cc:512:replace_alu$1822
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$140: $auto$alumacc.cc:512:replace_alu$1825
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$141: $auto$alumacc.cc:512:replace_alu$1828
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$142: $auto$alumacc.cc:512:replace_alu$1831
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$143: $auto$alumacc.cc:512:replace_alu$1834
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$144: $auto$alumacc.cc:512:replace_alu$1837
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$145: $auto$alumacc.cc:512:replace_alu$1840
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:40$146: $auto$alumacc.cc:512:replace_alu$1843
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$147: $auto$alumacc.cc:512:replace_alu$1846
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$149: $auto$alumacc.cc:512:replace_alu$1849
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$150: $auto$alumacc.cc:512:replace_alu$1852
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$152: $auto$alumacc.cc:512:replace_alu$1855
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$153: $auto$alumacc.cc:512:replace_alu$1858
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$155: $auto$alumacc.cc:512:replace_alu$1861
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$156: $auto$alumacc.cc:512:replace_alu$1864
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:43$158: $auto$alumacc.cc:512:replace_alu$1867
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$148: $auto$alumacc.cc:512:replace_alu$1870
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$151: $auto$alumacc.cc:512:replace_alu$1873
+  creating $alu cell for $flatten\core.$add$../../kv260-gemma-live-ffn/hw/designs/kv260_hp_head/rtl/kv_q8_block.v:44$154: $auto$alumacc.cc:512:replace_alu$1876
+  created 30 $alu and 1 $macc cells.
+
+3.26. Executing SHARE pass (SAT-based resource sharing).
+
+3.27. Executing OPT pass (performing simple optimizations).
+
+3.27.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module coarse5_dot.
+
+3.27.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\coarse5_dot'.
+Computing hashes of 127 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Removed a total of 0 cells.
+
+3.27.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \coarse5_dot..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.27.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \coarse5_dot.
+Performed a total of 0 changes.
+
+3.27.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\coarse5_dot'.
+Computing hashes of 127 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Removed a total of 0 cells.
+
+3.27.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.27.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \coarse5_dot..
+Removed 2 unused cells and 386 unused wires.
+<suppressed ~3 debug messages>
+
+3.27.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module coarse5_dot.
+
+3.27.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.27.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \coarse5_dot..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.27.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \coarse5_dot.
+Performed a total of 0 changes.
+
+3.27.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\coarse5_dot'.
+Computing hashes of 125 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Removed a total of 0 cells.
+
+3.27.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.27.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \coarse5_dot..
+
+3.27.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module coarse5_dot.
+
+3.27.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.28. Executing MEMORY pass.
+
+3.28.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.28.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.28.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+3.28.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.28.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+3.28.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \coarse5_dot..
+
+3.28.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.28.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.28.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \coarse5_dot..
+
+3.28.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.29. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \coarse5_dot..
+
+3.30. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+
+3.31. Executing TECHMAP pass (map to technology primitives).
+
+3.31.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/xilinx/lutrams_xc5v_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/xilinx/lutrams_xc5v_map.v' to AST representation.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_SP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_DP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_QP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_OP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_SDP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_64X8SW_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_32X16DR8_'.
+Successfully finished Verilog frontend.
+
+3.31.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~9 debug messages>
+
+3.32. Executing TECHMAP pass (map to technology primitives).
+
+3.32.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/xilinx/brams_xcu_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/xilinx/brams_xcu_map.v' to AST representation.
+Generating RTLIL representation for module `$__XILINX_BLOCKRAM_TDP_'.
+Generating RTLIL representation for module `$__XILINX_BLOCKRAM_SDP_'.
+Successfully finished Verilog frontend.
+
+3.32.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+3.33. Executing TECHMAP pass (map to technology primitives).
+
+3.33.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/xilinx/urams_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/xilinx/urams_map.v' to AST representation.
+Generating RTLIL representation for module `$__XILINX_URAM_'.
+Generating RTLIL representation for module `$__XILINX_URAM_SP_'.
+Successfully finished Verilog frontend.
+
+3.33.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+3.34. Executing OPT pass (performing simple optimizations).
+
+3.34.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module coarse5_dot.
+<suppressed ~16 debug messages>
+
+3.34.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\coarse5_dot'.
+Computing hashes of 125 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Removed a total of 0 cells.
+
+3.34.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.34.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \coarse5_dot..
+
+3.34.5. Finished fast OPT passes.
+
+3.35. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+3.36. Executing OPT pass (performing simple optimizations).
+
+3.36.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module coarse5_dot.
+
+3.36.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\coarse5_dot'.
+Computing hashes of 125 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Removed a total of 0 cells.
+
+3.36.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \coarse5_dot..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.36.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \coarse5_dot.
+Performed a total of 0 changes.
+
+3.36.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\coarse5_dot'.
+Computing hashes of 125 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Removed a total of 0 cells.
+
+3.36.6. Executing OPT_SHARE pass.
+
+3.36.7. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1608 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1608 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1608 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1609 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1609 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1609 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1610 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1610 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1610 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1611 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1611 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1611 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1612 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1612 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1612 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1613 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1613 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1613 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1614 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1614 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1614 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1615 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1615 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1615 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1616 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1616 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1616 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1617 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1617 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1617 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1618 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1618 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1618 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1619 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1619 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1619 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1620 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1620 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1620 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1621 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1621 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1621 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1622 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1622 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1622 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1623 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1623 ($dffe) from module coarse5_dot.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1623 ($dffe) from module coarse5_dot.
+
+3.36.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \coarse5_dot..
+
+3.36.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module coarse5_dot.
+<suppressed ~12 debug messages>
+
+3.36.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.36.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \coarse5_dot..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.36.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \coarse5_dot.
+Performed a total of 0 changes.
+
+3.36.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\coarse5_dot'.
+Computing hashes of 125 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Removed a total of 0 cells.
+
+3.36.14. Executing OPT_SHARE pass.
+
+3.36.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.36.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \coarse5_dot..
+
+3.36.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module coarse5_dot.
+
+3.36.18. Finished fast OPT passes. (There is nothing left to do.)
+
+3.37. Executing XILINX_SRL pass (Xilinx shift register extraction).
+
+3.38. Executing TECHMAP pass (map to technology primitives).
+
+3.38.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.38.2. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/xilinx/arith_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/xilinx/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_xilinx_lcu'.
+Generating RTLIL representation for module `\_80_xilinx_alu'.
+Successfully finished Verilog frontend.
+
+3.38.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dffe.
+Using template $paramod$63b355cf5400a85c5b9db8a3a5c7c35b487f8a2b\_80_xilinx_alu for cells of type $alu.
+Using template $paramod$f84669e0c32697617dedf787a52bfaedf9d8ebad\_80_xilinx_alu for cells of type $alu.
+Using template $paramod$206544e880730e06cb7e87fddf1e1aefacd7fb85\_80_xilinx_alu for cells of type $alu.
+Using template $paramod$ecd7442d49cb80dfb4bc1f8e01c6916bcd28758f\_80_xilinx_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \core.partial[0] (32 bits, signed)
+  add \core.partial[2] (32 bits, signed)
+  add \core.partial[1] (32 bits, signed)
+  add \core.partial[3] (32 bits, signed)
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod$4fc821520cb3a924f2bc6fa8576a539779b37dc8\_80_xilinx_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+No more expansions possible.
+<suppressed ~463 debug messages>
+
+3.39. Executing OPT pass (performing simple optimizations).
+
+3.39.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module coarse5_dot.
+<suppressed ~561 debug messages>
+
+3.39.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\coarse5_dot'.
+Computing hashes of 2481 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Computing hashes of 2278 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Computing hashes of 2274 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Computing hashes of 2270 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Computing hashes of 2268 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Computing hashes of 2266 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Computing hashes of 2264 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Computing hashes of 2263 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Computing hashes of 2262 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+<suppressed ~657 debug messages>
+Removed a total of 219 cells.
+
+3.39.3. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$3073 ($_DFFE_PP_) from module coarse5_dot.
+
+3.39.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \coarse5_dot..
+Removed 448 unused cells and 554 unused wires.
+<suppressed ~449 debug messages>
+
+3.39.5. Rerunning OPT passes. (Removed registers in this run.)
+
+3.39.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module coarse5_dot.
+<suppressed ~18 debug messages>
+
+3.39.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\coarse5_dot'.
+Computing hashes of 1795 cells of `\coarse5_dot'.
+Finding duplicate cells in `\coarse5_dot'.
+Removed a total of 0 cells.
+
+3.39.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.39.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \coarse5_dot..
+
+3.39.10. Finished fast OPT passes.
+
+3.40. Executing TECHMAP pass (map to technology primitives).
+
+3.40.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.40.2. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/xilinx/cells_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/xilinx/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$__SHREG_'.
+Generating RTLIL representation for module `$__XILINX_SHREG_'.
+Generating RTLIL representation for module `$__XILINX_MUXF78'.
+Successfully finished Verilog frontend.
+
+3.40.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~80 debug messages>
+
+3.41. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+
+3.42. Executing OPT_EXPR pass (perform const folding).
+Optimizing module coarse5_dot.
+
+3.43. Executing ABC pass (technology mapping using ABC).
+
+3.43.1. Extracting gate netlist of module `\coarse5_dot' to `<abc-temp-dir>/input.blif'..
+
+3.43.1.1. Executed ABC.
+Extracted 758 gates and 1701 wires to a netlist network with 943 inputs and 505 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lut <abc-temp-dir>/lutdefs.txt 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + dch -f 
+ABC: + if 
+ABC: + mfs2 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.43.1.2. Re-integrating ABC results.
+ABC RESULTS:              $lut cells:      533
+ABC RESULTS:        internal signals:      253
+ABC RESULTS:           input signals:      943
+ABC RESULTS:          output signals:      505
+Removing temp directory.
+Removing global temp directory.
+Removed 0 unused cells and 1458 unused wires.
+
+3.44. Executing TECHMAP pass (map to technology primitives).
+
+3.44.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/xilinx/ff_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/xilinx/ff_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFSRE_NPPP_'.
+Generating RTLIL representation for module `$_DFFSRE_PPPP_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_DLATCH_NP0_'.
+Generating RTLIL representation for module `$_DLATCH_PP0_'.
+Generating RTLIL representation for module `$_DLATCH_NP1_'.
+Generating RTLIL representation for module `$_DLATCH_PP1_'.
+Generating RTLIL representation for module `$_DLATCH_NPP_'.
+Generating RTLIL representation for module `$_DLATCH_PPP_'.
+Successfully finished Verilog frontend.
+
+3.44.2. Continuing TECHMAP pass.
+Using template $paramod$_SDFFE_PP0P_\_TECHMAP_WIREINIT_Q_=1'x for cells of type $_SDFFE_PP0P_.
+No more expansions possible.
+<suppressed ~884 debug messages>
+
+3.45. Executing XILINX_SRL pass (Xilinx shift register extraction).
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3198 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3197 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3196 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3195 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3194 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3193 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3192 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3191 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3190 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3189 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3188 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3187 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3186 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3185 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3184 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3150 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3149 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3148 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3147 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3146 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3145 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3144 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3143 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3142 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3141 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3140 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3139 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3138 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3137 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3136 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3183 ($__XILINX_SHREG_)
+Found fixed chain of length 3 (FDRE):
+    -> $auto$ff.cc:337:slice$3135 ($__XILINX_SHREG_)
+<suppressed ~96 debug messages>
+
+3.46. Executing TECHMAP pass (map to technology primitives).
+
+3.46.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/xilinx/lut_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/xilinx/lut_map.v' to AST representation.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+3.46.2. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/xilinx/cells_map.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/xilinx/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$__SHREG_'.
+Generating RTLIL representation for module `$__XILINX_SHREG_'.
+Generating RTLIL representation for module `$__XILINX_MUXF78'.
+Successfully finished Verilog frontend.
+
+3.46.3. Continuing TECHMAP pass.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1011 for cells of type $lut.
+Using template $paramod$191954516fd8bc54ce475a71dfe30c56d3bb8238$__XILINX_SHREG_ for cells of type $__XILINX_SHREG_.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0110 for cells of type $lut.
+Using template $paramod$f72589b1a6d1c85adffef02325d417657798d180$lut for cells of type $lut.
+Using template $paramod$915a0e8a09d193f826a24e328cb76bfc84992eb8$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1001 for cells of type $lut.
+Using template $paramod$fd904e9e35cfd343a9df248824bd3f1408724879$lut for cells of type $lut.
+Using template $paramod$4c3e441bae6a2bbcdcee7c54a3b6ae5dd40fa4d9$lut for cells of type $lut.
+Using template $paramod$65d01ffc7795d09e3ebcac50a949892166dd73be$lut for cells of type $lut.
+Using template $paramod$c304393867aae4c3eb9286431aabd365f18d4414$lut for cells of type $lut.
+Using template $paramod$362cc69fd3ad38e4de91f12e4f45dee4ad3fc8aa$lut for cells of type $lut.
+Using template $paramod$7ed6b1254f07e2e003b852557929bf8bd0b81661$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~854 debug messages>
+
+3.47. Executing XILINX_DFFOPT pass (optimize FF control signal usage).
+Optimizing FFs in coarse5_dot.
+
+3.48. Executing OPT_LUT_INS pass (discard unused LUT inputs).
+Optimizing LUTs in coarse5_dot.
+
+3.49. Executing CLKBUFMAP pass (inserting clock buffers).
+Inserting BUFG on coarse5_dot.clk[0].
+Removed 0 unused cells and 6642 unused wires.
+
+3.50. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `coarse5_dot'. Setting top module to coarse5_dot.
+
+3.50.1. Analyzing design hierarchy..
+Top module:  \coarse5_dot
+
+3.50.2. Analyzing design hierarchy..
+Top module:  \coarse5_dot
+Removed 0 unused modules.
+
+3.51. Printing statistics.
+
+=== coarse5_dot ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      430 wires
+     7321 wire bits
+       80 public wires
+     2528 public wire bits
+       12 ports
+      518 port bits
+      621 cells
+        1   $scopeinfo
+        1   BUFG
+       32   DSP48E2
+        3   INV
+      473   LUT2
+        1   LUT4
+      110   LUT6
+      997 submodules
+      152   CARRY4
+      759   FDRE
+       54   MUXF7
+       32   SRL16E
+
+   Estimated number of LCs:        347
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      621 coarse5_dot
+
+        +----------Count including submodules.
+        | 
+      430 wires
+     7321 wire bits
+       80 public wires
+     2528 public wire bits
+       12 ports
+      518 port bits
+        - memories
+        - memory bits
+        - processes
+      621 cells
+        1   $scopeinfo
+        1   BUFG
+       32   DSP48E2
+        3   INV
+      473   LUT2
+        1   LUT4
+      110   LUT6
+      997 submodules
+      152   CARRY4
+      759   FDRE
+       54   MUXF7
+       32   SRL16E
+
+   Estimated number of LCs:        347
+
+3.52. Executing CHECK pass (checking for obvious problems).
+Checking module coarse5_dot...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== coarse5_dot ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      430 wires
+     7321 wire bits
+       80 public wires
+     2528 public wire bits
+       12 ports
+      518 port bits
+     1618 cells
+        1   $scopeinfo
+        1   BUFG
+      152   CARRY4
+       32   DSP48E2
+      759   FDRE
+        3   INV
+      473   LUT2
+        1   LUT4
+      110   LUT6
+       54   MUXF7
+       32   SRL16E
+
+Warnings: 5 unique messages, 5 total
+End of script. Logfile hash: 4069d548b5, time: 2.52s, user: 2.25s, system: 0.09s, MEM: 137.64 MB peak
+Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)
+Time spent: 75% 21x read_verilog (1 sec), 5% 1x abc (0 sec), ...
