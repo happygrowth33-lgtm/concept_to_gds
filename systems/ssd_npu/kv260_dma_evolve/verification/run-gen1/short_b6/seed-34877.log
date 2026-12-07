@@ -1,0 +1,8 @@
+PASS DMA rows=6 batch=6 packed_q40=36 strobed_bytes=288 AW/B=3 fabric_cycles=848
+PASS final BRESP SLVERR after drain, status=00000006 B=3
+PASS DMA rows=6 batch=6 packed_q40=36 strobed_bytes=288 AW/B=3 fabric_cycles=848
+PASS first BRESP SLVERR prevented follow-up bursts
+PASS failed input response with zero result writes
+PASS legacy MMIO exact q40=36 zero write traffic
+PASS seed=      34877 AW stalls=10 W stalls=64 held final B=126 AR stalls=37 R gaps=880
+/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-gemma-dma-evolve/review/pfl_dma_tb.sv:340: $finish called at 42256000 (1ps)

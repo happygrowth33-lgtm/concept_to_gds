@@ -1,0 +1,36 @@
+{
+  "id": "kv260-gemma-dma-3workers-v1",
+  "source_parent": "f6ff107c16ffaf3b06c40ace9a86be7a17db782a",
+  "baseline_evidence_commit": "a1aeb4670fe3873075a0a35f580ace60f7dbb872",
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "setting": {
+    "head_mhz": 200,
+    "ffn_mhz": 125,
+    "cpu_khz": 1333333,
+    "cpu_cores": [
+      0,
+      1,
+      2
+    ],
+    "cpu_decode_threads": 3,
+    "cpu_batch_threads": 3,
+    "pool_poll": 0,
+    "new_tokens": 16,
+    "search_prompt_lengths": [
+      6,
+      28
+    ],
+    "holdout_prompt_length": 19
+  },
+  "primary": "Per round, 32 delivered outputs divided by the sum of the six-position and 28-position request times. Calculate paired relative changes before taking the median.",
+  "comparison": "Same image, board boot, runtime libraries, client, driver, model and paired scheduling. Include head-only (native gate/up), head plus PFL1/MMIO, and head plus PFL1/DMA. Archive exact time order, baseline noise and held-out pair.",
+  "decision": "Only exact matched board inference can change the accepted configuration. The four-worker archive and optimistic software bounds are diagnostic only. Promote performance only if the independently replayed board decision satisfies the pre-registered thresholds and correctness checks.",
+  "offline": {
+    "max_cli_calls_per_campaign": 2,
+    "timeout_per_call_s": 90,
+    "max_elapsed_watch_hours": 6,
+    "provider": "claude",
+    "future_board_programming": false
+  },
+  "prespecified_physical_scorecard_sha256": "cf8b74ee326fd488649af38181bee5153d0457fc0f7a37ec1f447db17893d723"
+}

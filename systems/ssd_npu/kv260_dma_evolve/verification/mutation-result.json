@@ -1,0 +1,26 @@
+{
+  "scope": "Test sensitivity; separate mutated candidate copies",
+  "detected": [
+    {
+      "mutation": "swap_packed_q40_words",
+      "source": "pfl_result_dma.v",
+      "original_sha256": "fcabf4128c4fc66c8254e1db18fdf34f442f7363cc04cf09ef224ff2a174358e",
+      "mutated_sha256": "f41c1018af413719c276a6d1aedf9faf8c879403bab981d3b9711f3e1ab0b76e",
+      "observed_error": "FATAL: /Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-gemma-dma-evolve/review/pfl_dma_tb.sv:243: Q40 mismatch row=0 token=0 byte=0 got=e8"
+    },
+    {
+      "mutation": "ignore_final_b_error",
+      "source": "pfl_result_dma.v",
+      "original_sha256": "fcabf4128c4fc66c8254e1db18fdf34f442f7363cc04cf09ef224ff2a174358e",
+      "mutated_sha256": "5880696d05c4008dcd2572fdd42eb40df0d0e9158fad22a0e95c2c4d1f4105d1",
+      "observed_error": "FATAL: /Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-gemma-dma-evolve/review/pfl_dma_tb.sv:232: bad terminal status=00000002 AXI commits W=5 B=2 AW=2"
+    },
+    {
+      "mutation": "early_done_before_b",
+      "source": "kv260_live_prefill.v",
+      "original_sha256": "a654f4f8143c0471596b043d72def1e9d6ed2ce463f838cfd5aba6e07e35a3b4",
+      "mutated_sha256": "207e09e6ff7e2160bfcb8702df733d23e1e868b278b24302e23433e59e225423",
+      "observed_error": "FATAL: /Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-gemma-dma-evolve/review/pfl_dma_tb.sv:106: read 00008 wanted 00000001, got 00000002"
+    }
+  ]
+}

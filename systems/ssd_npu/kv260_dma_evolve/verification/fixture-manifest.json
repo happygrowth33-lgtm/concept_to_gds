@@ -1,0 +1,121 @@
+{
+  "scope": "Read-only golden vectors derived from exact KV260 physical PFL1 qualification",
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "physical_trace_sha256": {
+    "short": "5263d21f04c498084aa974fce2e8bd4de7f6064c28051471df202a67b6f7b5cd",
+    "storage": "d44e50dc7f840498edf1467831f5ad921d753debde39a59104139d9418cccd54",
+    "holdout": "0aab746488f3c38984a91fe7e9f51f4b37e7cad0cac7c8f07cb9941544a9ee4b"
+  },
+  "output_layout": "signed 64-bit little-endian Q40 in compact row-major order",
+  "cases": [
+    {
+      "case": "short_b6",
+      "source": "short",
+      "first_position": 0,
+      "batch": 6,
+      "source_rows": [
+        0,
+        715,
+        2047,
+        2048,
+        3453,
+        4095
+      ],
+      "rows": 6,
+      "signed_q40_count": 36,
+      "input_bytes": 8208,
+      "result_bytes": 288,
+      "input_beats": 513,
+      "write_data_beats": 18,
+      "last_wstrb": "ffff",
+      "input_sha256": "5526e4d2f5c2dca891d8f42cf5df24fec094c4478e7476b06bfe5121b7671b63",
+      "result_sha256": "22a303d492058eefbab84e118ec2c7c3b96dcde177731e531aba491b24bc7271"
+    },
+    {
+      "case": "storage_b8",
+      "source": "storage",
+      "first_position": 0,
+      "batch": 8,
+      "source_rows": [
+        0,
+        715,
+        2047,
+        2048,
+        3453,
+        4095
+      ],
+      "rows": 6,
+      "signed_q40_count": 48,
+      "input_bytes": 9584,
+      "result_bytes": 384,
+      "input_beats": 599,
+      "write_data_beats": 24,
+      "last_wstrb": "ffff",
+      "input_sha256": "6f6c3639c8a0e884cc57d722d2974820d7c77c3fe2fb8d0fb00cefb64d557681",
+      "result_sha256": "ed2754413dd1c43063529478ce646d779c23d6de44bf34297b4eb5c4a87a8e3e"
+    },
+    {
+      "case": "storage_tail_b4",
+      "source": "storage",
+      "first_position": 24,
+      "batch": 4,
+      "source_rows": [
+        0,
+        715,
+        2047,
+        2048,
+        3453,
+        4095
+      ],
+      "rows": 6,
+      "signed_q40_count": 24,
+      "input_bytes": 6832,
+      "result_bytes": 192,
+      "input_beats": 427,
+      "write_data_beats": 12,
+      "last_wstrb": "ffff",
+      "input_sha256": "1f9477636b5b308bc7b7beffcde7e3b9093dd419a9c0ba8be47525f0f0c61a1c",
+      "result_sha256": "7f82f25dd22e32e0d0e67c8afdf96884c72d56f6431725fd2ab6c8492564c8e1"
+    },
+    {
+      "case": "holdout_tail_b3_odd",
+      "source": "holdout",
+      "first_position": 16,
+      "batch": 3,
+      "source_rows": [
+        715,
+        2048,
+        3453
+      ],
+      "rows": 3,
+      "signed_q40_count": 9,
+      "input_bytes": 4112,
+      "result_bytes": 72,
+      "input_beats": 257,
+      "write_data_beats": 5,
+      "last_wstrb": "00ff",
+      "input_sha256": "c91c21c3e0d073a75ba3096eb7aa2187b7fd56c1b035612884fd9814fc06984c",
+      "result_sha256": "07f7a1b08d3c313e8c1aa2a73d25fd067468850c677c00866ba7f4423d0e8ac9"
+    },
+    {
+      "case": "short_b1_odd",
+      "source": "short",
+      "first_position": 0,
+      "batch": 1,
+      "source_rows": [
+        715,
+        2048,
+        3453
+      ],
+      "rows": 3,
+      "signed_q40_count": 3,
+      "input_bytes": 2736,
+      "result_bytes": 24,
+      "input_beats": 171,
+      "write_data_beats": 2,
+      "last_wstrb": "00ff",
+      "input_sha256": "c08694eb9d2aea0615cdac1b832d741975e5323cccdb30bf24acb6a20ac0136e",
+      "result_sha256": "1f92d5b4bac5a3882a131b82707717de431a2ec1ea024cad2a92b3e318020507"
+    }
+  ]
+}

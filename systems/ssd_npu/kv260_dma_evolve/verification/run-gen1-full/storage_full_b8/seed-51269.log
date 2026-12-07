@@ -1,0 +1,3 @@
+PASS DMA rows=4096 batch=8 packed_q40=32768 strobed_bytes=262144 AW/B=1025 fabric_cycles=286689
+PASS seed=      51269 AW stalls=656 W stalls=26345 held final B=44 AR stalls=2181 R gaps=58141
+/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-gemma-dma-evolve/review/pfl_dma_tb.sv:340: $finish called at 2295736000 (1ps)

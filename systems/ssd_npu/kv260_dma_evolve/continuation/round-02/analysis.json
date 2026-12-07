@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-07T19:17:40.060+00:00",
+  "selected": "driver_wait",
+  "source_stage": "outside_kernel_in_ioctl",
+  "chosen_largest_observed": true,
+  "round_stage_ms": [
+    116.441525,
+    0.088385,
+    128.437822
+  ],
+  "round_zero_cost_gain_vs_same_mmio": [
+    0.012643970338939381,
+    9.61343118865976e-06,
+    0.013882460554895726
+  ],
+  "median_zero_cost_gain_vs_same_mmio": 0.012643970338939381,
+  "classification": "counterfactual only; matched current board evidence required",
+  "champion_changed": false
+}

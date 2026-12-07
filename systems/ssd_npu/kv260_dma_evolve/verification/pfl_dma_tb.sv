@@ -1,0 +1,343 @@
+`timescale 1ns/1ps
+module pfl_dma_tb #(parameter integer ROWS=3, BATCH=3);
+    localparam integer LENGTH=688*BATCH+16*((680*ROWS+15)/16), N=LENGTH/16;
+    localparam integer WORDS=ROWS*BATCH, BYTES=8*WORDS, WB=(BYTES+15)/16;
+    localparam [31:0] DEST=32'h00408ff0; // Independent 4KiB boundary after first beat.
+    localparam [7:0] CANARY=8'hd7;
+    localparam [31:0] BASE=32'h1ff0;
+    reg clk=0, resetn=0;
+    always #4 clk=!clk;
+    reg [18:0] s_axi_awaddr=0, s_axi_araddr=0;
+    reg [2:0] s_axi_awprot=0, s_axi_arprot=0;
+    reg s_axi_awvalid=0, s_axi_wvalid=0, s_axi_bready=0, s_axi_arvalid=0, s_axi_rready=0;
+    reg [31:0] s_axi_wdata=0;
+    reg [3:0] s_axi_wstrb=0;
+    wire s_axi_awready,s_axi_wready,s_axi_bvalid,s_axi_arready,s_axi_rvalid;
+    wire [31:0] s_axi_rdata;
+    wire [1:0] s_axi_bresp,s_axi_rresp;
+    wire m_axi_arvalid,m_axi_rready,m_axi_arlock,m_axi_aruser;
+    wire [31:0] m_axi_araddr;
+    wire [7:0] m_axi_arlen;
+    wire [2:0] m_axi_arsize,m_axi_arprot;
+    wire [1:0] m_axi_arburst;
+    wire [3:0] m_axi_arcache,m_axi_arqos;
+    reg m_axi_arready=0,m_axi_rvalid=0,m_axi_rlast=0;
+    reg [127:0] m_axi_rdata=0;
+    reg [1:0] m_axi_rresp=0;
+
+    reg [127:0] memory[0:N-1];
+    reg [63:0] oracle[0:ROWS*BATCH-1];
+    // Independent, in-order AXI slave with a queue of accepted burst lengths.
+    integer ar_q[0:N], pushed=0, popped=0, beat=0, ar_beats=0, returned=0;
+    integer cycles=0, total_ar_stalls=0, total_r_idle=0;
+    reg feed=0,inject_read_fault=0;
+    always @(posedge clk) begin
+        cycles=cycles+1;
+        if(resetn && m_axi_arvalid && !m_axi_arready) total_ar_stalls=total_ar_stalls+1;
+        if(resetn && feed && popped<pushed && !m_axi_rvalid) total_r_idle=total_r_idle+1;
+        if(resetn && m_axi_arvalid && m_axi_arready) begin
+            if(m_axi_arsize!==4 || m_axi_arburst!==1 || m_axi_araddr!==BASE+16*ar_beats ||
+               m_axi_araddr[11:0]+(m_axi_arlen+1)*16 > 4096 || ar_beats+m_axi_arlen+1>N)
+                $fatal(1,"bad DDR AR address %x len %d",m_axi_araddr,m_axi_arlen);
+            ar_q[pushed]=m_axi_arlen+1; pushed=pushed+1; ar_beats=ar_beats+m_axi_arlen+1;
+        end
+        if(resetn && m_axi_rvalid && m_axi_rready) begin
+            returned=returned+1;
+            if(m_axi_rlast) begin popped=popped+1; beat=0; end
+            else beat=beat+1;
+        end
+    end
+    integer seen_returned=0;
+    always @(negedge clk) begin
+        m_axi_arready=feed && (cycles%5!=2);
+        // A held RVALID keeps every response signal stable until accepted.
+        if(returned!=seen_returned || !feed) m_axi_rvalid=0;
+        seen_returned=returned;
+        if(!m_axi_rvalid && feed && popped<pushed && cycles%4!=1) begin
+            m_axi_rvalid=1; m_axi_rdata=memory[returned];
+            m_axi_rlast=(beat+1==ar_q[popped]);
+            m_axi_rresp=(inject_read_fault && returned==3) ? 2'b10 : 2'b00;
+        end
+    end
+
+    task automatic aw(input [18:0] addr,input integer delay);
+        repeat(delay+1) @(negedge clk);
+        s_axi_awaddr=addr; s_axi_awvalid=1;
+        do @(posedge clk); while(!s_axi_awready);
+        @(negedge clk); s_axi_awvalid=0;
+    endtask
+    task automatic wd(input [31:0] data,input [3:0] strobe,input integer delay);
+        repeat(delay+1) @(negedge clk);
+        s_axi_wdata=data; s_axi_wstrb=strobe; s_axi_wvalid=1;
+        do @(posedge clk); while(!s_axi_wready);
+        @(negedge clk); s_axi_wvalid=0;
+    endtask
+    integer nw=0;
+    task automatic wr(input [18:0] addr,input [31:0] data,input [1:0] resp,input [3:0] strobe=15);
+        integer order;
+        begin
+            order=nw%3; nw=nw+1;
+            fork aw(addr,order==0 ? 4 : 0); wd(data,strobe,order==1 ? 5 : 0); join
+            do @(posedge clk); while(!s_axi_bvalid);
+            repeat(3) begin
+                if({s_axi_bvalid,s_axi_bresp} !== {1'b1,resp}) $fatal(1,"write %x data %x wanted resp %d got %d",addr,data,resp,s_axi_bresp);
+                @(posedge clk);
+            end
+            @(negedge clk); s_axi_bready=1; @(negedge clk); s_axi_bready=0;
+        end
+    endtask
+    task automatic read_word(input [18:0] addr,input [1:0] resp,output [31:0] value);
+        begin
+            @(negedge clk); s_axi_araddr=addr; s_axi_arvalid=1;
+            do @(posedge clk); while(!s_axi_arready);
+            @(negedge clk); s_axi_arvalid=0;
+            do @(posedge clk); while(!s_axi_rvalid);
+            value=s_axi_rdata;
+            repeat(3) begin
+                if({s_axi_rvalid,s_axi_rresp,s_axi_rdata} !== {1'b1,resp,value})
+                    $fatal(1,"read %x expected resp %d observed %d", addr,resp,s_axi_rresp);
+                @(posedge clk);
+            end
+            @(negedge clk); s_axi_rready=1; @(negedge clk); s_axi_rready=0;
+        end
+    endtask
+    task automatic rd(input [18:0] addr,input [31:0] want);
+        reg [31:0] got;
+        begin read_word(addr,0,got); if(got!==want) $fatal(1,"read %x wanted %x, got %x",addr,want,got); end
+    endtask
+    wire [31:0] m_axi_awaddr;
+    wire [7:0] m_axi_awlen;
+    wire [2:0] m_axi_awprot,m_axi_awsize;
+    wire [1:0] m_axi_awburst;
+    wire [3:0] m_axi_awcache,m_axi_awqos;
+    wire m_axi_awvalid,m_axi_awlock,m_axi_wvalid,m_axi_wlast,m_axi_bready;
+    wire [15:0] m_axi_wstrb;
+    wire [127:0] m_axi_wdata;
+    reg m_axi_awready=0,m_axi_wready=0,m_axi_bvalid=0;
+    reg [1:0] m_axi_bresp=0;
+    kv260_live_prefill dut(.*);
+
+    reg [7:0] dest_bytes[0:WB*16+31];
+    reg [127:0] data_fifo[0:WB];
+    reg [15:0] strobe_fifo[0:WB];
+    reg last_fifo[0:WB];
+    integer aw_length[0:WB];
+    reg [31:0] aw_address[0:WB];
+    integer n_aw=0,n_w=0,n_b=0,n_committed=0,accepted_bytes=0,committed_beats=0;
+    integer declared_beats=0,beat_in_burst,j,ix;
+    integer aw_stalls=0,w_stalls=0,b_hold_cycles=0;
+    reg allow_final_b=0,b_fault=0,first_b_fault=0;
+    reg aw_held=0,w_held=0;
+    reg [56:0] aw_prev;
+    reg [144:0] w_prev;
+    reg [15:0] noise=16'hc815;
+    integer wait_partner=0;
+    always @(posedge clk) if(resetn) begin
+        if (aw_held && ({m_axi_awaddr,m_axi_awlen,m_axi_awsize,m_axi_awburst,m_axi_awlock,m_axi_awcache,m_axi_awprot,m_axi_awqos} !== aw_prev || !m_axi_awvalid))
+            $fatal(1,"AW changed under backpressure");
+        if (w_held && ({m_axi_wdata,m_axi_wstrb,m_axi_wlast} !== w_prev || !m_axi_wvalid))
+            $fatal(1,"W changed under backpressure");
+        aw_held=m_axi_awvalid && !m_axi_awready;
+        w_held=m_axi_wvalid && !m_axi_wready;
+        aw_prev={m_axi_awaddr,m_axi_awlen,m_axi_awsize,m_axi_awburst,m_axi_awlock,m_axi_awcache,m_axi_awprot,m_axi_awqos};
+        w_prev={m_axi_wdata,m_axi_wstrb,m_axi_wlast};
+        aw_stalls=aw_stalls+aw_held; w_stalls=w_stalls+w_held;
+        if (!feed && (m_axi_awvalid || m_axi_wvalid))
+            $fatal(1,"write attempt outside legal active descriptor");
+        if (m_axi_awvalid && m_axi_awready) begin
+            if (m_axi_awaddr!==DEST+16*declared_beats || m_axi_awsize!==4 || m_axi_awburst!==1 ||
+                m_axi_awlen>=16 || m_axi_awaddr[11:0]+16*(m_axi_awlen+1)>4096 || declared_beats+m_axi_awlen+1>WB)
+                $fatal(1,"out-of-bounds or crossing AW addr=%x beats=%d",m_axi_awaddr,m_axi_awlen+1);
+            aw_length[n_aw]=m_axi_awlen+1;
+            aw_address[n_aw]=m_axi_awaddr;
+            n_aw=n_aw+1;
+            declared_beats=declared_beats+m_axi_awlen+1;
+        end
+        // AXI allows W before AW. Store W independently and join bursts only
+        // after each corresponding AW and all of its W beats have arrived.
+        if (m_axi_wvalid && m_axi_wready) begin
+            if(n_w>=WB) $fatal(1,"extra W beat");
+            data_fifo[n_w]=m_axi_wdata;
+            strobe_fifo[n_w]=m_axi_wstrb;
+            last_fifo[n_w]=m_axi_wlast;
+            n_w=n_w+1;
+        end
+        if(n_committed<n_aw && n_w>=committed_beats+aw_length[n_committed]) begin
+            for(beat_in_burst=0;beat_in_burst<aw_length[n_committed];beat_in_burst=beat_in_burst+1) begin
+                ix=committed_beats+beat_in_burst;
+                if (last_fifo[ix] !== (beat_in_burst==aw_length[n_committed]-1))
+                    $fatal(1,"wrong WLAST at beat %0d",ix);
+                if (strobe_fifo[ix] !== ((BYTES%16 && ix==WB-1) ? 16'h00ff : 16'hffff))
+                    $fatal(1,"wrong WSTRB %x at beat %0d",strobe_fifo[ix],ix);
+                for(j=0;j<16;j=j+1) if (strobe_fifo[ix][j]) begin
+                    dest_bytes[16+aw_address[n_committed]-DEST+16*beat_in_burst+j] = data_fifo[ix][8*j+:8];
+                    accepted_bytes=accepted_bytes+1;
+                end
+            end
+            committed_beats=committed_beats+aw_length[n_committed];
+            n_committed=n_committed+1;
+        end
+        if (m_axi_bvalid && m_axi_bready) n_b=n_b+1;
+        if (!allow_final_b && committed_beats==WB && n_b==n_committed-1) b_hold_cycles=b_hold_cycles+1;
+    end
+
+    integer prev_b=0;
+    always @(negedge clk) begin
+        noise={noise[14:0],noise[15]^noise[13]^noise[12]^noise[10]};
+        m_axi_awready=feed && (noise[3:1]!=0) && (cycles%3!=0) &&
+                      (wait_partner!=1 || m_axi_wvalid || n_w>0);
+        m_axi_wready=feed && noise[2] && (cycles%4!=0) &&
+                      (wait_partner!=2 || m_axi_awvalid || n_aw>0);
+        if (n_b!=prev_b || !feed) m_axi_bvalid=0;
+        prev_b=n_b;
+        if (!m_axi_bvalid && feed && n_b<n_committed && noise[5]) begin
+            if (!(committed_beats==WB && n_b==n_committed-1) || allow_final_b) begin
+                m_axi_bvalid=1;
+                m_axi_bresp=((first_b_fault && n_b==0) ||
+                             (b_fault && committed_beats==WB && n_b==n_committed-1)) ? 2'b10 : 2'b00;
+            end
+        end
+    end
+
+    task automatic reset_job(input bit bad);
+        integer idx;
+        begin
+            @(negedge clk);
+            if (n_aw != n_b || pushed != popped) $fatal(1,"new descriptor before previous drained");
+            feed=0; b_fault=bad; allow_final_b=0; inject_read_fault=0; first_b_fault=0;
+            n_aw=0;n_w=0;n_b=0;prev_b=0;n_committed=0;declared_beats=0;
+            committed_beats=0;accepted_bytes=0;
+            pushed=0;popped=0;beat=0;ar_beats=0;returned=0;seen_returned=0;
+            for(idx=0;idx<WB*16+32;idx=idx+1) dest_bytes[idx]=CANARY;
+        end
+    endtask
+
+    task automatic run_job(input bit bad,input integer require_valid);
+        reg [31:0] status,ticks;
+        integer idx;
+        begin
+            reset_job(bad); wait_partner=require_valid;
+            // Allow input read and output acceptance as soon as command is active.
+            feed=1;
+            wr(4,3,0);
+            wait(committed_beats==WB && n_b==n_committed-1);
+            repeat(17) @(negedge clk);
+            rd(8,1); // The final write response has deliberately not been delivered.
+            wr('h3c,DEST+4096,2);
+            rd('h3c,DEST);
+            @(negedge clk); allow_final_b=1;
+            status=1;
+            while(status==1) read_word(8,0,status);
+            if(status!==(bad?6:2) || n_b != n_aw || pushed != popped)
+                $fatal(1,"bad terminal status=%x AXI commits W=%0d B=%0d AW=%0d",status,n_w,n_b,n_aw);
+            if(n_aw<2 && WB>1) $fatal(1,"4KiB write split missing");
+            rd('h44,BYTES);
+            rd('h48,n_b);
+            rd('h4c,bad?1:0);
+            if (!bad) begin
+                rd('h20,LENGTH);rd('h24,ROWS);rd('h28,WORDS);rd('h2c,0);
+                rd('h30,43*BATCH);rd('h34,N-43*BATCH);
+                if(accepted_bytes!=BYTES || returned!=N) $fatal(1,"actual AXI beat mismatch");
+                for(idx=0;idx<BYTES;idx=idx+1) begin
+                    if(dest_bytes[16+idx] !== ((oracle[idx/8] >> ((idx%8)*8)) & 64'hff))
+                        $fatal(1,"Q40 mismatch row=%0d token=%0d byte=%0d got=%x",idx/(8*BATCH),(idx/8)%BATCH,idx%8,dest_bytes[16+idx]);
+                end
+                read_word('h1c,0,ticks);
+                $display("PASS DMA rows=%0d batch=%0d packed_q40=%0d strobed_bytes=%0d AW/B=%0d fabric_cycles=%0d",
+                          ROWS,BATCH,WORDS,accepted_bytes,n_b,ticks);
+            end else begin
+                $display("PASS final BRESP SLVERR after drain, status=%x B=%0d",status,n_b);
+            end
+            for(idx=0;idx<WB*16+32;idx=idx+1)
+                if((idx<16 || idx>=16+BYTES) && dest_bytes[idx]!==CANARY)
+                    $fatal(1,"canary overwritten at offset %0d",idx-16);
+            @(negedge clk); feed=0;
+        end
+    endtask
+
+    task automatic run_first_write_fault;
+        reg [31:0] status;
+        begin
+            if(WB>1) begin
+                reset_job(0);wait_partner=0;first_b_fault=1;feed=1;
+                wr(4,3,0);
+                status=1;
+                while(status==1) read_word(8,0,status);
+                if(status!==6 || pushed!=popped || n_aw!=1 || n_w!=1 || n_b!=1)
+                    $fatal(1,"write error allowed another burst or did not drain");
+                rd('h44,16);rd('h48,1);rd('h4c,1);
+                @(negedge clk);feed=0;
+                $display("PASS first BRESP SLVERR prevented follow-up bursts");
+            end
+        end
+    endtask
+
+    task automatic run_failed_read;
+        reg [31:0] status;
+        begin
+            reset_job(0); wait_partner=0; inject_read_fault=1; feed=1;
+            wr(4,3,0);
+            status=1;
+            while(status==1) read_word(8,0,status);
+            if(status!==6 || pushed!=popped || n_aw || n_w || n_b)
+                $fatal(1,"input error did not drain or erroneously wrote result");
+            rd('h44,0);rd('h48,0);rd('h4c,0);
+            @(negedge clk); feed=0;
+            $display("PASS failed input response with zero result writes");
+        end
+    endtask
+
+    task automatic run_mmio;
+        reg [31:0] status;
+        integer i,row,tok;
+        begin
+            reset_job(0);wait_partner=0;
+            wr('h3c,DEST+8,0); wr('h40,0,0); // Old mode ignores result descriptor.
+            feed=1; wr(4,1,0);
+            status=1;
+            while(status==1) read_word(8,0,status);
+            if(status!==2 || pushed!=popped || n_aw || n_w || n_b)
+                $fatal(1,"legacy MMIO comparison unexpectedly wrote DDR");
+            for(row=0;row<ROWS;row=row+1) for(tok=0;tok<BATCH;tok=tok+1) begin
+                i=row*BATCH+tok;
+                rd('h40000+64*row+8*tok,oracle[i][31:0]);
+                rd('h40004+64*row+8*tok,oracle[i][63:32]);
+            end
+            rd('h44,0);rd('h48,0);rd('h4c,0);
+            @(negedge clk); feed=0;
+            $display("PASS legacy MMIO exact q40=%0d zero write traffic",WORDS);
+        end
+    endtask
+
+    string input_path, result_path;
+    integer requested_seed=51269;
+    initial begin
+        if(!$value$plusargs("ddr=%s",input_path) || !$value$plusargs("q40=%s",result_path))
+            $fatal(1,"need +ddr and +q40");
+        if($value$plusargs("seed=%d",requested_seed)) noise=requested_seed;
+        $readmemh(input_path,memory); $readmemh(result_path,oracle);
+        repeat(5) @(negedge clk); resetn=1;
+        rd(0,32'h50464c31); rd(8,0); rd('h38,32'h444d4101);
+        wr('h0c,BASE,0);wr('h10,LENGTH,0);wr('h14,ROWS,0);wr('h18,BATCH,0);
+        wr('h3c,DEST+8,0);wr('h40,BYTES,0);wr(4,3,2);
+        wr('h3c,BASE,0);wr(4,3,2);
+        wr('h3c,32'h7ffffff0,0);wr(4,3,2);
+        wr('h3c,DEST,0);wr('h40,BYTES+8,0);wr(4,3,2);
+        wr('h40,BYTES,0);rd(8,0);
+        if(n_aw || n_w || ar_beats || m_axi_arvalid) $fatal(1,"invalid descriptors issued DMA");
+        run_job(0,1);
+        if(!$test$plusargs("full")) begin
+            run_job(1,0);
+            run_job(0,2);
+            run_first_write_fault();
+            run_failed_read();
+            run_mmio();
+        end
+        if(aw_stalls==0 || w_stalls==0 || total_ar_stalls==0 || total_r_idle==0 || b_hold_cycles==0)
+            $fatal(1,"no valid hostile scheduling coverage");
+        $display("PASS seed=%d AW stalls=%0d W stalls=%0d held final B=%0d AR stalls=%0d R gaps=%0d",
+                 requested_seed,aw_stalls,w_stalls,b_hold_cycles,total_ar_stalls,total_r_idle);
+        $finish;
+    end
+    initial begin repeat(2500000) @(posedge clk); $fatal(1,"writeback simulation deadline"); end
+endmodule

@@ -1,0 +1,44 @@
+{
+  "scope": "Deterministic gate test with Gemma software-shim telemetry",
+  "matched": [
+    {
+      "case": "short-dma",
+      "tiles": 1
+    },
+    {
+      "case": "short-mmio",
+      "tiles": 1
+    },
+    {
+      "case": "storage-dma",
+      "tiles": 4
+    },
+    {
+      "case": "storage-mmio",
+      "tiles": 4
+    }
+  ],
+  "rejected": [
+    {
+      "case": "overcounted_bytes",
+      "error": "DDR writeback count or B-response mismatch"
+    },
+    {
+      "case": "missing_b_responses",
+      "error": "DDR writeback count or B-response mismatch"
+    },
+    {
+      "case": "extra_pio_reads",
+      "error": "False result PIO count"
+    },
+    {
+      "case": "wrong_tail_start",
+      "error": "PFL_RETURN mode/tile mismatch"
+    },
+    {
+      "case": "bus_error",
+      "error": "DMA result length differs or has a write fault"
+    }
+  ],
+  "all_arm_orders_per_search_prompt": true
+}

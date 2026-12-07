@@ -1,0 +1,27 @@
+{
+  "simulator": "Icarus Verilog version 12.0 (stable) ()",
+  "sources": {
+    "pfl_dma_tb.sv": "13826fb1e632b5da5e62cf89e5765979d0306c93ab2db68ca7f84c133754229e",
+    "kv260_hp_bench.v": "a6e5b7fc17aa9e475130af2e3f91c56b3c903b1511e816c21184960ddcdfd0de",
+    "kv260_live_prefill.v": "a654f4f8143c0471596b043d72def1e9d6ed2ce463f838cfd5aba6e07e35a3b4",
+    "kv_head_control.v": "122b4525f85e0c8249cc37c13610f3ea2687d2aa293a1cb4bdef837a2770fb1f",
+    "kv_hp_reader.v": "4a8e2e6456d280675827f05348b5155422d610a6e4f65fb6539ab4f9f1da9229",
+    "kv_q8_block.v": "f06326251dd66a29d267f4a00638ccfcfc5f08d87ef38e94b00c9500bc96474f",
+    "kv_q8_head_tile.v": "3783990176d802e3a5718279f5657e0f680070f7b1099ce86527a54eb06b84fb",
+    "pfl_q8_block.v": "04a686585ab22263a3e695f270368b17cc90841c736d48c8e200931e76196a86",
+    "pfl_result_dma.v": "fcabf4128c4fc66c8254e1db18fdf34f442f7363cc04cf09ef224ff2a174358e",
+    "prefill_ws_proj.v": "2128305d449c8fb36ceb709ac9241c96e42b61dcbcaaf238bc523713cc0d3e3d",
+    "prefill_ws_q40_lane.v": "e458bbdd112300e2c827053b00ecaaf339a8addbeb23794b3c0abe41686096c1",
+    "prefill_ws_sdp_ram.v": "2f765c7aaad9971bb9aae2c688c7bb2cd8c12161f4fd3116768773ae8cba0300"
+  },
+  "cases": [
+    {
+      "case": "storage_full_b8",
+      "seed": 51269,
+      "rows": 4096,
+      "batch": 8,
+      "status": 0,
+      "raw_stdout_sha256": "56a1acb29947fdbd81f9f8d37bbe8baae189cf6838224f3a634df23c14b6dbbe"
+    }
+  ]
+}

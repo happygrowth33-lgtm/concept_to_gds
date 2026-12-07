@@ -1,0 +1,30 @@
+{
+  "provider_cli": "Claude Code 2.1.337",
+  "purpose": "PFL1 Gen1 synthesizable writer and integration",
+  "started_utc": "2026-12-07T19:15:06Z",
+  "finished_utc": "2026-12-07T19:17:55Z",
+  "mission_sha256": "fe98af351477cafce949d4b556af81c66f2a92960ab3d413ed564d09cd424d72",
+  "provider_response_sha256": "a03f5e57a9d87fb6244db0ee02d9fa9278437dc8aaf0a8e2172bc93a763e58c8",
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 27330,
+      "cacheReadInputTokens": 335335,
+      "cacheCreationInputTokens": 67620,
+      "webSearchRequests": 0,
+      "costUSD": 0.5773495,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8483,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 67620,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "total_cost_usd_list": 0.5773495,
+  "subscription_incremental_charge": null,
+  "num_turns": 26,
+  "duration_ms": 168358
+}

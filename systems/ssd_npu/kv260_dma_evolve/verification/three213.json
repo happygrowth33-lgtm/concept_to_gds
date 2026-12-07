@@ -1,0 +1,66 @@
+{
+  "scope": "Physical original 213 1/3 MHz KHH1 versus CPU, both pinned three workers 0-2",
+  "exact_runs": 15,
+  "head_certificates": 136,
+  "arms": {
+    "head": {
+      "per_round_tokens_s": {
+        "app": [
+          9.244308764492134,
+          9.29023403392616,
+          9.284651276041851
+        ],
+        "decode": [
+          13.759844512289293,
+          13.877177495501709,
+          13.788659081341153
+        ]
+      },
+      "median_tokens_s": {
+        "app": 9.284651276041851,
+        "decode": 13.788659081341153
+      }
+    },
+    "cpu": {
+      "per_round_tokens_s": {
+        "app": [
+          7.012495707007653,
+          6.977669302785428,
+          6.959585274433528
+        ],
+        "decode": [
+          9.303612987954631,
+          9.283176960708417,
+          9.312678886453272
+        ]
+      },
+      "median_tokens_s": {
+        "app": 6.977669302785428,
+        "decode": 9.303612987954631
+      }
+    }
+  },
+  "app_paired_changes": [
+    0.3182623064216936,
+    0.33142366466372586,
+    0.33408111402120455
+  ],
+  "app_paired_median": 0.33142366466372586,
+  "stderr_sha256": {
+    "1-head-short": "3dc7c1d235e8221b430a1f633e867a14215c27b0b7cd3e81d2c508f7dd6512a6",
+    "1-cpu-short": "b4655a94123a998e8fe2d41c94e0f1eed90cb08d414599d0d91e17f94685f4d0",
+    "1-cpu-storage": "2101fe7723da4fe37b75273f4c614b31564de4da394017f93c5997691fa4204e",
+    "1-head-storage": "6b9a07b6846d1aa92a4b71c1f69a1a5ab0b7fc52a3e94502406aa73c873b519e",
+    "2-cpu-short": "bad6686306274bf07d6e894bbc535c8e7dc1f2f4b70a8a1077e8b49300c1689a",
+    "2-head-short": "98b0c02e132aad6a7a5da545f9310a8936efeec9118e265a8e6cd875415e1c77",
+    "2-head-storage": "1e676e7a2a1a20ca6cba0c37d1b1e57d6de3a8473e7e8ee0b5907eace107f33c",
+    "2-cpu-storage": "e610fc20a26cae4a2f331588e265f1f96e219e28ad95e5c4fc2500d22332c8e9",
+    "3-head-short": "8cf10114361f4f7305cb0828a0d61c8e9c2f606149a49864c4e3fd9adfc8f62f",
+    "3-cpu-short": "df133d4adf28bdb20715ed228e4360a4c3ae7241b975a7709ea95c1018da8702",
+    "3-cpu-storage": "377448387d062fc3fa9b7c193521bad1d7729f1aab5acda4b114cc1f792f4e2f",
+    "3-head-storage": "18230bec87df09ab3150beab981ed0b0522a758e0d6a24a49d4b852735741f2e",
+    "0-head-holdout": "03bbe4c7a784b15617c093daa7a9ef8f93aed4d7bcba76c912976a7b9a8929f6",
+    "0-cpu-holdout": "40f7d66eec090b6c2166c628e251c69665d53fc90fe58ffa3666106f8f60e0a7",
+    "-1-head-short": "2e28d1d68b18dc7551f188cefbcd718072cdad537a8110a6a559c618f625b198"
+  }
+}

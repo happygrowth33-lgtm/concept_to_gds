@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "run_id": "0041322ec7ce45309ee5fd6e86a865a6",
+  "purpose": "experiment",
+  "provider": "claude",
+  "started_at": "2026-12-07T19:15:04.060+00:00",
+  "finished_at": "2026-12-07T19:15:06.703+00:00",
+  "status": "invalid_response",
+  "elapsed_s": 2.643,
+  "origin": "native_cli",
+  "model": "claude-fable-5-2",
+  "model_source": "reported",
+  "usage": {
+    "input_tokens": 5496,
+    "cached_input_tokens": 649,
+    "cache_write_input_tokens": 4845,
+    "output_tokens": 23,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 5519
+  },
+  "cost": {
+    "provider_reported_usd": 0.07858580000000001,
+    "rate_estimate_usd": null,
+    "subscription_allocation_usd": null,
+    "billed_usd": null
+  },
+  "usage_source": "provider_report",
+  "provider_error": false,
+  "round_id": "1",
+  "candidate": "gen1-writeback",
+  "role": "offline-measurement-planner",
+  "cohort": "kv260-gemma-dma-3workers-v1",
+  "exit_code": 0,
+  "provider_cost_basis": [
+    "list"
+  ]
+}

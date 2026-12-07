@@ -1,0 +1,27 @@
+{
+  "status": "budget_complete",
+  "selected_offline": {
+    "bits": 6,
+    "group": 16,
+    "seed": 0
+  },
+  "training_rounds": 4,
+  "confirmation_parent": {
+    "ideal_cycles_mean": 4607959,
+    "bus_bytes_mean": 143053728,
+    "refined_rows_mean": 6824,
+    "table_bytes": 16384,
+    "exact_cases": 16
+  },
+  "confirmation_selected": {
+    "ideal_cycles_mean": 4373189,
+    "bus_bytes_mean": 139203568,
+    "refined_rows_mean": 1162,
+    "table_bytes": 131072,
+    "exact_cases": 16
+  },
+  "confirmation_improved": true,
+  "scope": "Cross-prompt confirmation on previously captured inputs. No physical or unobserved holdout result.",
+  "physical_champion_changed": false,
+  "finished_at": "2026-12-07T19:27:00.321+00:00"
+}

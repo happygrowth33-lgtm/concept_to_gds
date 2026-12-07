@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "run_id": "g01",
+  "purpose": "experiment",
+  "provider": "claude",
+  "started_at": "2026-12-07T19:25:59.964+00:00",
+  "finished_at": "2026-12-07T19:26:08.336+00:00",
+  "status": "completed",
+  "elapsed_s": 8.371,
+  "origin": "native_cli",
+  "model": "claude-sonnet-5-5",
+  "model_source": "reported",
+  "usage": {
+    "input_tokens": 4155,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 4153,
+    "output_tokens": 676,
+    "reasoning_output_tokens": 433,
+    "total_tokens": 4831
+  },
+  "cost": {
+    "provider_reported_usd": 0.023375999999999997,
+    "rate_estimate_usd": null,
+    "subscription_allocation_usd": null,
+    "billed_usd": null
+  },
+  "usage_source": "provider_report",
+  "provider_error": false,
+  "role": "microarchitecture-proposer",
+  "candidate": "6-128-0",
+  "cohort": "head-q40-offline",
+  "round_id": "g01",
+  "provider_cost_basis": [
+    "list"
+  ]
+}

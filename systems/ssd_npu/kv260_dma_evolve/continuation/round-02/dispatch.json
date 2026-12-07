@@ -1,0 +1,75 @@
+{
+  "utc": "2026-12-07T19:17:36.789+00:00",
+  "job_id": "9b30d655170744699e33f757ce85c7f5",
+  "trigger": {
+    "prior_job_status": "invalid_response",
+    "action": "one structured-output recovery"
+  },
+  "parent": "f6ff107c16ffaf3b06c40ace9a86be7a17db782a",
+  "contract_sha256": "fb210138e0ce1dabae4a2fae587ba4a27a9549de7fc26c66136525277b6ab6f0",
+  "provider": "claude",
+  "allowed_stage_checks": {
+    "driver_wait": "outside_kernel_in_ioctl",
+    "result_copy": "return",
+    "device_execution": "device",
+    "other_kernel": "other_kernel",
+    "submission": "outside_ioctl_in_submit"
+  },
+  "metrics": {
+    "scope": "Prior 4-worker hardware observations. Counterfactual holds all other intervals fixed; no DMA observation.",
+    "rounds": [
+      {
+        "round": 1,
+        "head_s": 9.343583999,
+        "pfl_s": 9.32569478,
+        "stages_s": {
+          "device": 0.068955196,
+          "return": 0.06703254800000001,
+          "other_kernel": 0.029292339,
+          "outside_kernel_in_ioctl": 0.116441525,
+          "outside_ioctl_in_submit": 0.005482929
+        },
+        "zero_return_gain_vs_mmio": 0.007239982010394552,
+        "zero_return_gain_vs_native": 0.009172142246046233
+      },
+      {
+        "round": 2,
+        "head_s": 9.181895207,
+        "pfl_s": 9.193996186,
+        "stages_s": {
+          "device": 0.007043979999999999,
+          "return": 0.067044556,
+          "other_kernel": 0.001111901,
+          "outside_kernel_in_ioctl": 8.8385e-05,
+          "outside_ioctl_in_submit": 0.005464452999999999
+        },
+        "zero_return_gain_vs_mmio": 0.007345777507971718,
+        "zero_return_gain_vs_native": 0.00601992639244453
+      },
+      {
+        "round": 3,
+        "head_s": 9.366831402999999,
+        "pfl_s": 9.380243112,
+        "stages_s": {
+          "device": 0.085675693,
+          "return": 0.06698979,
+          "other_kernel": 0.045566651,
+          "outside_kernel_in_ioctl": 0.128437822,
+          "outside_ioctl_in_submit": 0.0054775380000000005
+        },
+        "zero_return_gain_vs_mmio": 0.007192952632540717,
+        "zero_return_gain_vs_native": 0.005752885608022007
+      }
+    ],
+    "median_component_ms": {
+      "device": 68.955196,
+      "return": 67.032548,
+      "other_kernel": 29.292339,
+      "outside_kernel_in_ioctl": 116.441525,
+      "outside_ioctl_in_submit": 5.477538
+    },
+    "median_zero_return_gain_vs_mmio": 0.007239982010394552,
+    "median_zero_return_gain_vs_native": 0.00601992639244453
+  },
+  "scope": "read-only analysis of already measured host/PL request timing"
+}

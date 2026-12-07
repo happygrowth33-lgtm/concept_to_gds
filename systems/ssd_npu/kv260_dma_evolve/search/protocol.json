@@ -1,0 +1,23 @@
+{
+  "evaluator_sha256": {
+    "head_screen.cpp": "f7645d5aae9e62070553e08b93854c0a99b7ebbd88b04e2eba2eb80bad49050d",
+    "q40_gate.c": "f847008dd7a0c6a258773118717f6223c770aa536c348841efe1e912d07468ba",
+    "q40_gate.h": "93fa6c9a33544d92c06aa8d69f18106a3fbc8fa166e01e64b2b4f29e80ab0d82",
+    "cases.bin": "f305a696a0c9bc527a3a9504edd4f4e1084de08501ec4bd1992b9e4c1c9b8c41",
+    "inputs.json": "5ca446739f1ef8ca51eed9837243da21f1552423fb35dde074f5bf9c219d4f9d",
+    "evaluator": "173f922c9cecaabfc2c59049c2bdaad170e453917f8ac5665e18c99698e13f48"
+  },
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "parent": {
+    "bits": 6,
+    "group": 128,
+    "seed": 0
+  },
+  "max_calls": 4,
+  "max_cli_seconds": 90,
+  "max_replay_seconds": 150,
+  "criterion": "strict reduction in mean modeled AXI dual-port cycles; zero signed Q40 top-two/certificate differences",
+  "development": "short, 16 activations",
+  "cross_prompt_confirmation": "storage, 16 activations, consulted after selection",
+  "hardware_authority": false
+}

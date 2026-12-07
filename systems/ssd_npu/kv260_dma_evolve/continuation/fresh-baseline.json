@@ -1,0 +1,66 @@
+{
+  "scope": "Measured 3-worker baseline: head native vs head+PFL MMIO; zero-cost projections are estimates.",
+  "rounds": [
+    {
+      "round": 1,
+      "head_s": 3.5108865099999997,
+      "pfl_s": 3.557091799,
+      "stages_s": {
+        "device": 0.007036583999999999,
+        "return": 0.06713091800000001,
+        "other_kernel": 0.001489163,
+        "outside_kernel_in_ioctl": 0.000272976,
+        "outside_ioctl_in_submit": 0.005978322000000001
+      },
+      "zero_return_gain_vs_mmio": 0.019235435665045264,
+      "zero_return_gain_vs_native": 0.005995949442849868
+    },
+    {
+      "round": 2,
+      "head_s": 3.5565274380000003,
+      "pfl_s": 3.799465897,
+      "stages_s": {
+        "device": 0.0073179970000000006,
+        "return": 0.06725563400000001,
+        "other_kernel": 0.0014560239999999998,
+        "outside_kernel_in_ioctl": 0.00044478900000000007,
+        "outside_ioctl_in_submit": 0.0053907749999999996
+      },
+      "zero_return_gain_vs_mmio": 0.018020322881256767,
+      "zero_return_gain_vs_native": -0.04707205988410301
+    },
+    {
+      "round": 3,
+      "head_s": 3.500460107,
+      "pfl_s": 3.573952489,
+      "stages_s": {
+        "device": 0.013875719,
+        "return": 0.067082838,
+        "other_kernel": 0.001066098,
+        "outside_kernel_in_ioctl": 7.825699999999999e-05,
+        "outside_ioctl_in_submit": 0.005555917
+      },
+      "zero_return_gain_vs_mmio": 0.019128979596054085,
+      "zero_return_gain_vs_native": -0.001827710932504223
+    }
+  ],
+  "median_component_ms": {
+    "device": 7.317997,
+    "return": 67.130918,
+    "other_kernel": 1.456024,
+    "outside_kernel_in_ioctl": 0.272976,
+    "outside_ioctl_in_submit": 5.555917
+  },
+  "median_zero_return_gain_vs_mmio": 0.019128979596054085,
+  "median_zero_return_gain_vs_native": -0.001827710932504223,
+  "raw_sha256": "c061ee9da771d5d2f600c38f38512ea4eb5897d0f0ae0b7513de770926c94940",
+  "measured_head_tok_s": 9.114507093537467,
+  "measured_mmio_tok_s": 8.95367246724471,
+  "median_paired_mmio_vs_native": -0.02056333491455098,
+  "oracle_requests": 17,
+  "next_measurement": {
+    "largest_exclusive_component": "return",
+    "experiment": "time the same-image DMA result path and native comparison; retain native if product objective fails",
+    "champion_changed": false
+  }
+}

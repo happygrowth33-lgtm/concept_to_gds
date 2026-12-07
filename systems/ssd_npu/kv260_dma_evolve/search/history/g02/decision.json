@@ -1,0 +1,35 @@
+{
+  "round": 2,
+  "parent": {
+    "bits": 6,
+    "group": 128,
+    "seed": 0
+  },
+  "candidate": {
+    "bits": 6,
+    "group": 64,
+    "seed": 0
+  },
+  "status": "selected_offline",
+  "parent_metrics": {
+    "ideal_cycles_mean": 4443059,
+    "bus_bytes_mean": 140437088,
+    "refined_rows_mean": 2976,
+    "table_bytes": 16384,
+    "exact_cases": 16
+  },
+  "candidate_metrics": {
+    "ideal_cycles_mean": 4389679,
+    "bus_bytes_mean": 139512288,
+    "refined_rows_mean": 1616,
+    "table_bytes": 32768,
+    "exact_cases": 16
+  },
+  "selected": {
+    "bits": 6,
+    "group": 64,
+    "seed": 0
+  },
+  "physical_champion_changed": false,
+  "utc": "2026-12-07T19:26:28.111+00:00"
+}
