@@ -17,6 +17,7 @@ model=live.parent/"model.gguf"
 rt=live/"runtime"
 lib=live/"libpfl_project.so"
 head=bulk/"libkhh_user.so"
+client=live/"profiler/affinity_client"
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 def require(cond,msg):
@@ -38,7 +39,7 @@ require(Path("/proc/device-tree/fpga-full/firmware-name").read_bytes().rstrip(b"
 require(len(args.bitstream)==64 and sha(live/"package/kv260-head-prefill/kv260-head-prefill.bit.bin")==args.bitstream,"staged image differs")
 clock=Path("/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq")
 require(clock.with_name("scaling_governor").read_text().strip()=="userspace","CPU governor changed")
-inputs=[rt/"client",*sorted(rt.glob("*.so")),lib,head,live/"pfl1_driver/pfl1.ko",bulk/"fullhead/driver/khh.ko",
+inputs=[client,rt/"client",*sorted(rt.glob("*.so")),lib,head,live/"pfl1_driver/pfl1.ko",bulk/"fullhead/driver/khh.ko",
         bulk/"ollama.json",bulk/"holdout.json",Path(__file__)]
 oracle=json.loads((bulk/"ollama.json").read_text())["prompts"]
 oracle["holdout"]=json.loads((bulk/"holdout.json").read_text())
@@ -49,30 +50,43 @@ meta=dict(begin=stamp(),firmware_sha256=args.bitstream,model_sha256=sha(model),
 def run(name,arm,rnd,verify):
     require(clock.read_text().strip()=="1333333","CPU frequency changed")
     env={k:v for k,v in os.environ.items() if not k.startswith(("PFL_","KHH_","GEMMA_","KHC_","LD_PRELOAD","KV260_DOT"))}
-    env.update(KHH_ENABLE="1",KHH_VERIFY="0",GEMMA_SAMPLER="neon",GEMMA_BATCH_THREADS="4",GEMMA_FLASH="auto",
+    env.update(KHH_ENABLE="1",KHH_VERIFY="0",GEMMA_SAMPLER="neon",GEMMA_POOL="pinned",GEMMA_POLL="0",GEMMA_BATCH_THREADS="4",GEMMA_FLASH="auto",
                GEMMA_UBATCH="128",LD_LIBRARY_PATH=str(rt),LD_PRELOAD=f"{lib}:{head}",
                PFL_ENABLE=str(int(arm=="prefill")),PFL_VERIFY=str(int(verify)))
     if verify: env["PFL_TRACE"]=str(args.out.resolve()/(name+".trace"))
     begin=stamp()
-    result=subprocess.run([str(rt/"client"),str(model),"4",oracle[name]["request"]["prompt"],"16"],
-                          env=env,text=True,capture_output=True,timeout=90)
     label=f'{rnd}-{name}-{arm}'+("-qualify" if verify else "")
-    (args.out/(label+".stderr")).write_text(result.stderr)
-    require(result.returncode==0 and "PFL_FAIL" not in result.stderr,"model execution failed "+label)
-    model_out=json.loads(result.stdout)
+    print("Starting",begin,label,flush=True)
+    err=args.out/(label+".stderr")
+    stdout=args.out/(label+".json")
+    with err.open("x") as log, stdout.open("x") as rawout:
+        rc=subprocess.run([str(client),str(model),"4",oracle[name]["request"]["prompt"],"16"],env=env,
+                          stdout=rawout,stderr=log,timeout=240 if verify else 100).returncode
+    raw=err.read_text()
+    require(rc==0 and "PFL_FAIL" not in raw,"model execution failed "+label)
+    model_out=json.loads(stdout.read_text())
     n=len(model_out["prompt_ids"])
     require(0<model_out["prefill_s"]<=model_out["ttft_s"]<model_out["elapsed_s"] and model_out["threads"]==4
             and not model_out["eog"] and len(model_out["output_ids"])==16,"application boundary")
     response=oracle[name]["response"]
     require(model_out["prompt_ids"][0]==2 and model_out["prompt_ids"][1:]+model_out["output_ids"]==response["context"]
             and model_out["delivered_hex"]==response["response"].encode().hex(),"oracle mismatch")
-    phases={x["phase"]:x for x in logs(result.stderr,"KHH_DMA")}
-    head_dec={x["phase"]:x for x in logs(result.stderr,"KHH_HOOK")}
-    for phase,calls in (("warmup",1),("prefill",1),("decode",15)):
+    dma=logs(raw,"KHH_DMA")
+    hooks=logs(raw,"KHH_HOOK")
+    decisions=logs(raw,"KHH_DECISION")
+    phase_counts=(("warmup",1),("prefill",1),("decode",15))
+    require([x["phase"] for x in dma]==[k for k,_ in phase_counts] and
+            [x["phase"] for x in hooks]==[k for k,_ in phase_counts],"head summary sequence")
+    phases={x["phase"]:x for x in dma}
+    head_dec={x["phase"]:x for x in hooks}
+    for phase,calls in phase_counts:
         f=phases[phase];g=head_dec[phase]
-        require(f["calls"]==calls and f["rows"]==262144*calls and f["bytes"]==178259296*calls and
-                f["cycles"]>0 and g["errors"]==0 and g["certified"]+g["fallback"]==calls,"KHH1 incomplete")
-    launches=logs(result.stderr,"PFL_LAUNCH");apply=logs(result.stderr,"PFL_APPLY");native=logs(result.stderr,"PFL_NATIVE")
+        require(f["calls"]==g["calls"]==g["certified"]==calls and f["rows"]==262144*calls
+                and f["bytes"]==178259296*calls and f["cycles"]>0 and g["errors"]==g["fallback"]==0,
+                "KHH1 incomplete")
+    require([x["phase"] for x in decisions]==[k for k,ncalls in phase_counts for _ in range(ncalls)] and
+            [x["token"] for x in decisions[1:]]==model_out["output_ids"],"head tokens/sequence")
+    launches=logs(raw,"PFL_LAUNCH");apply=logs(raw,"PFL_APPLY");native=logs(raw,"PFL_NATIVE")
     expected=set(("gate","up"))
     if arm=="prefill":
         require(not native and [x["first"] for x in launches]==list(range(0,n,8)),"wrong launch sequence")
@@ -88,14 +102,15 @@ def run(name,arm,rnd,verify):
         require(not launches and not apply and len(native)==2 and {x["role"] for x in native}==expected
                 and all(x["native_skipped"]==0 and x["positions"]==n for x in native),"KHH-only baseline")
     return dict(model_out,arm=arm,prompt=name,round=rnd,verified=verify,started_at=begin,finished_at=stamp(),
-                exact=True,pfl_launch=launches,pfl_apply=apply,pfl_native=native,head_dma=phases,head_decision=head_dec)
+                exact=True,pfl_launch=launches,pfl_apply=apply,pfl_native=native,head_dma=phases,head_decision=head_dec,head_token_decisions=decisions,pool="pinned",poll=0)
 with (args.out/"runs.jsonl").open("x") as f:
-    for name in ("short","storage","holdout"):
-        f.write(json.dumps(run(name,"prefill",0,True))+"\n");f.flush()
+    f.write(json.dumps(run("short","prefill",0,True))+"\n");f.flush()
     for rnd in (1,2,3):
         for i,name in enumerate(("short","storage")):
             for arm in (("head","prefill") if (rnd+i)%2 else ("prefill","head")):
                 f.write(json.dumps(run(name,arm,rnd,False))+"\n");f.flush()
+    for name in ("storage","holdout"):
+        f.write(json.dumps(run(name,"prefill",0,True))+"\n");f.flush()
     for arm in ("head","prefill"):
         f.write(json.dumps(run("holdout",arm,0,False))+"\n");f.flush()
 meta["end"]=stamp()

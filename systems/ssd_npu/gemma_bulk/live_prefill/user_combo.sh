@@ -1,8 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 [[ "$EUID" -ne 0 && $# == 1 && "$1" =~ ^[0-9a-f]{64}$ ]]
-cd "$HOME/gemma-kv260/live-ffn-v1"
-bulk="$HOME/gemma-kv260/bulk-v1"
+cd "/home/ubuntu/gemma-kv260/live-ffn-v1"
+bulk="/home/ubuntu/gemma-kv260/bulk-v1"
 out=$(mktemp -d "$PWD/run-combo.XXXXXXXX")
 printf 'Evidence directory %s\n' "$out"
 "$bulk/driver/khb_quiescent" > "$out/head-start.json"
