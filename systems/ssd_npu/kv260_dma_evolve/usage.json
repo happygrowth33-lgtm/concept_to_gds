@@ -1,129 +1,281 @@
 {
   "jobs": [
     {
-      "job": "continuation/round-01/metrics.json",
+      "job": "continuation/round-01",
+      "provider": "Claude",
       "model": "claude-fable-5-2",
-      "cache_inclusive_total_tokens": 5519,
+      "usage": {
+        "input_tokens": 5496,
+        "cache_read_tokens": 649,
+        "cache_write_tokens": 4845,
+        "output_tokens": 23,
+        "reasoning_tokens_in_output": 0,
+        "accounted_tokens": 5519
+      },
       "seconds": 2.643,
       "provider_list_usd": 0.07858580000000001,
-      "billed_usd": null
+      "billed_usd": null,
+      "receipt": "continuation/round-01/metrics.json"
     },
     {
-      "job": "continuation/round-02/metrics.json",
+      "job": "continuation/round-02",
+      "provider": "Claude",
       "model": "claude-sonnet-5-5",
-      "cache_inclusive_total_tokens": 4744,
+      "usage": {
+        "input_tokens": 4601,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 4599,
+        "output_tokens": 143,
+        "reasoning_tokens_in_output": 86,
+        "accounted_tokens": 4744
+      },
       "seconds": 3.267,
       "provider_list_usd": 0.01983,
-      "billed_usd": null
+      "billed_usd": null,
+      "receipt": "continuation/round-02/metrics.json"
     },
     {
-      "job": "search/history/g01/usage.json",
+      "job": "search/history/g01",
+      "provider": "Claude",
       "model": "claude-sonnet-5-5",
-      "cache_inclusive_total_tokens": 4831,
+      "usage": {
+        "input_tokens": 4155,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 4153,
+        "output_tokens": 676,
+        "reasoning_tokens_in_output": 433,
+        "accounted_tokens": 4831
+      },
       "seconds": 8.371,
       "provider_list_usd": 0.023375999999999997,
-      "billed_usd": null
+      "billed_usd": null,
+      "receipt": "search/history/g01/usage.json"
     },
     {
-      "job": "search/history/g02/usage.json",
+      "job": "search/history/g02",
+      "provider": "Claude",
       "model": "claude-sonnet-5-5",
-      "cache_inclusive_total_tokens": 5448,
+      "usage": {
+        "input_tokens": 4436,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 4434,
+        "output_tokens": 1012,
+        "reasoning_tokens_in_output": 778,
+        "accounted_tokens": 5448
+      },
       "seconds": 10.597,
       "provider_list_usd": 0.02786,
-      "billed_usd": null
+      "billed_usd": null,
+      "receipt": "search/history/g02/usage.json"
     },
     {
-      "job": "search/history/g03/usage.json",
+      "job": "search/history/g03",
+      "provider": "Claude",
       "model": "claude-sonnet-5-5",
-      "cache_inclusive_total_tokens": 5392,
+      "usage": {
+        "input_tokens": 4727,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 4725,
+        "output_tokens": 665,
+        "reasoning_tokens_in_output": 430,
+        "accounted_tokens": 5392
+      },
       "seconds": 8.345,
       "provider_list_usd": 0.025554,
-      "billed_usd": null
+      "billed_usd": null,
+      "receipt": "search/history/g03/usage.json"
     },
     {
-      "job": "search/history/g04/usage.json",
+      "job": "search/history/g04",
+      "provider": "Claude",
       "model": "claude-sonnet-5-5",
-      "cache_inclusive_total_tokens": 5791,
+      "usage": {
+        "input_tokens": 5002,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 5000,
+        "output_tokens": 789,
+        "reasoning_tokens_in_output": 557,
+        "accounted_tokens": 5791
+      },
       "seconds": 8.745,
       "provider_list_usd": 0.027894000000000002,
-      "billed_usd": null
+      "billed_usd": null,
+      "receipt": "search/history/g04/usage.json"
     },
     {
-      "job": "claude-fused.json",
+      "job": "claude-fused",
+      "provider": "Claude",
       "model": "claude-sonnet-5-5",
-      "cache_inclusive_total_tokens": 9971,
+      "usage": {
+        "input_tokens": 1917,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 1915,
+        "output_tokens": 8054,
+        "reasoning_tokens_in_output": 3843,
+        "accounted_tokens": 9971
+      },
       "seconds": 52.051,
       "provider_list_usd": 0.088204,
-      "billed_usd": null
+      "billed_usd": null,
+      "receipt": "peers/claude-fused.json"
     },
     {
-      "job": "claude-host.json",
+      "job": "claude-host",
+      "provider": "Claude",
       "model": "claude-sonnet-5-5",
-      "cache_inclusive_total_tokens": 18540,
+      "usage": {
+        "input_tokens": 13487,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 13485,
+        "output_tokens": 5053,
+        "reasoning_tokens_in_output": 3602,
+        "accounted_tokens": 18540
+      },
       "seconds": 37.5,
       "provider_list_usd": 0.10447400000000001,
-      "billed_usd": null
+      "billed_usd": null,
+      "receipt": "peers/claude-host.json"
     },
     {
-      "job": "claude-rtl.json",
+      "job": "claude-rtl",
+      "provider": "Claude",
       "model": "claude-sonnet-5-5",
-      "cache_inclusive_total_tokens": 430303,
+      "usage": {
+        "input_tokens": 402973,
+        "cache_read_tokens": 335335,
+        "cache_write_tokens": 67620,
+        "output_tokens": 27330,
+        "reasoning_tokens_in_output": 8483,
+        "accounted_tokens": 430303
+      },
       "seconds": 168.358,
       "provider_list_usd": 0.5773495,
-      "billed_usd": null
+      "billed_usd": null,
+      "receipt": "peers/claude-rtl.json"
     },
     {
       "job": "agy-transport-1-permission_denied",
+      "provider": "Antigravity",
       "model": "gemini-4-neon-high",
-      "cache_inclusive_total_tokens": 11725,
+      "usage": {
+        "input_tokens": 11560,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": null,
+        "output_tokens": 165,
+        "reasoning_tokens_in_output": 116,
+        "accounted_tokens": 11725
+      },
       "seconds": 4.798874,
       "provider_list_usd": null,
-      "billed_usd": null
+      "billed_usd": null,
+      "receipt": "peers/agy-sw.json"
     },
     {
       "job": "agy-transport-2-print_timeout",
+      "provider": "Antigravity",
       "model": "gemini-4-neon-high",
-      "cache_inclusive_total_tokens": null,
+      "usage": null,
       "seconds": null,
       "provider_list_usd": null,
-      "billed_usd": null
+      "billed_usd": null,
+      "receipt": "peers/agy-sw.json"
     },
     {
       "job": "agy-transport-3-SUCCESS",
+      "provider": "Antigravity",
       "model": "gemini-4-carbon-low",
-      "cache_inclusive_total_tokens": 12300,
+      "usage": {
+        "input_tokens": 12105,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": null,
+        "output_tokens": 195,
+        "reasoning_tokens_in_output": 0,
+        "accounted_tokens": 12300
+      },
       "seconds": 5.521854,
       "provider_list_usd": null,
-      "billed_usd": null
+      "billed_usd": null,
+      "receipt": "peers/agy-sw.json"
     },
     {
       "job": "agy-head-review",
+      "provider": "Antigravity",
       "model": "gemini-4-neon-low",
-      "cache_inclusive_total_tokens": 15893,
+      "usage": {
+        "input_tokens": 12168,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": null,
+        "output_tokens": 3725,
+        "reasoning_tokens_in_output": 3066,
+        "accounted_tokens": 15893
+      },
       "seconds": 31.758413,
       "provider_list_usd": null,
-      "billed_usd": null
+      "billed_usd": null,
+      "receipt": "decode/provider.json"
     },
     {
       "job": "agy-roofline",
+      "provider": "Antigravity",
       "model": "gemini-4-neon-low",
-      "cache_inclusive_total_tokens": 5026,
+      "usage": {
+        "input_tokens": 3455,
+        "cache_read_tokens": 8192,
+        "cache_write_tokens": null,
+        "output_tokens": 1571,
+        "reasoning_tokens_in_output": 1409,
+        "accounted_tokens": 5026
+      },
       "seconds": 14.364625,
       "provider_list_usd": null,
-      "billed_usd": null
+      "billed_usd": null,
+      "receipt": "peers/agy-roofline.json"
     },
     {
       "job": "agy-gqa",
+      "provider": "Antigravity",
       "model": "gemini-4-neon-low",
-      "cache_inclusive_total_tokens": 20127,
+      "usage": {
+        "input_tokens": 11657,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": null,
+        "output_tokens": 8470,
+        "reasoning_tokens_in_output": 6495,
+        "accounted_tokens": 20127
+      },
       "seconds": 63.237246,
       "provider_list_usd": null,
-      "billed_usd": null
+      "billed_usd": null,
+      "receipt": "peers/agy-gqa.json"
     }
   ],
+  "providers": {
+    "Antigravity": {
+      "calls": 6,
+      "calls_with_token_receipt": 5,
+      "known_tokens": 65071,
+      "total_per_call_seconds_known": 119.681012,
+      "calls_with_list_cost": 0,
+      "known_list_usd": null,
+      "billed_usd": null
+    },
+    "Claude": {
+      "calls": 9,
+      "calls_with_token_receipt": 9,
+      "known_tokens": 490539,
+      "total_per_call_seconds_known": 299.877,
+      "calls_with_list_cost": 9,
+      "known_list_usd": 0.9731273,
+      "billed_usd": null
+    }
+  },
+  "calls": 15,
+  "calls_with_token_receipt": 14,
   "known_tokens": 555610,
   "total_per_call_seconds_known": 419.558012,
-  "known_claude_list_usd": 0.9731273,
+  "calls_with_list_cost": 9,
+  "known_list_usd": 0.9731273,
   "billed_usd": null,
-  "scope": "Only listed receipts; Claude totals include cache reads and writes. AGY totals use native total_tokens, with cache_read_tokens separately reported in the native receipt (do not add them), thinking included in output. One timed-out call has no receipt. Codex coordinator, board operator, integration, EDA and any unreported calls are unpriced. Overlapping provider times are not campaign duration."
+  "known_claude_list_usd": 0.9731273,
+  "scope": "Only scoped native receipts. Claude input totals include cache reads/writes. Antigravity input and total follow its native report; cache reads are shown separately. Reasoning is included in output where exposed. The timeout has no receipt. Codex coordinator, board operation, EDA and any other unmetered work remain unpriced. Summed concurrent session durations exceed elapsed campaign time when they overlap."
 }

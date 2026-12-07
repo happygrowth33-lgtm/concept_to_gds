@@ -14,6 +14,12 @@ The physical objective is delivered Gemma 3 270M output tokens/s. Use 3 pinned w
 
 On the old four-worker evidence the longest median host interval occurred outside the kernel inside the ioctl. The new three-worker measurement shifted the largest exclusive stage to MMIO result reads, 67.131 ms per short/storage pair. The [metered preliminary analysis](continuation/) is retained alongside the new evidence, so the shift is visible. The qualified board verdict controls physical inheritance. The offline head lineage has its own parent.
 
+## Engineering cost and status
+
+[Per-invocation usage and provider subtotals](usage.json) include input, cache reads and writes, output, separately identified reasoning, CLI elapsed time and the provider’s reported list cost. Run `python3 systems/ssd_npu/kv260_dma_evolve/usage.py` to recompute the figures. Unknown provider charges and unmetered calls are explicit. Board-generated tokens use the immutable real-model oracle. Engineering tokens count the LLM interactions used to build and review designs.
+
+The [physical-head comparison](roofline/README.md) reports different time boundaries and the [operator index](operators/README.md) tracks off-board numerical findings.
+
 ## Bounded unattended search
 
 The runner asks real Claude Code for a change to one of three physical design variables, compiles the proposed configuration, and scans the pinned GGUF head for each of 16 development inputs. It recomputes both the parent and child, checks the exact top-two scores and IDs against frozen binary captures, checks the existing Q40 certificate, and reconstructs dual-port cycles from the access counts. An exact candidate with strictly lower mean ideal cycles becomes the next local parent. Each model call reserves its slot before launch. A failure keeps the old parent. Four generations are allowed, and then both initial and final parents are replayed on 16 previously captured storage inputs. The development process has seen these prompts before. A new hardware requirement needs an unseen acceptance cohort.
