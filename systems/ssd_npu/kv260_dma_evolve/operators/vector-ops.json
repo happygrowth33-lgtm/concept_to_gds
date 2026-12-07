@@ -1,0 +1,215 @@
+{
+  "scope": "isolated synthesizable scalar operators, first decode token only, all 18 layers",
+  "rtl_sha256": "bab61419a090def84171c1341f46afb6ce0d30d90a1178b93062d9810079011e",
+  "rtl_manifest_sha256": "a3fcd3c456f04cff18fe539a692f5e0f8d0e030da55192b849626ef7f5b57bbe",
+  "reference_lib": "llama.cpp 5f7e166cbf7b9ca928c7fad990098ef32358ac75 CPU armv8-a non-contracted",
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "table_256_sha256": "a6cfef0a5e0630175f36a3e1c5473c26d965ad1b90178cca278860429a1db412",
+  "replay": {
+    "short": {
+      "capture_sha256": "5d9761338c74ae1e0fb6464b3f6fded211c784443f02edc1d1310a630864c85d",
+      "runs": {
+        "no-stall": {
+          "cycles": 743317,
+          "ops": [
+            {
+              "op": "weighted RMS",
+              "commands": 163,
+              "values": 69760,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 436430
+            },
+            {
+              "op": "RoPE",
+              "commands": 90,
+              "values": 23040,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 138330
+            },
+            {
+              "op": "residual add",
+              "commands": 36,
+              "values": 23040,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 92196
+            },
+            {
+              "op": "embedding scale",
+              "commands": 1,
+              "values": 640,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 2561
+            },
+            {
+              "op": "Q scale",
+              "commands": 72,
+              "values": 18432,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 73800
+            }
+          ]
+        },
+        "25-percent-stall": {
+          "cycles": 815687,
+          "ops": [
+            {
+              "op": "weighted RMS",
+              "commands": 163,
+              "values": 69760,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 465538
+            },
+            {
+              "op": "RoPE",
+              "commands": 90,
+              "values": 23040,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 153620
+            },
+            {
+              "op": "residual add",
+              "commands": 36,
+              "values": 23040,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 107425
+            },
+            {
+              "op": "embedding scale",
+              "commands": 1,
+              "values": 640,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 2990
+            },
+            {
+              "op": "Q scale",
+              "commands": 72,
+              "values": 18432,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 86114
+            }
+          ]
+        }
+      }
+    },
+    "storage": {
+      "capture_sha256": "c88843a247a29844c857e614cab0847ddcace6c0f8f0f9671f39d7ec02d67e84",
+      "runs": {
+        "no-stall": {
+          "cycles": 743321,
+          "ops": [
+            {
+              "op": "weighted RMS",
+              "commands": 163,
+              "values": 69760,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 436434
+            },
+            {
+              "op": "RoPE",
+              "commands": 90,
+              "values": 23040,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 138330
+            },
+            {
+              "op": "residual add",
+              "commands": 36,
+              "values": 23040,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 92196
+            },
+            {
+              "op": "embedding scale",
+              "commands": 1,
+              "values": 640,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 2561
+            },
+            {
+              "op": "Q scale",
+              "commands": 72,
+              "values": 18432,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 73800
+            }
+          ]
+        },
+        "25-percent-stall": {
+          "cycles": 815588,
+          "ops": [
+            {
+              "op": "weighted RMS",
+              "commands": 163,
+              "values": 69760,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 465493
+            },
+            {
+              "op": "RoPE",
+              "commands": 90,
+              "values": 23040,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 153529
+            },
+            {
+              "op": "residual add",
+              "commands": 36,
+              "values": 23040,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 107426
+            },
+            {
+              "op": "embedding scale",
+              "commands": 1,
+              "values": 640,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 2990
+            },
+            {
+              "op": "Q scale",
+              "commands": 72,
+              "values": 18432,
+              "mismatches": 0,
+              "max_abs_error": 0.0,
+              "cycles": 86150
+            }
+          ]
+        }
+      }
+    }
+  },
+  "formal": {
+    "depth": 12,
+    "result": "PASS",
+    "arithmetic": "unconstrained black boxes"
+  },
+  "yosys": {
+    "version": "Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)",
+    "flow": "synth_xilinx -family xcup -noiopad",
+    "lut1_to_6": 7945,
+    "flip_flops": 749,
+    "dsp48e2": 2,
+    "ramb36e2": 2,
+    "ram128x1s": 64
+  },
+  "verilator": "Verilator 5.046 2026-02-28 rev vUNKNOWN-built20260228"
+}

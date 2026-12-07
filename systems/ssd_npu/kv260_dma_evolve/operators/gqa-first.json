@@ -1,0 +1,76 @@
+{
+  "all": {
+    "cases": 1008,
+    "values": 1032192,
+    "bit_equal": 1029591,
+    "above_tol": 2,
+    "max_abs": 3.409292548894882e-05,
+    "max_dense": 0.14124350021861432,
+    "worst": [
+      "storage-l2-g0-p26",
+      68,
+      0.015001040883362293,
+      0.015035133808851242
+    ]
+  },
+  "short": {
+    "cases": 126,
+    "values": 129024,
+    "bit_equal": 129024,
+    "above_tol": 0,
+    "max_abs": 0.0,
+    "max_dense": 0.05383976454095318,
+    "worst": null
+  },
+  "prefill": {
+    "cases": 954,
+    "values": 976896,
+    "bit_equal": 974295,
+    "above_tol": 2,
+    "max_abs": 3.409292548894882e-05,
+    "max_dense": 0.14124350021861432,
+    "worst": [
+      "storage-l2-g0-p26",
+      68,
+      0.015001040883362293,
+      0.015035133808851242
+    ]
+  },
+  "decode": {
+    "cases": 54,
+    "values": 55296,
+    "bit_equal": 55296,
+    "above_tol": 0,
+    "max_abs": 0.0,
+    "max_dense": 0.04124924575202016,
+    "worst": null
+  },
+  "storage": {
+    "cases": 522,
+    "values": 534528,
+    "bit_equal": 532913,
+    "above_tol": 2,
+    "max_abs": 3.409292548894882e-05,
+    "max_dense": 0.12646240887022486,
+    "worst": [
+      "storage-l2-g0-p26",
+      68,
+      0.015001040883362293,
+      0.015035133808851242
+    ]
+  },
+  "holdout": {
+    "cases": 360,
+    "values": 368640,
+    "bit_equal": 367654,
+    "above_tol": 0,
+    "max_abs": 3.814697265625e-06,
+    "max_dense": 0.14124350021861432,
+    "worst": [
+      "holdout-l0-g0-p8",
+      20,
+      29.17377471923828,
+      29.173778533935547
+    ]
+  }
+}
