@@ -1,0 +1,7 @@
+# Four decode shards and a separate prefill engine
+
+P5-1. Preserve four independent B1-only SPN1 worker apertures given by four-body-spec; additionally instantiate the full prior B1–8 projection engine with the same registered synchronous result interface. Set its implementation to UltraRAM through the RESULTS_IN_URAM parameter and report actual inferred memory tiles; do not assume UltraRAM count. Reserve at 0xa0300000 size 0x80000. Reject invalid lengths and wait for the last response per engine's decoded contract.
+
+P5-2. The separate B8 master shares HP2 with the 200 MHz head and worker2 (three requester interfaces, both body clocks 125 MHz). Other HPs each have two requesters. Provide a sixth control aperture, retain the independent four-worker collective node and add the original single-prefill driver compatible nexus,kv260-prefill-1.0 as its own node. Driver validates the new aperture and capability. Host scheduler partitions ownership and completion across head, collective-B1, or prefill, and the SmartConnect handles routing and backpressure even on overlap.
+
+P5-3. Unique application name kv260-head4-body4-prefill. Retain independently qualified B8 result equivalence then require actual synthesis inference, total resources and post-route all-clock timing with all six endpoints on this image. Distinguish estimated resources from actual mapped memory. Report execution modes independently in board evidence.
