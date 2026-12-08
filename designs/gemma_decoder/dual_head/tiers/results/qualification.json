@@ -1,0 +1,316 @@
+{
+  "source_commit": "e24b1c6e6553fc412cda2f514c785ffa885ea325",
+  "clock_wrapper_base": "f66fbab2b4fba518ff09f78f6bae5e39cce58485",
+  "harness_base": "8f8311a26e80aabe0f838dc0fb0f4889e81bea3e",
+  "scalar_control": {
+    "rtl": "692b0fa99a6774530a119c5d3be207e87f4090b2",
+    "freeze": "cb952992c6248db7253c5cc91efaf6c4eefbde1d",
+    "stage_sha256": "2fe058cf996587e5dedb6f059fa1a9baf79c22433a06452720376e83d0150dac",
+    "reconstructed_tar_sha256": "0577a0241a8a62dadc13ef2cddb6d5e16a38a6a51017a84aaf359b1c777909ec",
+    "system_mhz": 125
+  },
+  "scope": "Full physical top Icarus 12.0 elaboration with a PS declaration stub and offline BD/STA object fixtures. Numeric runs are bounded Verilator 5.046 scheduler simulations. Actual Vivado BD, implementation and board checks are pending.",
+  "physical_top": {
+    "active_fileset_rtl": 69,
+    "head_configuration": {
+      "VOCAB_ROWS": 262144,
+      "BODY_PORTS": 4,
+      "READ_LINES": 1
+    },
+    "elaborated_head_and_system_clock_nets": "distinct, selected execution leaves share physical head_clk",
+    "ps_fixture_ports": 155,
+    "checked_hierarchy": {
+      "gemma_resident_top": "gemma_resident_top",
+      "gemma_resident_top.decoder": "gemma_decoder_kv260",
+      "gemma_resident_top.decoder.head": "gemma_clocked_resident_head",
+      "gemma_resident_top.decoder.head.execution": "gemma_resident_head",
+      "gemma_resident_top.decoder.head.execution.pairs": "gemma_ffn_pairs",
+      "gemma_resident_top.decoder.head.execution.pairs.bridge": "gemma_ffn_fp32_bridge",
+      "gemma_resident_top.decoder.head.execution.port[0].lane": "gemma_head_lane",
+      "gemma_resident_top.decoder.head.execution.port[0].lane.dot": "gemma_q8_exact",
+      "gemma_resident_top.decoder.head.execution.port[0].lane.unpack": "pfl_fused_input",
+      "gemma_resident_top.decoder.head.execution.port[1].lane": "gemma_head_lane",
+      "gemma_resident_top.decoder.head.execution.port[1].lane.dot": "gemma_q8_exact",
+      "gemma_resident_top.decoder.head.execution.port[1].lane.unpack": "pfl_fused_input",
+      "gemma_resident_top.decoder.head.execution.port[2].lane": "gemma_head_lane",
+      "gemma_resident_top.decoder.head.execution.port[2].lane.dot": "gemma_q8_exact",
+      "gemma_resident_top.decoder.head.execution.port[2].lane.unpack": "pfl_fused_input",
+      "gemma_resident_top.decoder.head.execution.port[3].lane": "gemma_head_lane",
+      "gemma_resident_top.decoder.head.execution.port[3].lane.dot": "gemma_q8_exact",
+      "gemma_resident_top.decoder.head.execution.port[3].lane.unpack": "pfl_fused_input"
+    }
+  },
+  "full_deck_words": 546,
+  "full_deck_sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+  "r38_warning_comparison": {
+    "identical_for_all_four": true,
+    "iverilog_width_truncation_warnings": 10,
+    "unique_messages": 5
+  },
+  "offline_tcl_receipts": {
+    "bd": "CSR and four HP interface/clock/reset networks passed for all four stages",
+    "cdc": "447 crossing bits, four toggles, four downstream reset test endpoints in each domain; mapped-object fixture only"
+  },
+  "negative_controls": [
+    "wrong scalar stage",
+    "unsupported tier",
+    "changed patch",
+    "missing patch",
+    "wrong q8 tier membership",
+    "changed staged physical RTL",
+    "unsupported head clock",
+    "wrong system clock",
+    "intended clock vs BD/STA clock mismatch",
+    "missing elaborated reachable head dot"
+  ],
+  "ordered_scheduler_witness_sha256": "1c901c72902b65377693c0f0bc9e26f507943f24e1e0dfae7c811ac8e0752fc2",
+  "witness_bytes": 448085,
+  "independent_direct_witness_sha256": "6a17f53c8c4b944a9a366642f6a7d049f13a56b52b7a0fb7ba1d66bf289535f6",
+  "native_input_hashes": {
+    "arena_sha256": "f32668d690a946517d499483e16e8ce6fab60181ab737def5b4a87342bdc09d1",
+    "fixtures_sha256": {
+      "cases.tsv": "185be5d8c6d9a917afe0d86e38cc25610578aa0ca024b8642d5c202c00fdf8c2",
+      "op16-blk.0.attn_q.weight/act.bin": "71d7a6836e96ef76cd081586290e3f277c453680929527dda0af69591a254303",
+      "op16-blk.0.attn_q.weight/gate.bin": "c5870b17f9c814ba0cf8bcc594835f508a8e42e306c27d6970a5d9690213e9a0",
+      "L10-decode-0/act.bin": "ada698ac97d53b1540eee9d6b97f4ab01257c531690c34e6a0f6ade7c86965c2",
+      "L10-decode-0/down.bin": "ec04e50c53eb35fa9ebea70cfd98151c353cc56e39ba4c413f9e323f621536ed"
+    }
+  },
+  "native_head_sha256": "f04e39f80b7a3c7a79a1d49782d7d271a0a625758f6d18693fa742fa6906701b",
+  "stages": {
+    "tier1-166.667": {
+      "complete_manifest_sha256": "7b81845f27554441a9955b2c29ad2bad1be41c2cc091f14f02eda0964a091f4b",
+      "manifest_files": 98
+    },
+    "tier2-166.667": {
+      "complete_manifest_sha256": "668dbacddffaeac94c1f80210931cbb3547b7ad91aa0bed6cedec08b05d2fa82",
+      "manifest_files": 98
+    },
+    "tier1-200": {
+      "complete_manifest_sha256": "3902355893db328ddf714e45f8a5767d7a26417dfb90545af6754ddb6cc8e781",
+      "manifest_files": 98
+    },
+    "tier2-200": {
+      "complete_manifest_sha256": "d41317befe603b49af6d757f582da88be1a3ade1337e068d74384052890a71c1",
+      "manifest_files": 98
+    }
+  },
+  "scheduler": {
+    "original-166.667": {
+      "period_ps": 6000,
+      "phase_ps": 1177,
+      "aggregate_GBps": 12,
+      "read_write_latency_ps": [
+        192000,
+        96000
+      ],
+      "scheduled_events_op_pc_elapsed_ps_rbeats_wbytes": [
+        [
+          16,
+          1,
+          80768000,
+          43563,
+          4096
+        ],
+        [
+          17,
+          2,
+          442400000,
+          261163,
+          2560
+        ],
+        [
+          14,
+          3,
+          295808000,
+          174123,
+          4
+        ]
+      ],
+      "witness_sha256": "1c901c72902b65377693c0f0bc9e26f507943f24e1e0dfae7c811ac8e0752fc2",
+      "stage_sha256": "7d3849aacb83e41b3cb11d946bad54c72b0ceec2a2ca1454aceec8d0a60ec547",
+      "token": 3549,
+      "native_outputs": "pass"
+    },
+    "tier1-166.667": {
+      "period_ps": 6000,
+      "phase_ps": 1177,
+      "aggregate_GBps": 12,
+      "read_write_latency_ps": [
+        192000,
+        96000
+      ],
+      "scheduled_events_op_pc_elapsed_ps_rbeats_wbytes": [
+        [
+          16,
+          1,
+          80784000,
+          43563,
+          4096
+        ],
+        [
+          17,
+          2,
+          443784000,
+          261163,
+          2560
+        ],
+        [
+          14,
+          3,
+          295824000,
+          174123,
+          4
+        ]
+      ],
+      "witness_sha256": "1c901c72902b65377693c0f0bc9e26f507943f24e1e0dfae7c811ac8e0752fc2",
+      "stage_sha256": "7b81845f27554441a9955b2c29ad2bad1be41c2cc091f14f02eda0964a091f4b",
+      "token": 3549,
+      "native_outputs": "pass"
+    },
+    "tier2-166.667": {
+      "period_ps": 6000,
+      "phase_ps": 1177,
+      "aggregate_GBps": 12,
+      "read_write_latency_ps": [
+        192000,
+        96000
+      ],
+      "scheduled_events_op_pc_elapsed_ps_rbeats_wbytes": [
+        [
+          16,
+          1,
+          88464000,
+          43563,
+          4096
+        ],
+        [
+          17,
+          2,
+          479304000,
+          261163,
+          2560
+        ],
+        [
+          14,
+          3,
+          326544000,
+          174123,
+          4
+        ]
+      ],
+      "witness_sha256": "1c901c72902b65377693c0f0bc9e26f507943f24e1e0dfae7c811ac8e0752fc2",
+      "stage_sha256": "668dbacddffaeac94c1f80210931cbb3547b7ad91aa0bed6cedec08b05d2fa82",
+      "token": 3549,
+      "native_outputs": "pass"
+    },
+    "original-200": {
+      "period_ps": 5000,
+      "phase_ps": 731,
+      "aggregate_GBps": 12,
+      "read_write_latency_ps": [
+        192000,
+        96000
+      ],
+      "scheduled_events_op_pc_elapsed_ps_rbeats_wbytes": [
+        [
+          16,
+          1,
+          67712000,
+          43563,
+          4096
+        ],
+        [
+          17,
+          2,
+          372328000,
+          261163,
+          2560
+        ],
+        [
+          14,
+          3,
+          246616000,
+          174123,
+          4
+        ]
+      ],
+      "witness_sha256": "1c901c72902b65377693c0f0bc9e26f507943f24e1e0dfae7c811ac8e0752fc2",
+      "stage_sha256": "dbb58cf603736ca0773ea152151830b05fd845fb00479f58dacdd3f47646a3c9",
+      "token": 3549,
+      "native_outputs": "pass"
+    },
+    "tier1-200": {
+      "period_ps": 5000,
+      "phase_ps": 731,
+      "aggregate_GBps": 12,
+      "read_write_latency_ps": [
+        192000,
+        96000
+      ],
+      "scheduled_events_op_pc_elapsed_ps_rbeats_wbytes": [
+        [
+          16,
+          1,
+          67728000,
+          43563,
+          4096
+        ],
+        [
+          17,
+          2,
+          373472000,
+          261163,
+          2560
+        ],
+        [
+          14,
+          3,
+          246632000,
+          174123,
+          4
+        ]
+      ],
+      "witness_sha256": "1c901c72902b65377693c0f0bc9e26f507943f24e1e0dfae7c811ac8e0752fc2",
+      "stage_sha256": "3902355893db328ddf714e45f8a5767d7a26417dfb90545af6754ddb6cc8e781",
+      "token": 3549,
+      "native_outputs": "pass"
+    },
+    "tier2-200": {
+      "period_ps": 5000,
+      "phase_ps": 731,
+      "aggregate_GBps": 12,
+      "read_write_latency_ps": [
+        192000,
+        96000
+      ],
+      "scheduled_events_op_pc_elapsed_ps_rbeats_wbytes": [
+        [
+          16,
+          1,
+          74128000,
+          43563,
+          4096
+        ],
+        [
+          17,
+          2,
+          399840000,
+          261163,
+          2560
+        ],
+        [
+          14,
+          3,
+          272232000,
+          174123,
+          4
+        ]
+      ],
+      "witness_sha256": "1c901c72902b65377693c0f0bc9e26f507943f24e1e0dfae7c811ac8e0752fc2",
+      "stage_sha256": "d41317befe603b49af6d757f582da88be1a3ade1337e068d74384052890a71c1",
+      "token": 3549,
+      "native_outputs": "pass"
+    }
+  }
+}
