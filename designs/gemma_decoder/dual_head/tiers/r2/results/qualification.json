@@ -1,0 +1,176 @@
+{
+  "observed_scalar_wrapper_sha256": "25908a09c4a6cf561e78eb4405c2d0e699fd72b41de1d856fb9ca952ad33547e",
+  "real_scalar_ports": 169,
+  "dual_fixture_ports": 171,
+  "stages": {
+    "tier1-166.667": {
+      "archive_sha256": "e9569d000d42bccef3b13d7244c8283943b621a259edad081e78f473709b7de7",
+      "manifest_sha256": "fb943d5ea2dc9014513dfdfc4fc39e67bb7299221c52c031f3ce10467a352a5f",
+      "members": 99,
+      "R40_reference_sha256": "7b81845f27554441a9955b2c29ad2bad1be41c2cc091f14f02eda0964a091f4b",
+      "expected_head_period_ps": 6000,
+      "production_HDL_files": 69,
+      "checked_head_hierarchy_nodes": 18,
+      "compiled_signal_and_double_reset_probe": "pass",
+      "compiled_overlay_sha256": "2405c0a906c4711ff1fe95b491f1a1d050319ccbb736a135680fa4993be9b0b6",
+      "firmware_basename": "kv260-gemma-img03-r2-tier1-166p667mhz",
+      "routed_bitstream_sha256": null,
+      "graph_cases": {
+        "BD": [
+          "valid",
+          "same_leaf",
+          "hp_ps",
+          "hp_reset",
+          "csr_clk",
+          "hp_iface",
+          "csrbundle",
+          "split_reset"
+        ],
+        "CDC_constraints": [
+          "valid",
+          "legitimate_mode",
+          "missing",
+          "wrong_driver",
+          "wrong_domain",
+          "wrong_clear",
+          "raw_bypass",
+          "relaxed_min",
+          "shadowed",
+          "negative_slack",
+          "violated_skew"
+        ]
+      },
+      "transport_gzip_sha256": "7cba9443074d0f93cdd88701c5248bdea032be0485615283d4eab9553336d2d1"
+    },
+    "tier1-200": {
+      "archive_sha256": "db341fb74a24fb87cd47c09222a603ac7b108bd7a4c9018e556b3fe1eb499a8f",
+      "manifest_sha256": "83ad68a08329420f536d82750ffca9593433a5f2df6c3c2356a6c9503b5ee3d2",
+      "members": 99,
+      "R40_reference_sha256": "3902355893db328ddf714e45f8a5767d7a26417dfb90545af6754ddb6cc8e781",
+      "expected_head_period_ps": 5000,
+      "production_HDL_files": 69,
+      "checked_head_hierarchy_nodes": 18,
+      "compiled_signal_and_double_reset_probe": "pass",
+      "compiled_overlay_sha256": "0961b92054b20611fd70a0fa36f50d2d1b5eb14c816b2f81a3962c8f96a04f04",
+      "firmware_basename": "kv260-gemma-img03-r2-tier1-200mhz",
+      "routed_bitstream_sha256": null,
+      "graph_cases": {
+        "BD": [
+          "valid",
+          "same_leaf",
+          "hp_ps",
+          "hp_reset",
+          "csr_clk",
+          "hp_iface",
+          "csrbundle",
+          "split_reset"
+        ],
+        "CDC_constraints": [
+          "valid",
+          "legitimate_mode",
+          "missing",
+          "wrong_driver",
+          "wrong_domain",
+          "wrong_clear",
+          "raw_bypass",
+          "relaxed_min",
+          "shadowed",
+          "negative_slack",
+          "violated_skew"
+        ]
+      },
+      "transport_gzip_sha256": "4e47e3e57d44d6a679001ff9e47552cee62ad54f1d1be7ee20874cb3030b83a3"
+    },
+    "tier2-166.667": {
+      "archive_sha256": "dfbab2ef924812f0dd52c76740d5df4c960fd4f24b076119bae831557dcbbc56",
+      "manifest_sha256": "3160fe57cc8c1fdc28f45b0cdf87f9a72ee81114709f176dad7eb08e20432930",
+      "members": 99,
+      "R40_reference_sha256": "668dbacddffaeac94c1f80210931cbb3547b7ad91aa0bed6cedec08b05d2fa82",
+      "expected_head_period_ps": 6000,
+      "production_HDL_files": 69,
+      "checked_head_hierarchy_nodes": 18,
+      "compiled_signal_and_double_reset_probe": "pass",
+      "compiled_overlay_sha256": "039ef2813d26adafa04b3c8b7d9bbd6d61a1e98dae42da9a96f194d119742b18",
+      "firmware_basename": "kv260-gemma-img03-r2-tier2-166p667mhz",
+      "routed_bitstream_sha256": null,
+      "graph_cases": {
+        "BD": [
+          "valid",
+          "same_leaf",
+          "hp_ps",
+          "hp_reset",
+          "csr_clk",
+          "hp_iface",
+          "csrbundle",
+          "split_reset"
+        ],
+        "CDC_constraints": [
+          "valid",
+          "legitimate_mode",
+          "missing",
+          "wrong_driver",
+          "wrong_domain",
+          "wrong_clear",
+          "raw_bypass",
+          "relaxed_min",
+          "shadowed",
+          "negative_slack",
+          "violated_skew"
+        ]
+      },
+      "transport_gzip_sha256": "def71d2e0fbbc25a490cf7e3072fc53b739576bd448916602b10a81d2478062e"
+    },
+    "tier2-200": {
+      "archive_sha256": "58527dc0ec48d6c7dd42db3da60e4c8a30bee3251fe6743aa880ba8f76c4ffa1",
+      "manifest_sha256": "abbae6d11cae9993af39114127b1326359acdad26a2870ece90780e89fee6dcb",
+      "members": 99,
+      "R40_reference_sha256": "d41317befe603b49af6d757f582da88be1a3ade1337e068d74384052890a71c1",
+      "expected_head_period_ps": 5000,
+      "production_HDL_files": 69,
+      "checked_head_hierarchy_nodes": 18,
+      "compiled_signal_and_double_reset_probe": "pass",
+      "compiled_overlay_sha256": "c8e0b0bc94de89901fa3c12876de902a346f454aa8a46a49f95887c850f1fb38",
+      "firmware_basename": "kv260-gemma-img03-r2-tier2-200mhz",
+      "routed_bitstream_sha256": null,
+      "graph_cases": {
+        "BD": [
+          "valid",
+          "same_leaf",
+          "hp_ps",
+          "hp_reset",
+          "csr_clk",
+          "hp_iface",
+          "csrbundle",
+          "split_reset"
+        ],
+        "CDC_constraints": [
+          "valid",
+          "legitimate_mode",
+          "missing",
+          "wrong_driver",
+          "wrong_domain",
+          "wrong_clear",
+          "raw_bypass",
+          "relaxed_min",
+          "shadowed",
+          "negative_slack",
+          "violated_skew"
+        ]
+      },
+      "transport_gzip_sha256": "1df42d6bd22c2a50e9070e8c6a5104bb76284bbde0f37a2cac890551c633d266"
+    }
+  },
+  "negative_controls": {
+    "missing_head_reset": "rejected by real build Tcl and independent Python declaration gates",
+    "lock_wrong_direction": "rejected by real build Tcl and independent Python declaration gates",
+    "qos_wrong_width": "rejected by real build Tcl and independent Python declaration gates",
+    "secure_prot": "rejected by linked HDL probe",
+    "missing_qos": "rejected by linked HDL probe",
+    "bad_lock": "rejected by linked HDL probe",
+    "coupled_head_clock": "rejected by linked HDL probe",
+    "aliased_head_reset": "rejected by linked HDL probe",
+    "reversed_R_FIFO_clock": "rejected by linked HDL probe",
+    "unlisted_RTL": "rejected before elaboration",
+    "swapped_tiers": "rejected by independent manifest"
+  }
+}

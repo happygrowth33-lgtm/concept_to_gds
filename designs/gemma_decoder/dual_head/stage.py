@@ -19,12 +19,15 @@ def change(path, before, after):
         raise ValueError(f"Frozen anchor changed in {path.name}: {before}")
     path.write_text(text.replace(before,after))
 
-def stage(src, out, mhz):
+R2_FROZEN="fe6a0f2a79b85710e3728991f59559d8b5ffe4cd45758f0b4960758782eee2ae"
+
+def stage(src, out, mhz, *, r2=False):
+    base_manifest=R2_FROZEN if r2 else FROZEN
     for row in (HERE/"candidate-source.sha256").read_text().splitlines():
         expected,name=row.split(maxsplit=1)
         if digest(HERE/name)!=expected:
             raise ValueError("Candidate source changed: "+name)
-    if digest(src/"SHA256SUMS")!=FROZEN:
+    if digest(src/"SHA256SUMS")!=base_manifest:
         raise ValueError("Wrong scalar img03 manifest")
     for row in (src/"SHA256SUMS").read_text().splitlines():
         h,name=row.split(maxsplit=1)
@@ -94,7 +97,7 @@ foreach delay {{max min}} {{
     puts "CLOSED head $delay [get_property SLACK $hp] ns"''')
         change(dst/"build.sh","'CLOSED global min';","'CLOSED global min' 'CLOSED head max' 'CLOSED head min' 'HEAD_CDC constraints applied' 'HEAD_CDC routed connectivity' 'HEAD_BD post-validation';")
         (dst/"source-manifest.json").write_text(json.dumps({
-            "scalar_rtl":"692b0fa99a6774530a119c5d3be207e87f4090b2","base_stage_sha256":FROZEN,
+            "scalar_rtl":"692b0fa99a6774530a119c5d3be207e87f4090b2","base_stage_sha256":base_manifest,
             "system_target_mhz":125,"head_target_mhz":float(mhz),"physical_qualification":"unmeasured",
             "controller_queue":"unstaged","rtl_input_sha256":{p.name:digest(p) for p in sorted((dst/"rtl").iterdir())}
         },indent=2)+"\n")

@@ -27,6 +27,23 @@ def require_sha(path, expected):
         raise ValueError(f"SHA-256 mismatch for {path.name}")
 
 
+def select_inputs(stage, tier):
+    require_sha(HERE / "inputs.json", "76b207c9b73387517986e51fd1f08322c8c5c95eb0884cd7b53b8d1eb5de46a0")
+    inputs = json.loads((HERE / "inputs.json").read_text())
+    selected = {}
+    for name, entry in inputs.items():
+        rtl = stage / "rtl" / name
+        require_sha(rtl, entry["scalar_sha256"])
+        patch = HERE / (entry["author_file"] + ".patch")
+        require_sha(patch, entry["patch_sha256"])
+        if tier in entry["tiers"]:
+            subprocess.run(["patch", "-s", "-F", "0", "-i", patch, rtl],
+                           cwd=stage, check=True, stdin=subprocess.DEVNULL)
+            require_sha(rtl, entry["selected_sha256"])
+        selected[name] = r38.digest(rtl)
+    return selected, inputs
+
+
 def stage_tier(scalar, out, frequency, tier):
     if out.exists():
         raise FileExistsError(out)
@@ -35,19 +52,7 @@ def stage_tier(scalar, out, frequency, tier):
         r38.stage(scalar, stage, frequency)
         require_sha(stage / "SHA256SUMS", R38[frequency])
         originals = read_sums(stage)
-        require_sha(HERE / "inputs.json", "76b207c9b73387517986e51fd1f08322c8c5c95eb0884cd7b53b8d1eb5de46a0")
-        inputs = json.loads((HERE / "inputs.json").read_text())
-        selected = {}
-        for name, entry in inputs.items():
-            rtl = stage / "rtl" / name
-            require_sha(rtl, entry["scalar_sha256"])
-            patch = HERE / (entry["author_file"] + ".patch")
-            require_sha(patch, entry["patch_sha256"])
-            if tier in entry["tiers"]:
-                subprocess.run(["patch", "-s", "-F", "0", "-i", patch, rtl],
-                               cwd=stage, check=True, stdin=subprocess.DEVNULL)
-                require_sha(rtl, entry["selected_sha256"])
-            selected[name] = r38.digest(rtl)
+        selected, inputs = select_inputs(stage, tier)
         meta_path = stage / "source-manifest.json"
         meta = json.loads(meta_path.read_text())
         meta["tier"] = tier
