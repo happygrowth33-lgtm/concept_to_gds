@@ -1,0 +1,622 @@
+{
+  "native_source": "692b0fa99a6774530a119c5d3be207e87f4090b2",
+  "tagged_dot_source": "cd036aa36f9c72b5fc13fbd702cc7e0eecdffb8b",
+  "tagged_dot_sha256": "25bf655e51101d1978e7bbdffc446ef4092a9e2d0be8ef51c4ded3524aae56fa",
+  "fixture_and_scoreboard_sha256": {
+    "bench.cpp": "5b5603ec8f7582fcd1aa94faff874e452cca6a818f065455e00cd96f7713b2d2",
+    "stages.hpp": "58b82191820da091716bc20ce8f676395ed4deefb9d291a4b69b1cd2683ac9eb",
+    "measure.py": "2bffd30d9a56e6e644a1508860c60a0e0b1e03b18b1c8ab8f0898fe3204f577d"
+  },
+  "binding": {
+    "native_capture_sha256": "395c176eb9babe053033d25f0d8b4b06e6f092937ead32eda273d683a66bf1f2",
+    "native_graph_sha256": "e971fb0cbc7cc6bc81d13a67882570839b41542b343dfb395e3dcd14d4b9531e",
+    "prompt_ids": [
+      2,
+      818,
+      5279,
+      529,
+      7001,
+      563
+    ],
+    "native_table_sha256": "b3975a17289009855950c7c44d48f1ac60111f2db173b8d575e4fdc93adec828",
+    "native_records": {
+      "gate": {
+        "offset": 71072,
+        "step": 36,
+        "K": 640,
+        "rows": 2048,
+        "batch": 6
+      },
+      "up": {
+        "offset": 124324,
+        "step": 37,
+        "K": 640,
+        "rows": 2048,
+        "batch": 6
+      },
+      "down": {
+        "offset": 177576,
+        "step": 39,
+        "K": 2048,
+        "rows": 640,
+        "batch": 6
+      }
+    },
+    "fixture_sha256": {
+      "gate0": "3239bc59335c550366a98a13fb835dc373d6ecc33bb62aaa42e5dce0127d1073",
+      "act0": "d98ceb744f459dd3bfa9eec0a387741d907631ea0eba981b8f5d7a2bc8a55210",
+      "gate1": "01fdf0cbdc56dc4b274fabca4d52d2657afc645228c6d6ead9e89361a1241c59",
+      "act1": "326c0f69b03e83782d36aaf2169fc51595d3e0cd9592cbc1dc0e240467b30fcd",
+      "up0": "1f3b42d10aea246226f3cd70949cc4656c3df38da444e76fa392be2545116b08",
+      "up1": "b58c75e6e3f68120588ca250b0258b40d475a9a94e5a878e5c18253e37746ba2",
+      "down0": "0d164bef5e1fa0eea78c186bb34e35141be116d7fec8e47d1518978b9ca67b38",
+      "hidden0": "ff218e1eba7c2516483f8c3f05217177113fd9d63ed1124ec93689d4cac318c7",
+      "final0": "0d164bef5e1fa0eea78c186bb34e35141be116d7fec8e47d1518978b9ca67b38",
+      "down1": "125cf4ace4296e45e9fc326a0ae919f76e23929c426fa1676677203c7a02e498",
+      "hidden1": "3f65be23b3fb2103c74a091540e34c6c27685b3875e7c986f9be0e022a3d81e4",
+      "final1": "125cf4ace4296e45e9fc326a0ae919f76e23929c426fa1676677203c7a02e498",
+      "product0": "5a7f03caae670eda03f4852b326eb756b9c1d486562c366194f5ce1dea784b50",
+      "product1": "a2ce9bd56be134dda94a0c7f50ab9759423a4d5ad7445a7347cfaeda1a301f05",
+      "w0": "72fe9f67497a751221e1d186fdc90d9b26ba6ee3ae6cc7fc05908e996871135b",
+      "w1": "deb7f3178276dae4ffc1b33b9fe14e558295fd8185e4c2bd909a3c0173e9bf18",
+      "w2": "aeec609955ec01a1982daa69a0f2a3d3fa203bff36a09334170b32fcc62466f6"
+    }
+  },
+  "binary_sha256": "5ae165663b9a25ba80c275756569b08dd1dcfbf3bd65f86e09d9d9fc0db525c9",
+  "verilator": "Verilator 5.046 2026-02-28 rev vUNKNOWN-built20260228",
+  "runs": [
+    {
+      "pair": 1,
+      "mode": 0,
+      "elapsed": 81440,
+      "issue0": 1,
+      "retire0": 81441,
+      "issue1": 0,
+      "retire1": 0,
+      "first_w": 80221,
+      "last_w": 81427,
+      "aw": 20,
+      "w": 320,
+      "b": 20,
+      "aw_stall": 0,
+      "w_stall": 0,
+      "ports": [
+        {
+          "port": 0,
+          "ar": 4086,
+          "r": 65366,
+          "activation_r": 86,
+          "ar_stalls": 0,
+          "r_stalls": 0,
+          "first_r": 28,
+          "last_r": 80112,
+          "first_weight_r": 174,
+          "last_weight_r": 80112,
+          "peak": 8
+        },
+        {
+          "port": 1,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 0,
+          "r_stalls": 0,
+          "first_r": 174,
+          "last_r": 80112,
+          "first_weight_r": 174,
+          "last_weight_r": 80112,
+          "peak": 8
+        },
+        {
+          "port": 2,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 0,
+          "r_stalls": 0,
+          "first_r": 174,
+          "last_r": 80112,
+          "first_weight_r": 174,
+          "last_weight_r": 80112,
+          "peak": 8
+        },
+        {
+          "port": 3,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 0,
+          "r_stalls": 0,
+          "first_r": 174,
+          "last_r": 80112,
+          "first_weight_r": 174,
+          "last_weight_r": 80112,
+          "peak": 8
+        }
+      ],
+      "phases": [
+        {
+          "phase": 0,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        }
+      ],
+      "stages": [
+        {
+          "position": 0,
+          "gate_first": 228,
+          "gate_last": 27822,
+          "up_first": 27909,
+          "up_last": 55503,
+          "down_first": 56838,
+          "down_last": 80211,
+          "hidden_first": 56599,
+          "hidden_last": 56662,
+          "first_visible": 80266,
+          "last_visible": 80815,
+          "last_b": 80827,
+          "head_retired": 80829
+        },
+        {
+          "position": 1,
+          "gate_first": 232,
+          "gate_last": 27826,
+          "up_first": 27913,
+          "up_last": 55507,
+          "down_first": 56842,
+          "down_last": 80215,
+          "hidden_first": 56599,
+          "hidden_last": 56662,
+          "first_visible": 80878,
+          "last_visible": 81427,
+          "last_b": 81439,
+          "head_retired": 81441
+        }
+      ],
+      "hp2_blocked_clocks": 0
+    },
+    {
+      "pair": 1,
+      "mode": 1,
+      "elapsed": 81654,
+      "issue0": 1,
+      "retire0": 81655,
+      "issue1": 0,
+      "retire1": 0,
+      "first_w": 80301,
+      "last_w": 81618,
+      "aw": 20,
+      "w": 320,
+      "b": 20,
+      "aw_stall": 216,
+      "w_stall": 111,
+      "ports": [
+        {
+          "port": 0,
+          "ar": 4086,
+          "r": 65366,
+          "activation_r": 86,
+          "ar_stalls": 415,
+          "r_stalls": 0,
+          "first_r": 28,
+          "last_r": 80278,
+          "first_weight_r": 182,
+          "last_weight_r": 80278,
+          "peak": 8
+        },
+        {
+          "port": 1,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 453,
+          "r_stalls": 0,
+          "first_r": 182,
+          "last_r": 80279,
+          "first_weight_r": 182,
+          "last_weight_r": 80279,
+          "peak": 8
+        },
+        {
+          "port": 2,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 471,
+          "r_stalls": 0,
+          "first_r": 182,
+          "last_r": 80278,
+          "first_weight_r": 182,
+          "last_weight_r": 80278,
+          "peak": 8
+        },
+        {
+          "port": 3,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 470,
+          "r_stalls": 0,
+          "first_r": 183,
+          "last_r": 80278,
+          "first_weight_r": 183,
+          "last_weight_r": 80278,
+          "peak": 8
+        }
+      ],
+      "phases": [
+        {
+          "phase": 0,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        }
+      ],
+      "stages": [
+        {
+          "position": 0,
+          "gate_first": 239,
+          "gate_last": 27834,
+          "up_first": 27924,
+          "up_last": 55519,
+          "down_first": 56864,
+          "down_last": 80291,
+          "hidden_first": 56614,
+          "hidden_last": 56677,
+          "first_visible": 80351,
+          "last_visible": 80950,
+          "last_b": 80962,
+          "head_retired": 80964
+        },
+        {
+          "position": 1,
+          "gate_first": 243,
+          "gate_last": 27838,
+          "up_first": 27928,
+          "up_last": 55523,
+          "down_first": 56868,
+          "down_last": 80295,
+          "hidden_first": 56614,
+          "hidden_last": 56677,
+          "first_visible": 81020,
+          "last_visible": 81618,
+          "last_b": 81630,
+          "head_retired": 81632
+        }
+      ],
+      "hp2_blocked_clocks": 0
+    },
+    {
+      "pair": 1,
+      "mode": 2,
+      "elapsed": 90870,
+      "issue0": 1,
+      "retire0": 90871,
+      "issue1": 0,
+      "retire1": 0,
+      "first_w": 89515,
+      "last_w": 90834,
+      "aw": 20,
+      "w": 320,
+      "b": 20,
+      "aw_stall": 208,
+      "w_stall": 113,
+      "ports": [
+        {
+          "port": 0,
+          "ar": 4086,
+          "r": 65366,
+          "activation_r": 86,
+          "ar_stalls": 440,
+          "r_stalls": 0,
+          "first_r": 28,
+          "last_r": 83519,
+          "first_weight_r": 182,
+          "last_weight_r": 83519,
+          "peak": 8
+        },
+        {
+          "port": 1,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 423,
+          "r_stalls": 0,
+          "first_r": 182,
+          "last_r": 83520,
+          "first_weight_r": 182,
+          "last_weight_r": 83520,
+          "peak": 8
+        },
+        {
+          "port": 2,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 13868,
+          "r_stalls": 0,
+          "first_r": 182,
+          "last_r": 89493,
+          "first_weight_r": 182,
+          "last_weight_r": 89493,
+          "peak": 8
+        },
+        {
+          "port": 3,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 470,
+          "r_stalls": 0,
+          "first_r": 183,
+          "last_r": 83518,
+          "first_weight_r": 183,
+          "last_weight_r": 83518,
+          "peak": 8
+        }
+      ],
+      "phases": [
+        {
+          "phase": 0,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        }
+      ],
+      "stages": [
+        {
+          "position": 0,
+          "gate_first": 239,
+          "gate_last": 29757,
+          "up_first": 29847,
+          "up_last": 59380,
+          "down_first": 60104,
+          "down_last": 89505,
+          "hidden_first": 59854,
+          "hidden_last": 59917,
+          "first_visible": 89567,
+          "last_visible": 90165,
+          "last_b": 90177,
+          "head_retired": 90179
+        },
+        {
+          "position": 1,
+          "gate_first": 243,
+          "gate_last": 29761,
+          "up_first": 29851,
+          "up_last": 59384,
+          "down_first": 60108,
+          "down_last": 89509,
+          "hidden_first": 59854,
+          "hidden_last": 59917,
+          "first_visible": 90235,
+          "last_visible": 90834,
+          "last_b": 90846,
+          "head_retired": 90848
+        }
+      ],
+      "hp2_blocked_clocks": 18436
+    }
+  ],
+  "negatives": [
+    {
+      "file": "hidden1",
+      "last_byte_xor": 1,
+      "result": "A53 GEGLU Q8 block mismatch"
+    },
+    {
+      "file": "final1",
+      "last_byte_xor": 1,
+      "result": "A53 final output mismatch or byte count"
+    }
+  ],
+  "each_run_comparisons": {
+    "gate_fp32": 4096,
+    "up_fp32": 4096,
+    "geglu_product_fp32_from_a53_table": 4096,
+    "hidden_q8_blocks": 128,
+    "hidden_q8_bytes": 4352,
+    "down_trace_fp32": 1280,
+    "external_down_fp32": 1280
+  },
+  "scope": "private fused descriptor, two positions, four tagged lanes, two GEGLU/Q8 bridges, one physical write interface"
+}
