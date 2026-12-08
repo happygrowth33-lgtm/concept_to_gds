@@ -75,7 +75,7 @@ def main():
             result=subprocess.run(['yosys','-Q','-p',command],cwd=stage/'memory',stdout=f,stderr=subprocess.STDOUT)
         if enabled and result.returncode:
             raise ValueError('physical wrapper failed HP0 read-line hierarchy check: '+str(log))
-        if not enabled and (result.returncode==0 or 'which has 0 elements' not in log.read_text() or
+        if not enabled and (result.returncode==0 or 'selection contains 0 elements' not in log.read_text() or
                 '*gemma_tensor_axi*/m:lines.data' not in log.read_text().split('ERROR:')[-1]):
             raise ValueError('disabled controller did not fail the HP0 line memory check: '+str(log))
     il=(out/'readline.il').read_text()
