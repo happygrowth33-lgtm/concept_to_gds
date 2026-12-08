@@ -1,0 +1,16 @@
+50f81ca8acf115550ed741195c0239b908b6fe50b72e392b586bb4b8d9a1e030  README.md
+7e345b7ade77f82527d6a64a58a1cc86b71a0e50ecd15d50dea72adffab70fa4  verify.py
+3f912cf51b1db0ad6b62d62072f99b9c4b0a4faf6a05908281a8bf66388989a4  public-check.json
+66ef952d0902ccc9071c616318029a58b4737fcd3a31ea27edb65e733a548c77  nine-input-check.json
+6a730563f94dd5ab17925e8e4ecc7302e5b8cb84a7093d2fa11afa6e2436c32f  final-short-position-timing.csv
+8a0e657a603d72a8d55d15b146f2700fd3620b18558912e77a4e05ff814e0c90  ../study-corrected/study2.py
+33a3ed71a7ab8bd8a545cb9a723433fa348f33eb66effc4f4ce90d3b5ef51acf  ../study-corrected/result-v2.json
+3407abc8c318d92a36e2e6a9ab5cd5fdfd90633e31b7581d3ccdb7937e0a0b54  ../study-corrected/position-timing.csv
+18cb90080a09837591c830c9cfa6e6dffcb1affa6bfaa01d6806e5c33d684090  ../study-original/study.py
+1301815d57f901e33f728bf0cb12cb85cef509453070fd8749f2590365a3f414  ../study-original/result-public.json
+9fd7049d5e6b68e8b1101e7955835ca2e6be89ad8f36006fb14f72f4a9a333b2  ../study-original/README.md
+e13abb2cab452230dddc24dd6e45b692200a53057688d29a1f33eb9c6856db01  ../study-original/lane-yosys.json
+3fee6944d728a3a7127304ea2b5d4c6c2ab1c17289d3091dba2ccba4152edf34  ../../hp0-readline-r19/matrix/readline-1-1/full.csv
+1fc0746416ccb116065750078787041e8938e068817adc4417e736795f83193b  ../../hp0-readline-r19/matrix/readline-24-12/full.csv
+c28e3a6808084a948679c2d447af4cecdb435734f166ca26505393d14f58784c  ../../../roofline/four-port/result.json
+7b613736c5a13d3abbb8983e87661b55bb9f404a45558d3c5c19fea908593957  ../../../../gemma_board/evidence/ollama.json
