@@ -120,9 +120,13 @@ module gemma_decoder #(parameter DECK_FILE = "deck.hex") (
     wire [4:0] line_in_arena;
     genvar region;
     for (region=2; region<=6; region=region+1) begin : line_ranges
-        assign line_in_arena[region-2] =
-            {line_probe_addr[31:8],8'h00} >= arena_base[region] &&
-            {line_probe_addr[31:8],8'hff} < arena_end[region];
+        // The candidate starts at byte 00 and ends at FF. Its final byte
+        // precedes the exclusive arena end exactly when its line index is lower.
+        wire [23:0] page = line_probe_addr[31:8];
+        wire [23:0] first_page = arena_base[region][31:8];
+        wire [55:0] end_page = arena_end[region][63:8];
+        assign line_in_arena[region-2] = page < end_page &&
+            (page > first_page || (page == first_page && arena_base[region][7:0] == 0));
     end
     assign line_contained = state==WAIT_RETIRE && session_valid && (|line_in_arena);
 

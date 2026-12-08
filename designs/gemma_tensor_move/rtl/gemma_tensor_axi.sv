@@ -21,7 +21,7 @@ module gemma_tensor_axi #(parameter READ_LINES=0) (
     reg [2:0] state;
     reg send_aw,send_w;
     reg [127:0] reply_data;
-    reg hit_reply, filling, fill_bad, late_last, cancelled;
+    reg filling, fill_bad, late_last, cancelled;
     reg [3:0] wanted, beat;
     reg victim, fill_slot;
     reg [1:0] valid;
@@ -33,21 +33,19 @@ module gemma_tensor_axi #(parameter READ_LINES=0) (
     wire hit = READ_LINES && !line_flush && (hit0 || hit1);
     wire use_line = READ_LINES && line_allowed && !line_flush;
     wire next_slot = !valid[0] ? 1'b0 : !valid[1] ? 1'b1 : victim;
-    wire demand_read = mem_ready && mem_valid && !mem_write && mem_addr[3:0]==0;
     wire fill_write = state==R && filling && m_axi_rvalid && !late_last;
     wire good_frame = m_axi_rlast == (beat == 4'd15);
+    wire [127:0] cache_payload;
     if (READ_LINES) begin : lines
-        // Independent synchronous read/write ports. Only tags reset, never the array.
-        (* ram_style="block" *) reg [127:0] data [0:31];
-        reg [127:0] from_line;
-        always @(posedge clk) begin
+        (* ram_style="distributed" *) reg [127:0] data [0:31];
+        // The hit consumes the single read port in the idle acceptance cycle.
+        assign cache_payload = data[{hit1,mem_addr[7:4]}];
+        always @(posedge clk)
             if (fill_write) data[{fill_slot,beat}] <= m_axi_rdata;
-            if (demand_read && hit) from_line <= data[{hit1,mem_addr[7:4]}];
-        end
-        assign rsp_data = hit_reply ? from_line : reply_data;
     end else begin
-        assign rsp_data = reply_data;
+        assign cache_payload = 128'd0;
     end
+    assign rsp_data = reply_data;
     assign mem_ready=!reset && state==IDLE;
     assign rsp_valid=!reset && state==REPLY;
     assign m_axi_arvalid=!reset && state==AR;
@@ -76,7 +74,7 @@ module gemma_tensor_axi #(parameter READ_LINES=0) (
             end
             case(state)
             IDLE: if(mem_valid) begin
-                rsp_error<=0; reply_data<=0; hit_reply<=0;
+                rsp_error<=0; reply_data<=0;
                 filling<=0;
                 if(mem_addr[3:0]!=0) begin rsp_error<=1; state<=REPLY; end
                 else if(mem_write) begin
@@ -85,7 +83,7 @@ module gemma_tensor_axi #(parameter READ_LINES=0) (
                     send_aw<=1; send_w<=1; m_axi_awaddr<=mem_addr;
                     m_axi_wdata<=mem_wdata; state<=AW_W;
                 end else if (hit) begin
-                    hit_reply<=1;
+                    reply_data<=cache_payload;
                     state<=REPLY;
                 end else begin
                     m_axi_araddr<=use_line ? {mem_addr[31:8],8'd0} : mem_addr;
