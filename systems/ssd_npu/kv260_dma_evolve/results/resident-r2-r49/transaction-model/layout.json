@@ -1,0 +1,32 @@
+{
+  "rows": 262144,
+  "pack_bytes": 178257920,
+  "mutation_detected": 262144,
+  "wrong_quarter_detected": 8,
+  "page_split_rows_plain_hi_lo": [
+    [
+      10752,
+      5632,
+      4096
+    ],
+    [
+      10752,
+      5632,
+      4096
+    ],
+    [
+      10752,
+      5632,
+      4096
+    ],
+    [
+      10752,
+      5632,
+      4096
+    ]
+  ],
+  "gguf": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "original": "f04e39f80b7a3c7a79a1d49782d7d271a0a625758f6d18693fa742fa6906701b",
+  "packed": "1996e7c077d9314b2f198ca31bed050c7ce2caa26eeb0823adff1a3887ba925c",
+  "source_offset": 6527680
+}
