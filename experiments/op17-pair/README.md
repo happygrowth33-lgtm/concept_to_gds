@@ -14,7 +14,7 @@ Two native four-port FFN heads shared the gate, up and down weight streams while
 
 ## Source binding and numerical checks
 
-The real resident descriptor is index 30, opcode 17, input width 640, 640 final rows, and 4,178,608 logical read bytes plus 2,560 write bytes per head. The decoder accesses gate at 0x012fd000 (arena offset 3,133,440), up immediately after gate, and down at arena offset 1,740,800 via src2. The resolved descriptors in the receipt bind the original scratch addresses and epochs. For both configurations this private harness relocates the second position's activation and destination to disjoint scratch at 0x20003400 and 0x20011000. The deployed descriptors would normally reuse the same scratch across positions. Head RTL, exact Q8 lanes, four native readers, writer, and GEGLU bridge/ROMs are byte-identical to the resident source at `692b0fa`. The receipt pins the copied multicast source region to the op16 parent. The new wrapper sets op17 command fields and adds read-only numeric probes. The existing controller works for op17 on successful transfers.
+The real resident descriptor is index 30, opcode 17, input width 640, 640 final rows, and 4,178,608 logical read bytes plus 2,560 write bytes per head. The decoder accesses gate at 0x012fd000 (arena offset 3,133,440), up immediately after gate, and down at arena offset 1,740,800 via src2. The resolved descriptors in the receipt bind the original scratch addresses, first visible key and visible key count. For both configurations this private harness relocates the second position's activation and destination to disjoint scratch at 0x20003400 and 0x20011000. The deployed descriptors would normally reuse the same scratch across positions. Head RTL, exact Q8 lanes, four native readers, writer, and GEGLU bridge/ROMs are byte-identical to the resident source at `692b0fa`. The receipt pins the copied multicast source region to the op16 parent. The new wrapper sets op17 command fields and adds read-only numeric probes. The existing controller works for op17 on successful transfers.
 
 The source A53 callback captured graph 0 on the short six-token prompt. Positions 0 and 1 are token IDs 2 and 818. Each normal or stalled run checked the following.
 
@@ -48,3 +48,8 @@ python3 verify.py /absolute/fresh-results
 ```
 
 For an offline check of the released receipt, run `shasum -a 256 -c SHA256SUMS` and `python3 verify.py` in this directory.
+
+
+## Epoch provenance correction for the frozen measurement
+
+At the measured commit `9fa0f04e1130053044b2fbd882ce179667afe32c`, both commands used descriptor index 30 and positions 0 and 1. The private wrapper explicitly set `cmd_epoch = position + h + 1`, producing synthetic epochs 1 and 2 for both the serial and paired tests. The isolated head returned those tags. In the public decoder, `cmd_epoch` equals the session's `begin_epoch` for every position, and token admission requires the same epoch. The last two fields of the frozen resolved TSV are `first_key` and `visible_keys`. The reported arithmetic, transfer and timing results are from the isolated synthetic-tag configuration. The SHA256SUMS file belongs to that frozen evidence snapshot and its README hash refers to the original wording.
