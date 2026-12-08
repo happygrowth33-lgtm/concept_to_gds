@@ -77,7 +77,7 @@ def compact_tables(pair,out):
         for (p,pc),(i,k) in instruction_time.items():
             deps=sorted(pair['dependencies'][p,pc])
             require(all(instruction_time[d][0]<i for d in deps),'dependency violates DMA retirement fence')
-            w.writerow([i,k,p,pc,pc-1 if pc>1 else '',','.join(f'{a}/{b}' for a,b in deps)])
+            w.writerow([i,k,p,pc,pc-1 if pc>1 else '-',','.join(f'{a}/{b}' for a,b in deps) or '-'])
     lives=list(pair['lives'].values());ticks=[0]*(len(pair['plan'])+1)
     for z in lives:
         ticks[z['birth_group']]+=z['bytes'];ticks[z['last_read_group']+1]-=z['bytes']
