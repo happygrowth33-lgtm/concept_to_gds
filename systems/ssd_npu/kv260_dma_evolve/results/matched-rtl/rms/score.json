@@ -1,0 +1,30 @@
+{
+  "full": {
+    "commands_by_width": {
+      "256": 1890,
+      "640": 1528
+    },
+    "op4_cycles": 16471294,
+    "request_cycles": 133033668,
+    "projected_saved_cycles": 4344264
+  },
+  "storage": {
+    "commands_by_width": {
+      "256": 3870,
+      "640": 3112
+    },
+    "op4_cycles": 33607021,
+    "request_cycles": 224648682,
+    "projected_saved_cycles": 8863416
+  },
+  "joint": {
+    "request_cycles": 357682350,
+    "measured_baseline_op4_cycles": 50078315,
+    "projected_saved_cycles": 13207680,
+    "projected_request_cycles": 344474670,
+    "projected_request_cycle_reduction_fraction": 0.03692572473872418,
+    "projected_op4_cycle_reduction_fraction": 0.2637405032497599,
+    "projected_fixed_clock_speedup": 1.0383415128897575,
+    "bound_if_all_op4_cycles_removed": 1.162801229184136
+  }
+}

@@ -1,0 +1,16 @@
+normal-k width=256 cycles=2175 exact=256 ar=8 r=128 aw=64 w=64 b=64 packed_while_waiting=189 read_states=576 load=448 out=189 write_states=960 gain_states=109 hash=a322d3cec01b4234
+normal-attn width=640 cycles=5248 exact=640 ar=20 r=320 aw=160 w=160 b=160 packed_while_waiting=477 read_states=1440 load=1120 out=286 write_states=2400 gain_states=110 hash=6b76c8b74ef9a8ef
+normal-embedding width=640 cycles=5247 exact=640 ar=20 r=320 aw=160 w=160 b=160 packed_while_waiting=477 read_states=1440 load=1120 out=285 write_states=2400 gain_states=109 hash=a12b820505041c74
+stalled-in-place width=256 cycles=4563 exact=256 ar=8 r=128 aw=64 w=64 b=64 packed_while_waiting=189 read_states=742 load=448 out=189 write_states=3182 gain_states=109 hash=a322d3cec01b4234
+reset-retry width=640 cycles=11151 exact=640 ar=20 r=320 aw=160 w=160 b=160 packed_while_waiting=477 read_states=1859 load=1120 out=286 write_states=7884 gain_states=110 hash=6b76c8b74ef9a8ef
+short-B width=256 cycles=2164 exact=256 ar=8 r=128 aw=64 w=64 b=64 packed_while_waiting=63 read_states=576 load=448 out=882 write_states=256 gain_states=109 hash=a322d3cec01b4234
+read-fault-x width=640 cycles=365 exact=0 ar=3 r=48 aw=0 w=0 b=0 packed_while_waiting=0 read_states=250 load=112 out=0 write_states=0 gain_states=0 hash=cf1b38bef3996aa5
+read-fault-a width=256 cycles=429 exact=0 ar=4 r=64 aw=0 w=0 b=0 packed_while_waiting=0 read_states=314 load=112 out=0 write_states=0 gain_states=0 hash=b3980dd4cfb98c25
+write-fault-mid width=256 cycles=3266 exact=132 ar=8 r=128 aw=33 w=33 b=33 packed_while_waiting=99 read_states=742 load=448 out=158 write_states=1915 gain_states=109 hash=273d721041e3c723
+write-fault-final width=640 cycles=6447 exact=640 ar=20 r=320 aw=160 w=160 b=160 packed_while_waiting=477 read_states=1840 load=1120 out=286 write_states=3198 gain_states=110 hash=6b76c8b74ef9a8ef
+invalid-width width=256 cycles=1 exact=0 ar=0 r=0 aw=0 w=0 b=0 packed_while_waiting=0 read_states=0 load=0 out=0 write_states=0 gain_states=0 hash=b3980dd4cfb98c25
+unaligned width=640 cycles=1 exact=0 ar=0 r=0 aw=0 w=0 b=0 packed_while_waiting=0 read_states=0 load=0 out=0 write_states=0 gain_states=0 hash=cf1b38bef3996aa5
+non-rms-3 width=640 cycles=6365 exact=0 ar=10 r=160 aw=160 w=160 b=160 packed_while_waiting=0 read_states=921 load=640 out=1602 write_states=3200 gain_states=0 hash=8495e7f4992f1be6
+non-rms-8 width=256 cycles=3227 exact=0 ar=10 r=160 aw=64 w=64 b=64 packed_while_waiting=0 read_states=876 load=256 out=835 write_states=1258 gain_states=0 hash=10bb7cc071f5e8ec
+non-rms-9 width=256 cycles=2583 exact=0 ar=4 r=64 aw=64 w=64 b=64 packed_while_waiting=0 read_states=364 load=256 out=642 write_states=1319 gain_states=0 hash=97ca858a61b5dffd
+non-rms-12 width=640 cycles=7271 exact=0 ar=20 r=320 aw=160 w=160 b=160 packed_while_waiting=0 read_states=1852 load=640 out=1602 write_states=3175 gain_states=0 hash=8ef928849a023cb5

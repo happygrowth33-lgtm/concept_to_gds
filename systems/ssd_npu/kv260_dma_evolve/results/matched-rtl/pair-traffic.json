@@ -1,0 +1,187 @@
+{
+  "read_beat_bytes": 16,
+  "profile": "24/12; all counters from full-device AXI",
+  "runs": {
+    "pair": {
+      "full_csv_sha256": "0f09366fcb3b284248ad099cb863e3eb934890e5f068269bb88f7d740299d5e0",
+      "axi_csv_sha256": "60d3e81ec9ee7d961550dcd74d346815e568890cc47433c1fd9baca9b3febce5",
+      "phases": {
+        "first_two_prompt_positions": {
+          "descriptors": 995,
+          "active_clocks": 7206982,
+          "ports": [
+            {
+              "ar": 167865,
+              "r": 1835568,
+              "aw": 83800,
+              "w": 107560,
+              "b": 83800,
+              "wbytes": 1720960
+            },
+            {
+              "ar": 104040,
+              "r": 1664640,
+              "aw": 0,
+              "w": 0,
+              "b": 0,
+              "wbytes": 0
+            },
+            {
+              "ar": 104040,
+              "r": 1664640,
+              "aw": 0,
+              "w": 0,
+              "b": 0,
+              "wbytes": 0
+            },
+            {
+              "ar": 104040,
+              "r": 1664640,
+              "aw": 0,
+              "w": 0,
+              "b": 0,
+              "wbytes": 0
+            }
+          ]
+        },
+        "remaining_positions": {
+          "descriptors": 2716,
+          "active_clocks": 25622404,
+          "ports": [
+            {
+              "ar": 897563,
+              "r": 14358118,
+              "aw": 215668,
+              "w": 275068,
+              "b": 215668,
+              "wbytes": 4401064
+            },
+            {
+              "ar": 868360,
+              "r": 13893760,
+              "aw": 0,
+              "w": 0,
+              "b": 0,
+              "wbytes": 0
+            },
+            {
+              "ar": 868360,
+              "r": 13893760,
+              "aw": 0,
+              "w": 0,
+              "b": 0,
+              "wbytes": 0
+            },
+            {
+              "ar": 868360,
+              "r": 13893760,
+              "aw": 0,
+              "w": 0,
+              "b": 0,
+              "wbytes": 0
+            }
+          ]
+        }
+      },
+      "public_copy_events_outside_descriptors": [
+        {
+          "slot": 0,
+          "hp": 0,
+          "w": 1152,
+          "b": 1152,
+          "cycle": 7228485
+        },
+        {
+          "slot": 1,
+          "hp": 0,
+          "w": 1152,
+          "b": 1152,
+          "cycle": 7247734
+        }
+      ]
+    },
+    "scalar": {
+      "full_csv_sha256": "1fc0746416ccb116065750078787041e8938e068817adc4417e736795f83193b",
+      "axi_csv_sha256": "b39de04b6ce6d7296152656d5ad71eb7f02bb58d648a40c49de426e638ae3704",
+      "phases": {
+        "first_two_prompt_positions": {
+          "descriptors": 1085,
+          "active_clocks": 7645588,
+          "ports": [
+            {
+              "ar": 219231,
+              "r": 3506544,
+              "aw": 86104,
+              "w": 109864,
+              "b": 86104,
+              "wbytes": 1757824
+            },
+            {
+              "ar": 208080,
+              "r": 3329280,
+              "aw": 0,
+              "w": 0,
+              "b": 0,
+              "wbytes": 0
+            },
+            {
+              "ar": 208080,
+              "r": 3329280,
+              "aw": 0,
+              "w": 0,
+              "b": 0,
+              "wbytes": 0
+            },
+            {
+              "ar": 208080,
+              "r": 3329280,
+              "aw": 0,
+              "w": 0,
+              "b": 0,
+              "wbytes": 0
+            }
+          ]
+        },
+        "remaining_positions": {
+          "descriptors": 2716,
+          "active_clocks": 25622404,
+          "ports": [
+            {
+              "ar": 897563,
+              "r": 14358118,
+              "aw": 215668,
+              "w": 275068,
+              "b": 215668,
+              "wbytes": 4401064
+            },
+            {
+              "ar": 868360,
+              "r": 13893760,
+              "aw": 0,
+              "w": 0,
+              "b": 0,
+              "wbytes": 0
+            },
+            {
+              "ar": 868360,
+              "r": 13893760,
+              "aw": 0,
+              "w": 0,
+              "b": 0,
+              "wbytes": 0
+            },
+            {
+              "ar": 868360,
+              "r": 13893760,
+              "aw": 0,
+              "w": 0,
+              "b": 0,
+              "wbytes": 0
+            }
+          ]
+        }
+      },
+      "public_copy_events_outside_descriptors": []
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "runs": {
+    "pair": {
+      "cycles": 32878334,
+      "read_bytes": 1005902176,
+      "write_bytes_including_derived_copy_payload": 6158888,
+      "descriptor_dynamic_strobe_write_bytes": 6122024,
+      "copy_observed_W": 2304,
+      "copy_observed_B": 2304,
+      "copy_payload_bytes_from_fixed_strobe_and_accepted_W": 36864,
+      "copy_strobe_rtl_sha256": "b8646d86e3fe90e2982a9feefa43bda3e26c42555cf2a011e264e4a8b3703e44",
+      "physical_AR": 3982628,
+      "physical_B": 301772,
+      "groups": 3711,
+      "trace_sha256": "0f09366fcb3b284248ad099cb863e3eb934890e5f068269bb88f7d740299d5e0",
+      "cuts_sha256": "b92f6282b5f4e6fdfd26124a09a2b9089801207b947fa41a48c432db80584a99",
+      "selected_local_op3_4_5_8_9_12": {
+        "ar_at_positions_0_1": [
+          4726,
+          51136
+        ],
+        "clocks_at_positions_0_1": [
+          1740409,
+          2851362
+        ]
+      }
+    },
+    "serial": {
+      "cycles": 33280538,
+      "read_bytes": 1112540512,
+      "write_bytes_including_derived_copy_payload": 6158888,
+      "descriptor_dynamic_strobe_write_bytes": 6158888,
+      "copy_observed_W": 0,
+      "copy_observed_B": 0,
+      "copy_payload_bytes_from_fixed_strobe_and_accepted_W": 0,
+      "copy_strobe_rtl_sha256": "b8646d86e3fe90e2982a9feefa43bda3e26c42555cf2a011e264e4a8b3703e44",
+      "physical_AR": 4346114,
+      "physical_B": 301772,
+      "groups": 3801,
+      "trace_sha256": "1fc0746416ccb116065750078787041e8938e068817adc4417e736795f83193b",
+      "cuts_sha256": "481037de979fe398a015a08e07614c0c7a3e8ac744ae14def50bb54fada8db2d",
+      "selected_local_op3_4_5_8_9_12": {
+        "ar_at_positions_0_1": [
+          4726,
+          4726
+        ],
+        "clocks_at_positions_0_1": [
+          1740409,
+          1740402
+        ]
+      }
+    }
+  },
+  "equal_per_descriptor_outputs": 3800,
+  "equal_KV_rows": 126,
+  "native_projection_words": 351616,
+  "original_sha256": "e75170bce4e00635183f3f1251ef3bb4b82cc7d3e7b3652bf450a237573c087e",
+  "implementation": "1854687bb9ca286d8d3d24bf9cd26e550114317b",
+  "local_evidence_revision": "b7eb55994e9627bad4959112f3e2f0e9a5472481",
+  "matched_launch": {
+    "manifest_sha256": "282899d01eb99ab73d567b1637285bc49e58f6503b09f81b9b30672a3fcc0c2d",
+    "binary_sha256": "7a1c8f9f837a649d2a55aeabace26c977463fa9c02f1e775c60c778ef5bd2a2b",
+    "observed_files": 128,
+    "runtime_roms": {
+      "deck.hex": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+      "gelu_groups.hex": "c90dc242db4e559bb159e45ea4c39f273cb52ff9401ad13903e841484804c79e",
+      "gelu_shapes.hex": "ae95bcb3e59c2718f22af421c40f529ef506b4992ffac3bc751dd20e4929a4d0"
+    },
+    "fixture_files": 42,
+    "timing": "24/12",
+    "actual_argv_matches": true
+  },
+  "native_projection_vectors": 625,
+  "generated_outputs": 2,
+  "host_decoded_bytes": 7,
+  "glue_private_scratch_bytes": 90112,
+  "scope": "six known prompt positions plus one feedback position; first two positions paired, remainder scalar"
+}
