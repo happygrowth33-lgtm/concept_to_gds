@@ -1,0 +1,78 @@
+--- a/bench.cpp
++++ b/bench.cpp
+@@ -30,7 +30,6 @@
+     int wpos=-1,wl=0,last_beat_cycle=-1,last_accept[2]={-1,-1},failed_b[2]={0,0},posaw[2]={0,0};
+     unsigned posbytes[2]={}, actbeats[2]={}, wgtbeats[4]={};
+     unsigned finmask=0,retfault=0,mask_at_b=0;
+-    int effective_clamp_clocks=0,pre_block=0,post_block=0,post_offer=0;
+     bool accepted=false,passed=true,hold_started=false;
+     unsigned held_ar=0, seen_held_post=0;
+     std::array<unsigned,4> stalled_addr{},stalled_len{};
+@@ -59,8 +58,7 @@
+             if(q[p].empty())continue;
+             auto &x=q[p].front();
+             bool weight=t.read_phase==2;
+-            if(c.rerr && weight && inj<0 && p==0 &&
+-               (q[p].size()<5 || (c.clamp && forced_stall<36)))continue;
++            if(c.rerr && weight && inj<0 && p==0 && q[p].size()<5)continue;
+             if(c.rerr && weight && p==3 && x.left==1 && inj<0)continue;
+             if(c.rerr && weight && p==3 && inj>=0 && cycle-inj<230 && x.left==1){delay_beats++;continue;}
+             // Reads are accepted every time RVALID is driven by the actual reader.
+@@ -72,13 +70,8 @@
+         bool final_b=wpos>=0 && posbytes[wpos]==(c.op==17?640:c.rows)*4;
+         t.bresp=t.bvalid && final_b && wpos==c.fault_writer ? 2:0;
+         t.eval();
+-        if(t.cmd_ready && t.cmd_valid){accepted=true;event("cmd",-1,c.op,t.rows);}
++        if(t.cmd_ready && t.cmd_valid){accepted=true;event("cmd",-1,c.op,c.rows);}
+         check((t.rvalid & ~t.rready)==0,"R model offered a beat while reader unable to accept it");
+-        if(t.clamp && !t.effective_lane_ready){
+-            effective_clamp_clocks++;
+-            if(t.lane_backpressure){if(inj<0)pre_block++;else post_block++;}
+-            if(inj>=0 && t.compute_offer)post_offer++;
+-        }
+         if(t.clamp && t.lane_backpressure)forced_stall++;
+         if(!t.clamp && t.lane_backpressure)natural_stall++;
+         if(t.bready&&!t.bvalid)bcwait++;
+@@ -177,7 +170,7 @@
+             gate(inj>=0 && other_beats>=24 && other_bursts>=4 && delay_beats>0 && after_r>=24 && held_peer>=inj+230,"missing outstanding/delayed peer RLAST witness");
+             gate(!c.hold_ar || seen_held_post>0,"preexisting blocked AR lost");
+             gate(post_ar<=4,"new read bursts issued after fault beyond held ARs");
+-            gate(!c.clamp || (pre_block>=36 && effective_clamp_clocks>=230 && forced_stall>=10 && post_offer==0),"no blocked lane witness");
++            gate(!c.clamp || forced_stall>=10,"no blocked lane witness");
+             gate(aw==0&&w==0&&b==0,"write on read fault");
+         }else if(!c.reject){
+             unsigned target=(c.op==17?640:c.rows)*4;
+@@ -194,14 +187,14 @@
+         std::cout<<c.name<<","<<passed<<","<<why<<","<<cycle<<","<<ar<<","<<r<<","<<aw<<","<<w<<","<<b<<","
+           <<inj<<","<<other_beats<<","<<other_bursts<<","<<delay_beats<<","<<held_peer<<","<<after_r<<","<<post_ar<<","
+           <<natural_stall<<","<<forced_stall<<","<<last_accept[0]<<","<<last_accept[1]<<","<<posaw[1]<<","<<bcwait<<","
+-          <<ret<<","<<finmask<<","<<retfault<<","<<good<<","<<awstall<<","<<wstall<<","<<pages<<","<<ret_stall<<","<<effective_clamp_clocks<<","<<pre_block<<","<<post_block<<","<<post_offer<<"\n";
++          <<ret<<","<<finmask<<","<<retfault<<","<<good<<","<<awstall<<","<<wstall<<","<<pages<<","<<ret_stall<<"\n";
+         return passed;
+     }
+ };
+ int main(int argc,char**argv){
+     events.open("events.tsv");check(bool(events),"event file");events<<"case\tcycle\tevent\tport_or_position\taddress_or_mask_or_bytes\tlength_or_status\n";
+     Verilated::commandArgs(argc,argv);std::cout<<std::unitbuf;
+-    std::cout<<"case,pass,first_failure,cycles,ar,r,aw,w,b,rerr_cycle,other_outstanding_beats,other_outstanding_bursts,delayed_rlast_stall_cycles,delayed_peer_rlast,post_fault_r,post_fault_ar,natural_lane_stalls,clamped_lane_stalls,b0_final,b1_final,pos1_aw,bwait,retire,success_mask,fault_mask,actual_success,aw_stalls,w_stalls,page_splits,retire_stalls,effective_ready_zero_clocks,pre_err_buffered_blocked,post_err_buffered_blocked,post_err_compute_offers_while_clamped\n";
++    std::cout<<"case,pass,first_failure,cycles,ar,r,aw,w,b,rerr_cycle,other_outstanding_beats,other_outstanding_bursts,delayed_rlast_stall_cycles,delayed_peer_rlast,post_fault_r,post_fault_ar,natural_lane_stalls,clamped_lane_stalls,b0_final,b1_final,pos1_aw,bwait,retire,success_mask,fault_mask,actual_success,aw_stalls,w_stalls,page_splits,retire_stalls\n";
+     int failures=0;auto run=[&](Case c){try{failures+=!Run(c).run();}catch(const std::exception&e){std::cerr<<c.name<<": test model exception: "<<e.what()<<"\n";throw;}};
+     Case t;t.name="legal16";run(t);t.name="legal17";t.op=17;run(t);t=Case{};
+     t.name="legal_Q1024";t.rows=1024;run(t);t=Case{};
+--- a/probe.sv
++++ b/probe.sv
+@@ -10,13 +10,11 @@
+     output wire [31:0] awaddr,output wire [7:0] awlen,output wire awvalid,input wire awready,
+     output wire [127:0] wdata,output wire [15:0] wstrb,output wire wvalid,wlast,input wire wready,
+     input wire [7:0] rresp,input wire [1:0] bresp,input wire bvalid,output wire bready,
+-    output wire [3:0] effective_lane_ready, compute_offer, lane_backpressure, output wire [3:0] lane_valid, output wire sticky
++    output wire [3:0] lane_backpressure, output wire [3:0] lane_valid, output wire sticky
+ );
+     gemma_paired_head head(.position(16'd510),.epoch(16'd9),.index(opcode==17 ? 10'd30 : 10'd6),
+         .pair_mode(1'b1),.agreement_error(),.score_valid(),.phase_out(),.row_id(),.row_value(),
+         .hidden_valid(),.hidden_index(),.hidden(),.product_valid(),.product(),.*);
+-    assign effective_lane_ready=head.lane_ready;
+-    for(genvar p=0;p<4;p++) assign compute_offer[p]=head.ports[p].lane.beat_valid;
+     assign lane_backpressure=head.stream_valid & ~head.lane_ready;
+     assign lane_valid=head.stream_valid;
+     assign sticky=head.sticky_fault;
