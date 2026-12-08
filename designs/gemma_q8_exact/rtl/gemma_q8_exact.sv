@@ -1,16 +1,25 @@
-module gemma_q8_exact (
+module gemma_q8_exact #(parameter ROW_OVERLAP=1) (
     input wire clk, input wire rst,
     input wire in_valid, output wire in_ready, input wire in_last,
     input wire [271:0] weight_block, input wire [271:0] activation_block,
     output wire out_valid, input wire out_ready, output wire [31:0] out_f32
 );
-    localparam FEED=0, DRAIN=1, RED_PAIRS=2, RED_HALVES=3, RED_ROW=4, OUTPUT_ROW=5;
-    reg [2:0] state;
-    assign in_ready = !rst && state == FEED;
-    assign out_valid = !rst && state == OUTPUT_ROW;
-    wire take = in_valid && in_ready;
     reg parity;
     reg [3:0] valid_pipe, last_pipe, parity_pipe;
+    reg [2:0] reducing;
+    reg result_reserved, result_valid;
+    // Four block-to-accumulator stages. Three unused issue slots immediately
+    // after each last leave the shared adders free for pairs, halves and row.
+    // Reserve one output register per accepted last; a stalled consumer may
+    // overlap nonfinal blocks of the following row but cannot lose a result.
+    if (ROW_OVERLAP) begin
+        assign in_ready = !rst && !(|last_pipe[2:0]) && !(in_last && result_reserved);
+    end else begin
+        // Legacy stream clients change phase after score retirement.
+        assign in_ready = !rst && !result_reserved;
+    end
+    assign out_valid = !rst && result_valid;
+    wire take = in_valid && in_ready;
 
     // Each stage is clock enabled only for accepted work.
     wire [16:0] ws16, xs16;
@@ -47,28 +56,30 @@ module gemma_q8_exact (
         always @(posedge clk) if (valid_pipe[2]) term4[l] <= product;
 
         // Four adders handle the steady-state recurrence and the balanced reduction.
-        wire [32:0] a = state==RED_PAIRS ? acc[l/2][(l%2)*2] :
-                        state==RED_HALVES ? pair_sum[(l%2)*2] :
-                        state==RED_ROW ? half_sum[0] : acc[parity_pipe[3]][l];
-        wire [32:0] b = state==RED_PAIRS ? acc[l/2][(l%2)*2+1] :
-                        state==RED_HALVES ? pair_sum[(l%2)*2+1] :
-                        state==RED_ROW ? half_sum[1] : term4[l];
+        wire [32:0] a = reducing[0] ? acc[l/2][(l%2)*2] :
+                        reducing[1] ? pair_sum[(l%2)*2] :
+                        reducing[2] ? half_sum[0] : acc[parity_pipe[3]][l];
+        wire [32:0] b = reducing[0] ? acc[l/2][(l%2)*2+1] :
+                        reducing[1] ? pair_sum[(l%2)*2+1] :
+                        reducing[2] ? half_sum[1] : term4[l];
         wire [32:0] total;
         addRecFN #(8,24) add(1'b1,1'b0,a,b,3'b000,total,);
         always @(posedge clk) begin
-            if (rst || (out_valid && out_ready)) begin
+            if (rst || reducing[0]) begin
                 acc[0][l] <= 0;
                 acc[1][l] <= 0;
             end else if (valid_pipe[3]) acc[parity_pipe[3]][l] <= total;
-            if (state==RED_PAIRS) pair_sum[l] <= total;
+            if (reducing[0]) pair_sum[l] <= total;
         end
-        if (l<2) always @(posedge clk) if (state==RED_HALVES) half_sum[l] <= total;
-        if (l==0) always @(posedge clk) if (state==RED_ROW) row_sum <= total;
+        if (l<2) always @(posedge clk) if (reducing[1]) half_sum[l] <= total;
+        if (l==0) always @(posedge clk) if (reducing[2]) row_sum <= total;
     end
 
     always @(posedge clk) begin
         if (rst) begin
-            state <= FEED;
+            reducing <= 0;
+            result_reserved <= 0;
+            result_valid <= 0;
             parity <= 0;
             valid_pipe <= 0;
             last_pipe <= 0;
@@ -80,19 +91,15 @@ module gemma_q8_exact (
             if (take) begin
                 ws1 <= ws32;
                 xs1 <= xs32;
-                parity <= ~parity;
+                parity <= in_last ? 1'b0 : ~parity;
             end
             if (valid_pipe[0]) scale2 <= scale;
             if (valid_pipe[1]) scale3 <= scale2;
-            case (state)
-                FEED: if (take && in_last) state <= DRAIN;
-                DRAIN: if (valid_pipe[3] && last_pipe[3]) state <= RED_PAIRS;
-                RED_PAIRS: state <= RED_HALVES;
-                RED_HALVES: state <= RED_ROW;
-                RED_ROW: state <= OUTPUT_ROW;
-                OUTPUT_ROW: if (out_ready) begin state <= FEED; parity <= 0; end
-                default: state <= FEED;
-            endcase
+            reducing <= {reducing[1:0],valid_pipe[3] && last_pipe[3]};
+            if (take && in_last) result_reserved <= 1;
+            else if (out_valid && out_ready) result_reserved <= 0;
+            if (reducing[2]) result_valid <= 1;
+            else if (out_valid && out_ready) result_valid <= 0;
         end
     end
 endmodule

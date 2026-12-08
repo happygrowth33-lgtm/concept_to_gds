@@ -1,0 +1,9 @@
+# Single-context row overlap in the native Q8 dot
+
+ROW-1. Retain the public synchronous ready/valid interface, signed 32×Q8 products per block, original alternating parity/4-lane FP32 addition order, last tag and ordered result bits. Support rows of any positive length, ready/valid gaps, arbitrary held output and synchronous reset invalidating all work. Maintain stable result bits while stalled. Fault and row-ID handling remain in the real wrappers.
+
+ROW-2. Reuse one hardware dot, one accumulator bank of eight FP32 states and the same four FP adders. A row-ending input reserves its single result register. Allow early nonfinal inputs of the next row while that result is pending. Schedule three empty accumulation slots for the preceding row's three reduction clocks; no other row add may use the four adders then. Clear both parity banks after pair sums have captured their old contents. Restart input parity at each accepted last.
+
+ROW-3. Use pinned 692b0fa native lane, gearbox and dense inputs, and the separate cea11dd first-pass lane with its real 18-byte gearbox. Compare warm steady-state row interval, accepted beats and native reference per row for K640 680-byte dense and 360-byte high rows, and K2048 2,176-byte down-projection rows. Include unconstrained 128-bit input and paced traffic; model bandwidth bounds across four equal lanes. Use a separate score-stall/reset stress test and a mutation. Check real decoder scheduled op16/op17 bytes and ordered transactions at a representative absolute-time DDR service if feasible. No duplicated matrix engines.
+
+ROW-4. Compute-bound 20-block rows have an ideal steady-state minimum of 23 clocks with this shared-adder schedule. Dense rows cannot beat their 42.5 beat/row per-port wire requirement. Quantify these limits and the N4 12/6 GB/s sensitivity without claiming board results. Map the base and candidate isolated dot with the same Yosys XCUP settings; routed timing is unqualified.

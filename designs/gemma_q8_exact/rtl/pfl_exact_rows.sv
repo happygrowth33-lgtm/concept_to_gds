@@ -15,7 +15,7 @@ module pfl_exact_rows(
     wire last = {1'b0,index}+7'd1 == blocks;
     assign block_ready = loading_activation || weight_ready;
     wire accept_block = block_ready && block_valid;
-    gemma_q8_exact dot(
+    gemma_q8_exact #(.ROW_OVERLAP(0)) dot(
         .clk(clk),.rst(!resetn || start),
         .in_valid(!loading_activation && block_valid),.in_ready(weight_ready),.in_last(last),
         .weight_block(block_data),.activation_block(activation[index]),

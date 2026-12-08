@@ -36,7 +36,7 @@ module gemma_exact_ffn #(
     // the row engine retains a finished up row when the quantizer temporarily fills.
     wire row_ready=(state==DOWN || state==PROJECT) ? m_ready : state==UP ? (!pair_pending || bridge_ready) : state==GATE;
     assign core_retire=core_valid && row_ready;
-    gemma_q8_exact projection(.clk(clk),.rst(!resetn || launch),.in_valid(s_valid && weight_phase),
+    gemma_q8_exact #(.ROW_OVERLAP(0)) projection(.clk(clk),.rst(!resetn || launch),.in_valid(s_valid && weight_phase),
         .in_ready(core_ready),.in_last(last_block),.weight_block(s_block),.activation_block(activation),
         .out_valid(core_valid),.out_ready(row_ready),.out_f32(score));
     gemma_ffn_fp32_bridge #(.COMPACT_ROM(1),.GROUPS_FILE(GROUPS_FILE),.SHAPES_FILE(SHAPES_FILE)) bridge
