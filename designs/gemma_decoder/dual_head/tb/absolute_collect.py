@@ -69,7 +69,7 @@ def collect(build,scheduled,output):
               "coupled_scheduler":scheduled_runs}
     (output/"results.json").write_text(json.dumps(manifest,indent=2)+"\n")
     with (output/"ports.csv").open("w",newline="") as f:
-        w=csv.writer(f);w.writerow(["rows","clock","aggregate_GBps","op","port",*PORT_FIELDS]);w.writerows(rows)
+        w=csv.writer(f,lineterminator="\n");w.writerow(["rows","clock","aggregate_GBps","op","port",*PORT_FIELDS]);w.writerows(rows)
     index={(v["op"],v["clock"],v["rate_GBps"]):v for v in vals}
     def durations(op,rate,divisor):
         return [index[op,c,rate]["elapsed_ps"]/divisor for c in CLOCKS]

@@ -44,3 +44,7 @@ Columns ending in `_backpressure` count HP positive edges with VALID high and RE
 The CSV vocabulary size identifies the compiled head configuration. Its op16 and op17 entries retain their actual dimensions at every bandwidth. The captured head issues one write burst at a time. All observed B response distances in these jobs are verified against the independently timestamped AW and WLAST handshakes.
 
 The native matrix requests issue most read and write phases in sequence. A saturated independent microfixture makes all eight read/write service candidates continuously eligible and checks the combined budget and per-channel grant counts. Its two negative controls introduce a clock-scaled latency and independent full-rate channels. Both must fail.
+
+The frozen comparison used Verilator 5.046, Apple clang 17.0.0 and Python 3.14.6. The published timing tables link to the complete per-port measurements and command records. [Measured results](absolute_results/README.md)
+
+The original eight-row scalar endpoint replay, including reset and injected AXI errors, reproduced the archived witness SHA-256 `2eb4a90782f39e63483f1fd8eb52481179c58c9d23253f5faa5f927a8ec7a902`. The responder unit passed all six clock/rate pairs. Its clock-scaled latency and independent-channel budget mutations each exited with status 2.
