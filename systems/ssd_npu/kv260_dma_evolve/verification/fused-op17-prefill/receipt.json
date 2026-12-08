@@ -1,0 +1,1223 @@
+{
+  "parent": "c981f965e3dd10fd44aca2595f95ce2adf1580f4",
+  "native_head_source": "692b0fa99a6774530a119c5d3be207e87f4090b2",
+  "source_binding": {
+    "canonical_dependencies": {
+      "designs/gemma_q8_exact/rtl/hardfloat/HardFloat_primitives.v": "5a1d0823a066395eda8191b3a556c414e6120b8085ff43ce383980d84af47f9f",
+      "designs/gemma_q8_exact/rtl/hardfloat/HardFloat_rawFN.v": "353cad0b733c601f5c2449dc75f1ddefa34dc5c2466ac82540302303899fe355",
+      "designs/gemma_q8_exact/rtl/hardfloat/HardFloat_specialize.v": "de4442606d2c51bf30c0476d289fa7f955273c8bb58c1484f0e745b76bc8d316",
+      "designs/gemma_q8_exact/rtl/hardfloat/addRecFN.v": "15fb5387ab0deff63670ed144189e9f263c61ffc909d06697974c49d11ba5dc3",
+      "designs/gemma_q8_exact/rtl/hardfloat/fNToRecFN.v": "7aca940370a4ecf1b52774cec62e90252d090f20a4acd5f577cf88565266426c",
+      "designs/gemma_q8_exact/rtl/hardfloat/iNToRecFN.v": "bb7a5cd239ebc2f95a7eb9047534f1e530f148f5d017dd664c3f252bccb25f1c",
+      "designs/gemma_q8_exact/rtl/hardfloat/isSigNaNRecFN.v": "77e37250ec9c18c4484c23eda48bfcf7df8dec1a3d3b2c1a1e5804386a25de8b",
+      "designs/gemma_q8_exact/rtl/hardfloat/mulRecFN.v": "5a6a263dcde9f38f0fabef87ceb41e1bdff63c46d151c7c65e404467354bee43",
+      "designs/gemma_q8_exact/rtl/hardfloat/recFNToFN.v": "62d42a8f004f00f9a688c5e45302ceff22148313b3602840e5d05a13e9391e96",
+      "designs/gemma_q8_exact/rtl/hardfloat/recFNToRecFN.v": "3ec9a39057e64d7fb42893c12f0e19b36af7226669ba53671d6abe19db0722fc",
+      "designs/gemma_q8_exact/rtl/hardfloat/HardFloat_consts.vi": "53d4c22ee61b9b81bc763330959327914d8e1952e15f3f66361d1a4e34e2802f",
+      "designs/gemma_q8_exact/rtl/hardfloat/HardFloat_localFuncs.vi": "e6e8d53f362dc2c9fe14c9b0edbc73bc6367d8899276b3384e947a17029b5d50",
+      "designs/gemma_q8_exact/rtl/hardfloat/HardFloat_specialize.vi": "c252f7e1638f63838f66e6f469bf86fdec0e4396f6b0be69172623a26519307c",
+      "designs/gemma_q8_exact/rtl/gemma_q8_exact.sv": "9de7d6f5bd17ab23215a1b2e36cb40af511bd2c04823bea51f53b454e2d09f04",
+      "designs/gemma_resident_head/rtl/gemma_body_writer.sv": "796a8abf5f0a3442918980e9d4a273c23e9b20c26e90935df747aa648009f721",
+      "designs/gemma_resident_head/rtl/gemma_ffn_pairs.sv": "6fa5f06cf2a3ec7e35fc82550059d83605086baacbf064e6025b5e1383cc7343",
+      "designs/gemma_resident_head/rtl/gemma_head_lane.sv": "5bebd03131f4ddc975501e0ad72e365c4c1689b91a004c532362cc444afe91b1",
+      "designs/gemma_resident_head/rtl/gemma_resident_head.sv": "cfbec0edeb47bd09ec907c402a33916d9fd7c2c3513b49d9929ba563c65f2fc2",
+      "designs/kv260_live_prefill/rtl/kv_hp_reader.v": "4a8e2e6456d280675827f05348b5155422d610a6e4f65fb6539ab4f9f1da9229",
+      "designs/gemma_fused_ffn/rtl/pfl_fused_input.v": "cb1e73ddd894abde90eb4bf1a5743c880513e3d5e87135250220fb8d110313d8",
+      "designs/gemma_fused_ffn/rtl/ffn_div.sv": "3e262989ff0eb2d64e7ca275cc51c43d5220637900e4688baac6927269230cc3",
+      "designs/gemma_fused_ffn/rtl/ffn_gelu_compact.sv": "52e4074e514f730f25e05c77ae3b5fd71d4ba3073aa2a99bab70bf37d57645d0",
+      "designs/gemma_fused_ffn/rtl/gemma_ffn_bridge.sv": "03a991a1d03176367811b5fd545a3181bbb87931dbec037653d239a0a489f065",
+      "designs/gemma_fused_ffn/rtl/ffn_numeric.svh": "be380b467b662ff72e7fc116458a7fedfdbd72d994743fae687bb066c7de16be",
+      "designs/gemma_fused_ffn/rtl/gelu_groups.hex": "c90dc242db4e559bb159e45ea4c39f273cb52ff9401ad13903e841484804c79e",
+      "designs/gemma_fused_ffn/rtl/gelu_shapes.hex": "ae95bcb3e59c2718f22af421c40f529ef506b4992ffac3bc751dd20e4929a4d0"
+    },
+    "unchanged_multicast_source_sha256": "2bbe23af4f065155dde98549bc1783d9c1efdea8dfda246ad02a52fade9bed4a"
+  },
+  "binding": {
+    "native_capture_sha256": "395c176eb9babe053033d25f0d8b4b06e6f092937ead32eda273d683a66bf1f2",
+    "native_graph_sha256": "e971fb0cbc7cc6bc81d13a67882570839b41542b343dfb395e3dcd14d4b9531e",
+    "prompt_ids": [
+      2,
+      818,
+      5279,
+      529,
+      7001,
+      563
+    ],
+    "native_table_sha256": "b3975a17289009855950c7c44d48f1ac60111f2db173b8d575e4fdc93adec828",
+    "native_records": {
+      "gate": {
+        "offset": 71072,
+        "step": 36,
+        "K": 640,
+        "rows": 2048,
+        "batch": 6
+      },
+      "up": {
+        "offset": 124324,
+        "step": 37,
+        "K": 640,
+        "rows": 2048,
+        "batch": 6
+      },
+      "down": {
+        "offset": 177576,
+        "step": 39,
+        "K": 2048,
+        "rows": 640,
+        "batch": 6
+      }
+    },
+    "fixture_sha256": {
+      "gate0": "3239bc59335c550366a98a13fb835dc373d6ecc33bb62aaa42e5dce0127d1073",
+      "act0": "d98ceb744f459dd3bfa9eec0a387741d907631ea0eba981b8f5d7a2bc8a55210",
+      "gate1": "01fdf0cbdc56dc4b274fabca4d52d2657afc645228c6d6ead9e89361a1241c59",
+      "act1": "326c0f69b03e83782d36aaf2169fc51595d3e0cd9592cbc1dc0e240467b30fcd",
+      "up0": "1f3b42d10aea246226f3cd70949cc4656c3df38da444e76fa392be2545116b08",
+      "up1": "b58c75e6e3f68120588ca250b0258b40d475a9a94e5a878e5c18253e37746ba2",
+      "down0": "0d164bef5e1fa0eea78c186bb34e35141be116d7fec8e47d1518978b9ca67b38",
+      "hidden0": "ff218e1eba7c2516483f8c3f05217177113fd9d63ed1124ec93689d4cac318c7",
+      "final0": "0d164bef5e1fa0eea78c186bb34e35141be116d7fec8e47d1518978b9ca67b38",
+      "down1": "125cf4ace4296e45e9fc326a0ae919f76e23929c426fa1676677203c7a02e498",
+      "hidden1": "3f65be23b3fb2103c74a091540e34c6c27685b3875e7c986f9be0e022a3d81e4",
+      "final1": "125cf4ace4296e45e9fc326a0ae919f76e23929c426fa1676677203c7a02e498",
+      "product0": "5a7f03caae670eda03f4852b326eb756b9c1d486562c366194f5ce1dea784b50",
+      "product1": "a2ce9bd56be134dda94a0c7f50ab9759423a4d5ad7445a7347cfaeda1a301f05",
+      "w0": "72fe9f67497a751221e1d186fdc90d9b26ba6ee3ae6cc7fc05908e996871135b",
+      "w1": "deb7f3178276dae4ffc1b33b9fe14e558295fd8185e4c2bd909a3c0173e9bf18",
+      "w2": "aeec609955ec01a1982daa69a0f2a3d3fa203bff36a09334170b32fcc62466f6"
+    },
+    "decoder_contract": {
+      "expected_tsv_sha256": "1af85cc6e04cf50eed06d50121afc1edfaf92a982e343a7523deebf9066c8441",
+      "positions": [
+        [
+          0,
+          30,
+          17,
+          0,
+          0,
+          640,
+          640,
+          536883200,
+          19910656,
+          18518016,
+          536932352,
+          4178608,
+          2560,
+          0,
+          1
+        ],
+        [
+          1,
+          30,
+          17,
+          0,
+          0,
+          640,
+          640,
+          536883200,
+          19910656,
+          18518016,
+          536932352,
+          4178608,
+          2560,
+          0,
+          2
+        ]
+      ],
+      "harness_position1_scratch": [
+        536884224,
+        536940544
+      ]
+    }
+  },
+  "runs": [
+    {
+      "pair": 0,
+      "mode": 0,
+      "elapsed": 147309,
+      "issue0": 1,
+      "retire0": 73655,
+      "issue1": 73656,
+      "retire1": 147310,
+      "first_w": 73047,
+      "last_w": 147296,
+      "aw": 20,
+      "w": 320,
+      "b": 20,
+      "aw_stall": 0,
+      "w_stall": 0,
+      "ports": [
+        {
+          "port": 0,
+          "ar": 8166,
+          "r": 130646,
+          "activation_r": 86,
+          "ar_stalls": 0,
+          "r_stalls": 0,
+          "first_r": 29,
+          "last_r": 146598,
+          "first_weight_r": 101,
+          "last_weight_r": 146598,
+          "peak": 8
+        },
+        {
+          "port": 1,
+          "ar": 8160,
+          "r": 130560,
+          "activation_r": 0,
+          "ar_stalls": 0,
+          "r_stalls": 0,
+          "first_r": 101,
+          "last_r": 146598,
+          "first_weight_r": 101,
+          "last_weight_r": 146598,
+          "peak": 8
+        },
+        {
+          "port": 2,
+          "ar": 8160,
+          "r": 130560,
+          "activation_r": 0,
+          "ar_stalls": 0,
+          "r_stalls": 0,
+          "first_r": 101,
+          "last_r": 146598,
+          "first_weight_r": 101,
+          "last_weight_r": 146598,
+          "peak": 8
+        },
+        {
+          "port": 3,
+          "ar": 8160,
+          "r": 130560,
+          "activation_r": 0,
+          "ar_stalls": 0,
+          "r_stalls": 0,
+          "first_r": 101,
+          "last_r": 146598,
+          "first_weight_r": 101,
+          "last_weight_r": 146598,
+          "peak": 8
+        }
+      ],
+      "phases": [
+        {
+          "phase": 0,
+          "port": 0,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 0,
+          "port": 1,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 0,
+          "port": 2,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 0,
+          "port": 3,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 1,
+          "port": 0,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 1,
+          "port": 1,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 1,
+          "port": 2,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 1,
+          "port": 3,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 2,
+          "port": 0,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 2,
+          "port": 1,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 2,
+          "port": 2,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 2,
+          "port": 3,
+          "ar": 2720,
+          "r": 43520
+        }
+      ],
+      "stages": [
+        {
+          "position": 0,
+          "gate_first": 154,
+          "gate_last": 24682,
+          "up_first": 24764,
+          "up_last": 49292,
+          "down_first": 50622,
+          "down_last": 73041,
+          "hidden_first": 50384,
+          "hidden_last": 50447,
+          "first_visible": 73092,
+          "last_visible": 73641,
+          "last_b": 73653,
+          "head_retired": 73655
+        },
+        {
+          "position": 1,
+          "gate_first": 73809,
+          "gate_last": 98337,
+          "up_first": 98419,
+          "up_last": 122947,
+          "down_first": 124277,
+          "down_last": 146696,
+          "hidden_first": 124039,
+          "hidden_last": 124102,
+          "first_visible": 146747,
+          "last_visible": 147296,
+          "last_b": 147308,
+          "head_retired": 147310
+        }
+      ],
+      "hp2_blocked_clocks": 0
+    },
+    {
+      "pair": 1,
+      "mode": 0,
+      "elapsed": 74329,
+      "issue0": 1,
+      "retire0": 74330,
+      "issue1": 0,
+      "retire1": 0,
+      "first_w": 73114,
+      "last_w": 74316,
+      "aw": 20,
+      "w": 320,
+      "b": 20,
+      "aw_stall": 0,
+      "w_stall": 0,
+      "ports": [
+        {
+          "port": 0,
+          "ar": 4086,
+          "r": 65366,
+          "activation_r": 86,
+          "ar_stalls": 0,
+          "r_stalls": 0,
+          "first_r": 29,
+          "last_r": 73010,
+          "first_weight_r": 168,
+          "last_weight_r": 73010,
+          "peak": 8
+        },
+        {
+          "port": 1,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 0,
+          "r_stalls": 0,
+          "first_r": 168,
+          "last_r": 73010,
+          "first_weight_r": 168,
+          "last_weight_r": 73010,
+          "peak": 8
+        },
+        {
+          "port": 2,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 0,
+          "r_stalls": 0,
+          "first_r": 168,
+          "last_r": 73010,
+          "first_weight_r": 168,
+          "last_weight_r": 73010,
+          "peak": 8
+        },
+        {
+          "port": 3,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 0,
+          "r_stalls": 0,
+          "first_r": 168,
+          "last_r": 73010,
+          "first_weight_r": 168,
+          "last_weight_r": 73010,
+          "peak": 8
+        }
+      ],
+      "phases": [
+        {
+          "phase": 0,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        }
+      ],
+      "stages": [
+        {
+          "position": 0,
+          "gate_first": 221,
+          "gate_last": 24749,
+          "up_first": 24831,
+          "up_last": 49359,
+          "down_first": 50689,
+          "down_last": 73108,
+          "hidden_first": 50451,
+          "hidden_last": 50514,
+          "first_visible": 73159,
+          "last_visible": 73708,
+          "last_b": 73720,
+          "head_retired": 73722
+        },
+        {
+          "position": 1,
+          "gate_first": 221,
+          "gate_last": 24749,
+          "up_first": 24831,
+          "up_last": 49359,
+          "down_first": 50689,
+          "down_last": 73108,
+          "hidden_first": 50451,
+          "hidden_last": 50514,
+          "first_visible": 73767,
+          "last_visible": 74316,
+          "last_b": 74328,
+          "head_retired": 74330
+        }
+      ],
+      "hp2_blocked_clocks": 0
+    },
+    {
+      "pair": 0,
+      "mode": 1,
+      "elapsed": 149526,
+      "issue0": 1,
+      "retire0": 74764,
+      "issue1": 74765,
+      "retire1": 149527,
+      "first_w": 74078,
+      "last_w": 149490,
+      "aw": 20,
+      "w": 320,
+      "b": 20,
+      "aw_stall": 180,
+      "w_stall": 110,
+      "ports": [
+        {
+          "port": 0,
+          "ar": 8166,
+          "r": 130646,
+          "activation_r": 86,
+          "ar_stalls": 916,
+          "r_stalls": 0,
+          "first_r": 29,
+          "last_r": 148823,
+          "first_weight_r": 105,
+          "last_weight_r": 148823,
+          "peak": 8
+        },
+        {
+          "port": 1,
+          "ar": 8160,
+          "r": 130560,
+          "activation_r": 0,
+          "ar_stalls": 905,
+          "r_stalls": 0,
+          "first_r": 106,
+          "last_r": 148823,
+          "first_weight_r": 106,
+          "last_weight_r": 148823,
+          "peak": 8
+        },
+        {
+          "port": 2,
+          "ar": 8160,
+          "r": 130560,
+          "activation_r": 0,
+          "ar_stalls": 892,
+          "r_stalls": 0,
+          "first_r": 105,
+          "last_r": 148824,
+          "first_weight_r": 105,
+          "last_weight_r": 148824,
+          "peak": 8
+        },
+        {
+          "port": 3,
+          "ar": 8160,
+          "r": 130560,
+          "activation_r": 0,
+          "ar_stalls": 898,
+          "r_stalls": 0,
+          "first_r": 105,
+          "last_r": 148824,
+          "first_weight_r": 105,
+          "last_weight_r": 148824,
+          "peak": 8
+        }
+      ],
+      "phases": [
+        {
+          "phase": 0,
+          "port": 0,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 0,
+          "port": 1,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 0,
+          "port": 2,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 0,
+          "port": 3,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 1,
+          "port": 0,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 1,
+          "port": 1,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 1,
+          "port": 2,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 1,
+          "port": 3,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 2,
+          "port": 0,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 2,
+          "port": 1,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 2,
+          "port": 2,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 2,
+          "port": 3,
+          "ar": 2720,
+          "r": 43520
+        }
+      ],
+      "stages": [
+        {
+          "position": 0,
+          "gate_first": 161,
+          "gate_last": 24691,
+          "up_first": 24776,
+          "up_last": 49305,
+          "down_first": 50645,
+          "down_last": 74072,
+          "hidden_first": 50396,
+          "hidden_last": 50459,
+          "first_visible": 74128,
+          "last_visible": 74727,
+          "last_b": 74739,
+          "head_retired": 74741
+        },
+        {
+          "position": 1,
+          "gate_first": 74925,
+          "gate_last": 99454,
+          "up_first": 99539,
+          "up_last": 124068,
+          "down_first": 125408,
+          "down_last": 148835,
+          "hidden_first": 125159,
+          "hidden_last": 125222,
+          "first_visible": 148892,
+          "last_visible": 149490,
+          "last_b": 149502,
+          "head_retired": 149504
+        }
+      ],
+      "hp2_blocked_clocks": 0
+    },
+    {
+      "pair": 1,
+      "mode": 1,
+      "elapsed": 75501,
+      "issue0": 1,
+      "retire0": 75502,
+      "issue1": 0,
+      "retire1": 0,
+      "first_w": 74149,
+      "last_w": 75465,
+      "aw": 20,
+      "w": 320,
+      "b": 20,
+      "aw_stall": 122,
+      "w_stall": 114,
+      "ports": [
+        {
+          "port": 0,
+          "ar": 4086,
+          "r": 65366,
+          "activation_r": 86,
+          "ar_stalls": 451,
+          "r_stalls": 0,
+          "first_r": 29,
+          "last_r": 74132,
+          "first_weight_r": 175,
+          "last_weight_r": 74132,
+          "peak": 8
+        },
+        {
+          "port": 1,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 460,
+          "r_stalls": 0,
+          "first_r": 175,
+          "last_r": 74132,
+          "first_weight_r": 175,
+          "last_weight_r": 74132,
+          "peak": 8
+        },
+        {
+          "port": 2,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 456,
+          "r_stalls": 0,
+          "first_r": 176,
+          "last_r": 74131,
+          "first_weight_r": 176,
+          "last_weight_r": 74131,
+          "peak": 8
+        },
+        {
+          "port": 3,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 452,
+          "r_stalls": 0,
+          "first_r": 175,
+          "last_r": 74131,
+          "first_weight_r": 175,
+          "last_weight_r": 74131,
+          "peak": 8
+        }
+      ],
+      "phases": [
+        {
+          "phase": 0,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        }
+      ],
+      "stages": [
+        {
+          "position": 0,
+          "gate_first": 231,
+          "gate_last": 24761,
+          "up_first": 24846,
+          "up_last": 49375,
+          "down_first": 50716,
+          "down_last": 74143,
+          "hidden_first": 50467,
+          "hidden_last": 50530,
+          "first_visible": 74202,
+          "last_visible": 74800,
+          "last_b": 74812,
+          "head_retired": 74814
+        },
+        {
+          "position": 1,
+          "gate_first": 231,
+          "gate_last": 24761,
+          "up_first": 24846,
+          "up_last": 49375,
+          "down_first": 50716,
+          "down_last": 74143,
+          "hidden_first": 50467,
+          "hidden_last": 50530,
+          "first_visible": 74867,
+          "last_visible": 75465,
+          "last_b": 75477,
+          "head_retired": 75479
+        }
+      ],
+      "hp2_blocked_clocks": 0
+    },
+    {
+      "pair": 0,
+      "mode": 2,
+      "elapsed": 180183,
+      "issue0": 1,
+      "retire0": 90090,
+      "issue1": 90091,
+      "retire1": 180184,
+      "first_w": 89402,
+      "last_w": 180147,
+      "aw": 20,
+      "w": 320,
+      "b": 20,
+      "aw_stall": 154,
+      "w_stall": 114,
+      "ports": [
+        {
+          "port": 0,
+          "ar": 8166,
+          "r": 130646,
+          "activation_r": 86,
+          "ar_stalls": 926,
+          "r_stalls": 0,
+          "first_r": 29,
+          "last_r": 173506,
+          "first_weight_r": 105,
+          "last_weight_r": 173506,
+          "peak": 8
+        },
+        {
+          "port": 1,
+          "ar": 8160,
+          "r": 130560,
+          "activation_r": 0,
+          "ar_stalls": 905,
+          "r_stalls": 0,
+          "first_r": 106,
+          "last_r": 173506,
+          "first_weight_r": 106,
+          "last_weight_r": 173506,
+          "peak": 8
+        },
+        {
+          "port": 2,
+          "ar": 8160,
+          "r": 130560,
+          "activation_r": 0,
+          "ar_stalls": 24261,
+          "r_stalls": 0,
+          "first_r": 127,
+          "last_r": 179479,
+          "first_weight_r": 127,
+          "last_weight_r": 179479,
+          "peak": 8
+        },
+        {
+          "port": 3,
+          "ar": 8160,
+          "r": 130560,
+          "activation_r": 0,
+          "ar_stalls": 897,
+          "r_stalls": 0,
+          "first_r": 105,
+          "last_r": 173506,
+          "first_weight_r": 105,
+          "last_weight_r": 173506,
+          "peak": 8
+        }
+      ],
+      "phases": [
+        {
+          "phase": 0,
+          "port": 0,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 0,
+          "port": 1,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 0,
+          "port": 2,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 0,
+          "port": 3,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 1,
+          "port": 0,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 1,
+          "port": 1,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 1,
+          "port": 2,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 1,
+          "port": 3,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 2,
+          "port": 0,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 2,
+          "port": 1,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 2,
+          "port": 2,
+          "ar": 2720,
+          "r": 43520
+        },
+        {
+          "phase": 2,
+          "port": 3,
+          "ar": 2720,
+          "r": 43520
+        }
+      ],
+      "stages": [
+        {
+          "position": 0,
+          "gate_first": 161,
+          "gate_last": 29687,
+          "up_first": 29772,
+          "up_last": 59276,
+          "down_first": 59995,
+          "down_last": 89396,
+          "hidden_first": 59746,
+          "hidden_last": 59809,
+          "first_visible": 89455,
+          "last_visible": 90053,
+          "last_b": 90065,
+          "head_retired": 90067
+        },
+        {
+          "position": 1,
+          "gate_first": 90251,
+          "gate_last": 119780,
+          "up_first": 119865,
+          "up_last": 149371,
+          "down_first": 150090,
+          "down_last": 179490,
+          "hidden_first": 149841,
+          "hidden_last": 149904,
+          "first_visible": 179548,
+          "last_visible": 180147,
+          "last_b": 180159,
+          "head_retired": 180161
+        }
+      ],
+      "hp2_blocked_clocks": 36461
+    },
+    {
+      "pair": 1,
+      "mode": 2,
+      "elapsed": 90807,
+      "issue0": 1,
+      "retire0": 90808,
+      "issue1": 0,
+      "retire1": 0,
+      "first_w": 89457,
+      "last_w": 90771,
+      "aw": 20,
+      "w": 320,
+      "b": 20,
+      "aw_stall": 100,
+      "w_stall": 112,
+      "ports": [
+        {
+          "port": 0,
+          "ar": 4086,
+          "r": 65366,
+          "activation_r": 86,
+          "ar_stalls": 452,
+          "r_stalls": 0,
+          "first_r": 29,
+          "last_r": 83466,
+          "first_weight_r": 175,
+          "last_weight_r": 83466,
+          "peak": 8
+        },
+        {
+          "port": 1,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 459,
+          "r_stalls": 0,
+          "first_r": 175,
+          "last_r": 83465,
+          "first_weight_r": 175,
+          "last_weight_r": 83465,
+          "peak": 8
+        },
+        {
+          "port": 2,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 12503,
+          "r_stalls": 0,
+          "first_r": 176,
+          "last_r": 89440,
+          "first_weight_r": 176,
+          "last_weight_r": 89440,
+          "peak": 8
+        },
+        {
+          "port": 3,
+          "ar": 4080,
+          "r": 65280,
+          "activation_r": 0,
+          "ar_stalls": 442,
+          "r_stalls": 0,
+          "first_r": 175,
+          "last_r": 83465,
+          "first_weight_r": 175,
+          "last_weight_r": 83465,
+          "peak": 8
+        }
+      ],
+      "phases": [
+        {
+          "phase": 0,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 0,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 1,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 0,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 1,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 2,
+          "ar": 1360,
+          "r": 21760
+        },
+        {
+          "phase": 2,
+          "port": 3,
+          "ar": 1360,
+          "r": 21760
+        }
+      ],
+      "stages": [
+        {
+          "position": 0,
+          "gate_first": 231,
+          "gate_last": 29738,
+          "up_first": 29823,
+          "up_last": 59331,
+          "down_first": 60050,
+          "down_last": 89451,
+          "hidden_first": 59801,
+          "hidden_last": 59864,
+          "first_visible": 89507,
+          "last_visible": 90106,
+          "last_b": 90118,
+          "head_retired": 90120
+        },
+        {
+          "position": 1,
+          "gate_first": 231,
+          "gate_last": 29738,
+          "up_first": 29823,
+          "up_last": 59331,
+          "down_first": 60050,
+          "down_last": 89451,
+          "hidden_first": 59801,
+          "hidden_last": 59864,
+          "first_visible": 90172,
+          "last_visible": 90771,
+          "last_b": 90783,
+          "head_retired": 90785
+        }
+      ],
+      "hp2_blocked_clocks": 18436
+    }
+  ],
+  "negatives": [
+    {
+      "mutated": "hidden1",
+      "bit": "last byte bit 0",
+      "exit": 1,
+      "observed": "A53 GEGLU Q8 block mismatch"
+    },
+    {
+      "mutated": "final1",
+      "bit": "last byte bit 0",
+      "exit": 1,
+      "observed": "A53 final output mismatch or byte count"
+    }
+  ],
+  "binary_sha256": "8f714c524f9daabc1bcc43519bb41843d955fe183e4f7ebc68fc1b45fbaa3749",
+  "tools": "Verilator 5.046 2026-02-28 rev vUNKNOWN-built20260228",
+  "each_run_comparisons": {
+    "gate_fp32": 4096,
+    "up_fp32": 4096,
+    "geglu_product_fp32_table_model": 4096,
+    "post_geglu_q8_blocks": 128,
+    "post_geglu_q8_bytes": 4352,
+    "down_trace_fp32": 1280,
+    "down_external_fp32": 1280
+  },
+  "scope": "layer 0, two prefill positions, private op17 two-head harness, successful responses"
+}
