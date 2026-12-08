@@ -1,0 +1,74 @@
+{
+  "base": {
+    "period_ps": 5000,
+    "phase_ps": 731,
+    "aggregate_GBps": 12,
+    "read_write_latency_ps": [
+      192000,
+      96000
+    ],
+    "scheduled_events_op_pc_elapsed_ps_rbeats_wbytes": [
+      [
+        16,
+        1,
+        67712000,
+        43563,
+        4096
+      ],
+      [
+        17,
+        2,
+        372328000,
+        261163,
+        2560
+      ],
+      [
+        14,
+        3,
+        246616000,
+        174123,
+        4
+      ]
+    ],
+    "witness_sha256": "1c901c72902b65377693c0f0bc9e26f507943f24e1e0dfae7c811ac8e0752fc2",
+    "stage_sha256": "dbb58cf603736ca0773ea152151830b05fd845fb00479f58dacdd3f47646a3c9",
+    "token": 3549,
+    "native_outputs": "pass"
+  },
+  "overlap": {
+    "period_ps": 5000,
+    "phase_ps": 731,
+    "aggregate_GBps": 12,
+    "read_write_latency_ps": [
+      192000,
+      96000
+    ],
+    "scheduled_events_op_pc_elapsed_ps_rbeats_wbytes": [
+      [
+        16,
+        1,
+        64312000,
+        43563,
+        4096
+      ],
+      [
+        17,
+        2,
+        358696000,
+        261163,
+        2560
+      ],
+      [
+        14,
+        3,
+        232976000,
+        174123,
+        4
+      ]
+    ],
+    "witness_sha256": "1c901c72902b65377693c0f0bc9e26f507943f24e1e0dfae7c811ac8e0752fc2",
+    "stage_sha256": "026ba4ab45a9a680e874f71aeafe05b9317ad21e71322ec11a3d5b495d48d86a",
+    "token": 3549,
+    "native_outputs": "pass"
+  }
+}

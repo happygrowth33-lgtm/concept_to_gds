@@ -1,0 +1,5 @@
+implementation,reset_midstream,completed_rows,cycles
+base,0,16,731
+base,1,16,835
+overlap,0,16,722
+overlap,1,16,722

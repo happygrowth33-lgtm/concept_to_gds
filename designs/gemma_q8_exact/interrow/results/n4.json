@@ -1,0 +1,498 @@
+{
+  "base-0-12-0-0": {
+    "case": "real",
+    "position": 0,
+    "plain": 0,
+    "rows": 4096,
+    "MHz": 200,
+    "GBps": 12,
+    "stalls": 0,
+    "injection": "",
+    "cycles": 115764,
+    "survivors": 261,
+    "winner": 506,
+    "score_bits": 1100426254,
+    "fallback": 1,
+    "fault": 0,
+    "R_bytes": [
+      1109312,
+      1108800,
+      1108624,
+      1108368
+    ],
+    "W_bytes_HP0": 16388,
+    "phase_cycles": [
+      94,
+      30060,
+      144,
+      9706,
+      75738,
+      0
+    ]
+  },
+  "base-0-6-0-0": {
+    "case": "real",
+    "position": 0,
+    "plain": 0,
+    "rows": 4096,
+    "MHz": 200,
+    "GBps": 6,
+    "stalls": 0,
+    "injection": "",
+    "cycles": 164493,
+    "survivors": 261,
+    "winner": 506,
+    "score_bits": 1100426254,
+    "fallback": 1,
+    "fault": 0,
+    "R_bytes": [
+      1110000,
+      1110176,
+      1108624,
+      1108368
+    ],
+    "W_bytes_HP0": 16388,
+    "phase_cycles": [
+      139,
+      51620,
+      144,
+      10098,
+      102470,
+      0
+    ]
+  },
+  "base-0-12-0-1": {
+    "case": "real",
+    "position": 0,
+    "plain": 1,
+    "rows": 4096,
+    "MHz": 200,
+    "GBps": 12,
+    "stalls": 0,
+    "injection": "",
+    "cycles": 50346,
+    "survivors": 0,
+    "winner": 506,
+    "score_bits": 1100426254,
+    "fallback": 0,
+    "fault": 0,
+    "R_bytes": [
+      697008,
+      697008,
+      697008,
+      697008
+    ],
+    "W_bytes_HP0": 4,
+    "phase_cycles": [
+      94,
+      0,
+      0,
+      0,
+      0,
+      50230
+    ]
+  },
+  "base-0-6-1-0": {
+    "case": "real",
+    "position": 0,
+    "plain": 0,
+    "rows": 4096,
+    "MHz": 200,
+    "GBps": 6,
+    "stalls": 1,
+    "injection": "",
+    "cycles": 166902,
+    "survivors": 261,
+    "winner": 506,
+    "score_bits": 1100426254,
+    "fallback": 1,
+    "fault": 0,
+    "R_bytes": [
+      1109312,
+      1109488,
+      1108624,
+      1108368
+    ],
+    "W_bytes_HP0": 16388,
+    "phase_cycles": [
+      143,
+      52454,
+      162,
+      10945,
+      103176,
+      0
+    ]
+  },
+  "base-1-12-0-0": {
+    "case": "real",
+    "position": 1,
+    "plain": 0,
+    "rows": 4096,
+    "MHz": 200,
+    "GBps": 12,
+    "stalls": 0,
+    "injection": "",
+    "cycles": 41728,
+    "survivors": 158,
+    "winner": 532,
+    "score_bits": 1101032032,
+    "fallback": 0,
+    "fault": 0,
+    "R_bytes": [
+      419520,
+      405760,
+      389248,
+      387872
+    ],
+    "W_bytes_HP0": 16388,
+    "phase_cycles": [
+      94,
+      30060,
+      144,
+      11408,
+      0,
+      0
+    ]
+  },
+  "base-1-6-0-0": {
+    "case": "real",
+    "position": 1,
+    "plain": 0,
+    "rows": 4096,
+    "MHz": 200,
+    "GBps": 6,
+    "stalls": 0,
+    "injection": "",
+    "cycles": 63462,
+    "survivors": 158,
+    "winner": 532,
+    "score_bits": 1101032032,
+    "fallback": 0,
+    "fault": 0,
+    "R_bytes": [
+      419520,
+      405760,
+      389248,
+      387872
+    ],
+    "W_bytes_HP0": 16388,
+    "phase_cycles": [
+      139,
+      51620,
+      144,
+      11537,
+      0,
+      0
+    ]
+  },
+  "base-3-12-0-0": {
+    "case": "real",
+    "position": 3,
+    "plain": 0,
+    "rows": 4096,
+    "MHz": 200,
+    "GBps": 12,
+    "stalls": 0,
+    "injection": "",
+    "cycles": 34912,
+    "survivors": 59,
+    "winner": 563,
+    "score_bits": 1103272556,
+    "fallback": 0,
+    "fault": 0,
+    "R_bytes": [
+      386496,
+      385120,
+      378928,
+      383744
+    ],
+    "W_bytes_HP0": 16388,
+    "phase_cycles": [
+      94,
+      30060,
+      144,
+      4592,
+      0,
+      0
+    ]
+  },
+  "base-3-6-0-0": {
+    "case": "real",
+    "position": 3,
+    "plain": 0,
+    "rows": 4096,
+    "MHz": 200,
+    "GBps": 6,
+    "stalls": 0,
+    "injection": "",
+    "cycles": 56586,
+    "survivors": 59,
+    "winner": 563,
+    "score_bits": 1103272556,
+    "fallback": 0,
+    "fault": 0,
+    "R_bytes": [
+      386496,
+      385120,
+      378928,
+      383744
+    ],
+    "W_bytes_HP0": 16388,
+    "phase_cycles": [
+      139,
+      51620,
+      144,
+      4661,
+      0,
+      0
+    ]
+  },
+  "overlap-0-12-0-0": {
+    "case": "real",
+    "position": 0,
+    "plain": 0,
+    "rows": 4096,
+    "MHz": 200,
+    "GBps": 12,
+    "stalls": 0,
+    "injection": "",
+    "cycles": 107128,
+    "survivors": 261,
+    "winner": 506,
+    "score_bits": 1100426254,
+    "fallback": 1,
+    "fault": 0,
+    "R_bytes": [
+      1109312,
+      1108800,
+      1108624,
+      1108368
+    ],
+    "W_bytes_HP0": 16388,
+    "phase_cycles": [
+      94,
+      25707,
+      144,
+      9707,
+      71454,
+      0
+    ]
+  },
+  "overlap-0-6-0-0": {
+    "case": "real",
+    "position": 0,
+    "plain": 0,
+    "rows": 4096,
+    "MHz": 200,
+    "GBps": 6,
+    "stalls": 0,
+    "injection": "",
+    "cycles": 163078,
+    "survivors": 261,
+    "winner": 506,
+    "score_bits": 1100426254,
+    "fallback": 1,
+    "fault": 0,
+    "R_bytes": [
+      1109312,
+      1109488,
+      1108624,
+      1108368
+    ],
+    "W_bytes_HP0": 16388,
+    "phase_cycles": [
+      139,
+      50109,
+      144,
+      9902,
+      102762,
+      0
+    ]
+  },
+  "overlap-0-12-0-1": {
+    "case": "real",
+    "position": 0,
+    "plain": 1,
+    "rows": 4096,
+    "MHz": 200,
+    "GBps": 12,
+    "stalls": 0,
+    "injection": "",
+    "cycles": 48352,
+    "survivors": 0,
+    "winner": 506,
+    "score_bits": 1100426254,
+    "fallback": 0,
+    "fault": 0,
+    "R_bytes": [
+      697008,
+      697008,
+      697008,
+      697008
+    ],
+    "W_bytes_HP0": 4,
+    "phase_cycles": [
+      94,
+      0,
+      0,
+      0,
+      0,
+      48236
+    ]
+  },
+  "overlap-0-6-1-0": {
+    "case": "real",
+    "position": 0,
+    "plain": 0,
+    "rows": 4096,
+    "MHz": 200,
+    "GBps": 6,
+    "stalls": 1,
+    "injection": "",
+    "cycles": 166902,
+    "survivors": 261,
+    "winner": 506,
+    "score_bits": 1100426254,
+    "fallback": 1,
+    "fault": 0,
+    "R_bytes": [
+      1109312,
+      1109488,
+      1108624,
+      1108368
+    ],
+    "W_bytes_HP0": 16388,
+    "phase_cycles": [
+      143,
+      52454,
+      162,
+      10945,
+      103176,
+      0
+    ]
+  },
+  "overlap-1-12-0-0": {
+    "case": "real",
+    "position": 1,
+    "plain": 0,
+    "rows": 4096,
+    "MHz": 200,
+    "GBps": 12,
+    "stalls": 0,
+    "injection": "",
+    "cycles": 37376,
+    "survivors": 158,
+    "winner": 532,
+    "score_bits": 1101032032,
+    "fallback": 0,
+    "fault": 0,
+    "R_bytes": [
+      419520,
+      405760,
+      389248,
+      387872
+    ],
+    "W_bytes_HP0": 16388,
+    "phase_cycles": [
+      94,
+      25707,
+      144,
+      11409,
+      0,
+      0
+    ]
+  },
+  "overlap-1-6-0-0": {
+    "case": "real",
+    "position": 1,
+    "plain": 0,
+    "rows": 4096,
+    "MHz": 200,
+    "GBps": 6,
+    "stalls": 0,
+    "injection": "",
+    "cycles": 61926,
+    "survivors": 158,
+    "winner": 532,
+    "score_bits": 1101032032,
+    "fallback": 0,
+    "fault": 0,
+    "R_bytes": [
+      419520,
+      405760,
+      389248,
+      387872
+    ],
+    "W_bytes_HP0": 16388,
+    "phase_cycles": [
+      139,
+      50109,
+      144,
+      11512,
+      0,
+      0
+    ]
+  },
+  "overlap-3-12-0-0": {
+    "case": "real",
+    "position": 3,
+    "plain": 0,
+    "rows": 4096,
+    "MHz": 200,
+    "GBps": 12,
+    "stalls": 0,
+    "injection": "",
+    "cycles": 30559,
+    "survivors": 59,
+    "winner": 563,
+    "score_bits": 1103272556,
+    "fallback": 0,
+    "fault": 0,
+    "R_bytes": [
+      386496,
+      385120,
+      378928,
+      383744
+    ],
+    "W_bytes_HP0": 16388,
+    "phase_cycles": [
+      94,
+      25707,
+      144,
+      4592,
+      0,
+      0
+    ]
+  },
+  "overlap-3-6-0-0": {
+    "case": "real",
+    "position": 3,
+    "plain": 0,
+    "rows": 4096,
+    "MHz": 200,
+    "GBps": 6,
+    "stalls": 0,
+    "injection": "",
+    "cycles": 55067,
+    "survivors": 59,
+    "winner": 563,
+    "score_bits": 1103272556,
+    "fallback": 0,
+    "fault": 0,
+    "R_bytes": [
+      386496,
+      385120,
+      378928,
+      383744
+    ],
+    "W_bytes_HP0": 16388,
+    "phase_cycles": [
+      139,
+      50109,
+      144,
+      4653,
+      0,
+      0
+    ]
+  }
+}
