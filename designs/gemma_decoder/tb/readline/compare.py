@@ -40,8 +40,10 @@ class Buffer:
                     self.drop(i)
             return "W", addr, 1
         self.counts["demand_read_bytes"] += 16
-        for slot in self.slots:
+        for i, slot in enumerate(self.slots):
             if slot is not None and slot[0] == line:
+                if self.policy == "read_lru":
+                    self.victim = 1-i
                 slot[1].add(beat)
                 self.counts["hits"] += 1
                 return
@@ -62,6 +64,8 @@ class Buffer:
 def replay(source, arenas, baseline):
     cache = Buffer(arenas, "matching_writes")
     flush = Buffer(arenas, "all_writes")
+    lru = Buffer(arenas, "read_lru")
+    policy_ar = defaultdict(Counter)
     actual = deque()
     demands = []
     for row in csv.DictReader((source/"decode-local.csv").open()):
@@ -70,8 +74,12 @@ def replay(source, arenas, baseline):
         if ev in ("r","w","T"):
             require(not actual, f"Missing predicted physical transfer before {row}")
             demands.append((pc,op,ev,addr,n))
-            flush.apply(ev,addr)
+            flush_transfer = flush.apply(ev,addr)
+            lru_transfer = lru.apply(ev,addr)
             predicted = cache.apply(ev,addr)
+            if ev=="r":
+                for name, transfer in (("matching_write",predicted),("all_writes",flush_transfer),("read_lru",lru_transfer)):
+                    policy_ar[name][op] += int(transfer is not None)
             if baseline:
                 predicted = None if ev=="T" else (ev.upper(),addr,1)
             if predicted:
@@ -79,7 +87,8 @@ def replay(source, arenas, baseline):
         else:
             require(actual and actual.popleft()==(ev,addr,n), f"Physical address/length differs {row}")
     require(not actual and demands[-1][2]=="T", "Incomplete trace")
-    return demands, {"matching_write":dict(cache.counts),"all_writes":dict(flush.counts)}
+    return demands, {"matching_write":dict(cache.counts),"all_writes":dict(flush.counts),
+                     "read_lru":dict(lru.counts),"ar_by_opcode":dict(policy_ar)}
 
 
 def command_rows(run):
