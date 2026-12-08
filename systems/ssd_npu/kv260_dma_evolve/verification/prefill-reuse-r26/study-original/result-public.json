@@ -1,0 +1,228 @@
+{
+ "inputs": {
+  "r19": "R19 candidate traces",
+  "khh2": "KHH2 two-prompt result",
+  "clock_MHz": 125.0
+ },
+ "weight_stream_min_clocks_per_pass": 1664640.0,
+ "r19_position": {
+  "1-1": {
+   "position_used": 2,
+   "complete_positions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "stream_op_clocks": 1899738,
+   "other_clocks": 1340612,
+   "position_clocks": 3240350,
+   "stream_share": 0.5863,
+   "stream_overhead_clocks": 235098.0,
+   "clocks_added_per_later_position": 10982.3
+  },
+  "24-12": {
+   "position_used": 2,
+   "complete_positions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "stream_op_clocks": 1913418,
+   "other_clocks": 1925831,
+   "position_clocks": 3839249,
+   "stream_share": 0.4984,
+   "stream_overhead_clocks": 248778.0,
+   "clocks_added_per_later_position": 10982.3
+  }
+ },
+ "projection_full_npu_125MHz": {
+  "note": "simulated command cycles plus a read-rate lower bound for the head; not a board result",
+  "rows": [
+   {
+    "responder": "1-1",
+    "group": 1,
+    "short_prefill_ms": 155.5,
+    "short_request_s": 0.9009,
+    "short_tokens_per_s": 17.76,
+    "storage_prefill_ms": 725.8,
+    "storage_request_s": 1.4712,
+    "storage_tokens_per_s": 10.876,
+    "both_prompts_tokens_per_s": 13.49,
+    "gain_vs_group1_pct": 0.0,
+    "storage_gain_pct": 0.0,
+    "short_gain_pct": 0.0
+   },
+   {
+    "responder": "1-1",
+    "group": 2,
+    "short_prefill_ms": 115.6,
+    "short_request_s": 0.8609,
+    "short_tokens_per_s": 18.584,
+    "storage_prefill_ms": 539.4,
+    "storage_request_s": 1.2848,
+    "storage_tokens_per_s": 12.454,
+    "both_prompts_tokens_per_s": 14.914,
+    "gain_vs_group1_pct": 10.56,
+    "storage_gain_pct": 14.51,
+    "short_gain_pct": 4.64
+   },
+   {
+    "responder": "1-1",
+    "group": 4,
+    "short_prefill_ms": 102.3,
+    "short_request_s": 0.8476,
+    "short_tokens_per_s": 18.876,
+    "storage_prefill_ms": 446.2,
+    "storage_request_s": 1.1915,
+    "storage_tokens_per_s": 13.428,
+    "both_prompts_tokens_per_s": 15.693,
+    "gain_vs_group1_pct": 16.33,
+    "storage_gain_pct": 23.46,
+    "short_gain_pct": 6.28
+   },
+   {
+    "responder": "1-1",
+    "group": 8,
+    "short_prefill_ms": 89.0,
+    "short_request_s": 0.8343,
+    "short_tokens_per_s": 19.178,
+    "storage_prefill_ms": 406.2,
+    "storage_request_s": 1.1516,
+    "storage_tokens_per_s": 13.894,
+    "both_prompts_tokens_per_s": 16.114,
+    "gain_vs_group1_pct": 19.45,
+    "storage_gain_pct": 27.75,
+    "short_gain_pct": 7.98
+   },
+   {
+    "responder": "24-12",
+    "group": 1,
+    "short_prefill_ms": 184.3,
+    "short_request_s": 1.0015,
+    "short_tokens_per_s": 15.976,
+    "storage_prefill_ms": 860.0,
+    "storage_request_s": 1.6772,
+    "storage_tokens_per_s": 9.54,
+    "both_prompts_tokens_per_s": 11.946,
+    "gain_vs_group1_pct": 0.0,
+    "storage_gain_pct": 0.0,
+    "short_gain_pct": 0.0
+   },
+   {
+    "responder": "24-12",
+    "group": 2,
+    "short_prefill_ms": 144.3,
+    "short_request_s": 0.9616,
+    "short_tokens_per_s": 16.64,
+    "storage_prefill_ms": 673.6,
+    "storage_request_s": 1.4908,
+    "storage_tokens_per_s": 10.733,
+    "both_prompts_tokens_per_s": 13.049,
+    "gain_vs_group1_pct": 9.23,
+    "storage_gain_pct": 12.51,
+    "short_gain_pct": 4.16
+   },
+   {
+    "responder": "24-12",
+    "group": 4,
+    "short_prefill_ms": 131.0,
+    "short_request_s": 0.9482,
+    "short_tokens_per_s": 16.873,
+    "storage_prefill_ms": 580.3,
+    "storage_request_s": 1.3976,
+    "storage_tokens_per_s": 11.449,
+    "both_prompts_tokens_per_s": 13.641,
+    "gain_vs_group1_pct": 14.19,
+    "storage_gain_pct": 20.01,
+    "short_gain_pct": 5.61
+   },
+   {
+    "responder": "24-12",
+    "group": 8,
+    "short_prefill_ms": 117.7,
+    "short_request_s": 0.9349,
+    "short_tokens_per_s": 17.114,
+    "storage_prefill_ms": 540.4,
+    "storage_request_s": 1.3576,
+    "storage_tokens_per_s": 11.785,
+    "both_prompts_tokens_per_s": 13.958,
+    "gain_vs_group1_pct": 16.84,
+    "storage_gain_pct": 23.53,
+    "short_gain_pct": 7.12
+   }
+  ],
+  "decode_step_ms_lower_bound": {
+   "1-1": 48.21,
+   "24-12": 53.0
+  }
+ },
+ "measured_khh2_cpu_prefill": {
+  "prefill_s": {
+   "short": 0.236935415,
+   "storage": 1.017903648
+  },
+  "ttft_s": {
+   "short": 0.237599031,
+   "storage": 1.01922564
+  },
+  "decode_tokens_per_s": 16.417601069095795,
+  "both_prompts_tokens_per_s": 10.375691359227215,
+  "reconstructed_rate_check": 10.376,
+  "cpu_prefill_ms_per_prompt_token": {
+   "short": 39.5,
+   "storage": 36.4
+  }
+ },
+ "resources": {
+  "one_lane": {
+   "lut": 8240,
+   "dsp": 42,
+   "source": "lane-yosys.json (gemma_head_lane, xcup, flattened)"
+  },
+  "device": {
+   "lut": 117120,
+   "dsp": 1248,
+   "ramb36": 144
+  },
+  "per_group_size": [
+   {
+    "group": 1,
+    "lanes": 4,
+    "extra_lanes": 0,
+    "extra_lut": 0,
+    "extra_dsp": 0,
+    "extra_lut_share_of_device": 0.0,
+    "activation_score_pair_storage_bits": 266240,
+    "as_ramb36_equivalent": 7.2
+   },
+   {
+    "group": 2,
+    "lanes": 8,
+    "extra_lanes": 4,
+    "extra_lut": 32960,
+    "extra_dsp": 168,
+    "extra_lut_share_of_device": 0.281,
+    "activation_score_pair_storage_bits": 532480,
+    "as_ramb36_equivalent": 14.4
+   },
+   {
+    "group": 4,
+    "lanes": 16,
+    "extra_lanes": 12,
+    "extra_lut": 98880,
+    "extra_dsp": 504,
+    "extra_lut_share_of_device": 0.844,
+    "activation_score_pair_storage_bits": 1064960,
+    "as_ramb36_equivalent": 28.9
+   }
+  ]
+ }
+}

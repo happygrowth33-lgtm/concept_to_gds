@@ -1,0 +1,339 @@
+{
+  "canonical_rtl": "692b0fa99a6774530a119c5d3be207e87f4090b2",
+  "scope": "two private op16 layer-0 gate projections, no shared decoder or board",
+  "board_capture_sha256": "395c176eb9babe053033d25f0d8b4b06e6f092937ead32eda273d683a66bf1f2",
+  "capture_record": {
+    "offset": 71072,
+    "graph": 0,
+    "step": 36,
+    "K": 640,
+    "rows": 2048,
+    "batch": 6,
+    "positions": [
+      0,
+      1
+    ],
+    "prompt_ids": [
+      2,
+      818
+    ]
+  },
+  "matrix_offset": 3133440,
+  "fixture_sha256": {
+    "weights": "72fe9f67497a751221e1d186fdc90d9b26ba6ee3ae6cc7fc05908e996871135b",
+    "act0": "d98ceb744f459dd3bfa9eec0a387741d907631ea0eba981b8f5d7a2bc8a55210",
+    "gold0": "3239bc59335c550366a98a13fb835dc373d6ecc33bb62aaa42e5dce0127d1073",
+    "act1": "326c0f69b03e83782d36aaf2169fc51595d3e0cd9592cbc1dc0e240467b30fcd",
+    "gold1": "01fdf0cbdc56dc4b274fabca4d52d2657afc645228c6d6ead9e89361a1241c59"
+  },
+  "verilator": "Verilator 5.046 2026-02-28 rev vUNKNOWN-built20260228",
+  "binary_sha256": "6580a1da2730b22d07bb889c6baca6f2798b1ec9a4e88d90fdca2bd084676d1a",
+  "runs": [
+    {
+      "pair": 1,
+      "stalls": 0,
+      "elapsed": 31735,
+      "issue0": 1,
+      "retire0": 31736,
+      "issue1": 0,
+      "retire1": 0,
+      "first_w": 27832,
+      "last_w": 31722,
+      "aw": 64,
+      "w": 1024,
+      "b": 64,
+      "awstall": 0,
+      "wstall": 0,
+      "read_ports": [
+        {
+          "hp": 0,
+          "ar": 1366,
+          "r": 21846,
+          "activation_r": 86,
+          "arstall": 0,
+          "rstall": 0,
+          "first_r": 28,
+          "last_r": 27688,
+          "first_weight_r": 174,
+          "last_weight_r": 27688,
+          "peak_outstanding_bursts": 8
+        },
+        {
+          "hp": 1,
+          "ar": 1360,
+          "r": 21760,
+          "activation_r": 0,
+          "arstall": 0,
+          "rstall": 0,
+          "first_r": 174,
+          "last_r": 27688,
+          "first_weight_r": 174,
+          "last_weight_r": 27688,
+          "peak_outstanding_bursts": 8
+        },
+        {
+          "hp": 2,
+          "ar": 1360,
+          "r": 21760,
+          "activation_r": 0,
+          "arstall": 0,
+          "rstall": 0,
+          "first_r": 174,
+          "last_r": 27688,
+          "first_weight_r": 174,
+          "last_weight_r": 27688,
+          "peak_outstanding_bursts": 8
+        },
+        {
+          "hp": 3,
+          "ar": 1360,
+          "r": 21760,
+          "activation_r": 0,
+          "arstall": 0,
+          "rstall": 0,
+          "first_r": 174,
+          "last_r": 27688,
+          "first_weight_r": 174,
+          "last_weight_r": 27688,
+          "peak_outstanding_bursts": 8
+        }
+      ],
+      "lanes": [
+        {
+          "lane": 0,
+          "slots": 20480,
+          "first_slot": 179,
+          "first_pair": 232,
+          "last_pair": 27826,
+          "pairs": 512
+        },
+        {
+          "lane": 1,
+          "slots": 20480,
+          "first_slot": 179,
+          "first_pair": 232,
+          "last_pair": 27826,
+          "pairs": 512
+        },
+        {
+          "lane": 2,
+          "slots": 20480,
+          "first_slot": 179,
+          "first_pair": 232,
+          "last_pair": 27826,
+          "pairs": 512
+        },
+        {
+          "lane": 3,
+          "slots": 20480,
+          "first_slot": 179,
+          "first_pair": 232,
+          "last_pair": 27826,
+          "pairs": 512
+        }
+      ],
+      "row_pair_intervals": [
+        {
+          "lane": 0,
+          "clocks": 54,
+          "count": 511
+        },
+        {
+          "lane": 1,
+          "clocks": 54,
+          "count": 511
+        },
+        {
+          "lane": 2,
+          "clocks": 54,
+          "count": 511
+        },
+        {
+          "lane": 3,
+          "clocks": 54,
+          "count": 511
+        }
+      ],
+      "dot_ready_without_complete_weight_block": [
+        {
+          "lane": 0,
+          "clocks": 2,
+          "count": 511
+        },
+        {
+          "lane": 1,
+          "clocks": 2,
+          "count": 511
+        },
+        {
+          "lane": 2,
+          "clocks": 2,
+          "count": 511
+        },
+        {
+          "lane": 3,
+          "clocks": 2,
+          "count": 511
+        }
+      ],
+      "weight_bytes": 1392640,
+      "activation_bytes": 1376,
+      "output_bytes": 16384,
+      "a53_output_words_pass": 4096
+    },
+    {
+      "pair": 1,
+      "stalls": 1,
+      "elapsed": 32103,
+      "issue0": 1,
+      "retire0": 32104,
+      "issue1": 0,
+      "retire1": 0,
+      "first_w": 27844,
+      "last_w": 32090,
+      "aw": 64,
+      "w": 1024,
+      "b": 64,
+      "awstall": 404,
+      "wstall": 356,
+      "read_ports": [
+        {
+          "hp": 0,
+          "ar": 1366,
+          "r": 21846,
+          "activation_r": 86,
+          "arstall": 132,
+          "rstall": 0,
+          "first_r": 28,
+          "last_r": 27704,
+          "first_weight_r": 182,
+          "last_weight_r": 27704,
+          "peak_outstanding_bursts": 8
+        },
+        {
+          "hp": 1,
+          "ar": 1360,
+          "r": 21760,
+          "activation_r": 0,
+          "arstall": 143,
+          "rstall": 0,
+          "first_r": 182,
+          "last_r": 27703,
+          "first_weight_r": 182,
+          "last_weight_r": 27703,
+          "peak_outstanding_bursts": 8
+        },
+        {
+          "hp": 2,
+          "ar": 1360,
+          "r": 21760,
+          "activation_r": 0,
+          "arstall": 160,
+          "rstall": 0,
+          "first_r": 182,
+          "last_r": 27704,
+          "first_weight_r": 182,
+          "last_weight_r": 27704,
+          "peak_outstanding_bursts": 8
+        },
+        {
+          "hp": 3,
+          "ar": 1360,
+          "r": 21760,
+          "activation_r": 0,
+          "arstall": 158,
+          "rstall": 0,
+          "first_r": 183,
+          "last_r": 27704,
+          "first_weight_r": 183,
+          "last_weight_r": 27704,
+          "peak_outstanding_bursts": 8
+        }
+      ],
+      "lanes": [
+        {
+          "lane": 0,
+          "slots": 20480,
+          "first_slot": 187,
+          "first_pair": 244,
+          "last_pair": 27838,
+          "pairs": 512
+        },
+        {
+          "lane": 1,
+          "slots": 20480,
+          "first_slot": 187,
+          "first_pair": 243,
+          "last_pair": 27837,
+          "pairs": 512
+        },
+        {
+          "lane": 2,
+          "slots": 20480,
+          "first_slot": 187,
+          "first_pair": 243,
+          "last_pair": 27837,
+          "pairs": 512
+        },
+        {
+          "lane": 3,
+          "slots": 20480,
+          "first_slot": 188,
+          "first_pair": 244,
+          "last_pair": 27838,
+          "pairs": 512
+        }
+      ],
+      "row_pair_intervals": [
+        {
+          "lane": 0,
+          "clocks": 54,
+          "count": 511
+        },
+        {
+          "lane": 1,
+          "clocks": 54,
+          "count": 511
+        },
+        {
+          "lane": 2,
+          "clocks": 54,
+          "count": 511
+        },
+        {
+          "lane": 3,
+          "clocks": 54,
+          "count": 511
+        }
+      ],
+      "dot_ready_without_complete_weight_block": [
+        {
+          "lane": 0,
+          "clocks": 2,
+          "count": 511
+        },
+        {
+          "lane": 1,
+          "clocks": 2,
+          "count": 511
+        },
+        {
+          "lane": 2,
+          "clocks": 2,
+          "count": 511
+        },
+        {
+          "lane": 3,
+          "clocks": 2,
+          "count": 511
+        }
+      ],
+      "weight_bytes": 1392640,
+      "activation_bytes": 1376,
+      "output_bytes": 16384,
+      "a53_output_words_pass": 4096
+    }
+  ],
+  "last_word_mutation_rejected": true,
+  "architecture": "four native readers, four tagged exact pipelines, two serialized output writers"
+}

@@ -1,0 +1,56 @@
+{
+  "capture_sha256": "395c176eb9babe053033d25f0d8b4b06e6f092937ead32eda273d683a66bf1f2",
+  "capture_record_header": 71072,
+  "graph": 0,
+  "step": 36,
+  "phase": "prefill",
+  "positions": [
+    0,
+    1
+  ],
+  "prompt_ids": [
+    2,
+    818,
+    5279,
+    529,
+    7001,
+    563
+  ],
+  "request_sha256": "13c245460821be64067c674caa74a317d517fc0bfb213cad1c06648a2e09e559",
+  "graph_sha256": "e971fb0cbc7cc6bc81d13a67882570839b41542b343dfb395e3dcd14d4b9531e",
+  "tensor": "blk.0.ffn_gate.weight",
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "matrix_sha256": "72fe9f67497a751221e1d186fdc90d9b26ba6ee3ae6cc7fc05908e996871135b",
+  "source_tensor_offset_in_packed_arena": 3133440,
+  "K": 640,
+  "native_rows": 2048,
+  "selected_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "weight_slice_sha256": "3e00aff7c55487e866d0e7702187890725556c7f4023a54da406ee8538fb7d8d",
+  "act_record_sha256": "0506822109bc88bdc277a95582a57e46a92dd4f07101fa0ac73ae8a257b4af27",
+  "output_record_sha256": "d37b95ad3d75f4e4d4bbc44c2c239fd81a2dbcdbcfc588c2b2c316e713cd27d3",
+  "selected_activation_sha256": [
+    "d2b0539945076fc1de9fcb5d86817397473bd2b6f9e1cab089dcfb03cf72aaf5",
+    "afc6ae6c3b5b987942f19ab8bd0fa643151bbae3298689d2235c9a5b723b7f7e"
+  ],
+  "selected_f32_sha256": [
+    "6c8c6b1c3323f749f7a41c747df599c743267749c1e5d8855f5b681ba8c1950e",
+    "178a449da6084cd91798d4ef13c51304f205ce7c33879df3273c10a7ca00c445"
+  ]
+}

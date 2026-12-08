@@ -1,0 +1,17 @@
+[tasks]
+serial
+pair
+[options]
+mode prove
+depth 5
+[engines]
+smtbmc z3
+[script]
+read -formal -sv gemma_prefill_pair.sv abstract_lane.sv top.sv
+serial: chparam -set PAIR 0 top
+pair: chparam -set PAIR 1 top
+prep -top top
+[files]
+../rtl/gemma_prefill_pair.sv
+abstract_lane.sv
+top.sv
