@@ -138,3 +138,7 @@ dispatches op17 elsewhere, allocates a fused arena, or changes a frozen numeric
 source. `tb/ffn4/ffn_system.sh` replays the frozen seven-position request
 through `gemma_decoder_kv260` and fails unless every FFN command reads each of
 its three matrices in equal quarters on HP0 to HP3.
+
+## AXI memory timing sensitivity
+
+The integrated M4 replay can vary AR-to-first-R and completed-write-to-B latency independently on all four HP ports. The R19 test contract defines the nominal and delayed profiles, the logical-data oracle for local reads, and the frozen A53 comparison. [AXI timing contract and verification evidence](tb/ffn4/ddr-latency.md).
