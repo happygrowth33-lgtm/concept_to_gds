@@ -1,0 +1,66 @@
+{
+  "arm": "scalar",
+  "binary_sha256": "d4ce6619382f3b4a490a3ed90e27e4c6f65fac05643d2084a66353ceb4f88921",
+  "delivered_hex": "2050617269732e",
+  "denied_requests": 0,
+  "ffn_commands": 126,
+  "hardware_feedback_edges": 1,
+  "hp_edges": 33280542,
+  "hp_min_read_write_ns": [
+    192,
+    96
+  ],
+  "independent_write_audit": {
+    "commands": 3801,
+    "sha256": "1cfb190999f5ed6f247ef1f35e9de876f6450e3febc379ae7bd129e7a4d04649",
+    "strobed_bytes": 6158888,
+    "write_beats": 384932
+  },
+  "observer_write_audit": {
+    "commands": 3801,
+    "sha256": "1cfb190999f5ed6f247ef1f35e9de876f6450e3febc379ae7bd129e7a4d04649",
+    "strobed_bytes": 6158888,
+    "write_beats": 384932
+  },
+  "output_ids": [
+    9079,
+    236761
+  ],
+  "outputs": 2,
+  "per_op_service_sys_cycles": {
+    "1": 3,
+    "10": 226170,
+    "11": 1125738,
+    "12": 1533168,
+    "14": 6291698,
+    "16": 4113522,
+    "17": 9280404,
+    "2": 22870,
+    "3": 37548,
+    "4": 5466585,
+    "5": 2381024,
+    "8": 1706670,
+    "9": 1082592
+  },
+  "positions": 7,
+  "post_first_to_final_ns": 56339872,
+  "process_rc": 0,
+  "prompt": "short",
+  "prompt_to_final_ns": 266235728,
+  "prompt_to_first_ns": 209895856,
+  "raw_sha256": {
+    "axi.csv": "b39de04b6ce6d7296152656d5ad71eb7f02bb58d648a40c49de426e638ae3704",
+    "ffn-in.bin": "75b9588aaa64c993fe6f1598c61c05bd4af09cd262edb41feeecd9cfd7b01571",
+    "ffn-out.bin": "5ed2dded4c6476942ac56817f7e3358358dd5778757af309a9cfb3e38e1279e9",
+    "full.csv": "7026589a241cb3760d66ef90133813b22ea3902d5373cc5e6379e9f6fd5a2e4b",
+    "logical.csv": "8b11e74cc539dccacc19ef99b4ac486a92c473df8ce232a62f52408b3b2c1235",
+    "position-timing.csv": "7873ea14cd07da4614fe652566d21410ac693156a3c67635f5cc78e52d2168d6"
+  },
+  "receipt_sha256": "9f2345f1c4e442ddc477748f6dae0fa364a088257022251c67f43747b2d6b6a8",
+  "retirements": 3801,
+  "shared_grants": 69918714,
+  "simulator_source": "0f145ed6fbfe575f3dd794a4b49aa3e7705cddbd",
+  "stage_sha256": "f02db4b0d74e189701eb3d9f9c1e695faaa6603a4992c990b2645300dbad9f29",
+  "watched_results": 30,
+  "writes_sha256": "1cfb190999f5ed6f247ef1f35e9de876f6450e3febc379ae7bd129e7a4d04649"
+}
