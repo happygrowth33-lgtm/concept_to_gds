@@ -1,0 +1,71 @@
+{
+  "break_even_MHz_at_12_GBps": {
+    "dual166": {
+      "L10-decode-0": {
+        "full": 180.64,
+        "q8p2": 180.11
+      },
+      "lm4096": {
+        "full": 184.02,
+        "q8p2": 184.01
+      },
+      "op16-blk.0.attn_q.weight": {
+        "full": 183.06,
+        "q8p2": 183.02
+      }
+    },
+    "dual200": {
+      "L10-decode-0": {
+        "full": 221.09,
+        "q8p2": 220.21
+      },
+      "lm4096": {
+        "full": 220.83,
+        "q8p2": 220.82
+      },
+      "op16-blk.0.attn_q.weight": {
+        "full": 219.54,
+        "q8p2": 219.51
+      }
+    }
+  },
+  "common_four_variant_cells": 6,
+  "full_vocab_penalty_ms": {
+    "12": 1.6384,
+    "6": 2.4e-05
+  },
+  "matched_command_runs": 72,
+  "matrix_runs": 42,
+  "tier1_conditional_extra_ms": {
+    "dual166/12": {
+      "one_decode": 0.025936,
+      "short": 0.544576,
+      "storage": 1.114816
+    },
+    "dual166/6": {
+      "one_decode": 0.026088,
+      "short": 0.547728,
+      "storage": 1.121136
+    },
+    "dual166/9": {
+      "one_decode": 0.02608,
+      "short": 0.5476,
+      "storage": 1.121008
+    },
+    "dual200/12": {
+      "one_decode": 0.021904,
+      "short": 0.459904,
+      "storage": 0.94144
+    },
+    "dual200/6": {
+      "one_decode": 0.021328,
+      "short": 0.447808,
+      "storage": 0.916672
+    },
+    "dual200/9": {
+      "one_decode": 0.021752,
+      "short": 0.456752,
+      "storage": 0.93512
+    }
+  }
+}
