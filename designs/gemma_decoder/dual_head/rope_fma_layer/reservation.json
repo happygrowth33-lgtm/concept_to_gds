@@ -1,0 +1,25 @@
+{
+  "active_models": [
+    "29361"
+  ],
+  "checksums": {
+    "candidate/stage.json": "9a8e7e012d5228686b703592ef23b959319667bacccced67ffdd8a8d08295d7f",
+    "controller.json": "2d662d451e04a876d9f6fd352063eaf5a982bbb8dc7f352c9aa6cd9436fbcb23",
+    "guard.json": "fdfe3bab8ae17453a949d53ea0cd9c1378048ff9250c27465d80c7a9ee8287d3",
+    "status.json": "518628dc03053a7391aa676ac672ced04ac7e3715b287090fc8f7a4ccda7caa1"
+  },
+  "frozen_source": "13f46ed0e2f46bd305bb2d9cae827891e54c1a6d",
+  "old_waiter_retired_before_build": 87135,
+  "original_run03_state": "Ts",
+  "rejected_live_source_drift_before_build": true,
+  "sample_utc": "2026-12-08T07:25:04.033712+00:00",
+  "scope": "prelaunch reservation, no candidate execution",
+  "status": {
+    "controller_pid": 92246,
+    "heldout_model_pid": 29361,
+    "original_waiter_pid": 65364,
+    "recovery_guard_pid": 92310,
+    "state": "reserved_after_live_heldout",
+    "time": "2026-12-08T07:23:08.297465+00:00"
+  }
+}

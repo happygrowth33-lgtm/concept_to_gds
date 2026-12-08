@@ -12,3 +12,7 @@ python3 -B replay.py score "$ROOT" "$OUTPUT"
 ```
 
 The candidate simulates at most 400,000 system clocks and the launcher terminates the bounded process group after 32 wall seconds. A generous wall limit protects the host slot during contention. The single simulation ends before PC33. Application token generation, later positions and post-route timing require their own evidence.
+
+## Live reservation
+
+The controller in `boundary.py` reserves the host immediately after the mandatory heldout run. It leaves the active heldout untouched and suspends its owner's idle run03 successor at the initial wait. The original predecessor check requires 34 positions, 16 matching outputs, 18,477 retirements, the heldout result hash and predecessor process exit. One bounded compilation and candidate execution can then proceed. The controller permits at most 120 wall seconds for the single-worker compile, and releases the original waiting PID after success or failure. An independent liveness guard resumes the same original queue if the boundary owner disappears. The earlier `queue.py` pressure watcher retired before compiling. The public reservation records the live identities and prelaunch evidence. See [reservation.json](reservation.json).
