@@ -1,0 +1,7 @@
+5 ns, 16000 simultaneous eight-slot demands, 61145 grants; fair share within one beat
+8 ns, 16000 simultaneous eight-slot demands, 97832 grants; fair share within one beat
+pipeline,1,1,64,1,1
+pipeline,24,12,64,24,12
+pipeline,39,20,64,39,20
+PASS early W, stalled responses, burst cadence, latency parsing, read/write 4KiB and arena guards
+PASS responder only; no decoder clock edge executed
