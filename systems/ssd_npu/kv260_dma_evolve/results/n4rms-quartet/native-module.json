@@ -1,0 +1,48 @@
+{
+  "scope": "KV260 running-kernel-header external-module build and compiled unbound DT overlay inspection",
+  "candidate_packet_sha256": "d004cfd7a75ce557bffb89fc926713336076644a84ac94b23520d845b0dde655",
+  "candidate_manifest_sha256": "a0b6163c3cb8b2e2ad1d256951e8983286b6e2f624db91d4ca2edf960ee8af8f",
+  "source_subset_sha256": "be8d538563a6b62b807c7750e99879e8ed7ea38bdee8ffc59b522a674baee1e8",
+  "build_script_sha256": "fd2348e4b6e825ab13dc137e47cf3b035448662f38bbfcace810f0307c931ab5",
+  "target_receipt_sha256": "5a48b534554860d32c780003ee85e9883abd2ae4ec7d29fe9877aed4e3a99c02",
+  "kernel": "5.15.0-1070-xilinx-zynqmp",
+  "headers_sha256": {
+    ".config": "c0e9d31b216301fe1efe1feda31df06ef782abe5946d7b63db8416d089b63494",
+    "Module.symvers": "5898c109013e459616809b8fa75f8da6625987d92c067a0bb63f71068fd5598a"
+  },
+  "compiler": "11.4.0",
+  "compiler_triplet": "aarch64-linux-gnu",
+  "dtc": "Version: DTC 1.6.1",
+  "module_sha256": "f7bca47b84ee7f0d599dc49914f195f4c376c29654feaa8659fa890a168eabec",
+  "dtbo_sha256": "1ff06b15b1b2b6b00336904d603a9081a3d8c0baa32b4e86be475a8ba4d48ea4",
+  "module_bytes": 468616,
+  "dtbo_bytes": 842,
+  "elf": "ELF64 AArch64 REL",
+  "name": "gde1_n4h1",
+  "vermagic": "5.15.0-1070-xilinx-zynqmp SMP mod_unload modversions aarch64",
+  "geometry_sha256": "bdb8c96f791e76d2bcf722dd98da5995f8a09a0b8b5eec6a2fa642bc39d7df0e",
+  "aliases": [
+    "of:N*T*Cnexus,kv260-gemma-decoder-n4h1-1.0C*",
+    "of:N*T*Cnexus,kv260-gemma-decoder-n4h1-1.0"
+  ],
+  "exported_parameters": [],
+  "approved_images": [],
+  "release_entries": 0,
+  "undefined_symbols": 63,
+  "target_crc_matches": 64,
+  "loaded": false,
+  "overlay_applied": false,
+  "device_tree": {
+    "compatible": "nexus,kv260-gemma-decoder-n4h1-1.0",
+    "status": "okay",
+    "clock-names": "pl0_ref",
+    "firmware-name": "kv260-gemma-n4rms.bit.bin",
+    "afi-compatible": "xlnx,afi-fpga"
+  },
+  "kbuild_warnings": 0,
+  "kbuild_log_sha256": "2807991251a270e14755f2bb8eec1f9376194c6c1bef2aba0ffd568eeaec29b2",
+  "dtc_diagnostics": [],
+  "btf_generated": false,
+  "built_without_root": true,
+  "original_receipt_sha256": "e186ae357a3830206a7f701f3414b1b90470ac310e5f0b887d54b04322135662"
+}

@@ -67,6 +67,22 @@ assert counts["n4_clocks"] - counts["r2_clocks"] == 80
 assert counts["n4_read_bytes"] - counts["r2_read_bytes"] == 512
 assert counts["n4_AR"] - counts["r2_AR"] == 2
 assert all(op["n4_clocks"] == op["r2_clocks"] for code,op in traffic["per_op"].items() if code!="2")
+joined = load("joined-layer.json")
+module = load("native-module.json")
+assert sha((here / "joined-layer.json").read_bytes()) == "6414eaf854155cfa2568d4771542fbdbab3d760ab38e902297466a26a3974cc1"
+assert joined["candidate_stage"] == module["candidate_manifest_sha256"] == r["elaboration"]["stage_manifest"]
+assert joined["control_clocks"] == layer["sim_clocks"]
+assert joined["bytes_verified"] == layer["matched_write_bytes"] and joined["generated_tokens"] == 0
+assert joined["identical_ledger_hashes"]["writes.bin"] == r["first_layer_checks"]["writes_sha256"]
+delta = joined["control_clocks"] - joined["candidate_clocks"]
+assert delta == sum(op["saved"] for op in joined["per_opcode"].values()) == joined["per_opcode"]["4"]["saved"] == 11412
+assert all(op["saved"] == 0 for code,op in joined["per_opcode"].items() if code != "4")
+assert module["candidate_packet_sha256"] == r["stage"]["candidate_sha256"]
+assert module["geometry_sha256"] == a["geometry"]
+assert module["device_tree"]["compatible"] == r["elaboration"]["driver_compatible"]
+assert module["target_crc_matches"] == 64 and module["approved_images"] == []
+assert not module["loaded"] and not module["overlay_applied"]
+print("PASS: matched joined first layer saved 11,412 clocks; native module and DT bind the same stage and geometry.")
 print("PASS: 2 FFNs, 32 first-layer output blocks, 97,384 allocation pages, and one RMS stage change.")
 if args.repo:
     reconstruct(args.repo, src, patch)

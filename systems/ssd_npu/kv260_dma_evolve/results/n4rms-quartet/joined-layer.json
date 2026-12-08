@@ -1,0 +1,131 @@
+{
+  "begin_fault_recovered": true,
+  "blocks_verified": 32,
+  "budget_guard": "84e2256528c111bbbe410f198e9799b11e14d2f27b48e434837acbc2c6f6ecb0",
+  "bytes_verified": 53664,
+  "candidate_clocks": 210047,
+  "candidate_scorer": "074a03831f7619760e3d118553ef061c3e990709",
+  "candidate_stage": "a0b6163c3cb8b2e2ad1d256951e8983286b6e2f624db91d4ca2edf960ee8af8f",
+  "compiled_model": "474f2aef0b6da3c3f492a9d29f6354b9bca3a63c7176282a4d26963f4ad79311",
+  "control_clocks": 221459,
+  "driver": "eb12e7da5d3afc2fe2866147ceadc87c58fb4539f62b30501404782ffe02cae8",
+  "executable": "f5d2a3ffac8e7337de33dc3f3c41665c4cce08df328428103d07c5948787423b",
+  "generated_tokens": 0,
+  "identical_ledger_hashes": {
+    "axi.csv": "07c2d0e1e6c310fb3752aef9de6ceae03204f3303d1c0f5ac6b93d8550733d02",
+    "ffn-in.bin": "d98ceb744f459dd3bfa9eec0a387741d907631ea0eba981b8f5d7a2bc8a55210",
+    "ffn-out.bin": "0d164bef5e1fa0eea78c186bb34e35141be116d7fec8e47d1518978b9ca67b38",
+    "logical.csv": "21c1279049c8c8db5d4f3c5a0084ff119fed1705bfa3fb138b4eae3f4f3fb439",
+    "writes.bin": "061099502385b419c6a0863b2553ff10d40a59e002c4f9cd8e8c311c4284ee4e"
+  },
+  "max_footprint_bytes": 5064128,
+  "max_rss_bytes": 10092544,
+  "n4_executable": "12ac0e3ccb4b1fc0d307ccd1d724902f0393edf2a98d0f5c87305aff18591e95",
+  "negative_controls": [
+    {
+      "corrupted_byte": 14,
+      "pc": 3,
+      "rejected": true
+    },
+    {
+      "corrupted_byte": 14,
+      "pc": 22,
+      "rejected": true
+    },
+    {
+      "corrupted_byte": 14,
+      "pc": 23,
+      "rejected": true
+    },
+    {
+      "corrupted_byte": 14,
+      "pc": 30,
+      "rejected": true
+    },
+    {
+      "corrupted_byte": 14,
+      "pc": 32,
+      "rejected": true
+    }
+  ],
+  "per_opcode": {
+    "1": {
+      "candidate_clocks": 3,
+      "commands": 1,
+      "control_clocks": 3,
+      "saved": 0
+    },
+    "2": {
+      "candidate_clocks": 3330,
+      "commands": 1,
+      "control_clocks": 3330,
+      "saved": 0
+    },
+    "3": {
+      "candidate_clocks": 5364,
+      "commands": 1,
+      "control_clocks": 5364,
+      "saved": 0
+    },
+    "4": {
+      "candidate_clocks": 31861,
+      "commands": 9,
+      "control_clocks": 43273,
+      "saved": 11412
+    },
+    "5": {
+      "candidate_clocks": 18814,
+      "commands": 3,
+      "control_clocks": 18814,
+      "saved": 0
+    },
+    "8": {
+      "candidate_clocks": 13545,
+      "commands": 5,
+      "control_clocks": 13545,
+      "saved": 0
+    },
+    "9": {
+      "candidate_clocks": 8592,
+      "commands": 4,
+      "control_clocks": 8592,
+      "saved": 0
+    },
+    "10": {
+      "candidate_clocks": 1795,
+      "commands": 1,
+      "control_clocks": 1795,
+      "saved": 0
+    },
+    "11": {
+      "candidate_clocks": 7104,
+      "commands": 1,
+      "control_clocks": 7104,
+      "saved": 0
+    },
+    "12": {
+      "candidate_clocks": 12168,
+      "commands": 2,
+      "control_clocks": 12168,
+      "saved": 0
+    },
+    "16": {
+      "candidate_clocks": 32647,
+      "commands": 4,
+      "control_clocks": 32647,
+      "saved": 0
+    },
+    "17": {
+      "candidate_clocks": 73654,
+      "commands": 1,
+      "control_clocks": 73654,
+      "saved": 0
+    }
+  },
+  "retirements": 33,
+  "sampled_resident_and_compressed_bytes": 12386304,
+  "saved_clocks": 11412,
+  "scope": "complete first layer, first prompt token, no generated token",
+  "transcript": "89af86787ec01b5d7ff09b6224dde15d8ae52d4e0adc87fc19232ad5d111a973",
+  "wall_seconds": 7.16
+}
