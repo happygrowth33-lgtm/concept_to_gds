@@ -2,6 +2,8 @@
 `default_nettype none
 module gemma_decoder #(parameter DECK_FILE = "deck.hex") (
     input wire clk, resetn,
+    input wire [31:0] line_probe_addr,
+    output wire line_contained,
     input wire begin_valid,
     output wire begin_ready,
     input wire [15:0] begin_epoch,
@@ -112,6 +114,17 @@ module gemma_decoder #(parameter DECK_FILE = "deck.hex") (
                             arena_end[check_i] <= 64'h0000000080000000;
     wire current_pair_ok = arena_end[check_i] <= {32'd0,arena_base[check_j]} ||
                            arena_end[check_j] <= {32'd0,arena_base[check_i]};
+
+    // Both ends of an aligned candidate line must lie in the same local arena.
+    // Partial lines at even legal, non-page-aligned bases fall back to one beat.
+    wire [4:0] line_in_arena;
+    genvar region;
+    for (region=2; region<=6; region=region+1) begin : line_ranges
+        assign line_in_arena[region-2] =
+            {line_probe_addr[31:8],8'h00} >= arena_base[region] &&
+            {line_probe_addr[31:8],8'hff} < arena_end[region];
+    end
+    assign line_contained = state==WAIT_RETIRE && session_valid && (|line_in_arena);
 
     integer i;
     always @(posedge clk) begin
