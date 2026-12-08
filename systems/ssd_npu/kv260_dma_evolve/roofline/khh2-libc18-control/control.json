@@ -1,0 +1,193 @@
+{
+  "archive_sha256": "edf5b54cd95269c03eb9f0f5ab3ad8c0ef1deace9b18baeef3b6baf5aa1aee35",
+  "collected_files": 52,
+  "exact": true,
+  "fixture_passed": [
+    true,
+    true
+  ],
+  "full_replay_sha256": "a88456faebb600619b8aee9ffd22bc5dd4093d7c50c9c36758bbb8d5709e0790",
+  "holdout": {
+    "cpu": {
+      "after_first_tps": 9.347957818649057,
+      "delivered_tps": 6.839514729009102,
+      "ttft_s": 0.734718704
+    },
+    "head": {
+      "after_first_tps": 16.731840849188305,
+      "delivered_tps": 10.096458421233784,
+      "ttft_s": 0.688219795
+    }
+  },
+  "input_sha256": {
+    "affinity_client": "0a0e6fbe4c6392491b3c685a2ee746e34ef88f0bea3e5a28a19d73dc58387772",
+    "check_small": "f7e4afd679e582f58f9c168761afba5dd824096712f70eadafc16a5584e54c1e",
+    "deploy_khh2.sh": "68655d4ea02f71d5360b7ad11419c6139a80199f7f5862b9f5dd6d7b238dab08",
+    "holdout.json": "9d7d80868ab35f613b1b18cc8c60abf6de61f40c37f6ca6ed209fe8ac6992ecd",
+    "khb_quiescent": "cb01d2d08ab8d97f94e0a71812fa34eca971317a37a9cc65038ea3e23c58d7ad",
+    "khh2.ko": "730307f2790887bd162844726ac73b314bf4fb201581b38d230c79fd1790d45d",
+    "khh2_trial.py": "f8a201c583a9d4b4fb26b642b2af8216767ae48071d81ecc93f52fda109b15d2",
+    "kv260-head4.bit.bin": "baccdc8b192613ff22e19d579073371e015ceebf1e1f1e844b13ecd6c9990c9d",
+    "kv260-head4.dtbo": "1a737e9cb5748f62c3cc9a60f7a756dd4635366d5a7f84984e10840b7b9f173e",
+    "ld-linux-aarch64.so.1": "3213b75b3e2a415ab89f3b73644d6c12cdecc6f04269c09281137b9aaaa0cbc4",
+    "libc.so.6": "00da885fa75663f9c2463eac537c041b71716674cab7d7e8d5ab9b9d1f93b636",
+    "libgcc_s.so.1": "d4bbb45d5d80f4b15d4bf50bfc8ded0a26a44c638859df97be40a6339adb3485",
+    "libggml-base.so": "fb052f040b8576ab2b48dc71d804416041a0d366918baf6f073ebfcbb4f6ea1f",
+    "libggml-cpu.so": "f245d9aaf58f9b977b5e2db1fb004fa5c8f16782adb5fcb8ec58db140efe4fd0",
+    "libggml.so": "0758b3beb6eb627fafd8c0c188c54d3e14b268355480f4c7b36e057e7cb27130",
+    "libkhh2_user.so": "76536fe6700bbae8c75e7a017529a48264a71de90ee99af37cd7699630dfabca",
+    "libllama.so": "54b95d6b179e49514b2ae09bdc4de1ebd07468d975c7a1330b5fa9e67e710d99",
+    "libm.so.6": "a3f650e70ff4a897ba4b2c1e18ce4bed425561eb4f03c1ef7f3ddc9131d7e879",
+    "libstdc++.so.6.0.30": "03efc8de2eb1f016fa59a937b8858c48ad893558737ef61fe16bbb622283c759",
+    "model.gguf": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+    "noise.py": "e27ca5a28f91629440893544a655a8da1bea08222ccb916b3ff4dd28b25798f8",
+    "ollama.json": "7b613736c5a13d3abbb8983e87661b55bb9f404a45558d3c5c19fea908593957",
+    "shell.json": "870c32038d56a0b9ed3bba84c4ce3e458327304568a08d37be7343a78cb1944b",
+    "user_khh2.sh": "bbc27b67d25ec316767dcf930de6fa6e14338630704d93776324615df573aee9"
+  },
+  "kernel_release": "5.15.0-1070-xilinx-zynqmp",
+  "libc_package": "2.35-0ubuntu3.18",
+  "observer_samples": 313,
+  "original_restored": true,
+  "physical_scored_quiet": 7,
+  "preload_busy_cores_0_2": [
+    0.0,
+    0.0,
+    0.013333333333333334
+  ],
+  "qualification": "measured",
+  "quiescence": {
+    "end": {
+      "pending": 0,
+      "pl0_ref_hz": 99999999,
+      "quiescent": 1,
+      "status": 2
+    },
+    "start": {
+      "pending": 0,
+      "pl0_ref_hz": 99999999,
+      "quiescent": 1,
+      "status": 0
+    }
+  },
+  "request_file_sha256": "b306f9e4708de8e26e9b37c253e7d688643934ffa908ac2db74b25138289b2e7",
+  "request_noise_sha256": "044c73cc5b3c0d4ecbb8549479101a5bf857146acd58afcba6ad1899cf6b1f1a",
+  "requests": 15,
+  "same_boot_as_gen3b": true,
+  "scored_quiet": 14,
+  "scored_total": 14,
+  "sensor_file_sha256": "75a6c09b1db25715f11da0b8afd91524dcbcd3cdb311cbd896a3aaad62178335",
+  "sensor_ranges": {
+    "in_temp0_ps_temp_raw": {
+      "max_C": 33.57294433344,
+      "min_C": 28.894492368456
+    },
+    "in_temp1_remote_temp_raw": {
+      "max_C": 33.961520078039996,
+      "min_C": 29.329697202408
+    },
+    "in_temp2_pl_temp_raw": {
+      "max_C": 30.938400785052,
+      "min_C": 29.143180845
+    }
+  },
+  "service_sha256": "5b566b730cedbca10321e5a8b634a92c666e5e99ad830ac1f5498933a75690ee",
+  "stats": {
+    "arms": {
+      "cpu": {
+        "median": 7.047498443484539,
+        "rounds": [
+          {
+            "prefill": {
+              "short": 0.28330111,
+              "storage": 1.046935382
+            },
+            "rate": 7.053043997041197,
+            "tail": 9.363512123506887,
+            "ttft": {
+              "short": 0.284429298,
+              "storage": 1.048692815
+            }
+          },
+          {
+            "prefill": {
+              "short": 0.282760195,
+              "storage": 1.048572211
+            },
+            "rate": 7.047498443484539,
+            "tail": 9.356111458239305,
+            "ttft": {
+              "short": 0.283892294,
+              "storage": 1.050265644
+            }
+          },
+          {
+            "prefill": {
+              "short": 0.283004306,
+              "storage": 1.04740702
+            },
+            "rate": 7.045996862021259,
+            "tail": 9.350922219789206,
+            "ttft": {
+              "short": 0.284128585,
+              "storage": 1.049217604
+            }
+          }
+        ],
+        "tail_median": 9.356111458239305
+      },
+      "head": {
+        "median": 10.55578721751664,
+        "rounds": [
+          {
+            "prefill": {
+              "short": 0.247832566,
+              "storage": 1.003022582
+            },
+            "rate": 10.495331650899308,
+            "tail": 16.701798026610632,
+            "ttft": {
+              "short": 0.248506531,
+              "storage": 1.004254311
+            }
+          },
+          {
+            "prefill": {
+              "short": 0.236564198,
+              "storage": 1.001662449
+            },
+            "rate": 10.556501125186774,
+            "tail": 16.74841548726181,
+            "ttft": {
+              "short": 0.237225693,
+              "storage": 1.002867488
+            }
+          },
+          {
+            "prefill": {
+              "short": 0.236761759,
+              "storage": 1.001628686
+            },
+            "rate": 10.55578721751664,
+            "tail": 16.747752622983327,
+            "ttft": {
+              "short": 0.237400954,
+              "storage": 1.002826345
+            }
+          }
+        ],
+        "tail_median": 16.747752622983327
+      }
+    },
+    "median_paired": 0.497907549727284,
+    "paired_gains": [
+      0.4880570226560583,
+      0.497907549727284,
+      0.49812544970230643
+    ],
+    "records": 15
+  },
+  "terminal_file_sha256": "45ae60237cdbe955acee6980d781cbd19855c405062618a15c36d4d05fe8b6b4",
+  "transport_check_sha256": "9c260b15ee87c788661f5e8fe84b5c7660a90b4b2f421eec1ee1cc7f09a55953",
+  "workload_exit": 0
+}
