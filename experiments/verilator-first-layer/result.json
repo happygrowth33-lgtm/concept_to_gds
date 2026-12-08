@@ -1,0 +1,104 @@
+{
+  "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+  "compile": {
+    "wall_s": 16.11,
+    "cpu_s": 12.21,
+    "user_s": 11.15,
+    "system_s": 1.06,
+    "instructions": 504628624,
+    "host_cycles": 344478422,
+    "rss_bytes": 192233472,
+    "footprint_bytes": 3490944
+  },
+  "fast_unit_sha256": "5974953ba432fd6f5d304065569bfbb92f610361258e042e011c35127a2563dd",
+  "archive_sha256": "53467287a724c677b045ffb833e4ff664334ffd81778747f191a4a479fd37886",
+  "candidate_probe_sha256": "28334e7657ea474d7210fdc155d13c420ef88bc84f963c23e06394ce88a6303b",
+  "full_binary_sha256": "74a69e2cc8d405dd2c23b2ce7f6973b119f0a3c0f76aecf57c82f69709d5b25a",
+  "base_probe_sha256": "12ac0e3ccb4b1fc0d307ccd1d724902f0393edf2a98d0f5c87305aff18591e95",
+  "n4_model_source_changed": false,
+  "end_cycle": 221459,
+  "scored_bytes": 53664,
+  "scored_writes": 32,
+  "runs": [
+    {
+      "mode": "O1",
+      "wall_s": 7.85,
+      "cpu_s": 5.52,
+      "user_s": 5.29,
+      "system_s": 0.23,
+      "instructions": 55724722290,
+      "host_cycles": 12889062392,
+      "rss_bytes": 8028160,
+      "footprint_bytes": 4982336
+    },
+    {
+      "mode": "O2",
+      "wall_s": 9.35,
+      "cpu_s": 7.25,
+      "user_s": 6.95,
+      "system_s": 0.3,
+      "instructions": 49226257238,
+      "host_cycles": 17426402616,
+      "rss_bytes": 9650176,
+      "footprint_bytes": 4851264
+    },
+    {
+      "mode": "O1",
+      "wall_s": 5.55,
+      "cpu_s": 4.98,
+      "user_s": 4.84,
+      "system_s": 0.14,
+      "instructions": 55530603036,
+      "host_cycles": 12083038279,
+      "rss_bytes": 9977856,
+      "footprint_bytes": 4736640
+    },
+    {
+      "mode": "O2",
+      "wall_s": 8.92,
+      "cpu_s": 7.23,
+      "user_s": 6.98,
+      "system_s": 0.25,
+      "instructions": 49047752962,
+      "host_cycles": 17464917786,
+      "rss_bytes": 9306112,
+      "footprint_bytes": 5113600
+    },
+    {
+      "mode": "O1",
+      "wall_s": 7.16,
+      "cpu_s": 5.45,
+      "user_s": 5.2,
+      "system_s": 0.25,
+      "instructions": 55790577396,
+      "host_cycles": 12934337186,
+      "rss_bytes": 8683520,
+      "footprint_bytes": 5064512
+    },
+    {
+      "mode": "O2",
+      "wall_s": 8.64,
+      "cpu_s": 7.44,
+      "user_s": 7.12,
+      "system_s": 0.32,
+      "instructions": 49269199179,
+      "host_cycles": 17834576292,
+      "rss_bytes": 9256960,
+      "footprint_bytes": 4933184
+    }
+  ],
+  "medians": {
+    "O1": {
+      "wall_s": 7.16,
+      "cpu_s": 5.45,
+      "instructions": 55724722290,
+      "host_cycles": 12889062392
+    },
+    "O2": {
+      "wall_s": 8.92,
+      "cpu_s": 7.25,
+      "instructions": 49226257238,
+      "host_cycles": 17464917786
+    }
+  }
+}

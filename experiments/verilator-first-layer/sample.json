@@ -1,0 +1,27 @@
+{
+  "observed_host": "macOS 15.5 ARM64",
+  "sample_period_ms": 10,
+  "sample_duration_s": 1,
+  "sample_sha256": "0789f8cff1d2a5d5ea3c311dd7b95eafc6bce8d5307e3ccabcbed366ab4f8af7",
+  "main_thread_stacks": 85,
+  "main_clock_edge_eval_step_stacks": 83,
+  "all_eval_step_stacks": 84,
+  "root_eval_nba_stacks": 80,
+  "hardfloat_mul_stacks": 44,
+  "hardfloat_add_stacks": 3,
+  "official_binary_sha256": "fcfcdddfd6be54f2e77b22f102691b74d60c208acb05edcaafa6f6f2db8e8024",
+  "official_archive_sha256": "02f5fd12159a05892a8ed1d087361e2cda7aacf686f7b7df30aec93b84018149",
+  "official_generated_host_opt_flags_in_order": [
+    "-Os",
+    "-O2"
+  ],
+  "n4_generated_host_opt_flags_in_order": [
+    "-Os",
+    "-O1"
+  ],
+  "n4_harness_opt_flags_in_order": [
+    "-O1",
+    "-Os"
+  ],
+  "trace_VCD_FST_SAIF": 0
+}
