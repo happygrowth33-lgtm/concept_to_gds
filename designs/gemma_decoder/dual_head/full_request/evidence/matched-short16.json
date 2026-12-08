@@ -1,0 +1,25 @@
+{
+  "compared_descriptor_write_transcripts": 11431,
+  "outputs": 16,
+  "prompt": "short",
+  "receipt_sha256": "afd97a3080bb4b48e613fdc7b318f525cc0b28e2e820791a35d1ad36479d7dd2",
+  "scope": "simulated MMIO intervals",
+  "timing": {
+    "post_first_to_final_ns": {
+      "scalar": 854364912,
+      "speedup": 1.2896337014543464,
+      "tier1": 662486496
+    },
+    "prompt_to_final_ns": {
+      "scalar": 1064260768,
+      "speedup": 1.2628405922262216,
+      "tier1": 842751472
+    },
+    "prompt_to_first_ns": {
+      "scalar": 209895856,
+      "speedup": 1.1643740268214942,
+      "tier1": 180264976
+    }
+  },
+  "write_transcript_sha256": "442e2e2b3c211d3fc94dd74b03484bf07e7a9b4f8848aefbd7384fb9d1965f07"
+}
