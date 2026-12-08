@@ -1,0 +1,54 @@
+{
+  "actual_state": {
+    "active_full_sim": [
+      7298
+    ],
+    "controller_pid": 16181,
+    "predecessor": "/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-gemma-dma-evolve/holdout16-lines1-24-12-run/queue-status.json",
+    "state": "waiting_for_scalar_heldout",
+    "updated": "2026-12-08T05:15:21.313319+00:00"
+  },
+  "binary_receipts": {
+    "scalar": "a5c5c7089d1381afdea81c5812d4d8373f3c87b9d702889762c0160a248794ac",
+    "tier1": "304398ac20409e526897d0406051773a4fbf1a65243faafef6d974142032bef1"
+  },
+  "full_sim_started": false,
+  "independent_inputs_checked": true,
+  "order": {
+    "heldout": "/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-gemma-dma-evolve/holdout16-lines1-24-12-run",
+    "order": [
+      [
+        "short",
+        2,
+        "tier1"
+      ],
+      [
+        "short",
+        2,
+        "scalar"
+      ],
+      [
+        "short",
+        16,
+        "tier1"
+      ],
+      [
+        "short",
+        16,
+        "scalar"
+      ],
+      [
+        "storage",
+        16,
+        "tier1"
+      ],
+      [
+        "storage",
+        16,
+        "scalar"
+      ]
+    ],
+    "scope": "whole decoder RTL simulation"
+  },
+  "source": "0f145ed6fbfe575f3dd794a4b49aa3e7705cddbd"
+}
