@@ -1,0 +1,33 @@
+{
+  "controller_commit": "e6b0a711572d63b57de5d50e95e23ada895456c8",
+  "events": [
+    {
+      "archive_sha256": "db341fb74a24fb87cd47c09222a603ac7b108bd7a4c9018e556b3fe1eb499a8f",
+      "candidate": "tier1-200",
+      "detail": "one-shot host controller has exclusive output directory",
+      "owner_pid": 8466,
+      "phase": "STAGED",
+      "utc": "2026-12-08T05:02:05.428824+00:00"
+    },
+    {
+      "archive_sha256": "db341fb74a24fb87cd47c09222a603ac7b108bd7a4c9018e556b3fe1eb499a8f",
+      "candidate": "tier1-200",
+      "detail": "scalar controller active",
+      "owner_pid": 8466,
+      "phase": "WAIT_SCALAR",
+      "utc": "2026-12-08T05:02:05.694010+00:00"
+    }
+  ],
+  "host_controller_ppid": 1,
+  "live_state": "Use the host status.json for changes after this point-in-time receipt.",
+  "observed_utc": "2026-12-08T05:02:58.852713+00:00",
+  "ooc_execution": "OFFLINE PREFLIGHT ONLY; no Vivado runs or queues",
+  "scalar_job_log": [
+    "QUEUED 2026-12-08T04:25:12Z",
+    "LAUNCH 2026-12-08T04:27:16Z",
+    "remote /opt/vivado-installer/resident-ffn4-rope-m4-img03-r2 guest_uptime_at_launch 160565.57"
+  ],
+  "scalar_verdict_exists": false,
+  "stage_tar_sha256": "db341fb74a24fb87cd47c09222a603ac7b108bd7a4c9018e556b3fe1eb499a8f",
+  "tier1_physical_artifacts_collected": false
+}
