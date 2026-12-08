@@ -1,0 +1,201 @@
+{
+  "canonical_rtl": "692b0fa99a6774530a119c5d3be207e87f4090b2",
+  "bound_rtl_sha256": {
+    "designs/gemma_decoder/rtl/gemma_move_endpoint.sv": "523bb9cf695fb330939aaa2cd1c9154e5ae5f3691647e51af8d324b6e24a9a38",
+    "designs/gemma_tensor_move/rtl/gemma_tensor_move.sv": "15092dfd74149e25d9ad55f55ae25c57a3c7fac4d7fa6f071db3209c90332825",
+    "designs/gemma_tensor_move/rtl/gemma_tensor_axi.sv": "b8646d86e3fe90e2982a9feefa43bda3e26c42555cf2a011e264e4a8b3703e44",
+    "designs/gemma_tensor_move/rtl/ffn_numeric.svh": "be380b467b662ff72e7fc116458a7fedfdbd72d994743fae687bb066c7de16be",
+    "designs/gemma_tensor_move/rtl/tensor_layout.svh": "8102936f4bc8f5bc9fd11a006f2eae78b4118a4012b43479192d652d03dd79aa"
+  },
+  "testbench_sha256": "f2ae5b7f6a708794c4db1f7d4566ee45731065cc0d21badb40eef58a9c132993",
+  "coalescer_v2_sha256": "82983e62fec6703821a8146b21f0286c1237502fe53e2675acacbe6da72edb5d",
+  "trace_sha256": {
+    "decode-local.csv": "5fc911d9e73f6a3dcc0bf9cc004d3b9fd2016d039f7ac5750bedc5cdd1cfe895",
+    "axi.csv": "b39de04b6ce6d7296152656d5ad71eb7f02bb58d648a40c49de426e638ae3704",
+    "full.csv": "1fc0746416ccb116065750078787041e8938e068817adc4417e736795f83193b",
+    "system-revision": "a2647deb34d22839cb21dc62adb55f68eac76511c4a00968fe8bd496402d2cf5",
+    "native/deck.json": "ee8505a7c1101c64a64fa0fd006c3b6c666645c4a9d732cbea044e999e940b43"
+  },
+  "command": {
+    "position": 6,
+    "pc": 1,
+    "op": 2,
+    "name": "embedding",
+    "token": 9079,
+    "size_elements": 640,
+    "read_bytes_expected": 688,
+    "write_bytes_expected": 2560,
+    "read_payload": "synthetic address-derived non-private pattern",
+    "timing": "AR handshake to first R=24 cycles; WLAST handshake to B=12; no independent backpressure",
+    "measurement": "from endpoint command handshake to retirement, or 4995-cycle observation cutoff"
+  },
+  "recorded_full_system_pc1": {
+    "cycles": 3250,
+    "hp0": {
+      "position": "6",
+      "pc": "1",
+      "op": "2",
+      "hp": "0",
+      "ar": "3",
+      "r": "48",
+      "aw": "160",
+      "w": "160",
+      "b": "160",
+      "wbytes": "2560",
+      "rpeak": "1",
+      "wpeak": "1",
+      "arstall": "0",
+      "rstall": "0",
+      "awstall": "0",
+      "wstall": "0",
+      "bstall": "0",
+      "first_sum": "72",
+      "first_min": "24",
+      "first_max": "24",
+      "b_sum": "1920",
+      "b_min": "12",
+      "b_max": "12",
+      "intraburst_idle_sum": "0",
+      "intraburst_idle_min": "0",
+      "intraburst_idle_max": "0"
+    }
+  },
+  "simulation": {
+    "control": {
+      "mode": 0,
+      "fault_at": 0,
+      "completed": 1,
+      "cycles": 3250,
+      "reads": 43,
+      "writes": 160,
+      "ar": 3,
+      "r": 48,
+      "aw": 160,
+      "w": 160,
+      "b": 160,
+      "fault": 0,
+      "confirmed_write_bytes": 2560,
+      "sticky": 0,
+      "logical_address_trace_sha256": "fb3d1ed4f03257d6c1e71b6a8b1fcc9cf5f29eb875965fc2b1255b0809e4e54f",
+      "physical_write_payload_sha256": "4de4f42bf309038667d73abd7cb85a9019f32362a60683256f4953e3f878278c"
+    },
+    "immediate_drain_v2": {
+      "mode": 1,
+      "fault_at": 0,
+      "completed": 1,
+      "cycles": 3570,
+      "reads": 43,
+      "writes": 160,
+      "ar": 3,
+      "r": 48,
+      "aw": 160,
+      "w": 160,
+      "b": 160,
+      "fault": 0,
+      "confirmed_write_bytes": 2560,
+      "sticky": 0,
+      "logical_address_trace_sha256": "fb3d1ed4f03257d6c1e71b6a8b1fcc9cf5f29eb875965fc2b1255b0809e4e54f",
+      "physical_write_payload_sha256": "4de4f42bf309038667d73abd7cb85a9019f32362a60683256f4953e3f878278c"
+    },
+    "retire_only_drain_v2": {
+      "mode": 2,
+      "fault_at": 0,
+      "completed": 0,
+      "cycles": 4995,
+      "reads": 1,
+      "writes": 1,
+      "ar": 1,
+      "r": 16,
+      "aw": 0,
+      "w": 0,
+      "b": 0,
+      "fault": 0,
+      "confirmed_write_bytes": 0,
+      "sticky": 0,
+      "logical_address_trace_sha256": "fe9ca2c6d24faca35fd8543872837ef2a76c8cdfa573cb81533a562c04cb2ece",
+      "physical_write_payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "control_failed_b7": {
+      "mode": 0,
+      "fault_at": 7,
+      "completed": 1,
+      "cycles": 183,
+      "reads": 3,
+      "writes": 7,
+      "ar": 1,
+      "r": 16,
+      "aw": 7,
+      "w": 7,
+      "b": 7,
+      "fault": 1,
+      "confirmed_write_bytes": 96,
+      "sticky": 0,
+      "logical_address_trace_sha256": "8976b8ac530ffa5f742a0ed39afbd144d0e0b056d307f1f6033b81db985d778e",
+      "physical_write_payload_sha256": "a1d2f354cdc86f1062403149052fbffe1876bda7ab0af3575999607ab2ed5cf8"
+    },
+    "v2_failed_b7": {
+      "mode": 1,
+      "fault_at": 7,
+      "completed": 1,
+      "cycles": 197,
+      "reads": 3,
+      "writes": 7,
+      "ar": 1,
+      "r": 16,
+      "aw": 7,
+      "w": 7,
+      "b": 7,
+      "fault": 1,
+      "confirmed_write_bytes": 96,
+      "sticky": 1,
+      "logical_address_trace_sha256": "8976b8ac530ffa5f742a0ed39afbd144d0e0b056d307f1f6033b81db985d778e",
+      "physical_write_payload_sha256": "a1d2f354cdc86f1062403149052fbffe1876bda7ab0af3575999607ab2ed5cf8"
+    }
+  },
+  "geometry_bounds": {
+    "embedding": {
+      "logical_writes": 160,
+      "measured_baseline_b": 160,
+      "max_write_beats_per_b_preserving_single_reply": 1,
+      "address_only_ignoring_intervening_reads": {
+        "physical_b_if_early_enqueue_were_allowed": 10,
+        "run_length_histogram": {
+          "16": 10
+        }
+      },
+      "address_only_fencing_all_reads": {
+        "physical_b_if_early_enqueue_were_allowed": 43,
+        "run_length_histogram": {
+          "1": 1,
+          "3": 10,
+          "4": 31,
+          "5": 1
+        }
+      }
+    },
+    "decode_local": {
+      "logical_writes": 42463,
+      "measured_baseline_b": 42463,
+      "max_write_beats_per_b_preserving_single_reply": 1,
+      "address_only_ignoring_intervening_reads": {
+        "physical_b_if_early_enqueue_were_allowed": 2679,
+        "run_length_histogram": {
+          "4": 18,
+          "11": 37,
+          "16": 2624
+        }
+      },
+      "address_only_fencing_all_reads": {
+        "physical_b_if_early_enqueue_were_allowed": 4907,
+        "run_length_histogram": {
+          "1": 1153,
+          "2": 1133,
+          "3": 193,
+          "4": 31,
+          "5": 1,
+          "16": 2396
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "depth": 4,
+  "resolved_job_sha256": "5e675332fc667c48bbf0a834b776647cf62411359bdeb093eb3fb85ba47341ae",
+  "sby": "SBY",
+  "solver": "Z3 version 5.4.1 - 64 bit",
+  "status": "PASS",
+  "yosys": "Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)"
+}

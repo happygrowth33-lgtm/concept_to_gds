@@ -1,0 +1,70 @@
+{
+  "cases": {
+    "aw_waits_for_w": {
+      "exit": 1,
+      "observations": [
+        "FATAL: independent_tb.sv:22: independent VALID future or stall"
+      ],
+      "rtl_sha256": "4c56497d416cd38dba434d4ba2ff23e3007a98f41119771a8b516d4c0aae0bc3"
+    },
+    "bresp_ignored": {
+      "exit": 1,
+      "observations": [
+        "FATAL: independent_tb.sv:22: failed B lost or masked by concurrent clear"
+      ],
+      "rtl_sha256": "78ef113c85652ec642f36f16b664c6e1125d6d43fc5cb4a05daa41cd7b9393d9"
+    },
+    "cross_4k": {
+      "exit": 1,
+      "observations": [
+        "FATAL: independent_tb.sv:22: page boundary must split"
+      ],
+      "rtl_sha256": "d3eb4dea8f2b11fa7cf9e30b358bf9ae1925e2e0fdbbc7e7af35cb7af358bc7e"
+    },
+    "original": {
+      "exit": 0,
+      "observations": [
+        "PASS functional accepted=25 bursts=6 w_first=3 aw_first=2 simultaneous=1 zero=1 partial=24 checked_bytes=8192",
+        "PASS lone write held 48 clocks until conflict drain, 13-cycle B delay, read shadow current; unaligned ingress refused",
+        "PASS coordinated reset after W-before-AW discards pending run and fresh singleton completes"
+      ],
+      "rtl_sha256": "82983e62fec6703821a8146b21f0286c1237502fe53e2675acacbe6da72edb5d"
+    },
+    "out_of_order": {
+      "exit": 1,
+      "observations": [
+        "FATAL: independent_tb.sv:22: same address write improperly appended"
+      ],
+      "rtl_sha256": "affd48e2b923667874c387c25e66afd68e07c05d6e76748dafddf89c05044e44"
+    },
+    "probe_too_narrow": {
+      "exit": 1,
+      "observations": [
+        "FATAL: independent_tb.sv:22: unexpected read probe hazard"
+      ],
+      "rtl_sha256": "129e55ae146dd05b63484ba53fc25487da6928cff7afc2f4d8d3a0ec299c4207"
+    },
+    "strobe_dropped": {
+      "exit": 1,
+      "observations": [
+        "FATAL: independent_tb.sv:22: W payload or partial/zero strobe lost"
+      ],
+      "rtl_sha256": "02edfa4a7f4c83f20579593df625cde1c8cc6ee854dfbb94e17123ba92883cb2"
+    },
+    "w_waits_for_aw": {
+      "exit": 1,
+      "observations": [
+        "FATAL: independent_tb.sv:22: independent VALID future or stall"
+      ],
+      "rtl_sha256": "de1959f51da1cc9215fa4178cc0393329b6813e6284bbdfba4dbc0d3f2f3c42c"
+    },
+    "wlast_early": {
+      "exit": 1,
+      "observations": [
+        "FATAL: independent_tb.sv:22: bad WLAST"
+      ],
+      "rtl_sha256": "121b1f0b071649270c34b89942b5b0a18bb430f5e0179cac35e2273f7bdf25b0"
+    }
+  },
+  "tool": "Icarus Verilog version 12.0 (stable) ()"
+}

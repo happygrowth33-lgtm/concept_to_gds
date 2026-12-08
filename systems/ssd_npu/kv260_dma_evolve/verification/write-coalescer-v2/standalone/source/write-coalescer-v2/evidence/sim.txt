@@ -1,0 +1,20 @@
+v2 RESULT mode=0 seed=1 writes=6674 bursts=912 beats=6674 max_burst=16 w_before_aw_bursts=0 page_cross=0 bresp_errors=1 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v2 RESULT mode=0 seed=2 writes=6513 bursts=888 beats=6513 max_burst=16 w_before_aw_bursts=0 page_cross=0 bresp_errors=1 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v2 RESULT mode=0 seed=3 writes=6489 bursts=913 beats=6489 max_burst=16 w_before_aw_bursts=0 page_cross=0 bresp_errors=1 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v2 RESULT mode=1 seed=1 writes=6674 bursts=912 beats=6674 max_burst=16 w_before_aw_bursts=0 page_cross=0 bresp_errors=1 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v2 RESULT mode=1 seed=2 writes=6513 bursts=888 beats=6513 max_burst=16 w_before_aw_bursts=0 page_cross=0 bresp_errors=1 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v2 RESULT mode=1 seed=3 writes=6489 bursts=913 beats=6489 max_burst=16 w_before_aw_bursts=0 page_cross=0 bresp_errors=1 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v2 RESULT mode=2 seed=1 writes=6642 bursts=914 beats=6642 max_burst=16 w_before_aw_bursts=0 page_cross=0 bresp_errors=1 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v2 RESULT mode=2 seed=2 writes=6671 bursts=914 beats=6671 max_burst=16 w_before_aw_bursts=0 page_cross=0 bresp_errors=1 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v2 RESULT mode=2 seed=3 writes=6303 bursts=896 beats=6303 max_burst=16 w_before_aw_bursts=0 page_cross=0 bresp_errors=1 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v2 RESULT mode=3 seed=1 writes=6685 bursts=904 beats=6685 max_burst=16 w_before_aw_bursts=653 page_cross=0 bresp_errors=1 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v2 RESULT mode=3 seed=2 writes=6531 bursts=896 beats=6531 max_burst=16 w_before_aw_bursts=610 page_cross=0 bresp_errors=1 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v2 RESULT mode=3 seed=3 writes=6998 bursts=943 beats=6998 max_burst=16 w_before_aw_bursts=657 page_cross=0 bresp_errors=1 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v2 RESULT mode=4 seed=1 writes=6642 bursts=914 beats=6642 max_burst=16 w_before_aw_bursts=914 page_cross=0 bresp_errors=1 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v2 RESULT mode=4 seed=2 writes=6671 bursts=914 beats=6671 max_burst=16 w_before_aw_bursts=914 page_cross=0 bresp_errors=1 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v2 RESULT mode=4 seed=3 writes=6303 bursts=896 beats=6303 max_burst=16 w_before_aw_bursts=896 page_cross=0 bresp_errors=1 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v1 RESULT mode=0 seed=1 writes=6669 bursts=897 beats=6669 max_burst=16 w_before_aw_bursts=0 page_cross=0 bresp_errors=0 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v1 STUCK waiting for wr_ready RESULT mode=1 seed=1 writes=16 bursts=0 beats=0 max_burst=0 w_before_aw_bursts=0 page_cross=0 bresp_errors=0 sticky_error=0 byte_mismatch_or_frame=256 stuck=1 
+v1 RESULT mode=2 seed=1 writes=6669 bursts=897 beats=6669 max_burst=16 w_before_aw_bursts=0 page_cross=0 bresp_errors=0 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v1 RESULT mode=3 seed=1 writes=6697 bursts=953 beats=6697 max_burst=16 w_before_aw_bursts=0 page_cross=0 bresp_errors=0 sticky_error=0 byte_mismatch_or_frame=0 stuck=0 
+v1 STUCK waiting for wr_ready RESULT mode=4 seed=1 writes=16 bursts=0 beats=0 max_burst=0 w_before_aw_bursts=0 page_cross=0 bresp_errors=0 sticky_error=0 byte_mismatch_or_frame=256 stuck=1 

@@ -1,0 +1,8 @@
+{
+  "exit": 2,
+  "mutant_sha256": "78ef113c85652ec642f36f16b664c6e1125d6d43fc5cb4a05daa41cd7b9393d9",
+  "new_bmc_depth8": "FAIL",
+  "original_prove_depth4": "UNKNOWN",
+  "sby": "[tasks]\nprove\ncover\n[options]\nprove: mode bmc\nprove: depth 8\ncover: mode cover\ncover: depth 45\n[engines]\nsmtbmc z3\n[script]\nread -formal -sv gemma_write_coalescer2.v top.v\nprep -top top\n[files]\ngemma_write_coalescer2.v\ncoalescer2_props.vh\ntop.v\n",
+  "solver": "Z3 version 5.4.1 - 64 bit"
+}
