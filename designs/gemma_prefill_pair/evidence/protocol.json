@@ -1,0 +1,32 @@
+{
+  "pair": {
+    "depth": 5,
+    "logs": {
+      "logfile_basecase.txt": "91f73420fb2828cbe9e4ae604aa0e750a9614010f3459c140aaebf1da61c0929",
+      "logfile_induction.txt": "104550e46ef4badb55a79ac2e48fdaf538f40cc75cafc9643b4a05e7becd5a04"
+    },
+    "resolved_config_sha256": "0813f2bf45b17288de9bf14e8c4bd41b6765aa614eb42d028d2939ca037bf276",
+    "solver": "smtbmc z3",
+    "sources": {
+      "abstract_lane.sv": "4444a455e2eb9c459fe557dae9e27805e2338fdea3ba2c1692ecd7f8ad0cd4b1",
+      "gemma_prefill_pair.sv": "f2daae4d254f8994b3a66d4d22ce75ae98650037b1a85bd8a215ff5f495ff995",
+      "top.sv": "eb599e45d51f26e809c92adce161cf7968e74affff1097f51e04193a3fecba8f"
+    },
+    "status": "PASS"
+  },
+  "serial": {
+    "depth": 5,
+    "logs": {
+      "logfile_basecase.txt": "f06057a39d993ad4136e63db19cdba8c625a49e90e430612f828e4d5fff45fcf",
+      "logfile_induction.txt": "5e0610ca2e4a81fa0b9f4c13403e31888f53f6efb30af4c07f4fbc9ea70ef06d"
+    },
+    "resolved_config_sha256": "2f5290bd7ad1b80787c1503275a0fcfc544069eba456f82e529150c4e6a6b9db",
+    "solver": "smtbmc z3",
+    "sources": {
+      "abstract_lane.sv": "4444a455e2eb9c459fe557dae9e27805e2338fdea3ba2c1692ecd7f8ad0cd4b1",
+      "gemma_prefill_pair.sv": "f2daae4d254f8994b3a66d4d22ce75ae98650037b1a85bd8a215ff5f495ff995",
+      "top.sv": "eb599e45d51f26e809c92adce161cf7968e74affff1097f51e04193a3fecba8f"
+    },
+    "status": "PASS"
+  }
+}
