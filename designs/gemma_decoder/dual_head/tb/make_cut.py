@@ -7,8 +7,11 @@ hp=s[s.index("    output wire [127:0] m_axi_araddr"):s.index("\n);")]
 pins=s[s.index("    wire [31:0] local_araddr;"):s.index("    gemma_decoder_system #")]
 head=s[s.index(" `ifdef GEMMA_DUAL_HEAD\n    wire head_owner;"):s.index("endmodule")]
 # Bound only vocabulary size. No other alteration to the instantiated production path.
+rows=int(sys.argv[2]) if len(sys.argv)>2 else 8
+if rows<8 or rows>262144 or rows%8:
+    raise ValueError("VOCAB_ROWS must be 8..262144 in groups of eight")
 for name in ("gemma_resident_head","gemma_clocked_resident_head"):
-    head=head.replace(name+" head(",name+" #(.VOCAB_ROWS(8)) head(")
+    head=head.replace(name+" head(",name+f" #(.VOCAB_ROWS({rows})) head(")
 text="""`timescale 1ns/1ps
 module head_cut_test(
     input wire clk,resetn,head_clk,head_resetn,cmd_valid,retire_ready,

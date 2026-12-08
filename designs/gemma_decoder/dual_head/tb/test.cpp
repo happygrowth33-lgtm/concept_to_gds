@@ -1,7 +1,9 @@
 // Bounded endpoint replay: native A53 op16/op17 blobs and an independent
 // eight-row Q8 dot/argmax fixture for op14. AXI accounting samples fast edges.
 #include "Vhead_cut_test.h"
+#include "absolute_service.hpp"
 #include <algorithm>
+#include <limits>
 #include <array>
 #include <cstdint>
 #include <cstring>
@@ -23,15 +25,29 @@ static Bytes load(const std::string& p){
     Bytes v(f.tellg());f.seekg(0);f.read(reinterpret_cast<char*>(v.data()),v.size());need(bool(f),p);return v;
 }
 struct Job{std::string name;unsigned op,width,rows;uint32_t src1,src2;Bytes act,result;};
-struct Burst{uint32_t addr;unsigned remain;};
-struct WBeat{Beat data;unsigned strb;bool last;};
+struct Burst{uint32_t addr;unsigned remain;uint64_t accepted=0;bool first=true;};
+struct WBeat{Beat data;unsigned strb;bool last;uint64_t accepted=0;};
 struct Sys{bool issue,retire,ar,aw,w,r,b;Beat data;unsigned resp,bresp;bool last;};
+struct PortStats{
+    uint64_t ar=0,aw=0,r=0,w=0,b=0,ar_block=0,aw_block=0,r_block=0,w_block=0,b_block=0;
+    uint64_t r_budget=0,w_budget=0,r_delay=0,b_delay=0,wait_first=0,wait_b=0;
+    uint64_t min_first=UINT64_MAX,max_first=0,min_b=UINT64_MAX,max_b=0,max_reads=0;
+    void latency(uint64_t dt,bool read){
+        if(read){wait_first+=dt;min_first=std::min(min_first,dt);max_first=std::max(max_first,dt);}
+        else{wait_b+=dt;min_b=std::min(min_b,dt);max_b=std::max(max_b,dt);}
+    }
+};
 class Replay{
 public:
     Vhead_cut_test d;
     unsigned sh=4000,hh,phase;
     uint64_t next_s,next_h,time=0,head_count=0,sys_count=0;
     const Bytes arena;
+    AbsoluteService service;
+    Bytes weights;unsigned expected_token=7;
+    std::array<PortStats,4> stats;
+    std::array<uint64_t,4> b_aw{},b_w{};
+    uint64_t issue_ps=0,issue_h=0,issue_s=0;
     const Job* job=nullptr;
     bool err_r=false,err_b=false;
     std::array<std::deque<Burst>,4> reads,aws;
@@ -50,6 +66,10 @@ public:
         need(job!=nullptr,"DMA without job");
         if(a>=ACT && uint64_t(a)+16<=ACT+job->act.size()){need(p==0,"activation HP owner");memcpy(v.data(),job->act.data()+a-ACT,16);return v;}
         if(job->op==14){
+            if(service.enabled){
+                need(a>=HEAD && uint64_t(a)+16<=HEAD+size_t(job->rows)*680,"real head outside mapped rows");
+                memcpy(v.data(),weights.data()+a-HEAD,16);return v;
+            }
             need(a>=HEAD && a+16<=HEAD+5440,"head weight address");
             for(unsigned i=0;i<16;i++){unsigned off=a-HEAD+i, k=off%34;v[i]=k==0?0:k==1?0x3c:1+off/680;}
             return v;
@@ -75,28 +95,69 @@ public:
             }
         }
     }
+    void absolute_drive(){
+        d.m_axi_arready=d.m_axi_awready=d.m_axi_wready=d.m_axi_bvalid=d.m_axi_rvalid=0;
+        d.m_axi_rresp=d.m_axi_bresp=d.m_axi_rlast=0;
+        if(!d.head_resetn || !d.resetn)return;
+        unsigned candidates=0;
+        for(unsigned p=0;p<4;p++){
+            const unsigned bit=1u<<p;
+            if(reads[p].size()<12)d.m_axi_arready|=bit;
+            if(aws[p].size()<16 && !bp[p])d.m_axi_awready|=bit;
+            if(bp[p]){
+                if(service.b_due(b_aw[p],b_w[p],time)){d.m_axi_bvalid|=bit;if(err_b)d.m_axi_bresp|=2<<(2*p);}
+                else stats[p].b_delay++;
+            }
+            if(!reads[p].empty() && !rheld[p]){
+                if(service.read_due(reads[p].front().accepted,time))candidates|=bit;
+                else stats[p].r_delay++;
+            }
+            if((d.m_axi_wvalid&bit) && ws[p].size()<16)candidates|=bit<<4;
+        }
+        unsigned grants=service.grants(time,candidates);
+        d.m_axi_wready=grants>>4;
+        for(unsigned p=0;p<4;p++){
+            const unsigned bit=1u<<p;
+            if((candidates&bit) && !(grants&bit))stats[p].r_budget++;
+            if((candidates&(bit<<4)) && !(grants&(bit<<4)))stats[p].w_budget++;
+            if(!rheld[p] && !(grants&bit))continue;
+            const auto &v=reads[p].front();
+            Beat data=fetch(v.addr,p);memcpy(&d.m_axi_rdata[4*p],data.data(),16);
+            d.m_axi_rvalid|=bit;
+            if(v.remain==1)d.m_axi_rlast|=bit;
+            if(err_r && v.addr==ACT+32)d.m_axi_rresp|=2<<(2*p);
+        }
+    }
     void transfer(){
         for(unsigned i=0;i<4;i++){
             const unsigned bit=1u<<i;
-            if((d.m_axi_bvalid & d.m_axi_bready)&bit){need(bp[i],"unpaired B");bp[i]=false;++bc;}
+            PortStats& t=stats[i];
+            if(service.enabled){
+                t.ar_block+=bool((d.m_axi_arvalid & ~d.m_axi_arready)&bit);
+                t.aw_block+=bool((d.m_axi_awvalid & ~d.m_axi_awready)&bit);
+                t.r_block+=bool((d.m_axi_rvalid & ~d.m_axi_rready)&bit);
+                t.w_block+=bool((d.m_axi_wvalid & ~d.m_axi_wready)&bit);
+                t.b_block+=bool((d.m_axi_bvalid & ~d.m_axi_bready)&bit);
+            }
+            if((d.m_axi_bvalid & d.m_axi_bready)&bit){++t.b;t.latency(time-std::max(b_aw[i],b_w[i]),false);need(bp[i],"unpaired B");bp[i]=false;++bc;}
             if((d.m_axi_arvalid&d.m_axi_arready)&bit){
                 unsigned n=((d.m_axi_arlen>>(8*i))&255)+1;uint32_t a=d.m_axi_araddr[i];
                 need((a%16)==0 && (a%4096)+16*n<=4096 && ((d.m_axi_arsize>>(3*i))&7)==4 &&
                      ((d.m_axi_arburst>>(2*i))&3)==1,"AR framing");
-                reads[i].push_back({a,n});arlog[i].emplace_back(a,n);
+                reads[i].push_back({a,n,time});++t.ar;t.max_reads=std::max<uint64_t>(t.max_reads,reads[i].size());arlog[i].emplace_back(a,n);
             }
             rheld[i]=(d.m_axi_rvalid&bit) && !(d.m_axi_rready&bit);
             if((d.m_axi_rready&d.m_axi_rvalid)&bit){
-                auto& q=reads[i].front();++rb;q.addr+=16;if(--q.remain==0)reads[i].pop_front();
+                auto& q=reads[i].front();++t.r;if(q.first){t.latency(time-q.accepted,true);q.first=false;}++rb;q.addr+=16;if(--q.remain==0)reads[i].pop_front();
             }
             if((d.m_axi_awvalid&d.m_axi_awready)&bit){
                 uint32_t a=d.m_axi_awaddr[i];unsigned n=((d.m_axi_awlen>>(8*i))&255)+1;
                 need((a%16)==0 && (a%4096)+16*n<=4096 && ((d.m_axi_awsize>>(3*i))&7)==4 &&
                      ((d.m_axi_awburst>>(2*i))&3)==1,"AW framing");
-                aws[i].push_back({a,n});awlog[i].emplace_back(a,n);
+                aws[i].push_back({a,n,time});++t.aw;awlog[i].emplace_back(a,n);
             }
             if((d.m_axi_wvalid&d.m_axi_wready)&bit){
-                WBeat v{};memcpy(v.data.data(),&d.m_axi_wdata[4*i],16);
+                WBeat v{};v.accepted=time;++t.w;memcpy(v.data.data(),&d.m_axi_wdata[4*i],16);
                 v.strb=(d.m_axi_wstrb>>(16*i))&65535;v.last=d.m_axi_wlast&bit;ws[i].push_back(v);
                 wb+=__builtin_popcount(v.strb);
             }
@@ -113,29 +174,33 @@ public:
                     }
                 }
                 aw.addr+=16;
-                if(--aw.remain==0){need(!bp[i],"B queue overflow");bp[i]=true;aws[i].pop_front();}
+                if(--aw.remain==0){need(!bp[i],"B queue overflow");bp[i]=true;b_aw[i]=aw.accepted;b_w[i]=w.accepted;aws[i].pop_front();}
             }
         }
     }
     unsigned step(){
-        time=std::min(next_s,next_h);need(time<100000000000ull,"global watchdog");
+        time=std::min(next_s,next_h);need(time<500000000000ull,"global watchdog");
         bool s=time==next_s,h=time==next_h,sp=s&&!d.clk,hp=h&&!d.head_clk;
-        drive();d.eval();
+        if(service.enabled){if(hp){d.eval();absolute_drive();}}
+        else drive();
+        d.eval();
         if(sp){
             sample={bool(d.cmd_valid&&d.cmd_ready),bool(d.retire_valid&&d.retire_ready),
                 bool(d.ss_arv&&d.ss_arr),bool(d.ss_awv&&d.ss_awr),bool(d.ss_wv&&d.ss_wr),
                 bool(d.ss_rv&&d.ss_rr),bool(d.ss_bv&&d.ss_br),{},d.ss_rresp,d.ss_bresp,bool(d.ss_rlast)};
             memcpy(sample.data.data(),&d.ss_rdata[0],16);++sys_count;
         }
-        if(hp){if(d.head_resetn)transfer();++head_count;}
+        if(hp){if(d.head_resetn && (!service.enabled || d.resetn))transfer();++head_count;}
+        if(sp && sample.issue){issue_ps=time;issue_h=head_count;issue_s=sys_count;}
         if(s){d.clk=!d.clk;next_s+=sh;}if(h){d.head_clk=!d.head_clk;next_h+=hh;}
         d.eval();return unsigned(sp)|2*unsigned(hp);
     }
     void sys(){while(!(step()&1)){}}
-    void clear_counts(){rb=wb=bc=0;for(auto& v:arlog)v.clear();for(auto& v:awlog)v.clear();}
+    void clear_counts(){for(auto& v:stats)v=PortStats{};rb=wb=bc=0;for(auto& v:arlog)v.clear();for(auto& v:awlog)v.clear();}
     void reset(unsigned unilateral=0){
         // The outer memory fabric participates in every destructive reset.
         // In the candidate either external pin must abort both internal domains.
+        service.reset(time);
         d.resetn = unilateral==2;
         d.head_resetn = unilateral==1;d.cmd_valid=d.retire_ready=0;
         d.ss_arv=d.ss_awv=d.ss_wv=d.ss_rr=d.ss_br=0;
@@ -200,24 +265,52 @@ public:
     }
     void run(const Job& j,unsigned seq,int fault,std::ostream& witness){
         err_r=fault==2;err_b=fault==3;uint64_t t0=time;issue(j,seq,fault==1);
-        while(!d.retire_valid){sys();need(time-t0<12000000000ull,"job timeout");}
+        while(!d.retire_valid){sys();need(time-t0<300000000000ull,"job timeout");}
+        const uint64_t end_ps=time,elapsed_h=head_count-issue_h,elapsed_s=sys_count-issue_s;
         const bool bad=fault!=0;
         auto verify=[&](){
             need(d.retire_valid && !d.cmd_ready && bool(d.retire_fault)==bad && d.retire_index==seq &&
                  d.retire_epoch==seq+100 && d.retire_position==seq+3,"metadata/fault or retirement not stable");
             need(d.retire_reads==16*rb && d.retire_writes==wb,"retirement byte accounting");
-            need(d.retire_token==((j.op==14&&!bad)?7u:0u),"token result");
+            need(d.retire_token==((j.op==14&&!bad)?expected_token:0u),"token result");
         };
         for(int t=0;t<7;t++){verify();sys();}
         verify();for(unsigned i=0;i<4;i++)need(reads[i].empty()&&aws[i].empty()&&ws[i].empty()&&!bp[i],"undrained AXI at retire");
         if(!bad){
             need(actual==j.result && wb==j.result.size(),"native numeric output mismatch "+j.name);
-            const uint32_t want=j.act.size()+(j.op==17?3u*1392640:j.op==14?5440:j.width/32*34*j.rows);
+            const uint32_t want=j.act.size()+(j.op==17?3u*1392640:j.op==14?j.rows*680u:j.width/32*34*j.rows);
             need(16*rb==want,"good read total");
         }
         if(fault==1)need(rb==0 && wb==0,"invalid descriptor touched DDR");
         if(fault==2)need(rb>0 && !wb,"read error escaped");
         if(fault==3)need(bc==1 && wb==256,"B error escaped");
+        if(service.enabled){
+            std::cout<<"ABS,"<<j.name<<","<<fault<<","<<(end_ps-issue_ps)<<","<<elapsed_h<<","<<elapsed_s<<"\n";
+            for(unsigned p=0;p<4;p++){
+                const auto& t=stats[p];
+                std::cout<<"PORT,"<<j.name<<","<<p<<","<<t.ar<<","<<t.r<<","<<t.aw<<","<<t.w<<","<<t.b
+                    <<","<<t.ar_block<<","<<t.r_block<<","<<t.aw_block<<","<<t.w_block<<","<<t.b_block
+                    <<","<<t.r_budget<<","<<t.w_budget<<","<<t.r_delay<<","<<t.b_delay<<","<<t.max_reads
+                    <<","<<(t.ar?t.min_first:0)<<","<<t.max_first<<","<<t.wait_first<<","<<(t.b?t.min_b:0)<<","<<t.max_b<<","<<t.wait_b<<"\n";
+                if(t.ar)need(t.min_first>=service.first_ps,"early first R handshake");
+                if(t.b)need(t.min_b>=service.response_ps,"early B handshake");
+            }
+            if(j.op==14 && !bad){
+                for(unsigned p=0;p<4;p++){
+                    size_t k=0;
+                    auto region=[&](uint32_t a,unsigned size){
+                        while(size){
+                            unsigned n=std::min({16u,(4096-(a%4096))/16,size/16});
+                            need(k<arlog[p].size() && arlog[p][k++]==std::make_pair(a,n),"LM physical burst geometry");
+                            a+=16*n;size-=16*n;
+                        }
+                    };
+                    if(p==0)region(ACT,688);
+                    unsigned shard_size=j.rows*680/4;region(HEAD+p*shard_size,shard_size);
+                    need(k==arlog[p].size(),"LM unexpected AR tail");
+                }
+            }
+        }
         witness<<j.name<<","<<fault<<","<<seq<<","<<rb<<","<<wb<<","<<bc<<"\n";
         for(unsigned p=0;p<4;p++){
             for(const auto& [a,n]:arlog[p])witness<<"R "<<p<<" "<<a<<" "<<n<<"\n";
@@ -229,7 +322,7 @@ public:
     }
 };
 int main(int argc,char** argv)try{
-    need(argc==6,"usage test ARENA FIXTURE HEAD_PERIOD_PS PHASE_PS WITNESS");
+    need(argc==6 || argc==11,"usage test ARENA FIXTURE HEAD_PERIOD_PS PHASE_PS WITNESS");
     Replay sim(argv[1],std::stoul(argv[3]),std::stoul(argv[4]));std::ofstream witness(argv[5],std::ios::binary);
     std::string fixture=argv[2];std::ifstream list(fixture+"/cases.tsv");std::map<unsigned,Job> cases;
     Job j;unsigned layer;while(list>>j.name>>j.op>>layer>>j.width>>j.rows>>j.src1>>j.src2){
@@ -239,6 +332,22 @@ int main(int argc,char** argv)try{
     }
     Job lm{"lm8",14,640,8,HEAD,0,Bytes(688),Bytes{7,0,0,0}};
     for(unsigned i=0;i<680;i++){unsigned k=i%34;lm.act[i]=k==0?0:k==1?0x3c:1;}
+    if(argc==11){
+        unsigned rows=std::stoul(argv[8]),want=std::stoul(argv[9]);
+        std::string mode=argv[10];
+        need(mode=="matrix" || mode=="lm" || mode=="body","invalid scope");
+        sim.service.configure(std::stoul(argv[6]),std::stoul(argv[3]));
+        sim.expected_token=want;
+        if(mode!="body"){
+            sim.weights=load(argv[7]);need(sim.weights.size()==262144u*680,"frozen head arena length");
+            lm.name="lm"+std::to_string(rows);lm.rows=rows;lm.act.assign(688,0);lm.act[1]=0x3c;lm.act[2]=1;
+            lm.result.resize(4);memcpy(lm.result.data(),&want,4);
+        }
+        sim.reset();
+        if(mode!="body")sim.run(lm,1,0,witness);
+        if(mode!="lm"){sim.run(cases.at(16),6,0,witness);sim.run(cases.at(17),7,0,witness);}
+        need(bool(witness),"diagnostic witness");std::cout<<"PASS\n";return 0;
+    }
     sim.reset();sim.slow(false);sim.run(lm,1,0,witness);sim.slow(true);
     sim.issue(cases.at(16),2,false);while(!sim.rb)sim.sys();sim.reset();
     if(std::stoul(argv[3])!=8000){
