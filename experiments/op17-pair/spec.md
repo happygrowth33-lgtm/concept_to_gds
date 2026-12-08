@@ -1,0 +1,10 @@
+# Four-port paired fused FFN replay
+
+| ID | Acceptance |
+| --- | --- |
+| F1 | Issue real op17, width 640, 640 down rows, layer-zero adjacent gate/up and separate down addresses from the released decoder. Position 0 and 1 have private activation and destination storage. Use two commands serially through native head 0 as baseline, and two complete private unmodified heads with the c981f965 multicast for B2. No change to the production ROM or head RTL. |
+| F2 | Parse the immutable A53 projection records for graph 0 steps 36, 37 and 39 and validate native graph metadata. Match every gate/up/down F32 trace row, every 34-byte post-GEGLU quantized hidden block and every externally written down result, individually by position. Check no duplicate/missing observations. |
+| F3 | Deliver each external weight beat to both heads in paired mode only on identical address/length and both ready. Compare identical four 128-bit read ports, at most eight 16-beat in-order bursts per port, 24-cycle first data latency, and one write port with 12-cycle B. Test nominal, deterministic stalls, and extended independent HP2 contention. Verify reads for each phase and port, destination visibility, final B, joint retirement and byte ledgers. |
+| F4 | Check that withholding a read port and shared write/retire backpressure preserve progress and no result ownership is lost. Reject corrupted native hidden or final gold for position 1. Time from first command acceptance to final retirement handshake. Limit to the two layer-zero prefill positions, no other ops, no full device or physical measurement. |
+
+The candidate duplicates existing head-local compute and the GEGLU bridge, private projection staging, quantized hidden state and writeback. It shares only matching off-chip weight read transfers. Cross-layer scheduling, fault fan-out, coherence with other masters and escaped external result visibility require separate integration contracts. This campaign measures OKAY responses. Two private output slots are initially uncommitted and become externally readable in the test memory at completed write bursts. The retirement comparison uses both outputs complete.
