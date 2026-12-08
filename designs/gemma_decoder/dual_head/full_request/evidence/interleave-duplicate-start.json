@@ -1,0 +1,21 @@
+{
+  "controls": [
+    {
+      "args": [],
+      "rc": 1,
+      "stderr": "existing one-shot controller"
+    },
+    {
+      "args": [
+        "--resume-idle"
+      ],
+      "rc": 1,
+      "stderr": "existing one-shot controller"
+    }
+  ],
+  "owner": 65364,
+  "same_status_sha256": "e62b69b1f1a3cc2c60d846c4961a23907d155278a9c51ef83be30fe4c18d482e",
+  "sole_model": [
+    29361
+  ]
+}

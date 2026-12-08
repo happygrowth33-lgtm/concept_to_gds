@@ -1,0 +1,39 @@
+{
+  "events_sha256_at_transfer": "4a17d959eb74464f254cc01109a1b387cc572924da4ddb3d429f9a779768c7cb",
+  "grant_absent": true,
+  "heldout_simulators": [
+    29361
+  ],
+  "live_release_tail": 65385,
+  "live_run03": 65364,
+  "n4_claim_absent": true,
+  "n4rms_claim_absent": true,
+  "new_order_sha256": "a81cbbc0a61518581a3778f94760e9e9c76fc6bcd0667c0bdbc1263b9820ef44",
+  "order": {
+    "controller_pid": 65364,
+    "initial_waiter": 30253,
+    "pinned_launchers": "9779dd34438b7186ecba28121d0b1cd825af36a38d3e8e44a43866ad1b6e54a9",
+    "sequence": [
+      "heldout",
+      "tier1-short2",
+      "scalar-short2",
+      "n4-short2",
+      "n4rms-short2",
+      "tier1-short16",
+      "scalar-short16",
+      "tier1-storage16",
+      "scalar-storage16",
+      "dense-rms"
+    ]
+  },
+  "original_case_order_sha256": "4e09512d745c7262ff215bcdb3835277125af56f317758361fa1a2e656a6227f",
+  "replaced_dense_release_waiter": 59045,
+  "replaced_idle_owner": 30253,
+  "retired_independent_n4_waiter": 52446,
+  "retired_pids_absent": true,
+  "source": "a8424ea56903eec052f609418edcca2c84b58a1c",
+  "state": "waiting_for_scalar_heldout",
+  "unchanged_archive_observer": 30256,
+  "unchanged_dense_owner": 39696,
+  "utc": "2026-12-08T06:25:01.655568+00:00"
+}
