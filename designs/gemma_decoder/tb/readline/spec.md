@@ -31,3 +31,20 @@ Use the shared latency testbench from `56f89930e21d8774bc631e42aaf0ee0d990fefc2`
 The seeded transport run in `transport_tb.sv` checks all 128 bits, 332 read attempts, 55 hits, 276 issued ARs and one local alignment rejection. Its writes exercise both AW/W orderings and a failed B. The linked control test drives the real embedding fault, prohibits publication through its unfinished fill and opens a new epoch after drain. The seven mutation runs each fail for the intended architectural or protocol violation.
 
 The safety harness checks the complete payload under stall, one-reply ownership, register stability, reset and AXI geometry over 32 clocks. The separate 52-clock data-coherence harness tracks one bit at byte address 0x1240, with arbitrary writes to that beat by either the current local owner or an owner taking over at a quiescent flush. It allows four competing line tags and zero response wait states with well-formed, error-free AXI reads. The formal result is bounded. Directed simulation covers delayed or malformed responses, the full address domain at the actual arena boundaries, and payload values across all 128 bits. A separate cover trace reaches a filled-line hit at step 22.
+
+## Measured seven-position outcome
+
+All four cases passed the shared scorer. The 3,801 retirements, descriptor byte budgets, 30 watched results, raw input and output of all 126 FFNs, and ordered tokens 9079 and 236761 matched. The A53 capture independently covered 121 FFN pairs. The remaining five position/layer pairs rely on the archived M4 outputs. Sequential equivalence also proved all 376 matched control signals and data bits in the default-disabled transport against original M4. Full replay used the two unchanged numeric engines and the complete integrated command graph.
+
+| Simulated channel | Prompt to final, M4 → line buffer (clocks) | After first token, M4 → line buffer (clocks) | Whole simulation including 1,072 startup clocks |
+| --- | ---: | ---: | ---: |
+| 1/1 | 29,588,944 → 29,080,048 | 6,514,094 → 6,441,248 | 29,590,016 → 29,081,120 |
+| 24/12 | 46,428,682 → 33,279,466 | 8,992,910 → 7,042,484 | 46,429,754 → 33,280,538 |
+
+The 24/12 model reduced prompt-to-final clocks by 28.32% and post-first-token clocks by 21.69%. The nominal model reduced those intervals by 1.72% and 1.12%. Every external operator retained identical service cycles and physical traffic within each matched pair. Every active local opcode improved in aggregate for each phase under both responders. The local decode logical read rate rose from 0.359 to 0.712 bytes per local command clock at 24/12. Its physical read rate rose from 0.359 to 0.736 bytes per local command clock. At 1/1 the corresponding rates were 0.962 to 1.013 logical and 0.962 to 1.046 physical.
+
+Each full baseline issued 591,053 local ARs and read 9,456,848 bytes. Each candidate issued 38,206 local ARs and read 9,780,736 bytes for those same endpoint obligations. Decode alone required 88,235 demand beats. Its 5,695 observed fills served 82,540 hits and issued 1,457,920 physical bytes against 1,411,760 logical bytes. Precise write invalidation and per-descriptor flushing preserved all 42,463 writes and their 679,408 bytes. The measured AR reduction was 15.49× and unused fill bytes totaled 46,160.
+
+On the same decode addresses the dominant remaining overfetch came from RoPE, whose two-way fill-only round-robin replacement issued 900 fills. Updating replacement recency on every read hit gave 720 RoPE fills in the independent model. All other opcodes had the same modeled miss count. Its 5,515 total fills would read 1,411,840 physical bytes. The remaining 80 unused bytes arise from the embedding row. The measured candidate uses round-robin. The control policy that drops both lines on every write would require 8,553 fills and discard 777,808 bytes.
+
+The original two-block-RAM implementation provides a measured architectural reference for modeled latency sensitivity. Its mapped resources exceed the stated LUT target. Frequency, integrated resource utilization after placement, real LPDDR timing, power and delivered board tokens/s still require hardware evidence.

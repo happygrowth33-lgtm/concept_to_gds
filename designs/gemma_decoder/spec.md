@@ -138,3 +138,7 @@ dispatches op17 elsewhere, allocates a fused arena, or changes a frozen numeric
 source. `tb/ffn4/ffn_system.sh` replays the frozen seven-position request
 through `gemma_decoder_kv260` and fails unless every FFN command reads each of
 its three matrices in equal quarters on HP0 to HP3.
+
+## HP0 local read-line experiment
+
+The matched M4 experiment covers descriptor-scoped read reuse on the shared local transport. It checks the true arena boundaries, delayed/error responses, data coherence, exact numeric workload, modeled channel timing and mapped area. [Contract and measured results](tb/readline/spec.md)
