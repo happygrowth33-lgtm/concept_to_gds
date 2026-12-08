@@ -1,0 +1,80 @@
+{
+  "arm": "scalar",
+  "binary_sha256": "d4ce6619382f3b4a490a3ed90e27e4c6f65fac05643d2084a66353ceb4f88921",
+  "delivered_hex": "2050617269732e20497420697320746865206d6f73742076697369746564206369747920696e2074686520776f726c642e20497420697320746865206d6f7374",
+  "denied_requests": 0,
+  "ffn_commands": 378,
+  "hardware_feedback_edges": 15,
+  "hp_edges": 133033672,
+  "hp_min_read_write_ns": [
+    192,
+    96
+  ],
+  "independent_write_audit": {
+    "commands": 11431,
+    "sha256": "442e2e2b3c211d3fc94dd74b03484bf07e7a9b4f8848aefbd7384fb9d1965f07",
+    "strobed_bytes": 18509184,
+    "write_beats": 1156836
+  },
+  "observer_write_audit": {
+    "commands": 11431,
+    "sha256": "442e2e2b3c211d3fc94dd74b03484bf07e7a9b4f8848aefbd7384fb9d1965f07",
+    "strobed_bytes": 18509184,
+    "write_beats": 1156836
+  },
+  "output_ids": [
+    9079,
+    236761,
+    1030,
+    563,
+    506,
+    1346,
+    13896,
+    3207,
+    528,
+    506,
+    1902,
+    236761,
+    1030,
+    563,
+    506,
+    1346
+  ],
+  "outputs": 16,
+  "per_op_service_sys_cycles": {
+    "1": 3,
+    "10": 678510,
+    "11": 4988772,
+    "12": 4599504,
+    "14": 50333584,
+    "16": 12340566,
+    "17": 27841212,
+    "2": 68690,
+    "3": 112644,
+    "4": 16471294,
+    "5": 7195372,
+    "8": 5120010,
+    "9": 3247776
+  },
+  "positions": 21,
+  "post_first_to_final_ns": 854364912,
+  "process_rc": 0,
+  "prompt": "short",
+  "prompt_to_final_ns": 1064260768,
+  "prompt_to_first_ns": 209895856,
+  "raw_sha256": {
+    "axi.csv": "22841f38cf1230dc3ab37050a46414bac7ca946590fdbf5f68c33cd7914dfe3e",
+    "ffn-in.bin": "b3cf3bab33eb3ccbcff5eb289a8bb2778c623a53e19747c12a0b5bd82289f5e6",
+    "ffn-out.bin": "6168349fbf20d17bcb32eae875cb092ea09f98d85092c96e7adce45566aa9095",
+    "full.csv": "fc2656acdadd013ae230aafdcac35b3afafca019a0e644546b4f1a2acacc25d2",
+    "logical.csv": "ebf43053f03405a5f6c8790840ac3beb1d0ee21502a1dbd3ffe6a33f6b94b8dd",
+    "position-timing.csv": "5e6b14280b890ce67baca7d1f843a7e36130930f63729bd250f45ad522f0b531"
+  },
+  "receipt_sha256": "08a08a05c72c432a88d459180b9d6343a53d90fb78d546c23c7cc92c2e4e7a6f",
+  "retirements": 11431,
+  "shared_grants": 321343988,
+  "simulator_source": "0f145ed6fbfe575f3dd794a4b49aa3e7705cddbd",
+  "stage_sha256": "f02db4b0d74e189701eb3d9f9c1e695faaa6603a4992c990b2645300dbad9f29",
+  "watched_results": 46,
+  "writes_sha256": "442e2e2b3c211d3fc94dd74b03484bf07e7a9b4f8848aefbd7384fb9d1965f07"
+}
