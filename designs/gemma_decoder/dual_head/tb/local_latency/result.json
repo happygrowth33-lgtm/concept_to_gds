@@ -1,0 +1,849 @@
+{
+  "hardware_base": "f66fbab2b4fba518ff09f78f6bae5e39cce58485",
+  "bus_payload_sha256": "65b44847f6c4491516e219cb9a9a5af55ba8092c239df1c18bfccb803f3b6ee4",
+  "bus_handshakes": {
+    "AR": 129,
+    "R": 2064,
+    "AW": 1131,
+    "W": 1131,
+    "B": 1131
+  },
+  "selected_pc_by_opcode": {
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 4,
+    "8": 9,
+    "9": 10,
+    "10": 22,
+    "11": 23,
+    "12": 27
+  },
+  "input_demands_sha256": "14375169258e73e653f0be61a7ec103f6e05ed32a4e85fe5b07ed943ef7a76f7",
+  "profiles": {
+    "plain-0-0": {
+      "first_read_sample_ps": {
+        "demand_ps": 76000,
+        "local_req_ps": 84000,
+        "external_req_ps": 84000,
+        "first_external_ps": 276000,
+        "last_external_ps": 396000,
+        "first_local_ps": 276000,
+        "last_local_ps": 396000,
+        "reply_ps": 404000
+      },
+      "events_sha256": "289c9ea718fd8783fa2d5bc4842213de0f3833fba7435c1da37720f9808241fb",
+      "transactions": {
+        "line_hit": {
+          "count": 1898,
+          "demand_to_reply_system_cycles": {
+            "1": 1898
+          },
+          "increment_system_cycles": {
+            "0": 1898
+          }
+        },
+        "one_beat_write": {
+          "count": 1131,
+          "demand_to_reply_system_cycles": {
+            "14": 1131
+          },
+          "increment_system_cycles": {
+            "0": 1131
+          },
+          "handshake_interval_ps": {
+            "demand_ps__local_req_ps": [
+              8000,
+              8000
+            ],
+            "local_req_ps__external_req_ps": [
+              0,
+              0
+            ],
+            "external_req_ps__first_external_ps": [
+              96000,
+              96000
+            ],
+            "first_external_ps__last_external_ps": [
+              0,
+              0
+            ],
+            "first_external_ps__first_local_ps": [
+              0,
+              0
+            ],
+            "last_external_ps__last_local_ps": [
+              0,
+              0
+            ],
+            "first_local_ps__last_local_ps": [
+              0,
+              0
+            ],
+            "last_local_ps__reply_ps": [
+              8000,
+              8000
+            ]
+          }
+        },
+        "16_beat_line_fill": {
+          "count": 129,
+          "demand_to_reply_system_cycles": {
+            "41": 129
+          },
+          "increment_system_cycles": {
+            "0": 129
+          },
+          "handshake_interval_ps": {
+            "demand_ps__local_req_ps": [
+              8000,
+              8000
+            ],
+            "local_req_ps__external_req_ps": [
+              0,
+              0
+            ],
+            "external_req_ps__first_external_ps": [
+              192000,
+              192000
+            ],
+            "first_external_ps__last_external_ps": [
+              120000,
+              120000
+            ],
+            "first_external_ps__first_local_ps": [
+              0,
+              0
+            ],
+            "last_external_ps__last_local_ps": [
+              0,
+              0
+            ],
+            "first_local_ps__last_local_ps": [
+              120000,
+              120000
+            ],
+            "last_local_ps__reply_ps": [
+              8000,
+              8000
+            ]
+          },
+          "external_R_valid_stalled_hp_edges": {
+            "0": 129
+          }
+        }
+      }
+    },
+    "plain-1-0": {
+      "first_read_sample_ps": {
+        "demand_ps": 76000,
+        "local_req_ps": 84000,
+        "external_req_ps": 104000,
+        "first_external_ps": 299000,
+        "last_external_ps": 384000,
+        "first_local_ps": 324000,
+        "last_local_ps": 444000,
+        "reply_ps": 452000
+      },
+      "events_sha256": "cb62b86352cf3b15e973aae56be110138cc488185cd1c2b29548ed62e24f1f11",
+      "transactions": {
+        "line_hit": {
+          "count": 1898,
+          "demand_to_reply_system_cycles": {
+            "1": 1898
+          },
+          "increment_system_cycles": {
+            "0": 1898
+          }
+        },
+        "one_beat_write": {
+          "count": 1131,
+          "demand_to_reply_system_cycles": {
+            "20": 873,
+            "21": 258
+          },
+          "increment_system_cycles": {
+            "6": 873,
+            "7": 258
+          },
+          "handshake_interval_ps": {
+            "demand_ps__local_req_ps": [
+              8000,
+              8000
+            ],
+            "local_req_ps__external_req_ps": [
+              16000,
+              20000
+            ],
+            "external_req_ps__first_external_ps": [
+              100000,
+              100000
+            ],
+            "first_external_ps__last_external_ps": [
+              0,
+              0
+            ],
+            "first_external_ps__first_local_ps": [
+              25000,
+              32000
+            ],
+            "last_external_ps__last_local_ps": [
+              25000,
+              32000
+            ],
+            "first_local_ps__last_local_ps": [
+              0,
+              0
+            ],
+            "last_local_ps__reply_ps": [
+              8000,
+              8000
+            ]
+          }
+        },
+        "16_beat_line_fill": {
+          "count": 129,
+          "demand_to_reply_system_cycles": {
+            "47": 129
+          },
+          "increment_system_cycles": {
+            "6": 129
+          },
+          "handshake_interval_ps": {
+            "demand_ps__local_req_ps": [
+              8000,
+              8000
+            ],
+            "local_req_ps__external_req_ps": [
+              16000,
+              20000
+            ],
+            "external_req_ps__first_external_ps": [
+              195000,
+              195000
+            ],
+            "first_external_ps__last_external_ps": [
+              85000,
+              90000
+            ],
+            "first_external_ps__first_local_ps": [
+              25000,
+              29000
+            ],
+            "last_external_ps__last_local_ps": [
+              57000,
+              61000
+            ],
+            "first_local_ps__last_local_ps": [
+              120000,
+              120000
+            ],
+            "last_local_ps__reply_ps": [
+              8000,
+              8000
+            ]
+          },
+          "external_R_valid_stalled_hp_edges": {
+            "2": 54,
+            "3": 75
+          }
+        }
+      }
+    },
+    "plain-1-1": {
+      "first_read_sample_ps": {
+        "demand_ps": 76000,
+        "local_req_ps": 84000,
+        "external_req_ps": 99001,
+        "first_external_ps": 294001,
+        "last_external_ps": 384001,
+        "first_local_ps": 324000,
+        "last_local_ps": 444000,
+        "reply_ps": 452000
+      },
+      "events_sha256": "5cdc466dabb8703dd153284712e954489c0da89e368ad1bc964c81b99f86c215",
+      "transactions": {
+        "line_hit": {
+          "count": 1898,
+          "demand_to_reply_system_cycles": {
+            "1": 1898
+          },
+          "increment_system_cycles": {
+            "0": 1898
+          }
+        },
+        "one_beat_write": {
+          "count": 1131,
+          "demand_to_reply_system_cycles": {
+            "20": 1131
+          },
+          "increment_system_cycles": {
+            "6": 1131
+          },
+          "handshake_interval_ps": {
+            "demand_ps__local_req_ps": [
+              8000,
+              8000
+            ],
+            "local_req_ps__external_req_ps": [
+              15001,
+              19001
+            ],
+            "external_req_ps__first_external_ps": [
+              100000,
+              100000
+            ],
+            "first_external_ps__last_external_ps": [
+              0,
+              0
+            ],
+            "first_external_ps__first_local_ps": [
+              24999,
+              28999
+            ],
+            "last_external_ps__last_local_ps": [
+              24999,
+              28999
+            ],
+            "first_local_ps__last_local_ps": [
+              0,
+              0
+            ],
+            "last_local_ps__reply_ps": [
+              8000,
+              8000
+            ]
+          }
+        },
+        "16_beat_line_fill": {
+          "count": 129,
+          "demand_to_reply_system_cycles": {
+            "47": 129
+          },
+          "increment_system_cycles": {
+            "6": 129
+          },
+          "handshake_interval_ps": {
+            "demand_ps__local_req_ps": [
+              8000,
+              8000
+            ],
+            "local_req_ps__external_req_ps": [
+              15001,
+              19001
+            ],
+            "external_req_ps__first_external_ps": [
+              195000,
+              195000
+            ],
+            "first_external_ps__last_external_ps": [
+              85000,
+              90000
+            ],
+            "first_external_ps__first_local_ps": [
+              25999,
+              29999
+            ],
+            "last_external_ps__last_local_ps": [
+              57999,
+              61999
+            ],
+            "first_local_ps__last_local_ps": [
+              120000,
+              120000
+            ],
+            "last_local_ps__reply_ps": [
+              8000,
+              8000
+            ]
+          },
+          "external_R_valid_stalled_hp_edges": {
+            "2": 49,
+            "3": 80
+          }
+        }
+      }
+    },
+    "plain-1-731": {
+      "first_read_sample_ps": {
+        "demand_ps": 76000,
+        "local_req_ps": 84000,
+        "external_req_ps": 99731,
+        "first_external_ps": 294731,
+        "last_external_ps": 384731,
+        "first_local_ps": 324000,
+        "last_local_ps": 444000,
+        "reply_ps": 452000
+      },
+      "events_sha256": "54a77a8dc34f0a0958e6e009d584d07c5fa397a1eb137815056063584f3e6f47",
+      "transactions": {
+        "line_hit": {
+          "count": 1898,
+          "demand_to_reply_system_cycles": {
+            "1": 1898
+          },
+          "increment_system_cycles": {
+            "0": 1898
+          }
+        },
+        "one_beat_write": {
+          "count": 1131,
+          "demand_to_reply_system_cycles": {
+            "20": 1131
+          },
+          "increment_system_cycles": {
+            "6": 1131
+          },
+          "handshake_interval_ps": {
+            "demand_ps__local_req_ps": [
+              8000,
+              8000
+            ],
+            "local_req_ps__external_req_ps": [
+              15731,
+              19731
+            ],
+            "external_req_ps__first_external_ps": [
+              100000,
+              100000
+            ],
+            "first_external_ps__last_external_ps": [
+              0,
+              0
+            ],
+            "first_external_ps__first_local_ps": [
+              24269,
+              28269
+            ],
+            "last_external_ps__last_local_ps": [
+              24269,
+              28269
+            ],
+            "first_local_ps__last_local_ps": [
+              0,
+              0
+            ],
+            "last_local_ps__reply_ps": [
+              8000,
+              8000
+            ]
+          }
+        },
+        "16_beat_line_fill": {
+          "count": 129,
+          "demand_to_reply_system_cycles": {
+            "47": 129
+          },
+          "increment_system_cycles": {
+            "6": 129
+          },
+          "handshake_interval_ps": {
+            "demand_ps__local_req_ps": [
+              8000,
+              8000
+            ],
+            "local_req_ps__external_req_ps": [
+              15731,
+              19731
+            ],
+            "external_req_ps__first_external_ps": [
+              195000,
+              195000
+            ],
+            "first_external_ps__last_external_ps": [
+              85000,
+              90000
+            ],
+            "first_external_ps__first_local_ps": [
+              25269,
+              29269
+            ],
+            "last_external_ps__last_local_ps": [
+              57269,
+              61269
+            ],
+            "first_local_ps__last_local_ps": [
+              120000,
+              120000
+            ],
+            "last_local_ps__reply_ps": [
+              8000,
+              8000
+            ]
+          },
+          "external_R_valid_stalled_hp_edges": {
+            "2": 49,
+            "3": 80
+          }
+        }
+      }
+    },
+    "plain-1-2499": {
+      "first_read_sample_ps": {
+        "demand_ps": 76000,
+        "local_req_ps": 84000,
+        "external_req_ps": 101499,
+        "first_external_ps": 296499,
+        "last_external_ps": 386499,
+        "first_local_ps": 324000,
+        "last_local_ps": 444000,
+        "reply_ps": 452000
+      },
+      "events_sha256": "9b239fca4a16da12f5d0391969be94db87f7a7c86994a7bd2e57c7b9031e49a5",
+      "transactions": {
+        "line_hit": {
+          "count": 1898,
+          "demand_to_reply_system_cycles": {
+            "1": 1898
+          },
+          "increment_system_cycles": {
+            "0": 1898
+          }
+        },
+        "one_beat_write": {
+          "count": 1131,
+          "demand_to_reply_system_cycles": {
+            "20": 1131
+          },
+          "increment_system_cycles": {
+            "6": 1131
+          },
+          "handshake_interval_ps": {
+            "demand_ps__local_req_ps": [
+              8000,
+              8000
+            ],
+            "local_req_ps__external_req_ps": [
+              15499,
+              19499
+            ],
+            "external_req_ps__first_external_ps": [
+              100000,
+              100000
+            ],
+            "first_external_ps__last_external_ps": [
+              0,
+              0
+            ],
+            "first_external_ps__first_local_ps": [
+              24501,
+              28501
+            ],
+            "last_external_ps__last_local_ps": [
+              24501,
+              28501
+            ],
+            "first_local_ps__last_local_ps": [
+              0,
+              0
+            ],
+            "last_local_ps__reply_ps": [
+              8000,
+              8000
+            ]
+          }
+        },
+        "16_beat_line_fill": {
+          "count": 129,
+          "demand_to_reply_system_cycles": {
+            "47": 129
+          },
+          "increment_system_cycles": {
+            "6": 129
+          },
+          "handshake_interval_ps": {
+            "demand_ps__local_req_ps": [
+              8000,
+              8000
+            ],
+            "local_req_ps__external_req_ps": [
+              15499,
+              19499
+            ],
+            "external_req_ps__first_external_ps": [
+              195000,
+              195000
+            ],
+            "first_external_ps__last_external_ps": [
+              85000,
+              90000
+            ],
+            "first_external_ps__first_local_ps": [
+              25501,
+              29501
+            ],
+            "last_external_ps__last_local_ps": [
+              57501,
+              61501
+            ],
+            "first_local_ps__last_local_ps": [
+              120000,
+              120000
+            ],
+            "last_local_ps__reply_ps": [
+              8000,
+              8000
+            ]
+          },
+          "external_R_valid_stalled_hp_edges": {
+            "2": 56,
+            "3": 73
+          }
+        }
+      }
+    },
+    "plain-1--1": {
+      "first_read_sample_ps": {
+        "demand_ps": 76000,
+        "local_req_ps": 84000,
+        "external_req_ps": 103999,
+        "first_external_ps": 298999,
+        "last_external_ps": 383999,
+        "first_local_ps": 324000,
+        "last_local_ps": 444000,
+        "reply_ps": 452000
+      },
+      "events_sha256": "5ae2c301ed0fbbafe61705747213f91f7da4088cc24e0b0afb943a75fb917d12",
+      "transactions": {
+        "line_hit": {
+          "count": 1898,
+          "demand_to_reply_system_cycles": {
+            "1": 1898
+          },
+          "increment_system_cycles": {
+            "0": 1898
+          }
+        },
+        "one_beat_write": {
+          "count": 1131,
+          "demand_to_reply_system_cycles": {
+            "20": 1131
+          },
+          "increment_system_cycles": {
+            "6": 1131
+          },
+          "handshake_interval_ps": {
+            "demand_ps__local_req_ps": [
+              8000,
+              8000
+            ],
+            "local_req_ps__external_req_ps": [
+              15999,
+              19999
+            ],
+            "external_req_ps__first_external_ps": [
+              100000,
+              100000
+            ],
+            "first_external_ps__last_external_ps": [
+              0,
+              0
+            ],
+            "first_external_ps__first_local_ps": [
+              24001,
+              28001
+            ],
+            "last_external_ps__last_local_ps": [
+              24001,
+              28001
+            ],
+            "first_local_ps__last_local_ps": [
+              0,
+              0
+            ],
+            "last_local_ps__reply_ps": [
+              8000,
+              8000
+            ]
+          }
+        },
+        "16_beat_line_fill": {
+          "count": 129,
+          "demand_to_reply_system_cycles": {
+            "47": 129
+          },
+          "increment_system_cycles": {
+            "6": 129
+          },
+          "handshake_interval_ps": {
+            "demand_ps__local_req_ps": [
+              8000,
+              8000
+            ],
+            "local_req_ps__external_req_ps": [
+              15999,
+              19999
+            ],
+            "external_req_ps__first_external_ps": [
+              195000,
+              195000
+            ],
+            "first_external_ps__last_external_ps": [
+              85000,
+              90000
+            ],
+            "first_external_ps__first_local_ps": [
+              25001,
+              29001
+            ],
+            "last_external_ps__last_local_ps": [
+              57001,
+              61001
+            ],
+            "first_local_ps__last_local_ps": [
+              120000,
+              120000
+            ],
+            "last_local_ps__reply_ps": [
+              8000,
+              8000
+            ]
+          },
+          "external_R_valid_stalled_hp_edges": {
+            "2": 48,
+            "3": 81
+          }
+        }
+      }
+    },
+    "nba-1-0": {
+      "first_read_sample_ps": {
+        "demand_ps": 76000,
+        "local_req_ps": 84000,
+        "external_req_ps": 104000,
+        "first_external_ps": 299000,
+        "last_external_ps": 384000,
+        "first_local_ps": 324000,
+        "last_local_ps": 444000,
+        "reply_ps": 452000
+      },
+      "events_sha256": "cb62b86352cf3b15e973aae56be110138cc488185cd1c2b29548ed62e24f1f11",
+      "transactions": {
+        "line_hit": {
+          "count": 1898,
+          "demand_to_reply_system_cycles": {
+            "1": 1898
+          },
+          "increment_system_cycles": {
+            "0": 1898
+          }
+        },
+        "one_beat_write": {
+          "count": 1131,
+          "demand_to_reply_system_cycles": {
+            "20": 873,
+            "21": 258
+          },
+          "increment_system_cycles": {
+            "6": 873,
+            "7": 258
+          },
+          "handshake_interval_ps": {
+            "demand_ps__local_req_ps": [
+              8000,
+              8000
+            ],
+            "local_req_ps__external_req_ps": [
+              16000,
+              20000
+            ],
+            "external_req_ps__first_external_ps": [
+              100000,
+              100000
+            ],
+            "first_external_ps__last_external_ps": [
+              0,
+              0
+            ],
+            "first_external_ps__first_local_ps": [
+              25000,
+              32000
+            ],
+            "last_external_ps__last_local_ps": [
+              25000,
+              32000
+            ],
+            "first_local_ps__last_local_ps": [
+              0,
+              0
+            ],
+            "last_local_ps__reply_ps": [
+              8000,
+              8000
+            ]
+          }
+        },
+        "16_beat_line_fill": {
+          "count": 129,
+          "demand_to_reply_system_cycles": {
+            "47": 129
+          },
+          "increment_system_cycles": {
+            "6": 129
+          },
+          "handshake_interval_ps": {
+            "demand_ps__local_req_ps": [
+              8000,
+              8000
+            ],
+            "local_req_ps__external_req_ps": [
+              16000,
+              20000
+            ],
+            "external_req_ps__first_external_ps": [
+              195000,
+              195000
+            ],
+            "first_external_ps__last_external_ps": [
+              85000,
+              90000
+            ],
+            "first_external_ps__first_local_ps": [
+              25000,
+              29000
+            ],
+            "last_external_ps__last_local_ps": [
+              57000,
+              61000
+            ],
+            "first_local_ps__last_local_ps": [
+              120000,
+              120000
+            ],
+            "last_local_ps__reply_ps": [
+              8000,
+              8000
+            ]
+          },
+          "external_R_valid_stalled_hp_edges": {
+            "2": 54,
+            "3": 75
+          }
+        }
+      }
+    }
+  },
+  "read_data_negative_control": "corrupted first demanded return word rejected at transaction 0",
+  "first_line_synthetic_payload_hex": {
+    "first": "758eae7bcba4973736a6de9adc1f99cb",
+    "last": "a20f50995a9dc3d1fdc02a0ae303bd3a"
+  },
+  "short16_sensitivity": {
+    "observed_source_fills": 125504,
+    "observed_source_one_beat_writes": 890708,
+    "original_5_to_6_ms": [
+      40.64848,
+      48.778176
+    ],
+    "conditional_class_min_max_ms": [
+      48.778176,
+      55.90384
+    ],
+    "condition": "apply measured service changes independently to every like-shaped original transaction; full-system timing unmeasured"
+  },
+  "hp0_125_placement_wire_floor": {
+    "head_calls": 16,
+    "hp0_read_beats_per_scan": 2785323,
+    "minimum_scan_ms_at_one_beat_per_8ns": 22.282584
+  }
+}
