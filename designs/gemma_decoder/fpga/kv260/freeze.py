@@ -21,7 +21,9 @@ BASELINE=('d2d2de6206ab0c80317859ce0086b3d8084c4f0b','a8a9bfab36047e2c869926feef
     '45165b397e5f185daa53e842737ba80e8979da01')
 M4='29b79f25c8cfccabf56875ad9622e35e278cac34'
 PHYSICAL_BASE='2cf813b7e2a0ae2dcc7f9c56e6829942937b95b7'
-BASELINE += (M4, PHYSICAL_BASE)
+READLINE='692b0fa99a6774530a119c5d3be207e87f4090b2'
+PREVIOUS_PHYSICAL='cddbf3d8994523d876bcf92058f8ebfe21b98a84'
+BASELINE += (M4, PHYSICAL_BASE, READLINE, PREVIOUS_PHYSICAL)
 ROPE_FIX=BASELINE[2]
 MATRIX=1392640
 SHARD=MATRIX//4
@@ -133,7 +135,7 @@ def prepare(out,source):
         # Includes namespaced HardFloat inputs, pre-generated tables and all four M4 edits.
         pinned_inputs={}
         for path in files:
-            object_id=git('rev-parse',f'{M4}:{path}').decode().strip()
+            object_id=git('rev-parse',f'{READLINE}:{path}').decode().strip()
             if git('rev-parse',f'{checked}:{path}').decode().strip()!=object_id:
                 raise ValueError(f'{path} differs from the frozen M4 hardware')
             pinned_inputs[path]=object_id
@@ -189,9 +191,9 @@ def prepare(out,source):
         for name,digest in PINNED.items():
             if sha(out/'memory'/name)!=digest:raise ValueError('ROM differs from the pinned image: '+name)
         receipt={'source_commit':checked,'baseline_commits':list(BASELINE),
-            'm4':{'hardware_commit':M4,'hardware_input_objects':pinned_inputs,'lanes':4,
+            'm4':{'hardware_commit':READLINE,'attention_parent':M4,'read_lines':1,'hardware_input_objects':pinned_inputs,'lanes':4,
                 'counter_mem':1,'defines':j['defines']},
-            'physical':{'base_commit':PHYSICAL_BASE,'pinned_files_sha256':constraints,
+            'physical':{'base_commit':PHYSICAL_BASE,'previous_image_commit':PREVIOUS_PHYSICAL,'pinned_files_sha256':constraints,
                 'board_top':'gemma_resident_top','decoder_clock_hz':125000000,'pl0_hz':100000000},
             'bitstream_qualified':False,'release_binding':'none; post-route digest binding is a separate owner',
             'native_inputs':{'routing':j['routing'],'ffn_weight_arena':j['ffn_weight_arena'],

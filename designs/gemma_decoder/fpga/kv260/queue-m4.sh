@@ -8,9 +8,9 @@ stage=$2
 digest=$3
 output=$4
 [[ $ahead =~ ^[1-9][0-9]*$ && $digest =~ ^[a-f0-9]{64}$ ]] || fail 'invalid predecessor or SHA-256'
-[[ $output = /*/resident-ffn4-rope-m4-img02 && $stage == "$output-stage" ]] || fail 'wrong run or stage path'
+[[ $output = /*/resident-ffn4-rope-m4-img03 && $stage == "$output-stage" ]] || fail 'wrong run or stage path'
 parent=$(cd -P "$(dirname "$output")" && pwd -P) || fail 'missing output parent'
-[[ $output == "$parent/resident-ffn4-rope-m4-img02" && ! -e $output && ! -L $output ]] || fail 'non-canonical or existing output'
+[[ $output == "$parent/resident-ffn4-rope-m4-img03" && ! -e $output && ! -L $output ]] || fail 'non-canonical or existing output'
 [[ -d $stage && ! -L $stage && -f $stage.tar && ! -L $stage.tar ]] || fail 'missing or linked stage/archive'
 
 verify_stage() {

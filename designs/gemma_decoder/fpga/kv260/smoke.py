@@ -52,6 +52,48 @@ def main():
     for name,value in (('LANES',4),('COUNTER_MEM',1)):
         if not re.search(r'^  parameter \\'+name+r' '+str(value)+r'$',attention,re.M):
             raise ValueError('elaborated M4 parameter '+name)
+    # Elaborate through the actual firmware wrapper. Only the PS/SmartConnect macro is modeled.
+    # A read-line disable at this exact instantiation must remove the 32 by 128-bit line memory.
+    board_top=stage/'rtl/gemma_resident_top.v'
+    disabled=out/'disabled-board-top.v'
+    marker='gemma_decoder_kv260 decoder('
+    assert board_top.read_text().count(marker)==1
+    disabled.write_text(board_top.read_text().replace(marker,'gemma_decoder_kv260 #(.READ_LINES(0)) decoder('))
+    for board,enabled in ((board_top,True),(disabled,False)):
+        log=out/('readline-elaboration.log' if enabled else 'disabled-elaboration.log')
+        command=('read_verilog -defer -sv -DGQA_FOLDED_EXP -DGQA_OUTPUT_LOOKAHEAD -I../include '+files+
+            f' "{board}" "{stub}"; hierarchy -check -top gemma_resident_top'+
+            '; select -assert-count 1 gemma_resident_top/c:decoder'+
+            '; select -assert-count 1 *gemma_decoder_kv260*/c:system'+
+            '; select -assert-count 1 *gemma_decoder_system*/c:scheduler'+
+            '; select -assert-count 1 *gemma_decoder_system*/c:transport'+
+            '; select -assert-count 1 *gemma_tensor_axi*/m:lines.data')
+        if enabled:
+            command+=('; select *gemma_tensor_axi* *gemma_decoder_system* gemma_decoder_kv260'+
+                '; write_rtlil -selected "'+str(out/'readline.il')+'"')
+        with log.open('w') as f:
+            result=subprocess.run(['yosys','-Q','-p',command],cwd=stage/'memory',stdout=f,stderr=subprocess.STDOUT)
+        if enabled and result.returncode:
+            raise ValueError('physical wrapper failed HP0 read-line hierarchy check: '+str(log))
+        if not enabled and (result.returncode==0 or 'which has 0 elements' not in log.read_text() or
+                '*gemma_tensor_axi*/m:lines.data' not in log.read_text().split('ERROR:')[-1]):
+            raise ValueError('disabled controller did not fail the HP0 line memory check: '+str(log))
+    il=(out/'readline.il').read_text()
+    mod={}
+    for name,body in re.findall(r'^module (.+?)\n(.*?)^end$',il,re.M|re.S):
+        mod[name]=body
+    def child(module,instance):
+        match=re.search(r'^  cell (\S+) '+re.escape(chr(92)+instance)+r'$',mod[module],re.M)
+        if not match:raise ValueError(f'missing child {module}.{instance}')
+        return match[1]
+    decoder=chr(92)+'gemma_decoder_kv260'
+    system=child(decoder,'system')
+    transport=child(system,'transport')
+    for module in (decoder,system,transport):
+        if not re.search(r'^  parameter '+re.escape(chr(92)+'READ_LINES')+r' 1$',mod[module],re.M):
+            raise ValueError('READ_LINES disabled in '+module)
+    if 'memory width 128 size 32 '+chr(92)+'lines.data' not in mod[transport]:
+        raise ValueError('missing elaborated HP0 line storage')
     elaborated=(out/'elaborate.log').read_text()
     for name in ('deck.hex','gelu_groups.hex','gelu_shapes.hex'):
         assert (stage/'memory'/name).is_file()
@@ -106,6 +148,8 @@ def main():
             assert f'.{n}(lane_{sig})' in v
             for lane in range(4):assert f'.hp{lane}_{sig}(lane_{sig}[{lane*w} +: {w}])' in v
     info={'decoder_commit':manifest['source_commit'],'m4_hardware_commit':manifest['m4']['hardware_commit'],
+        'hp0_readline':{'physical_top':'gemma_resident_top','decoder_system_transport_READ_LINES':[1,1,1],
+            'storage_words':32,'word_bits':128,'disabled_controller_rejected':True},
         'elaborated_attention':{'LANES':4,'COUNTER_MEM':1,'lane_cells':4},'tcl_port_check_and_3_mutants':'pass',
         'verilog_suffix_files_parse_as_verilog':len(list((stage/'rtl').glob('*.v'))),
         'yosys_elaboration_of_real_top':'pass','unresolved_or_duplicate_modules':0,
