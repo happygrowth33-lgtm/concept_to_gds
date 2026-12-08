@@ -1,0 +1,27 @@
+{
+  "zero_based_output": 7,
+  "TOKEN_position": 25,
+  "submit_input": 563,
+  "prior_MMIO_id": 563,
+  "gather": true,
+  "observed_DDR_id": 506,
+  "observed_MMIO_id": 506,
+  "following_position_26_submit": [
+    506,
+    1
+  ],
+  "native_A53_id": 506,
+  "Ollama_id": 506,
+  "separate_hybrid_img02_id": 496,
+  "native_sha256": "73506c6a2f5bcded9992c8bb92f1cfe7e6c06188e00c13d4f9490b77f3f888b0",
+  "ollama_sha256": "9d7d80868ab35f613b1b18cc8c60abf6de61f40c37f6ca6ed209fe8ac6992ecd",
+  "hybrid_trace_sha256": "671457e4384c8bd06e93617d96e8f7041f991f71a7840e3a3de2ff00e206ae03",
+  "trace_prefix_bytes": 1349334,
+  "trace_prefix_sha256": "ac2571535513bfb959fce2f1a8babdcdcf506f08791668e9d99867d83ed34adf",
+  "prefix_last_event": "submit,26,506,1",
+  "scope": "Scalar img03 selected RTL; distinct hybrid physical record used only for the cross-check.",
+  "offline_hybrid_id_mutation": {
+    "replacement": "ddr_token,25,496",
+    "rejection": "DDR token mismatch at output 7: got 496, expected 506"
+  }
+}
