@@ -1,0 +1,593 @@
+{
+  "op14_target_read_decimal_GBps": {
+    "125": 7.083088,
+    "166.667": 9.444118,
+    "200": 11.332941
+  },
+  "source": {
+    "rtl": "692b0fa99a6774530a119c5d3be207e87f4090b2",
+    "retire_csv_sha256": "f81a043915ea7710825f0713e4d53942e5ef1e9e78c12d20080a7148d877040e",
+    "mmio_csv_sha256": "6a730563f94dd5ab17925e8e4ecc7302e5b8cb84a7093d2fa11afa6e2436c32f",
+    "trace_archive_commit": "c9e44e1f978a7596c35abc9ca2a3c600aed4aaa8",
+    "simulator_total_cycles": 133033668,
+    "startup_cycles": 1072,
+    "startup_begin_service": 3,
+    "startup_outside_service": 1069,
+    "read_first_min_cycles": 24,
+    "write_response_min_cycles": 12
+  },
+  "phases": {
+    "prompt_to_first": {
+      "wall": 26236982,
+      "service": 26226665,
+      "outside_service": 10317,
+      "head_service": 14626357,
+      "head_fraction_service": 0.557690313,
+      "head_fraction_wall": 0.557471016,
+      "ops": {
+        "2": {
+          "commands": 6,
+          "service_cycles": 19620,
+          "physical_read_bytes": 5376,
+          "physical_write_bytes": 15360,
+          "ar": 21,
+          "b": 960
+        },
+        "3": {
+          "commands": 6,
+          "service_cycles": 32184,
+          "physical_read_bytes": 15360,
+          "physical_write_bytes": 15360,
+          "ar": 60,
+          "b": 960
+        },
+        "4": {
+          "commands": 973,
+          "service_cycles": 4680540,
+          "physical_read_bytes": 3322880,
+          "physical_write_bytes": 1661440,
+          "ar": 12980,
+          "b": 103840
+        },
+        "5": {
+          "commands": 325,
+          "service_cycles": 2037142,
+          "physical_read_bytes": 997888,
+          "physical_write_bytes": 266800,
+          "ar": 3898,
+          "b": 16675
+        },
+        "16": {
+          "commands": 432,
+          "service_cycles": 3525876,
+          "physical_read_bytes": 188346816,
+          "physical_write_bytes": 940032,
+          "ar": 735912,
+          "b": 3672
+        },
+        "8": {
+          "commands": 540,
+          "service_cycles": 1462860,
+          "physical_read_bytes": 1382400,
+          "physical_write_bytes": 552960,
+          "ar": 5400,
+          "b": 34560
+        },
+        "9": {
+          "commands": 432,
+          "service_cycles": 927936,
+          "physical_read_bytes": 442368,
+          "physical_write_bytes": 442368,
+          "ar": 1728,
+          "b": 27648
+        },
+        "10": {
+          "commands": 108,
+          "service_cycles": 193860,
+          "physical_read_bytes": 221184,
+          "physical_write_bytes": 110592,
+          "ar": 864,
+          "b": 6912
+        },
+        "11": {
+          "commands": 108,
+          "service_cycles": 932022,
+          "physical_read_bytes": 829440,
+          "physical_write_bytes": 442368,
+          "ar": 3240,
+          "b": 27648
+        },
+        "12": {
+          "commands": 216,
+          "service_cycles": 1314144,
+          "physical_read_bytes": 1105920,
+          "physical_write_bytes": 552960,
+          "ar": 4320,
+          "b": 34560
+        },
+        "17": {
+          "commands": 108,
+          "service_cycles": 7954632,
+          "physical_read_bytes": 451289664,
+          "physical_write_bytes": 276480,
+          "ar": 1762884,
+          "b": 1080
+        },
+        "14": {
+          "commands": 1,
+          "service_cycles": 3145849,
+          "physical_read_bytes": 178258608,
+          "physical_write_bytes": 4,
+          "ar": 696323,
+          "b": 1
+        }
+      },
+      "clock_sensitivity": {
+        "125": {
+          "elapsed_ms": 209.895856,
+          "speedup": 1.0,
+          "output_tokens_per_s": 4.764267
+        },
+        "166.667": {
+          "elapsed_ms": 180.643142,
+          "speedup": 1.16193648,
+          "output_tokens_per_s": 5.535776
+        },
+        "200": {
+          "elapsed_ms": 166.016785,
+          "speedup": 1.26430503,
+          "output_tokens_per_s": 6.023487
+        }
+      }
+    },
+    "post_first_decode": {
+      "wall": 106795614,
+      "service": 106771269,
+      "outside_service": 24345,
+      "head_service": 75889005,
+      "head_fraction_service": 0.710762415,
+      "head_fraction_wall": 0.71060039,
+      "ops": {
+        "2": {
+          "commands": 15,
+          "service_cycles": 49070,
+          "physical_read_bytes": 13568,
+          "physical_write_bytes": 38400,
+          "ar": 53,
+          "b": 2400
+        },
+        "3": {
+          "commands": 15,
+          "service_cycles": 80460,
+          "physical_read_bytes": 38400,
+          "physical_write_bytes": 38400,
+          "ar": 150,
+          "b": 2400
+        },
+        "4": {
+          "commands": 2445,
+          "service_cycles": 11790754,
+          "physical_read_bytes": 8371200,
+          "physical_write_bytes": 4185600,
+          "ar": 32700,
+          "b": 261600
+        },
+        "5": {
+          "commands": 825,
+          "service_cycles": 5158230,
+          "physical_read_bytes": 2526720,
+          "physical_write_bytes": 675600,
+          "ar": 9870,
+          "b": 42225
+        },
+        "16": {
+          "commands": 1080,
+          "service_cycles": 8814690,
+          "physical_read_bytes": 470867040,
+          "physical_write_bytes": 2350080,
+          "ar": 1839780,
+          "b": 9180
+        },
+        "8": {
+          "commands": 1350,
+          "service_cycles": 3657150,
+          "physical_read_bytes": 3456000,
+          "physical_write_bytes": 1382400,
+          "ar": 13500,
+          "b": 86400
+        },
+        "9": {
+          "commands": 1080,
+          "service_cycles": 2319840,
+          "physical_read_bytes": 1105920,
+          "physical_write_bytes": 1105920,
+          "ar": 4320,
+          "b": 69120
+        },
+        "10": {
+          "commands": 270,
+          "service_cycles": 484650,
+          "physical_read_bytes": 552960,
+          "physical_write_bytes": 276480,
+          "ar": 2160,
+          "b": 17280
+        },
+        "11": {
+          "commands": 270,
+          "service_cycles": 4056750,
+          "physical_read_bytes": 4976640,
+          "physical_write_bytes": 1105920,
+          "ar": 19440,
+          "b": 69120
+        },
+        "12": {
+          "commands": 540,
+          "service_cycles": 3285360,
+          "physical_read_bytes": 2764800,
+          "physical_write_bytes": 1382400,
+          "ar": 10800,
+          "b": 86400
+        },
+        "17": {
+          "commands": 270,
+          "service_cycles": 19886580,
+          "physical_read_bytes": 1128224160,
+          "physical_write_bytes": 691200,
+          "ar": 4407210,
+          "b": 2700
+        },
+        "14": {
+          "commands": 15,
+          "service_cycles": 47187735,
+          "physical_read_bytes": 2673879120,
+          "physical_write_bytes": 60,
+          "ar": 10444845,
+          "b": 15
+        }
+      },
+      "clock_sensitivity": {
+        "125": {
+          "elapsed_ms": 854.364912,
+          "speedup": 1.0,
+          "output_tokens_per_s": 17.556901
+        },
+        "166.667": {
+          "elapsed_ms": 702.586902,
+          "speedup": 1.21602738,
+          "output_tokens_per_s": 21.349672
+        },
+        "200": {
+          "elapsed_ms": 626.697897,
+          "speedup": 1.36328032,
+          "output_tokens_per_s": 23.934977
+        }
+      }
+    },
+    "prompt_to_final": {
+      "wall": 133032596,
+      "service": 132997934,
+      "outside_service": 34662,
+      "head_service": 90515362,
+      "head_fraction_service": 0.680577204,
+      "head_fraction_wall": 0.680399877,
+      "ops": {
+        "2": {
+          "commands": 21,
+          "service_cycles": 68690,
+          "physical_read_bytes": 18944,
+          "physical_write_bytes": 53760,
+          "ar": 74,
+          "b": 3360
+        },
+        "3": {
+          "commands": 21,
+          "service_cycles": 112644,
+          "physical_read_bytes": 53760,
+          "physical_write_bytes": 53760,
+          "ar": 210,
+          "b": 3360
+        },
+        "4": {
+          "commands": 3418,
+          "service_cycles": 16471294,
+          "physical_read_bytes": 11694080,
+          "physical_write_bytes": 5847040,
+          "ar": 45680,
+          "b": 365440
+        },
+        "5": {
+          "commands": 1150,
+          "service_cycles": 7195372,
+          "physical_read_bytes": 3524608,
+          "physical_write_bytes": 942400,
+          "ar": 13768,
+          "b": 58900
+        },
+        "16": {
+          "commands": 1512,
+          "service_cycles": 12340566,
+          "physical_read_bytes": 659213856,
+          "physical_write_bytes": 3290112,
+          "ar": 2575692,
+          "b": 12852
+        },
+        "8": {
+          "commands": 1890,
+          "service_cycles": 5120010,
+          "physical_read_bytes": 4838400,
+          "physical_write_bytes": 1935360,
+          "ar": 18900,
+          "b": 120960
+        },
+        "9": {
+          "commands": 1512,
+          "service_cycles": 3247776,
+          "physical_read_bytes": 1548288,
+          "physical_write_bytes": 1548288,
+          "ar": 6048,
+          "b": 96768
+        },
+        "10": {
+          "commands": 378,
+          "service_cycles": 678510,
+          "physical_read_bytes": 774144,
+          "physical_write_bytes": 387072,
+          "ar": 3024,
+          "b": 24192
+        },
+        "11": {
+          "commands": 378,
+          "service_cycles": 4988772,
+          "physical_read_bytes": 5806080,
+          "physical_write_bytes": 1548288,
+          "ar": 22680,
+          "b": 96768
+        },
+        "12": {
+          "commands": 756,
+          "service_cycles": 4599504,
+          "physical_read_bytes": 3870720,
+          "physical_write_bytes": 1935360,
+          "ar": 15120,
+          "b": 120960
+        },
+        "17": {
+          "commands": 378,
+          "service_cycles": 27841212,
+          "physical_read_bytes": 1579513824,
+          "physical_write_bytes": 967680,
+          "ar": 6170094,
+          "b": 3780
+        },
+        "14": {
+          "commands": 16,
+          "service_cycles": 50333584,
+          "physical_read_bytes": 2852137728,
+          "physical_write_bytes": 64,
+          "ar": 11141168,
+          "b": 16
+        }
+      },
+      "clock_sensitivity": {
+        "125": {
+          "elapsed_ms": 1064.260768,
+          "speedup": 1.0,
+          "output_tokens_per_s": 15.033909
+        },
+        "166.667": {
+          "elapsed_ms": 883.230044,
+          "speedup": 1.20496441,
+          "output_tokens_per_s": 18.115326
+        },
+        "200": {
+          "elapsed_ms": 792.714682,
+          "speedup": 1.34255211,
+          "output_tokens_per_s": 20.183807
+        }
+      }
+    }
+  },
+  "positions": [
+    {
+      "position": 0,
+      "wall": 3818790,
+      "service": 3817259,
+      "outside": 1531,
+      "op14": 0,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 1,
+      "wall": 3830076,
+      "service": 3828326,
+      "outside": 1750,
+      "op14": 0,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 2,
+      "wall": 3841362,
+      "service": 3839249,
+      "outside": 2113,
+      "op14": 0,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 3,
+      "wall": 3851622,
+      "service": 3850209,
+      "outside": 1413,
+      "op14": 0,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 4,
+      "wall": 3862908,
+      "service": 3861214,
+      "outside": 1694,
+      "op14": 0,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 5,
+      "wall": 7032224,
+      "service": 7030408,
+      "outside": 1816,
+      "op14": 3145849,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 6,
+      "wall": 7042484,
+      "service": 7041324,
+      "outside": 1160,
+      "op14": 3145849,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 7,
+      "wall": 7053770,
+      "service": 7052326,
+      "outside": 1444,
+      "op14": 3145849,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 8,
+      "wall": 7065056,
+      "service": 7063288,
+      "outside": 1768,
+      "op14": 3145849,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 9,
+      "wall": 7076342,
+      "service": 7074254,
+      "outside": 2088,
+      "op14": 3145849,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 10,
+      "wall": 7086602,
+      "service": 7085187,
+      "outside": 1415,
+      "op14": 3145849,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 11,
+      "wall": 7097888,
+      "service": 7096151,
+      "outside": 1737,
+      "op14": 3145849,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 12,
+      "wall": 7109174,
+      "service": 7107110,
+      "outside": 2064,
+      "op14": 3145849,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 13,
+      "wall": 7119434,
+      "service": 7118105,
+      "outside": 1329,
+      "op14": 3145849,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 14,
+      "wall": 7130720,
+      "service": 7129059,
+      "outside": 1661,
+      "op14": 3145849,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 15,
+      "wall": 7142006,
+      "service": 7139998,
+      "outside": 2008,
+      "op14": 3145849,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 16,
+      "wall": 7152266,
+      "service": 7150937,
+      "outside": 1329,
+      "op14": 3145849,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 17,
+      "wall": 7163552,
+      "service": 7161939,
+      "outside": 1613,
+      "op14": 3145849,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 18,
+      "wall": 7174838,
+      "service": 7172907,
+      "outside": 1931,
+      "op14": 3145849,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 19,
+      "wall": 7185098,
+      "service": 7183873,
+      "outside": 1225,
+      "op14": 3145849,
+      "op16": 587646,
+      "op17": 1325772
+    },
+    {
+      "position": 20,
+      "wall": 7196384,
+      "service": 7194811,
+      "outside": 1573,
+      "op14": 3145849,
+      "op16": 587646,
+      "op17": 1325772
+    }
+  ],
+  "same_img03_seven_position_prefix": {
+    "position6_wall": 7042484,
+    "position6_head": 5059267,
+    "six_prompt_plus_15_copies_of_position6": 131874242,
+    "actual_extra_cycles_vs_cloned": 1158354,
+    "extra_service_cycles_by_op": {
+      "2": 320,
+      "4": 79,
+      "11": 1151010
+    },
+    "extra_outside_service": 6945
+  }
+}
