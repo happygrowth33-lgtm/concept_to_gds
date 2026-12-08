@@ -5,11 +5,13 @@
 module kv_hp_reader #(
     parameter integer MAX_BURST_BEATS = 16,   // 1..256 beats (16 beats = 256 B recommended)
     parameter integer MAX_OUTSTANDING = 8,    // Power of two >= 2; pipelined AR bursts in flight
-    parameter integer FIFO_DEPTH      = 128   // Power of two >= MAX_BURST_BEATS * MAX_OUTSTANDING
+    parameter integer FIFO_DEPTH      = 128,  // Power of two >= MAX_BURST_BEATS * MAX_OUTSTANDING
+    parameter integer ENABLE_CANCEL   = 0
 ) (
     input  wire         clk,
     input  wire         resetn,
 
+    input wire cancel, output wire protocol_error,
     input  wire         start,
     input  wire [31:0]  base_addr,
     input  wire [31:0]  length_bytes,
@@ -108,7 +110,9 @@ module kv_hp_reader #(
                                 : (r_beat_idx <  {1'b0, expected_arlen});
     wire r_ok = !err_latched && r_has_burst && (m_axi_rresp == AXI_OKAY) && r_len_ok;
     wire r_err_now = r_fire && !r_ok;
-    wire err_any   = err_latched || r_err_now;
+    assign protocol_error = state==S_RUN && (err_latched || r_err_now);
+    wire cancelled=ENABLE_CANCEL!=0 && cancel;
+    wire err_any   = err_latched || r_err_now || cancelled;
 
     wire r_push       = r_fire && r_ok;
     wire r_burst_done = r_fire && r_has_burst && m_axi_rlast;
@@ -206,7 +210,7 @@ module kv_hp_reader #(
                 end
 
                 S_RUN: begin
-                    if (r_err_now)
+                    if (r_err_now || cancelled)
                         err_latched <= 1'b1;
 
                     // AR channel update

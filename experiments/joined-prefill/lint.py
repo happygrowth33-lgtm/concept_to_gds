@@ -12,6 +12,7 @@ assert hashlib.sha256((stage/'memory/deck.hex').read_bytes()).hexdigest()=='c5d4
 files=[]
 for path in sorted((stage/'rtl').glob('*')):
     name=path.name.split('_',1)[1]
+    if name=="kv_hp_reader.v": path=here/"designs/kv260_live_prefill/rtl"/name
     files.append(rtl/name if (rtl/name).is_file() else path)
 files.extend(sorted(rtl.glob('gemma_pair*.sv')))
 args=['nice','-n','15','verilator','--lint-only','--top-module','gemma_decoder_kv260','--Mdir',str(out/'obj'),'-Wno-fatal',
