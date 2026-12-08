@@ -1,0 +1,140 @@
+{
+  "attempts": [
+    {
+      "cohort": "diagnostic_contended",
+      "collection": "13b18e19081dbf0b94f377d3b25a2eb7ea7b8733af9eac7bc2da1ab057d8be3d",
+      "golden": {
+        "holdout_qualification": 2,
+        "holdout_timed": 2,
+        "matched_requests": 20,
+        "matched_tokens": 320,
+        "primary_timed_requests": 12,
+        "qualification_requests": 6
+      },
+      "inventory_count": 155,
+      "manifest": "081ee7ef392a634791f2ef85d3475f54367c796299c04f3fa28b19bbefa4cbbd",
+      "restoration_exit": 0,
+      "runs": "d4566898256a0dcb1920507012da6238352416fecf84de4fdab85e6be25fb414",
+      "summary": "58f3b422e60a8bcefc06e5ce13c5273c9f121609af989d468b01df2a24118e19",
+      "terminal": "86e83704130524b77f925a6051fd2369920b2e3b4de7b8fa20715244182de1af",
+      "verification": "7f7557e413799219fbd468f5bac0f381f85e27ca50d145294b46718653c90c6e",
+      "workload_exit": 0
+    },
+    {
+      "cohort": "quiet",
+      "collection": "fb9acca0dc464e9cb53ce64142e2c60b9261c2e21c471a301e634065cdcf5e7d",
+      "golden": {
+        "holdout_qualification": 2,
+        "holdout_timed": 2,
+        "matched_requests": 20,
+        "matched_tokens": 320,
+        "primary_timed_requests": 12,
+        "qualification_requests": 6
+      },
+      "inventory_count": 155,
+      "manifest": "63eb8cf0e269bc101802a3fa0489226e91edd46f8994ab1f5e79be36d20db69d",
+      "restoration_exit": 0,
+      "runs": "3269563eb9569ed63aee4b9b9afb87e9c1f5b3538706acc14a049da31adf2fdc",
+      "summary": "5b408a66daf3f8a1722338af77e198cb82454522b273de1b98b95c663e021a6a",
+      "terminal": "4fb14d44adb23fd63675c4ca671a6450793010d1c3750ba6f55654a8a767a753",
+      "verification": "e327ba12ebcf089ccb3e8e827ee1bcfab4823dcdf73ca96c88a8dc3cd82b031f",
+      "workload_exit": 0
+    }
+  ],
+  "comparison_file_sha256": "d8d7619501cee37eb07211afd0a6f742c55e05ebc563e1ff0cb49fdf6a7b7a9e",
+  "constant_manifest_fields": [
+    "inputs",
+    "oracles",
+    "program_sha256",
+    "plan",
+    "arms",
+    "timed_rounds",
+    "source"
+  ],
+  "libc6": "2.35-0ubuntu3.18",
+  "observed_medians": [
+    {
+      "q0-neon": {
+        "median_decode_tokens_per_s": 13.687211402752313,
+        "median_delivered_tokens_per_s": 9.558506469886588
+      },
+      "q0-scalar": {
+        "median_decode_tokens_per_s": 13.69633994008933,
+        "median_delivered_tokens_per_s": 9.368721297990922
+      }
+    },
+    {
+      "q0-neon": {
+        "median_decode_tokens_per_s": 13.704714366831968,
+        "median_delivered_tokens_per_s": 9.572339939769396
+      },
+      "q0-scalar": {
+        "median_decode_tokens_per_s": 13.703747598160716,
+        "median_delivered_tokens_per_s": 9.371696175995615
+      }
+    }
+  ],
+  "oracle_sha256": {
+    "holdout.json": "9d7d80868ab35f613b1b18cc8c60abf6de61f40c37f6ca6ed209fe8ac6992ecd",
+    "ollama.json": "7b613736c5a13d3abbb8983e87661b55bb9f404a45558d3c5c19fea908593957"
+  },
+  "program_sha256": "d87edf3a2910d65d29d2f1c81f8422c533c007524a03027068e078f37b79a8a4",
+  "qualified_pair": {
+    "all_groups_quiet": true,
+    "cohort": "quiet",
+    "contrast": "q0-neon over q0-scalar",
+    "decode_percent": [
+      -0.10568358975779901,
+      0.09973940169847317,
+      0.2087583863818132
+    ],
+    "delivered_percent": [
+      1.97287682171301,
+      2.2205408045934405,
+      2.2540624220238614
+    ],
+    "median_decode_percent": 0.09973940169847317,
+    "median_delivered_percent": 2.2205408045934405,
+    "positive_rounds": 3
+  },
+  "runtime_input_sha256": {
+    "affinity_client": "0a0e6fbe4c6392491b3c685a2ee746e34ef88f0bea3e5a28a19d73dc58387772",
+    "check_transport": "a757893f37b5a16dea63905851267064868caa4e1cb6e30d8840d81cf12daf5c",
+    "gen3.tgz": "7d49c660341e9144ffa4f9abd6b23a41a773a2710a27e63990061534ace891a1",
+    "gen3_trial.py": "6339146f2539739a9dc8efd522e4acf41e9c7765d20159f39d63140e59179844",
+    "khh.ko": "269ccb2192f2d1bebca1cde446bacfe26301bb642b84f2fb010671ddd7190567",
+    "kv260-head-prefill-dma.bit.bin": "c9ccc8b79b0b3742171b1d6745ca460d2f2b8b1ae3fd74325c573ef0caab9420",
+    "libggml-base.so": "fb052f040b8576ab2b48dc71d804416041a0d366918baf6f073ebfcbb4f6ea1f",
+    "libggml-cpu.so": "615b92685fc966d2cb362a09fa9461d0ac5e6518d2a220adc40b171fa1833190",
+    "libggml.so": "0758b3beb6eb627fafd8c0c188c54d3e14b268355480f4c7b36e057e7cb27130",
+    "libkhh_user.so": "04bbe9a4ca1841b6e24dba07bfcd3a6ff2760a33a18cad0f98bb99653507ad3c",
+    "libllama.so": "f14f6a4f972a3fb527d7e677bfda17ed6ac447fbb169df98918c19a2bd603eca",
+    "libpfl_project.so": "dac92b0dfdca27a12d793b6c47e88c46a6790a6e5d92d3a172730b63706f36d2",
+    "model.gguf": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+    "noise.py": "e27ca5a28f91629440893544a655a8da1bea08222ccb916b3ff4dd28b25798f8",
+    "pfl1.ko": "958904ab6c5c0381d487107a26dd580681123c4da90063a4b3dbabb2bf1215cf"
+  },
+  "schedule": [
+    "0-short-q0-scalar-qualify",
+    "0-storage-q0-scalar-qualify",
+    "0-holdout-q0-scalar-qualify",
+    "0-short-q0-neon-qualify",
+    "0-storage-q0-neon-qualify",
+    "0-holdout-q0-neon-qualify",
+    "1-short-q0-scalar",
+    "1-short-q0-neon",
+    "1-storage-q0-neon",
+    "1-storage-q0-scalar",
+    "2-short-q0-neon",
+    "2-short-q0-scalar",
+    "2-storage-q0-scalar",
+    "2-storage-q0-neon",
+    "3-short-q0-scalar",
+    "3-short-q0-neon",
+    "3-storage-q0-neon",
+    "3-storage-q0-scalar",
+    "0-holdout-q0-scalar",
+    "0-holdout-q0-neon"
+  ],
+  "source": "241c722aff7c36df6baec5e341cd80a3c33f8e46"
+}

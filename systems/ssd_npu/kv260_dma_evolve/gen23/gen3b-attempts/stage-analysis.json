@@ -1,0 +1,1134 @@
+{
+  "1": {
+    "paired_percent": {
+      "decode": [
+        -2.2112586123035127,
+        -0.06664946530933191,
+        -0.09168425590153628
+      ],
+      "delivered": [
+        -11.99533820180978,
+        2.025731856666124,
+        2.006100102981545
+      ]
+    },
+    "per_prompt": {
+      "short": {
+        "convert_ms": {
+          "median_paired_delta": 12.350716,
+          "neon_median": 3.407366,
+          "paired_deltas": [
+            9.576827000000002,
+            12.461131,
+            12.350716
+          ],
+          "scalar_median": 15.861737
+        },
+        "device_ms": {
+          "median_paired_delta": -0.014352999999999838,
+          "neon_median": 30.195651,
+          "paired_deltas": [
+            -20.113268,
+            -0.014352999999999838,
+            -0.010561000000002707
+          ],
+          "scalar_median": 30.181298
+        },
+        "elapsed_ms": {
+          "median_paired_delta": 11.665506999999934,
+          "neon_median": 1346.9828440000001,
+          "paired_deltas": [
+            -529.5941400000002,
+            13.471622999999909,
+            11.665506999999934
+          ],
+          "scalar_median": 1358.759946
+        },
+        "gate_wall_ms": {
+          "median_paired_delta": 12.439927999999995,
+          "neon_median": 100.99155,
+          "paired_deltas": [
+            -69.897854,
+            12.928629999999998,
+            12.439927999999995
+          ],
+          "scalar_median": 113.136394
+        },
+        "graph_publish_ms": {
+          "median_paired_delta": -0.023044999999999982,
+          "neon_median": 0.438367,
+          "paired_deltas": [
+            -0.522572,
+            -0.005720999999999976,
+            -0.023044999999999982
+          ],
+          "scalar_median": 0.415322
+        },
+        "head_decode_driver_ms": {
+          "median_paired_delta": -0.035768999999959306,
+          "neon_median": 419.30681,
+          "paired_deltas": [
+            -1.3559470000000147,
+            -0.02151200000002973,
+            -0.035768999999959306
+          ],
+          "scalar_median": 419.271041
+        },
+        "head_decode_ioctl_ms": {
+          "median_paired_delta": -0.03348100000005161,
+          "neon_median": 419.604004,
+          "paired_deltas": [
+            -1.4371969999999692,
+            -0.03348100000005161,
+            -0.03144899999995232
+          ],
+          "scalar_median": 419.572555
+        },
+        "head_prefill_driver_ms": {
+          "median_paired_delta": -0.025629999999999598,
+          "neon_median": 27.976781,
+          "paired_deltas": [
+            -0.2389019999999995,
+            -0.025629999999999598,
+            0.002520000000000522
+          ],
+          "scalar_median": 27.950271
+        },
+        "head_prefill_ioctl_ms": {
+          "median_paired_delta": -0.023089999999999833,
+          "neon_median": 27.994161,
+          "paired_deltas": [
+            -0.2380720000000025,
+            -0.023089999999999833,
+            -0.00011999999999900979
+          ],
+          "scalar_median": 27.966871
+        },
+        "init_ms": {
+          "median_paired_delta": -0.007250000000000034,
+          "neon_median": 0.342743,
+          "paired_deltas": [
+            -0.007250000000000034,
+            -0.04996099999999998,
+            -0.0007590000000000097
+          ],
+          "scalar_median": 0.333593
+        },
+        "input_cpu_ms": {
+          "median_paired_delta": 0.022728000000000748,
+          "neon_median": 40.068189,
+          "paired_deltas": [
+            -3.8594969999999975,
+            0.2913250000000005,
+            0.022728000000000748
+          ],
+          "scalar_median": 39.825918
+        },
+        "input_prep_ms": {
+          "median_paired_delta": 0.028233000000000175,
+          "neon_median": 40.122405,
+          "paired_deltas": [
+            -50.016898000000005,
+            0.28155399999999986,
+            0.028233000000000175
+          ],
+          "scalar_median": 39.922457
+        },
+        "ioctl_ms": {
+          "median_paired_delta": -0.027439999999998577,
+          "neon_median": 54.103259,
+          "paired_deltas": [
+            -28.992528999999998,
+            0.056519999999999015,
+            -0.027439999999998577
+          ],
+          "scalar_median": 54.042718
+        },
+        "kernel_ms": {
+          "median_paired_delta": -0.04048300000000182,
+          "neon_median": 53.848619,
+          "paired_deltas": [
+            -22.516705999999992,
+            0.06583599999999734,
+            -0.04048300000000182
+          ],
+          "scalar_median": 53.807323
+        },
+        "out_copy_ms": {
+          "median_paired_delta": -0.026089999999999947,
+          "neon_median": 23.488455,
+          "paired_deltas": [
+            -2.409787999999999,
+            0.07821999999999818,
+            -0.026089999999999947
+          ],
+          "scalar_median": 23.462365
+        },
+        "pack_ms": {
+          "median_paired_delta": 0.0009690000000000046,
+          "neon_median": 0.05955,
+          "paired_deltas": [
+            -0.0057919999999999985,
+            0.0016600000000000018,
+            0.0009690000000000046
+          ],
+          "scalar_median": 0.05937
+        },
+        "prefill_ms": {
+          "median_paired_delta": 12.276927999999998,
+          "neon_median": 259.909806,
+          "paired_deltas": [
+            -479.44909599999994,
+            13.07231200000001,
+            12.276927999999998
+          ],
+          "scalar_median": 271.911075
+        },
+        "quant_ms": {
+          "median_paired_delta": -0.005821000000000021,
+          "neon_median": 0.288102,
+          "paired_deltas": [
+            -0.005821000000000021,
+            0.03556199999999998,
+            -0.033602999999999994
+          ],
+          "scalar_median": 0.282281
+        },
+        "return_ms": {
+          "median_paired_delta": -0.0009510000000000005,
+          "neon_median": 0.048191,
+          "paired_deltas": [
+            -0.004959999999999999,
+            0.0009800000000000017,
+            -0.0009510000000000005
+          ],
+          "scalar_median": 0.04724
+        },
+        "stage_ms": {
+          "median_paired_delta": 0.033673000000000286,
+          "neon_median": 39.402251,
+          "paired_deltas": [
+            -50.050036000000006,
+            0.3499139999999983,
+            0.033673000000000286
+          ],
+          "scalar_median": 39.259141
+        },
+        "submit_ms": {
+          "median_paired_delta": -0.02463799999999594,
+          "neon_median": 94.397415,
+          "paired_deltas": [
+            -79.103217,
+            0.36808500000000777,
+            -0.02463799999999594
+          ],
+          "scalar_median": 94.040695
+        },
+        "tail15_ms": {
+          "median_paired_delta": -0.6050210000003062,
+          "neon_median": 1086.431943,
+          "paired_deltas": [
+            -50.094172999999955,
+            0.3971200000000863,
+            -0.6050210000003062
+          ],
+          "scalar_median": 1086.207846
+        },
+        "tail_ms_per_token": {
+          "median_paired_delta": -0.0403347333333528,
+          "neon_median": 72.42879620000001,
+          "paired_deltas": [
+            -3.3396115333333256,
+            0.02647466666667242,
+            -0.0403347333333528
+          ],
+          "scalar_median": 72.4138564
+        },
+        "tail_tokens_per_s": {
+          "median_paired_delta": -0.007707067264602685,
+          "neon_median": 13.806663267447762,
+          "paired_deltas": [
+            -0.6087959525870872,
+            0.0050448615181828416,
+            -0.007707067264602685
+          ],
+          "scalar_median": 13.809511738695358
+        },
+        "ttft_ms": {
+          "median_paired_delta": 12.270528000000013,
+          "neon_median": 260.550901,
+          "paired_deltas": [
+            -479.4999670000001,
+            13.074502999999993,
+            12.270528000000013
+          ],
+          "scalar_median": 272.5521
+        },
+        "up_wall_ms": {
+          "median_paired_delta": -0.010587000000000013,
+          "neon_median": 0.539953,
+          "paired_deltas": [
+            -1.1698650000000002,
+            -0.010587000000000013,
+            -0.009699999999999931
+          ],
+          "scalar_median": 0.527356
+        }
+      },
+      "storage": {
+        "convert_ms": {
+          "median_paired_delta": 58.26979,
+          "neon_median": 15.645833,
+          "paired_deltas": [
+            58.48260400000001,
+            56.78027,
+            58.26979
+          ],
+          "scalar_median": 73.915623
+        },
+        "device_ms": {
+          "median_paired_delta": -0.00949100000001124,
+          "neon_median": 124.828826,
+          "paired_deltas": [
+            -0.13483999999999696,
+            -0.00949100000001124,
+            0.08326900000000137
+          ],
+          "scalar_median": 124.819335
+        },
+        "elapsed_ms": {
+          "median_paired_delta": 55.4311009999999,
+          "neon_median": 1999.006666,
+          "paired_deltas": [
+            63.34135399999968,
+            54.345896000000266,
+            55.4311009999999
+          ],
+          "scalar_median": 2055.166404
+        },
+        "gate_wall_ms": {
+          "median_paired_delta": 57.941216999999995,
+          "neon_median": 298.234573,
+          "paired_deltas": [
+            59.51992000000001,
+            57.01867100000004,
+            57.941216999999995
+          ],
+          "scalar_median": 356.17579
+        },
+        "graph_publish_ms": {
+          "median_paired_delta": -0.09421199999999974,
+          "neon_median": 2.931583,
+          "paired_deltas": [
+            -0.09421199999999974,
+            -0.055951000000000306,
+            -0.24956699999999987
+          ],
+          "scalar_median": 2.746043
+        },
+        "head_decode_driver_ms": {
+          "median_paired_delta": 0.017134999999996126,
+          "neon_median": 419.216312,
+          "paired_deltas": [
+            -0.00191300000000183,
+            0.04846199999997225,
+            0.017134999999996126
+          ],
+          "scalar_median": 419.264774
+        },
+        "head_decode_ioctl_ms": {
+          "median_paired_delta": 0.0116769999999633,
+          "neon_median": 419.50992,
+          "paired_deltas": [
+            -0.011100999999996475,
+            0.04620199999999386,
+            0.0116769999999633
+          ],
+          "scalar_median": 419.549007
+        },
+        "head_prefill_driver_ms": {
+          "median_paired_delta": -0.03479899999999958,
+          "neon_median": 27.972141,
+          "paired_deltas": [
+            -0.03479899999999958,
+            -0.02659099999999981,
+            -0.06109100000000112
+          ],
+          "scalar_median": 27.93713
+        },
+        "head_prefill_ioctl_ms": {
+          "median_paired_delta": -0.03825900000000004,
+          "neon_median": 27.993281,
+          "paired_deltas": [
+            -0.03825900000000004,
+            -0.02590099999999751,
+            -0.06058099999999911
+          ],
+          "scalar_median": 27.9554
+        },
+        "init_ms": {
+          "median_paired_delta": 0.0022010000000000085,
+          "neon_median": 0.344863,
+          "paired_deltas": [
+            0.028330000000000022,
+            -0.005139999999999978,
+            0.0022010000000000085
+          ],
+          "scalar_median": 0.346133
+        },
+        "input_cpu_ms": {
+          "median_paired_delta": 0.160933,
+          "neon_median": 40.556685,
+          "paired_deltas": [
+            1.0153809999999979,
+            0.160933,
+            -0.45633400000000535
+          ],
+          "scalar_median": 40.717618
+        },
+        "input_prep_ms": {
+          "median_paired_delta": 0.12750699999999426,
+          "neon_median": 40.691653,
+          "paired_deltas": [
+            1.0177809999999994,
+            0.12750699999999426,
+            -0.47728099999999785
+          ],
+          "scalar_median": 40.81916
+        },
+        "ioctl_ms": {
+          "median_paired_delta": 0.10387000000000057,
+          "neon_median": 233.26357,
+          "paired_deltas": [
+            -0.03664000000000556,
+            0.11251500000000192,
+            0.10387000000000057
+          ],
+          "scalar_median": 233.36744
+        },
+        "kernel_ms": {
+          "median_paired_delta": 0.08202599999998483,
+          "neon_median": 232.724028,
+          "paired_deltas": [
+            0.05347000000000435,
+            0.11460399999998572,
+            0.08202599999998483
+          ],
+          "scalar_median": 232.806054
+        },
+        "out_copy_ms": {
+          "median_paired_delta": 0.12246000000000379,
+          "neon_median": 107.534697,
+          "paired_deltas": [
+            0.19069000000000358,
+            0.12246000000000379,
+            -0.0025610000000000355
+          ],
+          "scalar_median": 107.532136
+        },
+        "pack_ms": {
+          "median_paired_delta": 0.004661000000000026,
+          "neon_median": 0.19254,
+          "paired_deltas": [
+            0.008892000000000011,
+            -0.0006799999999999862,
+            0.004661000000000026
+          ],
+          "scalar_median": 0.196671
+        },
+        "prefill_ms": {
+          "median_paired_delta": 56.863016000000016,
+          "neon_median": 893.747076,
+          "paired_deltas": [
+            62.754692999999975,
+            56.19100700000001,
+            56.863016000000016
+          ],
+          "scalar_median": 950.461268
+        },
+        "quant_ms": {
+          "median_paired_delta": 0.00880700000000001,
+          "neon_median": 1.143478,
+          "paired_deltas": [
+            0.025058000000000025,
+            0.00880700000000001,
+            -0.0010539999999998884
+          ],
+          "scalar_median": 1.164058
+        },
+        "return_ms": {
+          "median_paired_delta": 0.0016620000000000246,
+          "neon_median": 0.174963,
+          "paired_deltas": [
+            0.002908999999999995,
+            0.0016620000000000246,
+            0.0005290000000000017
+          ],
+          "scalar_median": 0.176273
+        },
+        "stage_ms": {
+          "median_paired_delta": 0.11932600000000093,
+          "neon_median": 39.687236,
+          "paired_deltas": [
+            1.0473799999999969,
+            0.11932600000000093,
+            -0.4889129999999966
+          ],
+          "scalar_median": 39.806562
+        },
+        "submit_ms": {
+          "median_paired_delta": 0.1702799999999911,
+          "neon_median": 274.183359,
+          "paired_deltas": [
+            0.9752399999999852,
+            0.1702799999999911,
+            -0.3799690000000169
+          ],
+          "scalar_median": 274.278068
+        },
+        "tail15_ms": {
+          "median_paired_delta": -1.402514999999994,
+          "neon_median": 1104.1753039999999,
+          "paired_deltas": [
+            0.5632699999998749,
+            -1.857960999999932,
+            -1.402514999999994
+          ],
+          "scalar_median": 1103.537132
+        },
+        "tail_ms_per_token": {
+          "median_paired_delta": -0.09350100000000339,
+          "neon_median": 73.61168693333333,
+          "paired_deltas": [
+            0.03755133333332594,
+            -0.1238640666666555,
+            -0.09350100000000339
+          ],
+          "scalar_median": 73.56914213333333
+        },
+        "tail_tokens_per_s": {
+          "median_paired_delta": -0.017277253402788517,
+          "neon_median": 13.584799393412263,
+          "paired_deltas": [
+            0.006933167562838349,
+            -0.022846694229967213,
+            -0.017277253402788517
+          ],
+          "scalar_median": 13.592655439527158
+        },
+        "ttft_ms": {
+          "median_paired_delta": 56.833616000000006,
+          "neon_median": 894.9561649999999,
+          "paired_deltas": [
+            62.77808400000015,
+            56.203857000000085,
+            56.833616000000006
+          ],
+          "scalar_median": 951.664978
+        },
+        "up_wall_ms": {
+          "median_paired_delta": 0.007214000000000054,
+          "neon_median": 1.825262,
+          "paired_deltas": [
+            0.007214000000000054,
+            0.024521000000000015,
+            -0.114479
+          ],
+          "scalar_median": 1.801146
+        }
+      }
+    },
+    "whole_request_round_rates": {
+      "q0-neon": {
+        "decode": [
+          13.393205928247598,
+          13.687211402752313,
+          13.701012968363631
+        ],
+        "delivered": [
+          8.232676221647557,
+          9.558506469886588,
+          9.567578035451463
+        ]
+      },
+      "q0-scalar": {
+        "decode": [
+          13.696061262460113,
+          13.69633994008933,
+          13.713586167798994
+        ],
+        "delivered": [
+          9.35481831692791,
+          9.368721297990922,
+          9.379417530708844
+        ]
+      }
+    }
+  },
+  "2": {
+    "paired_percent": {
+      "decode": [
+        -0.10568358975779901,
+        0.09973940169847317,
+        0.2087583863818132
+      ],
+      "delivered": [
+        1.97287682171301,
+        2.2205408045934405,
+        2.2540624220238614
+      ]
+    },
+    "per_prompt": {
+      "short": {
+        "convert_ms": {
+          "median_paired_delta": 12.376172,
+          "neon_median": 3.434989,
+          "paired_deltas": [
+            12.296449,
+            12.376172,
+            12.407799
+          ],
+          "scalar_median": 15.798593
+        },
+        "device_ms": {
+          "median_paired_delta": -0.0017709999999979686,
+          "neon_median": 30.149351,
+          "paired_deltas": [
+            0.025475000000000136,
+            -0.0017709999999979686,
+            -0.028235999999999706
+          ],
+          "scalar_median": 30.145048
+        },
+        "elapsed_ms": {
+          "median_paired_delta": 13.88806099999988,
+          "neon_median": 1346.640962,
+          "paired_deltas": [
+            11.337859000000208,
+            13.88806099999988,
+            16.11788999999999
+          ],
+          "scalar_median": 1358.754422
+        },
+        "gate_wall_ms": {
+          "median_paired_delta": 12.435986,
+          "neon_median": 100.707441,
+          "paired_deltas": [
+            12.435986,
+            12.693027,
+            12.39858000000001
+          ],
+          "scalar_median": 113.285504
+        },
+        "graph_publish_ms": {
+          "median_paired_delta": -0.00706699999999999,
+          "neon_median": 0.4201,
+          "paired_deltas": [
+            -0.00988,
+            -0.00706699999999999,
+            0.011546
+          ],
+          "scalar_median": 0.429861
+        },
+        "head_decode_driver_ms": {
+          "median_paired_delta": 0.1407769999999573,
+          "neon_median": 419.179267,
+          "paired_deltas": [
+            0.1407769999999573,
+            0.2882570000000442,
+            0.016881000000012136
+          ],
+          "scalar_median": 419.289667
+        },
+        "head_decode_ioctl_ms": {
+          "median_paired_delta": 0.1489400000000387,
+          "neon_median": 419.489264,
+          "paired_deltas": [
+            0.1489400000000387,
+            0.28895199999999477,
+            0.010035000000016225
+          ],
+          "scalar_median": 419.583036
+        },
+        "head_prefill_driver_ms": {
+          "median_paired_delta": -0.024696999999999747,
+          "neon_median": 27.959845,
+          "paired_deltas": [
+            -0.024696999999999747,
+            0.008586999999998568,
+            -0.028327999999998354
+          ],
+          "scalar_median": 27.938818
+        },
+        "head_prefill_ioctl_ms": {
+          "median_paired_delta": -0.023486000000001894,
+          "neon_median": 27.976835,
+          "paired_deltas": [
+            -0.023486000000001894,
+            0.009156999999998305,
+            -0.026277000000000328
+          ],
+          "scalar_median": 27.957299
+        },
+        "init_ms": {
+          "median_paired_delta": -0.00032999999999999696,
+          "neon_median": 0.335647,
+          "paired_deltas": [
+            0.0016399999999999748,
+            -0.00032999999999999696,
+            -0.003281000000000034
+          ],
+          "scalar_median": 0.335317
+        },
+        "input_cpu_ms": {
+          "median_paired_delta": -0.012679999999996028,
+          "neon_median": 39.877877,
+          "paired_deltas": [
+            -0.012679999999996028,
+            0.3680969999999988,
+            -0.07708399999999926
+          ],
+          "scalar_median": 39.889356
+        },
+        "input_prep_ms": {
+          "median_paired_delta": -0.010827000000006137,
+          "neon_median": 39.924311,
+          "paired_deltas": [
+            -0.010827000000006137,
+            0.4367809999999963,
+            -0.07095799999999741
+          ],
+          "scalar_median": 39.937471
+        },
+        "ioctl_ms": {
+          "median_paired_delta": -0.03631599999999935,
+          "neon_median": 53.966759,
+          "paired_deltas": [
+            0.18366100000000074,
+            -0.1442960000000042,
+            -0.03631599999999935
+          ],
+          "scalar_median": 54.034708
+        },
+        "kernel_ms": {
+          "median_paired_delta": -0.030597000000000207,
+          "neon_median": 53.718947,
+          "paired_deltas": [
+            0.18451799999999707,
+            -0.12783199999999795,
+            -0.030597000000000207
+          ],
+          "scalar_median": 53.801682
+        },
+        "out_copy_ms": {
+          "median_paired_delta": 0.0035550000000021953,
+          "neon_median": 23.423825,
+          "paired_deltas": [
+            0.15736599999999967,
+            -0.12387000000000015,
+            0.0035550000000021953
+          ],
+          "scalar_median": 23.449764
+        },
+        "pack_ms": {
+          "median_paired_delta": 0.0020590000000000053,
+          "neon_median": 0.058913,
+          "paired_deltas": [
+            0.0028899999999999967,
+            -0.002493000000000002,
+            0.0020590000000000053
+          ],
+          "scalar_median": 0.061151
+        },
+        "prefill_ms": {
+          "median_paired_delta": 12.390021000000047,
+          "neon_median": 259.61020299999996,
+          "paired_deltas": [
+            12.390021000000047,
+            12.875923000000057,
+            12.111790999999982
+          ],
+          "scalar_median": 272.016981
+        },
+        "quant_ms": {
+          "median_paired_delta": -0.007199000000000011,
+          "neon_median": 0.281999,
+          "paired_deltas": [
+            -0.007199000000000011,
+            -0.010643000000000014,
+            0.008580000000000032
+          ],
+          "scalar_median": 0.280256
+        },
+        "return_ms": {
+          "median_paired_delta": 0.0005900000000000002,
+          "neon_median": 0.047211,
+          "paired_deltas": [
+            -0.0005519999999999969,
+            0.0005900000000000002,
+            0.0006070000000000034
+          ],
+          "scalar_median": 0.04771
+        },
+        "stage_ms": {
+          "median_paired_delta": -0.017825999999999453,
+          "neon_median": 39.266518,
+          "paired_deltas": [
+            -0.017825999999999453,
+            0.4378340000000023,
+            -0.07862800000000192
+          ],
+          "scalar_median": 39.274279
+        },
+        "submit_ms": {
+          "median_paired_delta": 0.15628599999999437,
+          "neon_median": 94.05464,
+          "paired_deltas": [
+            0.15628599999999437,
+            0.30585699999998894,
+            -0.10492200000000196
+          ],
+          "scalar_median": 94.17815
+        },
+        "tail15_ms": {
+          "median_paired_delta": 0.9877760000001672,
+          "neon_median": 1086.095309,
+          "paired_deltas": [
+            -1.0462419999996655,
+            0.9877760000001672,
+            4.012608999999884
+          ],
+          "scalar_median": 1085.6584010000001
+        },
+        "tail_ms_per_token": {
+          "median_paired_delta": 0.06585173333334637,
+          "neon_median": 72.40635393333334,
+          "paired_deltas": [
+            -0.06974946666663584,
+            0.06585173333334637,
+            0.26750726666665514
+          ],
+          "scalar_median": 72.37722673333334
+        },
+        "tail_tokens_per_s": {
+          "median_paired_delta": 0.012582259930971063,
+          "neon_median": 13.81094262695135,
+          "paired_deltas": [
+            -0.01330620940720273,
+            0.012582259930971063,
+            0.050837088483001835
+          ],
+          "scalar_median": 13.816500647149692
+        },
+        "ttft_ms": {
+          "median_paired_delta": 12.384100999999987,
+          "neon_median": 260.247587,
+          "paired_deltas": [
+            12.384100999999987,
+            12.900284999999997,
+            12.10528099999999
+          ],
+          "scalar_median": 272.650934
+        },
+        "up_wall_ms": {
+          "median_paired_delta": -0.003819000000000017,
+          "neon_median": 0.532792,
+          "paired_deltas": [
+            -0.004514000000000018,
+            0.001558999999999977,
+            -0.003819000000000017
+          ],
+          "scalar_median": 0.528973
+        }
+      },
+      "storage": {
+        "convert_ms": {
+          "median_paired_delta": 58.359298,
+          "neon_median": 15.50432,
+          "paired_deltas": [
+            58.036705,
+            58.359298,
+            58.393181000000006
+          ],
+          "scalar_median": 73.830532
+        },
+        "device_ms": {
+          "median_paired_delta": -0.029672000000005028,
+          "neon_median": 124.841948,
+          "paired_deltas": [
+            0.07681000000000893,
+            -0.029672000000005028,
+            -0.040388000000007196
+          ],
+          "scalar_median": 124.812276
+        },
+        "elapsed_ms": {
+          "median_paired_delta": 59.23463400000037,
+          "neon_median": 1996.3243109999999,
+          "paired_deltas": [
+            54.71681599999988,
+            60.28605199999993,
+            59.23463400000037
+          ],
+          "scalar_median": 2055.782221
+        },
+        "gate_wall_ms": {
+          "median_paired_delta": 58.47465599999998,
+          "neon_median": 297.534808,
+          "paired_deltas": [
+            58.166664000000026,
+            58.47465599999998,
+            59.09606200000002
+          ],
+          "scalar_median": 356.201523
+        },
+        "graph_publish_ms": {
+          "median_paired_delta": 0.056261000000000116,
+          "neon_median": 2.811776,
+          "paired_deltas": [
+            -0.33240999999999987,
+            0.056261000000000116,
+            0.19256199999999968
+          ],
+          "scalar_median": 2.868037
+        },
+        "head_decode_driver_ms": {
+          "median_paired_delta": 0.00840299999998706,
+          "neon_median": 419.282456,
+          "paired_deltas": [
+            -0.0878839999999741,
+            0.13910499999997228,
+            0.00840299999998706
+          ],
+          "scalar_median": 419.290859
+        },
+        "head_decode_ioctl_ms": {
+          "median_paired_delta": -0.00295499999998583,
+          "neon_median": 419.588199,
+          "paired_deltas": [
+            -0.07305800000000318,
+            0.1394430000000284,
+            -0.00295499999998583
+          ],
+          "scalar_median": 419.585244
+        },
+        "head_prefill_driver_ms": {
+          "median_paired_delta": -0.008316000000000656,
+          "neon_median": 27.955235,
+          "paired_deltas": [
+            -0.001024000000001024,
+            -0.008316000000000656,
+            -0.020953999999999695
+          ],
+          "scalar_median": 27.934281
+        },
+        "head_prefill_ioctl_ms": {
+          "median_paired_delta": -0.01072799999999674,
+          "neon_median": 27.974915,
+          "paired_deltas": [
+            -0.006213999999999942,
+            -0.01072799999999674,
+            -0.02134399999999914
+          ],
+          "scalar_median": 27.953571
+        },
+        "init_ms": {
+          "median_paired_delta": -0.0017610000000000126,
+          "neon_median": 0.351287,
+          "paired_deltas": [
+            -0.0017610000000000126,
+            -0.0036490000000000133,
+            0.0009489999999999776
+          ],
+          "scalar_median": 0.348168
+        },
+        "input_cpu_ms": {
+          "median_paired_delta": 0.22756199999999893,
+          "neon_median": 40.381574,
+          "paired_deltas": [
+            0.22756199999999893,
+            -0.09463000000000221,
+            0.44795400000000285
+          ],
+          "scalar_median": 40.722796
+        },
+        "input_prep_ms": {
+          "median_paired_delta": 0.13685699999999912,
+          "neon_median": 40.512996,
+          "paired_deltas": [
+            0.13685699999999912,
+            -0.1314660000000032,
+            0.4515620000000027
+          ],
+          "scalar_median": 40.824866
+        },
+        "ioctl_ms": {
+          "median_paired_delta": -0.02848800000001006,
+          "neon_median": 233.252985,
+          "paired_deltas": [
+            0.1473450000000014,
+            -0.04555899999999724,
+            -0.02848800000001006
+          ],
+          "scalar_median": 233.237842
+        },
+        "kernel_ms": {
+          "median_paired_delta": 0.0005810000000110449,
+          "neon_median": 232.779113,
+          "paired_deltas": [
+            0.04023100000000568,
+            -0.10876700000000028,
+            0.0005810000000110449
+          ],
+          "scalar_median": 232.779694
+        },
+        "out_copy_ms": {
+          "median_paired_delta": -0.03692000000000917,
+          "neon_median": 107.510889,
+          "paired_deltas": [
+            -0.03692000000000917,
+            -0.0781859999999881,
+            0.040095000000007985
+          ],
+          "scalar_median": 107.473969
+        },
+        "pack_ms": {
+          "median_paired_delta": 0.009708999999999995,
+          "neon_median": 0.194492,
+          "paired_deltas": [
+            -0.005932999999999994,
+            0.011613000000000012,
+            0.009708999999999995
+          ],
+          "scalar_median": 0.199755
+        },
+        "prefill_ms": {
+          "median_paired_delta": 58.64165300000002,
+          "neon_median": 892.192181,
+          "paired_deltas": [
+            55.99290900000017,
+            59.08496200000002,
+            58.64165300000002
+          ],
+          "scalar_median": 951.170942
+        },
+        "quant_ms": {
+          "median_paired_delta": 0.01547900000000002,
+          "neon_median": 1.139121,
+          "paired_deltas": [
+            0.01547900000000002,
+            -0.019001999999999963,
+            0.017371999999999943
+          ],
+          "scalar_median": 1.141724
+        },
+        "return_ms": {
+          "median_paired_delta": 0.0007410000000000194,
+          "neon_median": 0.175394,
+          "paired_deltas": [
+            0.0011589999999999934,
+            0.0007410000000000194,
+            0.000127000000000016
+          ],
+          "scalar_median": 0.176135
+        },
+        "stage_ms": {
+          "median_paired_delta": 0.15231500000000153,
+          "neon_median": 39.435977,
+          "paired_deltas": [
+            0.15231500000000153,
+            -0.06705800000000295,
+            0.4480170000000001
+          ],
+          "scalar_median": 39.805078
+        },
+        "submit_ms": {
+          "median_paired_delta": 0.2838160000000016,
+          "neon_median": 274.037265,
+          "paired_deltas": [
+            0.2838160000000016,
+            -0.19581599999997934,
+            0.42064400000003843
+          ],
+          "scalar_median": 274.321522
+        },
+        "tail15_ms": {
+          "median_paired_delta": 0.5571700000000419,
+          "neon_median": 1102.932437,
+          "paired_deltas": [
+            -1.2698120000000017,
+            1.1933999999998832,
+            0.5571700000000419
+          ],
+          "scalar_median": 1103.489607
+        },
+        "tail_ms_per_token": {
+          "median_paired_delta": 0.03714466666666283,
+          "neon_median": 73.52882913333333,
+          "paired_deltas": [
+            -0.0846541333333306,
+            0.07955999999998653,
+            0.03714466666666283
+          ],
+          "scalar_median": 73.5659738
+        },
+        "tail_tokens_per_s": {
+          "median_paired_delta": 0.006866917454406263,
+          "neon_median": 13.600107764352568,
+          "paired_deltas": [
+            -0.015618323394868128,
+            0.014719162177790679,
+            0.006866917454406263
+          ],
+          "scalar_median": 13.593240846898162
+        },
+        "ttft_ms": {
+          "median_paired_delta": 58.677463999999986,
+          "neon_median": 893.391874,
+          "paired_deltas": [
+            55.986627999999996,
+            59.092652000000044,
+            58.677463999999986
+          ],
+          "scalar_median": 952.3806569999999
+        },
+        "up_wall_ms": {
+          "median_paired_delta": -0.005819000000000019,
+          "neon_median": 1.788947,
+          "paired_deltas": [
+            -0.14790400000000004,
+            -0.005819000000000019,
+            0.025109000000000048
+          ],
+          "scalar_median": 1.783128
+        }
+      }
+    },
+    "whole_request_round_rates": {
+      "q0-neon": {
+        "decode": [
+          13.68926498576763,
+          13.71820545867799,
+          13.704714366831968
+        ],
+        "delivered": [
+          9.55754582015821,
+          9.57979851366612,
+          9.572339939769396
+        ]
+      },
+      "q0-scalar": {
+        "decode": [
+          13.703747598160716,
+          13.704536635831863,
+          13.676164227072604
+        ],
+        "delivered": [
+          9.3726352713069,
+          9.371696175995615,
+          9.361329724253252
+        ]
+      }
+    }
+  }
+}
