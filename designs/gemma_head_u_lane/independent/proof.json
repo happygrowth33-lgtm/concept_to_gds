@@ -1,0 +1,67 @@
+{
+  "pinned_lane_sha256": "ee2716797bc28552c9f1e5120a54fafce5e28e4848f4e4a9958eb691cd18ef16",
+  "pinned_q8_sha256": "9de7d6f5bd17ab23215a1b2e36cb40af511bd2c04823bea51f53b454e2d09f04",
+  "hardfloat_13_source_manifest_sha256": "bec4edb0713f9880e2af6a39ecd4fb120500ee739f8421b93dc4b47f940eb05e",
+  "arithmetic": {
+    "byte_and_scale_sign_cases": 262144,
+    "signed_ranges_product_count": [
+      [
+        -16256,
+        16384,
+        16
+      ],
+      [
+        -65024,
+        65536,
+        18
+      ],
+      [
+        -130048,
+        131072,
+        19
+      ]
+    ],
+    "finite_binary16_encodings": 63488,
+    "maximum_abs_term": 562400331825152,
+    "alternating_lane_abs_caps": [
+      562400331825152,
+      1124800663650304,
+      1687200995475456,
+      2249601327300608,
+      2812001524908032,
+      3374401722515456,
+      3936801920122880,
+      4499202117730304,
+      5061602315337728,
+      5624002512945152
+    ],
+    "abs_caps_acc_then_three_reductions": [
+      5624002512945152,
+      11248005025890304,
+      22496010051780608,
+      44992020103561216
+    ],
+    "reachable_positive_row_bits": "0x5b1fd801"
+  },
+  "argmax": {
+    "three_row_interval_tie_cases": 216,
+    "rejected": [
+      "strict_survivor_with_seed_retention",
+      "threshold_from_U"
+    ]
+  },
+  "sat": [
+    "original",
+    "ignore_activation_scale_sign",
+    "swap_even_odd_nibbles",
+    "zero_extend_high_nibble",
+    "lose_negative_zero_tie"
+  ],
+  "one_step_sat": [
+    "state_original",
+    "ignore_bad_activation",
+    "clear_earlier_bus_fault",
+    "replace_on_equal",
+    "count_unaccepted_error"
+  ]
+}

@@ -66,7 +66,7 @@ activation. `u_i` always fits a signed byte.
 | U-6 | `numeric_fault` is set and stays set if any activation or weight block scale has exponent 31, if a `U` has exponent 255, or if a row arrives beyond `rows`. The caller must then use the plain scan. No value is guaranteed after a fault. |
 | U-7 | Any pattern of `beat_valid` gaps and `u_ready` stalls gives the same outputs as none. |
 | U-8 | `gemma_q8_exact` and the HardFloat sources are instantiated unmodified. |
-| U-10 | A non-finite exact score cannot hide behind a finite `U`. With every block scale finite, no score can overflow: a lane sum is at most 8 × 128 × 127 in magnitude, a scale product at most 65,504² ≈ 4.3e9, so each of the 80 terms is below 5.6e14 and any partial sum below 4.5e16, far inside binary32. So `F`, `U` and the lower bound are finite for every row, including rows the second pass skips, exactly when all scales are finite. The first pass reads every scale of every row and the activation, and U-6 faults on any exponent 31. This holds for any finite input, not only the frozen GGUF. |
+| U-10 | For any signed-byte weights and activations and finite binary16 scales, every exactly evaluated score, upper bound and lower bound is finite. Eight products span −130,048 to **+131,072**, attained at the upper end by eight (−128) × (−128) products. The scale magnitude is at most 65,504². Each rounded binary32 term has magnitude at most 562,400,331,825,152. Through ten RNE additions per parity lane and three pairwise reductions, every partial sum has magnitude at most 44,992,020,103,561,216. Both signs of zero have equal numerical score. The first pass checks every accepted activation and row scale, including rows later skipped. Exponent 31 raises U-6 independently of the resulting score. [Independent finite-domain proof and real RTL extremes](independent/README.md) |
 | U-11 | `transport_fault` is set and stays set when an accepted beat carries `beat_error`. Values are not altered. The lane cannot see response errors that arrive without a beat, or errors of bursts issued by other parts of the head; see Integration obligations. |
 | U-9 | Safety of the bound, `U(row) >= F(row)` for every finite row, is a property of the definition; the test checks it against the exact lane on real rows. |
 
@@ -76,10 +76,15 @@ activation. `u_i` always fits a signed byte.
   gather, must fail the command even if it arrives after the winner is
   known. The reader must hold completion until every issued burst has
   returned its last beat.
-- A fault of any lane, numeric or transport, selects the plain scan or a
-  command error. No token may be delivered from a faulted first pass.
-- The threshold row and every survivor are evaluated by the exact lane,
-  whose own non-finite check still applies.
+- An accepted transport error on an issued transfer remains a command error through
+  drain and fallback. The first pass cannot observe faults on low-plane transfers
+  that the command never issues. A numeric fault invalidates the first-pass result;
+  any full-scan fallback must apply its own exact numeric and transport checks.
+- Take the threshold from an exact row score on the same immutable activation and
+  tensor generation. Evaluate all rows with finite numeric `U >= T` and minimize
+  the absolute vocabulary ID on equal exact scores, including ±0 and cross-port ties.
+  Row IDs must stay in range. Check every high-plane scale before pruning, including
+  on non-survivors. The exact lane retains its own non-finite check.
 
 ## Microarchitecture
 

@@ -3,6 +3,7 @@
 //   tb real HEAD.bin HIDDEN.bin POSITION FIRST_ROW ROWS [gaps]   real rows at line rate (or with gaps)
 //   tb directed                                                  synthetic cases (U lane only)
 #include "oracle.h"
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <random>
@@ -155,6 +156,21 @@ int main(int argc, char** argv) {
             Result r = run(act, rows, (int)n, 1000, gap, stall, 7); long bb; const long bad = check(r, expected(rows, act), 1000, bb);
             emit(name, n, bad, bb, r, false, false, note);
         };
+        {   // Reach the positive 18-bit and 19-bit signed destinations at their critical boundary.
+            uint8_t act[680]; std::vector<uint8_t> rows(2*360,0x88);
+            for (unsigned b=0;b<20;++b) {
+                act[b*34]=255; act[b*34+1]=0x7b;
+                std::fill_n(act+b*34+2,32,uint8_t(0x80));
+                for (unsigned row=0;row<2;++row) {
+                    rows[row*360+b*18]=255; rows[row*360+b*18+1]=0x7b;
+                }
+            }
+            Result r=run(act,rows,2,1000,0.2,0.3,19);
+            long best_bad;
+            const long bad=check(r,std::vector<uint32_t>(2,0x5b1fd801),1000,best_bad);
+            emit("full_int8_max_finite_row",2,bad,best_bad,r,false,false,
+                 "eight (-128)*(-128) products per lane, both scales 65504, two tied rows");
+        }
         simple("random", 0, 0, 4000, 0, 0, "random nibbles, activations and scales of both signs in the weights");
         simple("negative_activation_scale", 4, 0, 2000, 0, 0, "activation block scales of both signs: the XOR of U-4");
         simple("nibbles_all_minus8_x_minus127", 1, 1, 64, 0, 0, "signed extremes");

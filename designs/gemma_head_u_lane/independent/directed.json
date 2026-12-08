@@ -1,0 +1,107 @@
+{
+  "expected_cases": [
+    {
+      "case": "max_pair",
+      "exact_bits": "5b1fd801",
+      "upper_bits": "5b1fd801",
+      "numeric_fault": false,
+      "inject_last_response_error": false
+    },
+    {
+      "case": "min_pair",
+      "exact_bits": "db1e9851",
+      "upper_bits": "db0bdd01",
+      "numeric_fault": false,
+      "inject_last_response_error": false
+    },
+    {
+      "case": "negative_activation",
+      "exact_bits": "db1fd801",
+      "upper_bits": "db0d1cb1",
+      "numeric_fault": false,
+      "inject_last_response_error": false
+    },
+    {
+      "case": "negative_weight",
+      "exact_bits": "5b1e9851",
+      "upper_bits": "5b1e9851",
+      "numeric_fault": false,
+      "inject_last_response_error": false
+    },
+    {
+      "case": "two_negative_scales",
+      "exact_bits": "5b1fd801",
+      "upper_bits": "5b1fd801",
+      "numeric_fault": false,
+      "inject_last_response_error": false
+    },
+    {
+      "case": "min_subnormal_both",
+      "exact_bits": "33200000",
+      "upper_bits": "33200000",
+      "numeric_fault": false,
+      "inject_last_response_error": false
+    },
+    {
+      "case": "negative_subnormal",
+      "exact_bits": "b3200000",
+      "upper_bits": "b30d4000",
+      "numeric_fault": false,
+      "inject_last_response_error": false
+    },
+    {
+      "case": "minus_zero",
+      "exact_bits": "00000000",
+      "upper_bits": "00000000",
+      "numeric_fault": false,
+      "inject_last_response_error": false
+    },
+    {
+      "case": "plus_zero",
+      "exact_bits": "00000000",
+      "upper_bits": "00000000",
+      "numeric_fault": false,
+      "inject_last_response_error": false
+    },
+    {
+      "case": "zero_activation_code",
+      "exact_bits": "00000000",
+      "upper_bits": "00000000",
+      "numeric_fault": false,
+      "inject_last_response_error": false
+    },
+    {
+      "case": "zero_times_infinity",
+      "exact_bits": "00000000",
+      "upper_bits": "00000000",
+      "numeric_fault": true,
+      "inject_last_response_error": false
+    },
+    {
+      "case": "nan_activation",
+      "exact_bits": "00000000",
+      "upper_bits": "00000000",
+      "numeric_fault": true,
+      "inject_last_response_error": false
+    },
+    {
+      "case": "last_beat_error",
+      "exact_bits": "4b200000",
+      "upper_bits": "4b200000",
+      "numeric_fault": false,
+      "inject_last_response_error": true
+    }
+  ],
+  "real_rtl": {
+    "plain": {
+      "rows": 26,
+      "scenarios": 13
+    },
+    "upper": {
+      "rows": 26,
+      "scenarios": 13
+    },
+    "narrow_half": "max_pair want 5b1fd801 observed db1fd801 fault 0 transport 0",
+    "narrow_lane": "max_pair want 5b1fd801 observed db1fd801 fault 0 transport 0"
+  }
+}
