@@ -1,0 +1,332 @@
+{
+  "scope": "complete first layer, first prompt token, no generated token",
+  "complete_request": false,
+  "retirements": 33,
+  "matched_write_bytes": 53664,
+  "coverage": "all 32 nonempty descriptor output blocks compared bitwise, including A53 Q/K/V/O and FFN down, single-key Flash arithmetic, distinct native-derived RMS/quantization and residuals",
+  "sim_clocks": 221459,
+  "writes": {
+    "1": {
+      "op": 2,
+      "bytes": 2560,
+      "sha256": "5f58a4810e7ba9ac081191f76716d9cf8847a7f05390d9d180706b047993731c"
+    },
+    "2": {
+      "op": 3,
+      "bytes": 2560,
+      "sha256": "aa2b70e7cedaaa578e2473234205c748c2f2f1af39e42fe5eb4dfc3c40fc525d"
+    },
+    "3": {
+      "op": 4,
+      "bytes": 2560,
+      "sha256": "6ccfbfdb390e77766d3ca7886c5ed4578add84b018efc863daa18b90a6fb54b9"
+    },
+    "4": {
+      "op": 5,
+      "bytes": 688,
+      "sha256": "314cd518964d75eba639e7db88cb8bb0e74b26fa5f760edc506705a9677f582c"
+    },
+    "5": {
+      "op": 16,
+      "bytes": 4096,
+      "sha256": "28f76cdef9ecf7a79dd550e313ca3f8f624142f6d875f5a18753e45df0843039"
+    },
+    "6": {
+      "op": 16,
+      "bytes": 1024,
+      "sha256": "bf0d693e012f6bb861e84a706a89858ba885673fffe614c5288b21af0b0fe8ee"
+    },
+    "7": {
+      "op": 16,
+      "bytes": 1024,
+      "sha256": "3a1da42a0a7b3cc8e479363d6589b0330670e01e2c0de60420c8d6459574d243"
+    },
+    "8": {
+      "op": 4,
+      "bytes": 1024,
+      "sha256": "edbdec7dbb29414f18d8ef9d879ab9176b407da9e8427f07ecd92235177878c2"
+    },
+    "9": {
+      "op": 8,
+      "bytes": 1024,
+      "sha256": "edbdec7dbb29414f18d8ef9d879ab9176b407da9e8427f07ecd92235177878c2"
+    },
+    "10": {
+      "op": 9,
+      "bytes": 1024,
+      "sha256": "1e83ca1b37940eb73d2e817f287767ff80c6439c76f4e10632a2e3d6a2d92159"
+    },
+    "11": {
+      "op": 4,
+      "bytes": 1024,
+      "sha256": "978cd7e041b1507ad0d5dd2eee12d32e8335484dd6c4a4bec7ae21e8a68a60c3"
+    },
+    "12": {
+      "op": 8,
+      "bytes": 1024,
+      "sha256": "978cd7e041b1507ad0d5dd2eee12d32e8335484dd6c4a4bec7ae21e8a68a60c3"
+    },
+    "13": {
+      "op": 9,
+      "bytes": 1024,
+      "sha256": "dcb4cfb525c22415a277f1af7771f8ba8ab2c245c201fe28dc7ea323d2989850"
+    },
+    "14": {
+      "op": 4,
+      "bytes": 1024,
+      "sha256": "b41df6165e58b03d0d6f83526ee05b4e88f89c81c2938ce144d796fa0796950f"
+    },
+    "15": {
+      "op": 8,
+      "bytes": 1024,
+      "sha256": "b41df6165e58b03d0d6f83526ee05b4e88f89c81c2938ce144d796fa0796950f"
+    },
+    "16": {
+      "op": 9,
+      "bytes": 1024,
+      "sha256": "56dda5bfd0f604eb8aa590e2103d8ee06434eb87b9c83ab7960dfa36af3803fb"
+    },
+    "17": {
+      "op": 4,
+      "bytes": 1024,
+      "sha256": "64741c25a82f659bcc00e8bf5b55b4152b6e70cd0035882cd786d43bce0321e6"
+    },
+    "18": {
+      "op": 8,
+      "bytes": 1024,
+      "sha256": "64741c25a82f659bcc00e8bf5b55b4152b6e70cd0035882cd786d43bce0321e6"
+    },
+    "19": {
+      "op": 9,
+      "bytes": 1024,
+      "sha256": "015622a515f15845557da8185a6e1159c0181712ced9f0e3931f10e67966af5d"
+    },
+    "20": {
+      "op": 4,
+      "bytes": 1024,
+      "sha256": "0fbea8532c808a42b7ea1a4e17b715b1915b724034e471659f2c029679c8a7d1"
+    },
+    "21": {
+      "op": 8,
+      "bytes": 1024,
+      "sha256": "be9115e6c97417288cb5d116e34d308d71daf5c6d204bc66350e24974f56401a"
+    },
+    "22": {
+      "op": 10,
+      "bytes": 1024,
+      "sha256": "66eca484ddb78f1c09062a43e76ed5d39a96b6b80750d81a73f8971c5228bf1a"
+    },
+    "23": {
+      "op": 11,
+      "bytes": 4096,
+      "sha256": "8110325f86f4eb764d4f10e392601a2c27fb212a2b54535686a2524c2ed2abb3"
+    },
+    "24": {
+      "op": 5,
+      "bytes": 1088,
+      "sha256": "4963a8e409ed2a5b543db89e66c3d9a082d52bcd48b3edaa14bdc75e544a4815"
+    },
+    "25": {
+      "op": 16,
+      "bytes": 2560,
+      "sha256": "25fcc96c87c489c5107ed083016b414c14832c729c873c509038fea3e40327ed"
+    },
+    "26": {
+      "op": 4,
+      "bytes": 2560,
+      "sha256": "b7b4118e1c71cb7878a77976d8afc3c31092484f642c15f9547367df57872afd"
+    },
+    "27": {
+      "op": 12,
+      "bytes": 2560,
+      "sha256": "ff0ae484bbb777fd04e48507a44c7a2c5bd088bda944bc38c4b35a4337cf30d6"
+    },
+    "28": {
+      "op": 4,
+      "bytes": 2560,
+      "sha256": "fb3c4ff1a252ebdd293b96961a24e7ad93c4fc6ba5160f5da145a03ba85e684b"
+    },
+    "29": {
+      "op": 5,
+      "bytes": 688,
+      "sha256": "d98ceb744f459dd3bfa9eec0a387741d907631ea0eba981b8f5d7a2bc8a55210"
+    },
+    "30": {
+      "op": 17,
+      "bytes": 2560,
+      "sha256": "0d164bef5e1fa0eea78c186bb34e35141be116d7fec8e47d1518978b9ca67b38"
+    },
+    "31": {
+      "op": 4,
+      "bytes": 2560,
+      "sha256": "fa6ed9d309212c7a5631708c7ac7001334706df6fcda926a89346db09fe69d5d"
+    },
+    "32": {
+      "op": 12,
+      "bytes": 2560,
+      "sha256": "df7ea5dc13de03e95ae990283fcd8478206e54cdcc5918d6fd51ae53aeec57b0"
+    }
+  },
+  "matched_simulated_traffic": {
+    "boundary": "sum of actual descriptor issue-to-retire intervals, DDR 192/96 ns, HP at 125 MHz",
+    "baseline": "accepted historical scalar R2 short 6+16, first position truncated after PC32",
+    "per_op": {
+      "1": {
+        "n4_read_bytes": 0,
+        "n4_write_bytes": 0,
+        "n4_AR": 0,
+        "n4_B": 0,
+        "n4_clocks": 3,
+        "r2_read_bytes": 0,
+        "r2_write_bytes": 0,
+        "r2_AR": 0,
+        "r2_B": 0,
+        "r2_clocks": 3
+      },
+      "2": {
+        "n4_read_bytes": 1280,
+        "n4_write_bytes": 2560,
+        "n4_AR": 5,
+        "n4_B": 160,
+        "n4_clocks": 3330,
+        "r2_read_bytes": 768,
+        "r2_write_bytes": 2560,
+        "r2_AR": 3,
+        "r2_B": 160,
+        "r2_clocks": 3250
+      },
+      "3": {
+        "n4_read_bytes": 2560,
+        "n4_write_bytes": 2560,
+        "n4_AR": 10,
+        "n4_B": 160,
+        "n4_clocks": 5364,
+        "r2_read_bytes": 2560,
+        "r2_write_bytes": 2560,
+        "r2_AR": 10,
+        "r2_B": 160,
+        "r2_clocks": 5364
+      },
+      "4": {
+        "n4_read_bytes": 30720,
+        "n4_write_bytes": 15360,
+        "n4_AR": 120,
+        "n4_B": 960,
+        "n4_clocks": 43273,
+        "r2_read_bytes": 30720,
+        "r2_write_bytes": 15360,
+        "r2_AR": 120,
+        "r2_B": 960,
+        "r2_clocks": 43273
+      },
+      "5": {
+        "n4_read_bytes": 9216,
+        "n4_write_bytes": 2464,
+        "n4_AR": 36,
+        "n4_B": 154,
+        "n4_clocks": 18814,
+        "r2_read_bytes": 9216,
+        "r2_write_bytes": 2464,
+        "r2_AR": 36,
+        "r2_B": 154,
+        "r2_clocks": 18814
+      },
+      "16": {
+        "n4_read_bytes": 1743952,
+        "n4_write_bytes": 8704,
+        "n4_AR": 6814,
+        "n4_B": 34,
+        "n4_clocks": 32647,
+        "r2_read_bytes": 1743952,
+        "r2_write_bytes": 8704,
+        "r2_AR": 6814,
+        "r2_B": 34,
+        "r2_clocks": 32647
+      },
+      "8": {
+        "n4_read_bytes": 12800,
+        "n4_write_bytes": 5120,
+        "n4_AR": 50,
+        "n4_B": 320,
+        "n4_clocks": 13545,
+        "r2_read_bytes": 12800,
+        "r2_write_bytes": 5120,
+        "r2_AR": 50,
+        "r2_B": 320,
+        "r2_clocks": 13545
+      },
+      "9": {
+        "n4_read_bytes": 4096,
+        "n4_write_bytes": 4096,
+        "n4_AR": 16,
+        "n4_B": 256,
+        "n4_clocks": 8592,
+        "r2_read_bytes": 4096,
+        "r2_write_bytes": 4096,
+        "r2_AR": 16,
+        "r2_B": 256,
+        "r2_clocks": 8592
+      },
+      "10": {
+        "n4_read_bytes": 2048,
+        "n4_write_bytes": 1024,
+        "n4_AR": 8,
+        "n4_B": 64,
+        "n4_clocks": 1795,
+        "r2_read_bytes": 2048,
+        "r2_write_bytes": 1024,
+        "r2_AR": 8,
+        "r2_B": 64,
+        "r2_clocks": 1795
+      },
+      "11": {
+        "n4_read_bytes": 5120,
+        "n4_write_bytes": 4096,
+        "n4_AR": 20,
+        "n4_B": 256,
+        "n4_clocks": 7104,
+        "r2_read_bytes": 5120,
+        "r2_write_bytes": 4096,
+        "r2_AR": 20,
+        "r2_B": 256,
+        "r2_clocks": 7104
+      },
+      "12": {
+        "n4_read_bytes": 10240,
+        "n4_write_bytes": 5120,
+        "n4_AR": 40,
+        "n4_B": 320,
+        "n4_clocks": 12168,
+        "r2_read_bytes": 10240,
+        "r2_write_bytes": 5120,
+        "r2_AR": 40,
+        "r2_B": 320,
+        "r2_clocks": 12168
+      },
+      "17": {
+        "n4_read_bytes": 4178608,
+        "n4_write_bytes": 2560,
+        "n4_AR": 16323,
+        "n4_B": 10,
+        "n4_clocks": 73654,
+        "r2_read_bytes": 4178608,
+        "r2_write_bytes": 2560,
+        "r2_AR": 16323,
+        "r2_B": 10,
+        "r2_clocks": 73654
+      }
+    },
+    "aggregate": {
+      "n4_read_bytes": 6000640,
+      "n4_write_bytes": 53664,
+      "n4_AR": 23442,
+      "n4_B": 2694,
+      "n4_clocks": 220289,
+      "r2_read_bytes": 6000128,
+      "r2_write_bytes": 53664,
+      "r2_AR": 23440,
+      "r2_B": 2694,
+      "r2_clocks": 220209
+    }
+  }
+}
