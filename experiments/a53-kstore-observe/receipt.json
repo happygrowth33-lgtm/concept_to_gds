@@ -1,0 +1,223 @@
+{
+  "callback_metadata": {
+    "576": {
+      "name": "Kcur-14",
+      "shape": [
+        256,
+        1,
+        6,
+        1
+      ],
+      "strides": [
+        4,
+        1024,
+        1024,
+        6144
+      ]
+    },
+    "577": {
+      "name": "Vcur-14",
+      "shape": [
+        256,
+        6,
+        1,
+        1
+      ],
+      "strides": [
+        4,
+        1024,
+        6144,
+        6144
+      ]
+    },
+    "580": {
+      "name": "cache_k_l14 (view)",
+      "shape": [
+        256,
+        256,
+        1,
+        1
+      ],
+      "strides": [
+        2,
+        512,
+        131072,
+        131072
+      ]
+    },
+    "582": {
+      "name": "cache_v_l14 (view)",
+      "shape": [
+        256,
+        256,
+        1,
+        1
+      ],
+      "strides": [
+        2,
+        512,
+        131072,
+        131072
+      ]
+    }
+  },
+  "captured_bytes": {
+    "s576.f32": {
+      "bytes": 6144,
+      "sha256": "34f0633e041a347bca3239543d4d965e901f719a6a26435bf1abef2faabf976b"
+    },
+    "s577.f32": {
+      "bytes": 6144,
+      "sha256": "e5827896d58c2548a3ba521e76d363e1602bcb10a52890e6155fe9bc7a6a4ad0"
+    },
+    "s577.proj.f32": {
+      "bytes": 6144,
+      "sha256": "e5827896d58c2548a3ba521e76d363e1602bcb10a52890e6155fe9bc7a6a4ad0"
+    },
+    "s580.input.f32": {
+      "bytes": 6144,
+      "sha256": "34f0633e041a347bca3239543d4d965e901f719a6a26435bf1abef2faabf976b"
+    },
+    "s580.rows.i64": {
+      "bytes": 48,
+      "sha256": "f190072c5052f4f440d4a607c25f5bced487c420806c9aab4ca5b0653e72da61"
+    },
+    "s580.stored.f16": {
+      "bytes": 3072,
+      "sha256": "bbbe0313bb95b55d82d5f28f89bbc83c7f3bf5658c18a4163f33ef95dca65711"
+    },
+    "s582.input.f32": {
+      "bytes": 6144,
+      "sha256": "e5827896d58c2548a3ba521e76d363e1602bcb10a52890e6155fe9bc7a6a4ad0"
+    },
+    "s582.rows.i64": {
+      "bytes": 48,
+      "sha256": "f190072c5052f4f440d4a607c25f5bced487c420806c9aab4ca5b0653e72da61"
+    },
+    "s582.stored.f16": {
+      "bytes": 3072,
+      "sha256": "5c7a5f172038dc9ae78d5b747dc15f8a136024ecf6fe966d522b9939ee985226"
+    },
+    "s591.q8": {
+      "bytes": 6528,
+      "sha256": "02b6097e37b8ef1285ba9152d3376726311bb4826f2ddf19953504b39d6a0765"
+    }
+  },
+  "checked_digest": {
+    "capture": "ff573ad66a4c544216c308e49c270c0a34fb3b4bd4d7d23d3db5f4c1df6e046b",
+    "ggml.h": "96c3a7f187f8dd737d565a4b42a5e9eb88a7703d54c2e99cdf09369e7ffe691b",
+    "libggml-base.so": "fb052f040b8576ab2b48dc71d804416041a0d366918baf6f073ebfcbb4f6ea1f",
+    "libggml-cpu.so": "51329094f1c88b0c1bf744e628be9fe6e657222c867d50480aba66813c6711a1",
+    "libggml.so": "0758b3beb6eb627fafd8c0c188c54d3e14b268355480f4c7b36e057e7cb27130",
+    "libllama.so": "54b95d6b179e49514b2ae09bdc4de1ebd07468d975c7a1330b5fa9e67e710d99",
+    "model.gguf": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881"
+  },
+  "coordinate": {
+    "A53_Kcur": "0x3eadafff",
+    "A53_Kstore": "0x356d",
+    "Mac_Kcur": "0x3eadb000",
+    "Mac_Kstore": "0x356e",
+    "kdim": 42,
+    "position": 2,
+    "s591_bytes_equal_to_Mac": 6527,
+    "s591_bytes_equal_to_pinned_A53": 6528,
+    "s591_only_difference_offset": 2592,
+    "s591_q8_A53": 46,
+    "s591_q8_Mac": 45,
+    "s591_q8_block": 12,
+    "s591_q8_element": 6,
+    "scale_F16": "0x214e"
+  },
+  "direct": {
+    "K": {
+      "a53_vs_mac_half_differences_indices": [
+        554
+      ],
+      "a53_vs_mac_input_differences": 214,
+      "input_words": 1536,
+      "row_positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "stored_words": 1536
+    },
+    "V": {
+      "a53_vs_mac_half_differences_indices": [],
+      "a53_vs_mac_input_differences": 0,
+      "input_words": 1536,
+      "row_positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "stored_words": 1536
+    }
+  },
+  "gdb": "GNU gdb (Ubuntu 12.1-0ubuntu1~22.04.2) 12.1",
+  "kernel": "5.15.0-1070-xilinx-zynqmp",
+  "mac_projection_sha256": "bdaaa33e87b7cd50a0f44d4a8efc0652e02390083e2df53a12015f346b63945c",
+  "mapped_dso": {
+    "libc.so.6": "00da885fa75663f9c2463eac537c041b71716674cab7d7e8d5ab9b9d1f93b636",
+    "libggml-base.so": "fb052f040b8576ab2b48dc71d804416041a0d366918baf6f073ebfcbb4f6ea1f",
+    "libggml-cpu.so": "51329094f1c88b0c1bf744e628be9fe6e657222c867d50480aba66813c6711a1",
+    "libggml.so": "0758b3beb6eb627fafd8c0c188c54d3e14b268355480f4c7b36e057e7cb27130",
+    "libllama.so": "54b95d6b179e49514b2ae09bdc4de1ebd07468d975c7a1330b5fa9e67e710d99",
+    "libm.so.6": "a3f650e70ff4a897ba4b2c1e18ce4bed425561eb4f03c1ef7f3ddc9131d7e879",
+    "libstdc++.so.6.0.30": "03efc8de2eb1f016fa59a937b8858c48ad893558737ef61fe16bbb622283c759"
+  },
+  "offline_reconstruction": {
+    "fused_board": {
+      "reconstructed_attention_word_p2_d390": "0x3ef18b88",
+      "vs_Mac_s591_Q8_bytes_diff": 1,
+      "vs_direct_A53_Kcur_F32_diff": 0,
+      "vs_direct_A53_Kstore_F16_diff": 0,
+      "vs_direct_A53_s591_Q8_bytes_diff": 0
+    },
+    "only_k_fma": {
+      "reconstructed_attention_word_p2_d390": "0x3ef18b88",
+      "vs_Mac_s591_Q8_bytes_diff": 1,
+      "vs_direct_A53_Kcur_F32_diff": 8,
+      "vs_direct_A53_Kstore_F16_diff": 0,
+      "vs_direct_A53_s591_Q8_bytes_diff": 0
+    },
+    "unfused_mac": {
+      "reconstructed_attention_word_p2_d390": "0x3ef15988",
+      "vs_Mac_s591_Q8_bytes_diff": 0,
+      "vs_direct_A53_Kcur_F32_diff": 214,
+      "vs_direct_A53_Kstore_F16_diff": 1,
+      "vs_direct_A53_s591_Q8_bytes_diff": 1
+    }
+  },
+  "original_receipt_sha256": "195fe0b658b8c773ed0332fd7912febc7025415763f865679a7f09ce0ce015f0",
+  "primary_replay": {
+    "short.nodes.tsv": "e971fb0cbc7cc6bc81d13a67882570839b41542b343dfb395e3dcd14d4b9531e",
+    "short.proj.bin": "395c176eb9babe053033d25f0d8b4b06e6f092937ead32eda273d683a66bf1f2"
+  },
+  "scope": "short CPU-only A53 endpoint observation in original capture process; no downstream ablation on board",
+  "time_utc": [
+    "2026-12-08T02:53:51+00:00",
+    "2026-12-08T02:54:15+00:00"
+  ],
+  "tokens": {
+    "delivered_hex": "2050617269732e",
+    "output_ids": [
+      9079,
+      236761
+    ],
+    "prompt_ids": [
+      2,
+      818,
+      5279,
+      529,
+      7001,
+      563
+    ]
+  }
+}
