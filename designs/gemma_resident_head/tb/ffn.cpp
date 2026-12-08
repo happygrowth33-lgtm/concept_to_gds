@@ -51,7 +51,7 @@ struct Case {
     std::string name; unsigned op,layer,width,rows; uint32_t src1,src2;
     Bytes act,gate,up,hidden,down;
 };
-struct Burst {uint32_t addr; unsigned n;};
+struct Burst {uint32_t addr; unsigned n, accepted; bool first;};
 enum class Fault {good, descriptor, activation, gate, up, down, write, scale};
 static const char* fault_name[]={"good","descriptor","activation","gate","up","down","write","scale"};
 // Finite Q8 records whose GEGLU product exceeds the largest binary16 block scale.
@@ -67,6 +67,11 @@ struct Result {unsigned cycles; std::array<std::array<unsigned,4>,3> stream{}; u
 
 static Result run(DUT& d, const Arena& arena, const Case& c, Fault fault, bool stalls, unsigned serial,
                   int flip_stream, std::ostream& log) {
+    const std::string timing=std::getenv("FFN_TIMING") ? std::getenv("FFN_TIMING") : "";
+    const bool timed=!timing.empty(), hostile=timing=="hostile24";
+    check(!timed || timing=="lat24" || hostile,"unknown FFN_TIMING");
+    const unsigned position=!timed ? 17 : c.name.find("decode")!=std::string::npos ? 6 :
+                            c.layer==17 ? 5 : unsigned(c.name.back()-'0');
     const bool ffn=c.op==17;
     const unsigned act_size=c.act.size();
     const unsigned weights=ffn ? MATRIX : c.width/32*34*c.rows;
@@ -84,6 +89,8 @@ static Result run(DUT& d, const Arena& arena, const Case& c, Fault fault, bool s
     unsigned ar_count=0, aw_count=0, b_count=0, w_bytes=0, read_bytes=0, hidden_seen=0;
     std::array<bool,4> rheld{},arheld{};
     bool have_aw=false, hold_aw=false, hold_w=false, response_pending=false, response_held=false;
+    unsigned b_due=0,r_first=0,r_last=0,r_errors=0,b_errors=0,min_r=~0u,max_r=0,min_b=~0u,max_b=0;
+    std::array<uint32_t,4> rd_xor{}; uint32_t wr_xor=0;
     unsigned aw_address=0,aw_length=0,held_addr=0,held_len=0;
     Beat held_data{}; bool held_last=false;
     std::deque<std::pair<Beat,bool>> data;
@@ -94,7 +101,7 @@ static Result run(DUT& d, const Arena& arena, const Case& c, Fault fault, bool s
     };
     d.arready=0;d.rvalid=0;d.rlast=0;d.rresp=0;
     d.awready=0;d.wready=0;d.bvalid=0;d.bresp=0;d.retire_ready=0;
-    d.cmd_valid=1;d.cmd_op=c.op;d.cmd_index=serial&1023;d.cmd_epoch=3;d.cmd_position=17;
+    d.cmd_valid=1;d.cmd_op=c.op;d.cmd_index=serial&1023;d.cmd_epoch=3;d.cmd_position=position;
     d.cmd_width=c.width;d.cmd_rows=c.rows;d.cmd_src0=ACT;d.cmd_src1=base[0];d.cmd_src2=ffn?base[2]:0;
     // An invalid descriptor aliases the destination with the down matrix (op17) or the weights (op16).
     d.cmd_dst=fault==Fault::descriptor ? (ffn?base[2]+MATRIX-16:base[0]) : DST;
@@ -102,8 +109,9 @@ static Result run(DUT& d, const Arena& arena, const Case& c, Fault fault, bool s
     for(unsigned cycle=0;cycle<4000000;cycle++) {
         d.arready=d.rvalid=d.rlast=d.rresp=0;
         for(unsigned p=0;p<4;p++) {
-            if(!stalls || (cycle+11*p)%9!=2) d.arready|=1u<<p;
-            if(reads[p].empty() || (stalls && !rheld[p] && (cycle+11*p)%13==5)) continue;
+            if(hostile ? (cycle+13*p)%47>=23 : !stalls || (cycle+11*p)%9!=2) d.arready|=1u<<p;
+            if(reads[p].empty() || (timed && cycle<reads[p].front().accepted+24)) continue;
+            if(!rheld[p] && (hostile ? (cycle+7*p)%61<25 : stalls && (cycle+11*p)%13==5)) continue;
             auto burst=reads[p].front();
             const bool act=burst.addr>=ACT && burst.addr<ACT+act_size;
             if(fault==Fault::scale) {
@@ -129,16 +137,18 @@ static Result run(DUT& d, const Arena& arena, const Case& c, Fault fault, bool s
             if(burst.n==1) d.rlast|=1u<<p;
             if(fault==Fault::activation && burst.addr==ACT+32) d.rresp|=2u<<(2*p);
         }
-        d.awready=!stalls || cycle%19==3;d.wready=!stalls || cycle%7!=1;
-        d.bvalid=response_pending && (!stalls || response_held || cycle%13==0);
+        d.awready=hostile ? cycle%43<3 : !stalls || cycle%19==3;
+        d.wready=hostile ? cycle%29<8 : !stalls || cycle%7!=1;
+        d.bvalid=response_pending && cycle>=b_due && (response_held || (hostile ? cycle%31<4 : !stalls || cycle%13==0));
         d.bresp=fault==Fault::write?2:0;d.eval();
         if(d.retire_valid) {
             check(bool(d.retire_fault)==(fault!=Fault::good),"unexpected fault state");
-            check(d.retire_index==(serial&1023) && d.retire_epoch==3 && d.retire_position==17 && d.retire_token_id==0,"retire metadata");
+            check(d.retire_index==(serial&1023) && d.retire_epoch==3 && d.retire_position==position && d.retire_token_id==0,"retire metadata");
             check(read_bytes==d.retire_read_bytes && w_bytes==d.retire_write_bytes,"retire byte counts");
             for(auto& q:reads) check(q.empty(),"pending read at retire");
             check(!response_pending && !have_aw && data.empty() && aw_count==b_count,"retired before B");
             if(fault==Fault::good) {
+                check(r_first==ar_count && r_last==ar_count && !r_errors && !b_errors,"read/write responses");
                 check(w_bytes==result.size() && read_bytes==act_size+streams*weights,"total bytes");
                 check(std::equal(result.begin(),result.end(),output.begin()+16),"dense F32 mismatch");
                 for(unsigned s=0;s<streams;s++) for(unsigned p=0;p<4;p++) {
@@ -158,9 +168,15 @@ static Result run(DUT& d, const Arena& arena, const Case& c, Fault fault, bool s
             for(unsigned i=0;i<3;i++){tick(d);check(d.retire_valid && !d.cmd_ready,"retire stall");}
             d.retire_ready=1;tick(d);d.retire_ready=0;
             out.cycles=cycle;
-            log<<c.name<<","<<c.op<<","<<c.layer<<","<<(stalls?"stalls":"normal")<<","<<fault_name[int(fault)]<<","
+            log<<c.name<<","<<c.op<<","<<c.layer<<","<<(timed?timing:stalls?"stalls":"normal")<<","<<fault_name[int(fault)]<<","
                <<cycle<<","<<read_bytes<<","<<w_bytes<<","<<ar_count<<","<<aw_count;
             for(unsigned s=0;s<3;s++) for(unsigned p=0;p<4;p++) log<<","<<out.stream[s][p];
+            if(timed) {
+                log<<","<<position<<","<<r_first<<","<<r_last<<","<<b_count<<","<<r_errors<<","<<b_errors
+                   <<","<<(r_first?min_r:0)<<","<<max_r<<","<<(b_count?min_b:0)<<","<<max_b;
+                for(auto value:rd_xor) log<<","<<value;
+                log<<","<<wr_xor;
+            }
             log<<std::endl;
             return out;
         }
@@ -181,11 +197,14 @@ static Result run(DUT& d, const Arena& arena, const Case& c, Fault fault, bool s
                     if(s>0) for(unsigned q=0;q<4;q++) check(out.stream[s-1][q]==span,"stream order");
                     next[s][p]+=n*16;
                 }
-                reads[p].push_back({addr,n});ar_count++;
+                reads[p].push_back({addr,n,cycle,true});ar_count++;
             }
             rheld[p]=(d.rvalid&bit) && !(d.rready&bit);
             if((d.rvalid&d.rready)&bit) {
                 auto& b=reads[p].front();
+                if(b.first) {unsigned latency=cycle-b.accepted; min_r=std::min(min_r,latency);max_r=std::max(max_r,latency);r_first++;b.first=false;}
+                r_last+=b.n==1; r_errors+=((d.rresp>>(2*p))&3)!=0;
+                for(unsigned i=0;i<4;i++) rd_xor[p]^=d.rdata[4*p+i];
                 if(b.addr>=ACT && b.addr<ACT+act_size) out.act_bytes+=16; else out.stream[classify(b.addr)][p]+=16;
                 b.addr+=16;read_bytes+=16;
                 if(--b.n==0) reads[p].pop_front();
@@ -217,7 +236,7 @@ static Result run(DUT& d, const Arena& arena, const Case& c, Fault fault, bool s
         }
         if(d.wvalid && d.wready) {
             check(d.wstrb==0xffff && !response_pending,"invalid W");Beat value;
-            memcpy(value.data(),d.wdata,16);data.emplace_back(value,d.wlast);w_bytes+=16;
+            memcpy(value.data(),d.wdata,16);for(auto word:value) wr_xor^=word;data.emplace_back(value,d.wlast);w_bytes+=16;
         }
         if(have_aw && data.size()==aw_length) {
             check(aw_address==DST+w_bytes-16*aw_length,"write ordering");
@@ -225,10 +244,11 @@ static Result run(DUT& d, const Arena& arena, const Case& c, Fault fault, bool s
                 check(data[i].second==(i+1==aw_length),"WLAST");
                 memcpy(&output[16+aw_address-DST+i*16],data[i].first.data(),16);
             }
-            data.clear();have_aw=false;response_pending=true;
+            data.clear();have_aw=false;response_pending=true;b_due=cycle+(timed?12:1);
         }
         response_held=d.bvalid && !d.bready;
-        if(d.bvalid && d.bready) {check(response_pending,"B without AW/W");b_count++;response_pending=false;}
+        if(d.bvalid && d.bready) {check(response_pending,"B without AW/W");unsigned latency=cycle-b_due+(timed?12:1);min_b=std::min(min_b,latency);max_b=std::max(max_b,latency);
+            b_count++;b_errors+=d.bresp!=0;response_pending=false;}
         tick(d);
     }
     throw std::runtime_error("timeout");
@@ -248,7 +268,7 @@ int main(int argc,char**argv) {
         for(std::string line;std::getline(list,line);) {
             std::istringstream in(line); Case c;
             check(bool(in>>c.name>>c.op>>c.layer>>c.width>>c.rows>>c.src1>>c.src2),"case list");
-            if(c.name.compare(0,prefix.size(),prefix)) continue;
+            if(c.name.compare(0,prefix.size(),prefix) || (std::getenv("FFN_TIMING") && c.op!=17)) continue;
             const std::string path=root+"/"+c.name+"/";
             if(c.op==17) {
                 check(c.width==640 && c.rows==640,"op17 shape");
@@ -264,6 +284,7 @@ int main(int argc,char**argv) {
         check(d.capability==0x48455801 && d.body_capability==0x42505204u,"endpoint capabilities");
         std::cout<<"case,op,layer,mode,fault,cycles,read_bytes,write_bytes,ar_bursts,aw_bursts";
         for(const char* s:{"gate","up","down"}) for(unsigned p=0;p<4;p++) std::cout<<","<<s<<"_hp"<<p;
+        if(std::getenv("FFN_TIMING")) std::cout<<",position,first_r,rlast,b_responses,r_errors,b_errors,min_first_r,max_first_r,min_b,max_b,read_xor0,read_xor1,read_xor2,read_xor3,write_xor";
         std::cout<<"\n";
         unsigned serial=0;
         bool faults_done=false;
