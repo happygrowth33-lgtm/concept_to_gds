@@ -1,0 +1,89 @@
+{
+  "ps_ip": "xilinx.com:ip:zynq_ultra_ps_e:3.4",
+  "ps_ip_component_sha256": "c5def8fdb7ff3ab2c667c9c2a7ba1875eb094c328aa5892597892976b612ea8d",
+  "board": "kv260_som 1.3",
+  "board_preset_sha256": "c72fd475aa454b90f025440862c3d556906efed32f596e389d7f325ca82ed3ca",
+  "preset_overrides_gp0_enable_or_width": false,
+  "ip_defaults": {
+    "CONFIG.PSU__USE__S_AXI_GP0": 0,
+    "CONFIG.PSU__SAXIGP0__DATA_WIDTH": 128
+  },
+  "map": {
+    "name": "SAXIGP0/HPC0_DDR_LOW",
+    "base": "0x0000000000",
+    "range": "0x80000000"
+  },
+  "proposed_port": "S_AXI_HPC0_FPD",
+  "proposed_clock_pin": "saxihpc0_fpd_aclk",
+  "actual_head_ports": [
+    "HP0",
+    "HP1",
+    "HP2",
+    "HP3"
+  ],
+  "actual_afi_pairs": [
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      11,
+      0
+    ]
+  ],
+  "shared_head_hp_attributes": {
+    "AWCACHE": "0011",
+    "ARCACHE": "0011",
+    "AWPROT": "000",
+    "ARPROT": "000"
+  },
+  "candidate_incremental_afi_pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "candidate_firmware_approval": false,
+  "actual_hpc0_security_policy": null,
+  "op6_in_frozen_deck": 0,
+  "deck_rows": 546,
+  "pins": {
+    "bd.tcl": "127d724915c93b747d80ab5356aa043e6b237b335275ce728795ef5229d873bb",
+    "resident.dts": "b35d29088cd1182e16e9e7af97669a352645960d223e26a50d1302bb6278b8c4",
+    "deck.json": "ee8505a7c1101c64a64fa0fd006c3b6c666645c4a9d732cbea044e999e940b43",
+    "rtl/gemma_resident_top.v": "6308effc9be73d839e0ac3efe6549861b251df02c5c41d9bd61830ca40f534f3",
+    "rtl/003_gemma_decoder_kv260.sv": "df3744d7e6ecf81fa96023730f22e8f9f290ecc95525d02fba5e46103ee55b2a"
+  },
+  "driver_sha256": "036478001f99432982990ddeddc3d1e6f18f5070128fcc59f308b8f3ce7e0b53",
+  "cma_evidence_sha256": "14b476d59da0eb6af10c1ed04576e5999888141c61be7336e6577076143f2794",
+  "cma_bytes_on_board": 397836288,
+  "separate_positive_hpc0_access_receipt": null
+}
