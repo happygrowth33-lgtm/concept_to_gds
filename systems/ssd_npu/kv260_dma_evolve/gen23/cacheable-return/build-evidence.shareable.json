@@ -1,0 +1,60 @@
+{
+  "scope": "Target build, code regression and retrospective oracle replay before cacheable hardware admission",
+  "stock": {
+    "source_archive_sha256": "be48e8e5e4165e82be6f850559b982fc620685e0c8b453d332eb7e3bf6486930",
+    "module_sha256": "958904ab6c5c0381d487107a26dd580681123c4da90063a4b3dbabb2bf1215cf",
+    "srcversion": "62D752424FA3D72ED52E818"
+  },
+  "candidate": {
+    "generated_source_sha256": {
+      "Makefile": "9254782120e0dbb4fc4af57a631eb5e49bc00e6fbf599fd60112f4f785ba2312",
+      "output_epoch.inc": "21455336d820f1453d1278256a5dd3d2531e5871211268a0fe918f75d588f78f",
+      "pfl1.c": "3a28459016c3eee8b6b885350d5f00c1c3a3c786f85db7c1eb1b5839362b8f38",
+      "pfl1.h": "90a6479feb240385d231434e9e821e86d44f710d257b583020ad91ecd4ae9431",
+      "pfl1_command.inc": "98bdeb40ec03ba28b2959807e1cdabf79b4327780e39af8526bbb07703c43095",
+      "pfl_dma_valid.inc": "912fcc0ca9eabbf923667d257876a32bc5b80bd184ee45396e279035a8342f49"
+    },
+    "board_source_archive_sha256": "7d42e3707b5cefac14c5633cd515ef8f8c55b1eed4c182ab5036719e2b948042",
+    "kernel": "5.15.0-1070-xilinx-zynqmp SMP mod_unload modversions aarch64",
+    "module_sha256": "acc4e3b3940a7991f74002f571fa1ffc8f3cbec445bd6792823864731c9b5146",
+    "srcversion": "D29982FA56EA2AFCF435425",
+    "btfgeneration": "skipped by target kernel build because vmlinux absent"
+  },
+  "qualified_firmware": {
+    "physical_source_archive_sha256": "17ab3b87ab0448b5c361acba0ecd9bf07303904dd8eae22a34c6a32b933c6f7c",
+    "image_sha256": "c9ccc8b79b0b3742171b1d6745ca460d2f2b8b1ae3fd74325c573ef0caab9420"
+  },
+  "tests": {
+    "arm64_generic_kernel": "5.15.0-198-generic",
+    "ubsan_asan": "PASS 54 epochs, full/strided Q40, late completion, faults, range and balanced handoff",
+    "rejected_mutations": [
+      "remove DMA sync for CPU",
+      "accept BUSY as terminal",
+      "sync beyond the result region",
+      "flip one signed Q40 result bit"
+    ],
+    "retrospective_original_gen3b": {
+      "requests": 6,
+      "score_counts": {
+        "layer": 3690496,
+        "qkv": 0
+      },
+      "trace_files": 51,
+      "oracle_source_sha256": "191271d5d28f73edffc0271e194f5836ab549ac1f52ac13a6fcde4389355974d"
+    }
+  },
+  "fixed_launch": {
+    "unit": "kv260-cacheable-return-ab01.service",
+    "sha256": {
+      "deploy-1-cacheable.sh": "2e62341d7337d671e68c40603d7887c1cafc22da730fb4a3a21fb53e7dbd7d9d",
+      "deploy-1-stock.sh": "340b71cb3f2f9e200229010da0b0c52ef25b086d095bc3b5be723ad1a438db0a",
+      "deploy-2-cacheable.sh": "6cb3be6e11934fb91474451fe691a518cbb90d344c85ccc76b80760b25a96142",
+      "deploy-2-stock.sh": "d4361c555effea0c7e6e39c47bb9da7c5c5b55112cd17413a54da32dd47f9109",
+      "deploy-3-cacheable.sh": "6de80b0b36ca15c762a32aa7d513d2669f2fbfed9409a36c3cba8086d2b1a8fa",
+      "deploy-3-stock.sh": "f4742a0788b4909cb2af6036fd89447e935958566ecfadb77340309cff0d741d",
+      "phase.py": "8fd1e1358fbee05b017fa8e4c35ea809ef5c40be3f5e67a0048131af0b330457",
+      "service.sh": "e337e71abfeb2722672a0b89b8bea4e2c18f3fef6769c8f9ae8b1d4550b1d2f6",
+      "user.sh": "f1e84d56ae8a52a0a7b5f29082672331a2762fdfbd366112b234b2ab15d11cc5"
+    }
+  }
+}

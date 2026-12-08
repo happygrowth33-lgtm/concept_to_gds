@@ -1,0 +1,427 @@
+{
+  "scope": "Measured stock vs cacheable DMA result on the same qualified Gen3b QKV-off FFN-17 NEON profile",
+  "candidate_source_commit": "c388c67deb7c7285fdcc6d51a15ef97934347ad2",
+  "pretrial_build_receipt_sha256": "3747a34fa4c9677224728011cb5fa2fb8f186c2e46ca74a4c426f7a42fe11fe7",
+  "raw_inventory_sha256": "fff1beab1864acad289055bf17e17951970adb729cabcd1105b9034f13bd50a0",
+  "raw_files": 476,
+  "raw_bytes": 197569151,
+  "private_terminal_receipt_sha256": "798f695f80e36589c8a9b1e28c9a8e4f299f417b51e9eb277ce496291b12b02c",
+  "private_assessment_sha256": "d621dc7d537002be5ad469a74f9c0c59d6444a26a27427ee3a659e8118ad6659",
+  "service_exit": 0,
+  "starter_restored_epochs": 6,
+  "starter_operating_at_collection": true,
+  "score_boundary": "Three interleaved pairs; 32 tokens divided by sum of prompt-to-final seconds per round; 30 divided by sum of post-first-token seconds; medians of arm rates and of paired percentage changes.",
+  "profile": {
+    "workers": 3,
+    "observed_affinity": [
+      0,
+      1,
+      2
+    ],
+    "poll": 0,
+    "prefill_positions": {
+      "short": 6,
+      "storage": 28,
+      "holdout": 19
+    },
+    "n_tokens": 16,
+    "actual_ffn_layers": 17,
+    "qkv_layers": 0,
+    "conversion": "neon",
+    "clock_khz": [
+      "1333333",
+      "1333333",
+      "1333333",
+      "1333333"
+    ],
+    "pl_clock_hz": 99999999,
+    "prefill_mib": 64,
+    "head_mib": 176,
+    "kernel": "5.15.0-1070-xilinx-zynqmp",
+    "package_versions": [
+      "libc6:arm64 2.35-0ubuntu3.18",
+      "libgcc-s1:arm64 12.3.0-1ubuntu1~22.04.3",
+      "libgomp1:arm64 12.3.0-1ubuntu1~22.04.3",
+      "libstdc++6:arm64 12.3.0-1ubuntu1~22.04.3"
+    ],
+    "system_dso_sha256": {
+      "ld-linux-aarch64.so.1": "3213b75b3e2a415ab89f3b73644d6c12cdecc6f04269c09281137b9aaaa0cbc4",
+      "libc.so.6": "00da885fa75663f9c2463eac537c041b71716674cab7d7e8d5ab9b9d1f93b636",
+      "libm.so.6": "a3f650e70ff4a897ba4b2c1e18ce4bed425561eb4f03c1ef7f3ddc9131d7e879",
+      "libstdc++.so.6": "03efc8de2eb1f016fa59a937b8858c48ad893558737ef61fe16bbb622283c759",
+      "libgcc_s.so.1": "d4bbb45d5d80f4b15d4bf50bfc8ded0a26a44c638859df97be40a6339adb3485",
+      "libgomp.so.1": "53d7318d8e1addc4d2990c028daba609f8dc1af16a501255eb5c4d59b7e2b601"
+    },
+    "common_firmware_sha256": "c9ccc8b79b0b3742171b1d6745ca460d2f2b8b1ae3fd74325c573ef0caab9420",
+    "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+    "module_sha256": {
+      "stock": "958904ab6c5c0381d487107a26dd580681123c4da90063a4b3dbabb2bf1215cf",
+      "cacheable": "acc4e3b3940a7991f74002f571fa1ffc8f3cbec445bd6792823864731c9b5146"
+    }
+  },
+  "fixed_order": [
+    [
+      1,
+      "stock"
+    ],
+    [
+      1,
+      "cacheable"
+    ],
+    [
+      2,
+      "cacheable"
+    ],
+    [
+      2,
+      "stock"
+    ],
+    [
+      3,
+      "stock"
+    ],
+    [
+      3,
+      "cacheable"
+    ]
+  ],
+  "cohort": "quiet",
+  "requests": 36,
+  "qualifications": 18,
+  "timed_search": 12,
+  "untraced_holdouts": 6,
+  "traced_files": 306,
+  "signed_q40_checked": 22142976,
+  "dropped_or_failed": 0,
+  "timing_window_counts": {
+    "quiet": 12,
+    "total": 12
+  },
+  "thermal_snapshot_range_mC": [
+    28979,
+    33106
+  ],
+  "whole_window_cpu_estimator": "Aggregate cores 0-3 busy delta minus workload process-tree CPU delta. Near-zero negative values reflect tick granularity.",
+  "arms": {
+    "stock": {
+      "phase_rates": [
+        {
+          "round": 1,
+          "quiet": true,
+          "delivered_tokens_s": 9.570852517069115,
+          "post_first_tokens_s": 13.706251294615399
+        },
+        {
+          "round": 2,
+          "quiet": true,
+          "delivered_tokens_s": 9.565245149489817,
+          "post_first_tokens_s": 13.698897190419066
+        },
+        {
+          "round": 3,
+          "quiet": true,
+          "delivered_tokens_s": 9.56067693100245,
+          "post_first_tokens_s": 13.703455480326204
+        }
+      ],
+      "median_rates": {
+        "delivered_tokens_s": 9.565245149489817,
+        "post_first_tokens_s": 13.703455480326204
+      },
+      "prompt_medians": {
+        "short": {
+          "ttft_s": 0.260846286,
+          "elapsed_s": 1.346492446,
+          "tiles": 17,
+          "result_bytes": 3342336,
+          "result_copy_ns": 23540354,
+          "sync_inclusive_readback_ns": 47401,
+          "kernel_ns": 53789873,
+          "device_ns": 30174426,
+          "convert_ns": 3390008
+        },
+        "storage": {
+          "ttft_s": 0.894641244,
+          "elapsed_s": 1.998640646,
+          "tiles": 68,
+          "result_bytes": 15597568,
+          "result_copy_ns": 107900385,
+          "sync_inclusive_readback_ns": 174864,
+          "kernel_ns": 233224125,
+          "device_ns": 124877178,
+          "convert_ns": 15530625
+        }
+      },
+      "raw_prompt_metrics": [
+        {
+          "round": 1,
+          "prompt": {
+            "short": {
+              "quiet": true,
+              "external_busy_cores": -0.012063989144813643,
+              "pre_busy_cores": 0.0,
+              "ttft_s": 0.260712087,
+              "elapsed_s": 1.345451145,
+              "tiles": 17,
+              "result_bytes": 3342336,
+              "result_copy_ns": 23372304,
+              "sync_inclusive_readback_ns": 47401,
+              "kernel_ns": 53759114,
+              "device_ns": 30174426,
+              "convert_ns": 3390008
+            },
+            "storage": {
+              "quiet": true,
+              "external_busy_cores": -0.006958309098205705,
+              "pre_busy_cores": 0.0,
+              "ttft_s": 0.893990439,
+              "elapsed_s": 1.998033664,
+              "tiles": 68,
+              "result_bytes": 15597568,
+              "result_copy_ns": 107797198,
+              "sync_inclusive_readback_ns": 174864,
+              "kernel_ns": 233065915,
+              "device_ns": 124801728,
+              "convert_ns": 15530625
+            }
+          }
+        },
+        {
+          "round": 2,
+          "prompt": {
+            "storage": {
+              "quiet": true,
+              "external_busy_cores": -0.0003534781315236868,
+              "pre_busy_cores": 0.0,
+              "ttft_s": 0.894641244,
+              "elapsed_s": 1.998640646,
+              "tiles": 68,
+              "result_bytes": 15597568,
+              "result_copy_ns": 107900385,
+              "sync_inclusive_readback_ns": 175830,
+              "kernel_ns": 233224125,
+              "device_ns": 124877178,
+              "convert_ns": 15444152
+            },
+            "short": {
+              "quiet": true,
+              "external_busy_cores": -0.001460730926248148,
+              "pre_busy_cores": 0.0,
+              "ttft_s": 0.260846286,
+              "elapsed_s": 1.346804191,
+              "tiles": 17,
+              "result_bytes": 3342336,
+              "result_copy_ns": 23540354,
+              "sync_inclusive_readback_ns": 46910,
+              "kernel_ns": 53789873,
+              "device_ns": 30072978,
+              "convert_ns": 3433372
+            }
+          }
+        },
+        {
+          "round": 3,
+          "prompt": {
+            "short": {
+              "quiet": true,
+              "external_busy_cores": -0.008276297696339887,
+              "pre_busy_cores": 0.0,
+              "ttft_s": 0.260949035,
+              "elapsed_s": 1.346492446,
+              "tiles": 17,
+              "result_bytes": 3342336,
+              "result_copy_ns": 23561019,
+              "sync_inclusive_readback_ns": 48293,
+              "kernel_ns": 53971560,
+              "device_ns": 30196067,
+              "convert_ns": 3386251
+            },
+            "storage": {
+              "quiet": true,
+              "external_busy_cores": -0.0031978637007823983,
+              "pre_busy_cores": 0.013333333333333334,
+              "ttft_s": 0.896865456,
+              "elapsed_s": 2.000550889,
+              "tiles": 68,
+              "result_bytes": 15597568,
+              "result_copy_ns": 108259691,
+              "sync_inclusive_readback_ns": 174161,
+              "kernel_ns": 233638067,
+              "device_ns": 124925493,
+              "convert_ns": 16878626
+            }
+          }
+        }
+      ]
+    },
+    "cacheable": {
+      "phase_rates": [
+        {
+          "round": 1,
+          "quiet": true,
+          "delivered_tokens_s": 9.918694074882831,
+          "post_first_tokens_s": 13.700191452092428
+        },
+        {
+          "round": 2,
+          "quiet": true,
+          "delivered_tokens_s": 9.922595057674597,
+          "post_first_tokens_s": 13.705867510937873
+        },
+        {
+          "round": 3,
+          "quiet": true,
+          "delivered_tokens_s": 9.908820940252335,
+          "post_first_tokens_s": 13.68781152825977
+        }
+      ],
+      "median_rates": {
+        "delivered_tokens_s": 9.918694074882831,
+        "post_first_tokens_s": 13.700191452092428
+      },
+      "prompt_medians": {
+        "short": {
+          "ttft_s": 0.239533382,
+          "elapsed_s": 1.326214834,
+          "tiles": 17,
+          "result_bytes": 3342336,
+          "result_copy_ns": 1737499,
+          "sync_inclusive_readback_ns": 262622,
+          "kernel_ns": 32491129,
+          "device_ns": 30127305,
+          "convert_ns": 3850102
+        },
+        "storage": {
+          "ttft_s": 0.796660187,
+          "elapsed_s": 1.900338456,
+          "tiles": 68,
+          "result_bytes": 15597568,
+          "result_copy_ns": 6760656,
+          "sync_inclusive_readback_ns": 1131288,
+          "kernel_ns": 133831958,
+          "device_ns": 124744009,
+          "convert_ns": 16535420
+        }
+      },
+      "raw_prompt_metrics": [
+        {
+          "round": 1,
+          "prompt": {
+            "short": {
+              "quiet": true,
+              "external_busy_cores": -0.005616209057064176,
+              "pre_busy_cores": 0.0,
+              "ttft_s": 0.239820563,
+              "elapsed_s": 1.326214834,
+              "tiles": 17,
+              "result_bytes": 3342336,
+              "result_copy_ns": 1733231,
+              "sync_inclusive_readback_ns": 261922,
+              "kernel_ns": 32491129,
+              "device_ns": 30127305,
+              "convert_ns": 3853018
+            },
+            "storage": {
+              "quiet": true,
+              "external_busy_cores": 0.0010793822169708177,
+              "pre_busy_cores": 0.013333333333333334,
+              "ttft_s": 0.796660187,
+              "elapsed_s": 1.900016337,
+              "tiles": 68,
+              "result_bytes": 15597568,
+              "result_copy_ns": 6760656,
+              "sync_inclusive_readback_ns": 1128600,
+              "kernel_ns": 133831958,
+              "device_ns": 124694641,
+              "convert_ns": 16606808
+            }
+          }
+        },
+        {
+          "round": 2,
+          "prompt": {
+            "storage": {
+              "quiet": true,
+              "external_busy_cores": -0.0035597314256013268,
+              "pre_busy_cores": 0.0,
+              "ttft_s": 0.796585852,
+              "elapsed_s": 1.900338456,
+              "tiles": 68,
+              "result_bytes": 15597568,
+              "result_copy_ns": 6818356,
+              "sync_inclusive_readback_ns": 1131288,
+              "kernel_ns": 133995504,
+              "device_ns": 124789656,
+              "convert_ns": 16535420
+            },
+            "short": {
+              "quiet": true,
+              "external_busy_cores": -0.004820724120335043,
+              "pre_busy_cores": 0.0,
+              "ttft_s": 0.239533382,
+              "elapsed_s": 1.32462435,
+              "tiles": 17,
+              "result_bytes": 3342336,
+              "result_copy_ns": 1737499,
+              "sync_inclusive_readback_ns": 263289,
+              "kernel_ns": 32536971,
+              "device_ns": 30170077,
+              "convert_ns": 3850102
+            }
+          }
+        },
+        {
+          "round": 3,
+          "prompt": {
+            "short": {
+              "quiet": true,
+              "external_busy_cores": -0.0003124597491430009,
+              "pre_busy_cores": 0.039649122807017545,
+              "ttft_s": 0.239170182,
+              "elapsed_s": 1.327189709,
+              "tiles": 17,
+              "result_bytes": 3342336,
+              "result_copy_ns": 1738441,
+              "sync_inclusive_readback_ns": 262622,
+              "kernel_ns": 32487414,
+              "device_ns": 30120926,
+              "convert_ns": 3692594
+            },
+            "storage": {
+              "quiet": true,
+              "external_busy_cores": -0.002350786197491308,
+              "pre_busy_cores": 0.0,
+              "ttft_s": 0.798544663,
+              "elapsed_s": 1.902256074,
+              "tiles": 68,
+              "result_bytes": 15597568,
+              "result_copy_ns": 6659639,
+              "sync_inclusive_readback_ns": 1150308,
+              "kernel_ns": 133813384,
+              "device_ns": 124744009,
+              "convert_ns": 16495716
+            }
+          }
+        }
+      ]
+    }
+  },
+  "median_paired_percent": {
+    "delivered_tokens_s": 3.6414158930625273,
+    "post_first_tokens_s": -0.04421225317349231
+  },
+  "paired_round_percent": [
+    {
+      "delivered_tokens_s": 3.6343842640282897,
+      "post_first_tokens_s": -0.04421225317349231
+    },
+    {
+      "delivered_tokens_s": 3.7359200166849904,
+      "post_first_tokens_s": 0.050882347840985886
+    },
+    {
+      "delivered_tokens_s": 3.6414158930625273,
+      "post_first_tokens_s": -0.11416063699329904
+    }
+  ]
+}
