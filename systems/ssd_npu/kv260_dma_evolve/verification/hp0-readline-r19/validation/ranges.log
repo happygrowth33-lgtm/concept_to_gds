@@ -1,0 +1,2 @@
+PASS scheduler registered containment: 11024 probes, all 16 legal base offsets
+designs/gemma_decoder/tb/readline/ranges_tb.sv:64: $finish called at 16964000 (1ps)

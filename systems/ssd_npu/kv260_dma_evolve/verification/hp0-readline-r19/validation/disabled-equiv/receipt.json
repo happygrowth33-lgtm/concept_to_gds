@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "scope": "Sequential equivalence of the default-disabled tensor transport and original M4 tensor transport with two unused input ports added to match signatures.",
+  "matched": 376,
+  "unproven": 0,
+  "raw_log_sha256": "98b215f514e3cc211d8086e52cc10efbe1008a944369a39b44286f8c391c2f78",
+  "script_sha256": "49875354b40e226836f910e78abb6e390d657bc7d8af6705e637c2c6a2f7e16e",
+  "gold_sv_sha256": "a10fdad5234be811f4d18ec974784f64fb1149e911f7804ebf22d9095f0aa219",
+  "default_disabled_sv_sha256": "b8646d86e3fe90e2982a9feefa43bda3e26c42555cf2a011e264e4a8b3703e44"
+}

@@ -1,0 +1,59 @@
+{
+  "sys-29b79f2-normal": {
+    "observed_request_cycles": 29590016,
+    "mmio_reconstruction": {
+      "method": "Reconstructed from measured command durations and frozen host/scheduler transitions; whole-request sum checked against the observed final clock.",
+      "startup_clocks": 1072,
+      "token_call_clocks_by_position": [
+        3292452,
+        3303738,
+        3313998,
+        3325284,
+        3336570,
+        6502808,
+        6514094
+      ],
+      "post_first_token_decode_clocks": 6514094,
+      "prompt_to_final_from_first_token_call_clocks": 29588944
+    },
+    "raw_sha256": "fc5057842883a687b62cc373a55b5210863904e39fee6d160f8c6738fd21c717"
+  },
+  "sys-final-stalls": {
+    "observed_request_cycles": 35884526,
+    "mmio_reconstruction": {
+      "method": "Reconstructed from measured command durations and frozen host/scheduler transitions; whole-request sum checked against the observed final clock.",
+      "startup_clocks": 1072,
+      "token_call_clocks_by_position": [
+        3975768,
+        3987054,
+        3998340,
+        4008600,
+        4019886,
+        7941260,
+        7952546
+      ],
+      "post_first_token_decode_clocks": 7952546,
+      "prompt_to_final_from_first_token_call_clocks": 35883454
+    },
+    "raw_sha256": "a0b0f4365f27c0de2001ddc12ca99ce03a710a4f28962de67a6be56d8e9815bd"
+  },
+  "sys-ae6d333-stalls": {
+    "observed_request_cycles": 35732678,
+    "mmio_reconstruction": {
+      "method": "Reconstructed from measured command durations and frozen host/scheduler transitions; whole-request sum checked against the observed final clock.",
+      "startup_clocks": 1072,
+      "token_call_clocks_by_position": [
+        3954222,
+        3965508,
+        3976794,
+        3987054,
+        3998340,
+        7919714,
+        7929974
+      ],
+      "post_first_token_decode_clocks": 7929974,
+      "prompt_to_final_from_first_token_call_clocks": 35731606
+    },
+    "raw_sha256": "cd3023acc31625b31cf334ba2cca66a8c75243f6268db88b55caea045d2f9d89"
+  }
+}

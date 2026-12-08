@@ -1,0 +1,50 @@
+{
+  "frozen_rtl": "29b79f25c8cfccabf56875ad9622e35e278cac34",
+  "compiled_harness_commit": "56f89930e21d8774bc631e42aaf0ee0d990fefc2",
+  "build": "CAMPAIGN/ddr-latency-r19-run",
+  "compiler": "Verilator 5.046 2026-02-28 rev vUNKNOWN-built20260228",
+  "archive_inputs": 78,
+  "workload_fixture": "260576501cd6488712a5e7fd82087fe8f07b51ad828de766c871f2800a01d501",
+  "source_manifest": "30096fde61209ac79a3505337447dd41ab4483344f38fcc015a4a957f5649103",
+  "verilator_build_record": "C \"--cc --exe --build -j 4 -O2 -CFLAGS -std=c++17 -O2 -Wno-fatal --top-module observed_decoder --Mdir CAMPAIGN/ddr-latency-r19-run/compiled/obj -f sources.f CAMPAIGN/ddr-latency-r19-run/compiled/observed_decoder.sv CAMPAIGN/ddr-latency-r19/designs/gemma_decoder/tb/ffn4/ffn_system.cpp\"",
+  "runtime_sources_f": "8089da19d00f00551621e5a33c961a88ff39d1d4da5d27f118037aec8a5d8923",
+  "rtl_deck_sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+  "sha256": {
+    "designs/gemma_decoder/tb/ffn4/ffn_system.cpp": "22d6bcab460432740f8efd678f8d63ce3306dffe8739b4ec34c015aff40b0b0e",
+    "designs/gemma_decoder/tb/ffn4/axi_memory.hpp": "f8b11666248f9b4f239d97a1770ee53809eab6ce659a73b9537bd5379fd08d48",
+    "designs/gemma_decoder/tb/ffn4/make_top.py": "3f892c4c497f0b6e2cd2c11b07a3a287a853c4617845fd576942f0ab178096ea",
+    "observed_decoder.sv": "03f3c5898e68293ba6f7a5280365e3b7cb21a13f3c1749889a43dd8e9bf4d5c3",
+    "Vobserved_decoder": "aa8ca9929d4ac60ebe439e6e9e1dba9ca50a6c093bbe3cffe6549d625d96cd45"
+  },
+  "runs": {
+    "1-1": {
+      "argv": [
+        "CAMPAIGN/ddr-latency-r19-run/compiled/obj/Vobserved_decoder",
+        "CAMPAIGN/ffn4-exact-run/sys-fixture",
+        "normal",
+        "1000000000",
+        "striped",
+        "CAMPAIGN/ddr-latency-r19-run/1-1",
+        "1",
+        "1"
+      ],
+      "cwd": "CAMPAIGN/attention-m4-integ-run/sys-29b79f2-normal/native",
+      "observed_running": true
+    },
+    "24-12": {
+      "argv": [
+        "CAMPAIGN/ddr-latency-r19-run/compiled/obj/Vobserved_decoder",
+        "CAMPAIGN/ffn4-exact-run/sys-fixture",
+        "normal",
+        "1000000000",
+        "striped",
+        "CAMPAIGN/ddr-latency-r19-run/24-12",
+        "24",
+        "12"
+      ],
+      "cwd": "CAMPAIGN/attention-m4-integ-run/sys-29b79f2-normal/native",
+      "observed_running": true
+    }
+  },
+  "original_manifest_sha256": "4d564306f04b76c8a043cb833381b765984790a01fd367664e6db499adf831ed"
+}

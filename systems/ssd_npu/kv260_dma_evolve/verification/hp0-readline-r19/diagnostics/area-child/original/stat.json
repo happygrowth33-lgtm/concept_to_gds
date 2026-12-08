@@ -1,0 +1,75 @@
+{
+   "creator": "Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\gemma_decoder_system": {
+         "num_wires":         1994,
+         "num_wire_bits":     11855,
+         "num_pub_wires":     224,
+         "num_pub_wire_bits": 5632,
+         "num_ports":         76,
+         "num_port_bits":     1340,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3842,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$scopeinfo": 2,
+            "CARRY4": 126,
+            "FDRE": 903,
+            "FDSE": 2,
+            "INV": 271,
+            "LUT1": 35,
+            "LUT2": 403,
+            "LUT3": 356,
+            "LUT4": 103,
+            "LUT5": 242,
+            "LUT6": 898,
+            "MUXF7": 351,
+            "MUXF8": 111,
+            "MUXF9": 28,
+            "RAMB18E2": 7,
+            "gemma_attention_endpoint": 1,
+            "gemma_format_endpoint": 1,
+            "gemma_move_endpoint": 1,
+            "gemma_vector_endpoint": 1
+         }
+      }
+   },
+      "design": {
+         "num_wires":         1994,
+         "num_wire_bits":     11855,
+         "num_pub_wires":     224,
+         "num_pub_wire_bits": 5632,
+         "num_ports":         76,
+         "num_port_bits":     1340,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3842,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$scopeinfo": 2,
+            "CARRY4": 126,
+            "FDRE": 903,
+            "FDSE": 2,
+            "INV": 271,
+            "LUT1": 35,
+            "LUT2": 403,
+            "LUT3": 356,
+            "LUT4": 103,
+            "LUT5": 242,
+            "LUT6": 898,
+            "MUXF7": 351,
+            "MUXF8": 111,
+            "MUXF9": 28,
+            "RAMB18E2": 7,
+            "gemma_attention_endpoint": 1,
+            "gemma_format_endpoint": 1,
+            "gemma_move_endpoint": 1,
+            "gemma_vector_endpoint": 1
+         }
+      }
+}
+

@@ -1,0 +1,43 @@
+{
+  "source_revision": "692b0fa99a6774530a119c5d3be207e87f4090b2",
+  "scope": "simulated full M4, seven positions, no board clock or rail measurement",
+  "harness_revision": "56f89930e21d8774bc631e42aaf0ee0d990fefc2",
+  "harness_sha256": {
+    "designs/gemma_decoder/tb/ffn4/ffn_system.cpp": "22d6bcab460432740f8efd678f8d63ce3306dffe8739b4ec34c015aff40b0b0e",
+    "designs/gemma_decoder/tb/ffn4/axi_memory.hpp": "f8b11666248f9b4f239d97a1770ee53809eab6ce659a73b9537bd5379fd08d48",
+    "designs/gemma_decoder/tb/ffn4/make_top.py": "3f892c4c497f0b6e2cd2c11b07a3a287a853c4617845fd576942f0ab178096ea",
+    "designs/gemma_decoder/tb/ffn4/ffn_system.sh": "7b601a433b880801099f4fa38383f85a6e29508d7875d3c396acbbf66f925cdd"
+  },
+  "binary_sha256": "7ca486d91e282d30aeb93368fd8ec47c2bd82c86327485286837006a653c2586",
+  "shared_binary": "CAMPAIGN/hp0-readline-r19-run/24-12/obj/Vobserved_decoder",
+  "fixture_sha256": "260576501cd6488712a5e7fd82087fe8f07b51ad828de766c871f2800a01d501",
+  "deck_sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+  "source_manifest_sha256": "8d8510bbd6908e0317e2a14e2083d5d1e79bfea8fcae57761bf15ff722851a2c",
+  "verified_manifest_entries": 78,
+  "working_directory": "CAMPAIGN/hp0-readline-r19-run/24-12/native",
+  "verilator": "Verilator 5.046 2026-02-28 rev vUNKNOWN-built20260228",
+  "yosys": "Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)",
+  "runs": {
+    "1-1": {
+      "timing": [
+        1,
+        1
+      ],
+      "mode": "normal",
+      "routing": "striped",
+      "cycle_limit": 1000000000,
+      "output": "CAMPAIGN/hp0-readline-r19-run/1-1"
+    },
+    "24-12": {
+      "timing": [
+        24,
+        12
+      ],
+      "mode": "normal",
+      "routing": "striped",
+      "cycle_limit": 1000000000,
+      "output": "CAMPAIGN/hp0-readline-r19-run/24-12"
+    }
+  },
+  "original_manifest_sha256": "170ccc103add694e0d3aac0bf8531d48b21363a473e15e0c27b695d1b5e47adf"
+}

@@ -1,0 +1,29 @@
+{
+  "LUT": 2775,
+  "FF": 970,
+  "RAMB18": 7,
+  "RAMB36": 2,
+  "DSP": 0,
+  "cells": {
+    "$scopeinfo": 2,
+    "CARRY4": 152,
+    "FDRE": 968,
+    "FDSE": 2,
+    "INV": 185,
+    "LUT1": 179,
+    "LUT2": 563,
+    "LUT3": 490,
+    "LUT4": 262,
+    "LUT5": 306,
+    "LUT6": 975,
+    "MUXF7": 606,
+    "MUXF8": 225,
+    "MUXF9": 81,
+    "RAMB18E2": 7,
+    "RAMB36E2": 2,
+    "gemma_attention_endpoint": 1,
+    "gemma_format_endpoint": 1,
+    "gemma_move_endpoint": 1,
+    "gemma_vector_endpoint": 1
+  }
+}

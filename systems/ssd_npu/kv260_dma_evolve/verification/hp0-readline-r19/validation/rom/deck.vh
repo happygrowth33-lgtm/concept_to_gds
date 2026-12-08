@@ -1,0 +1,11 @@
+    localparam [9:0] LAST_COMMAND = 10'd545;
+    localparam [9:0] WARMUP_LAST = 10'd542;
+    localparam [15:0] MAX_POSITION = 16'd2048;
+    localparam [31:0] PROFILE_ID = 32'h01080007;
+    localparam [31:0] ARENA_1_BYTES = 32'd106536960;
+    localparam [31:0] ARENA_2_BYTES = 32'd223744;
+    localparam [31:0] ARENA_3_BYTES = 32'd178257920;
+    localparam [31:0] ARENA_4_BYTES = 32'd90112;
+    localparam [31:0] ARENA_5_BYTES = 32'd108527616;
+    localparam [31:0] ARENA_6_BYTES = 32'd4194304;
+    localparam [31:0] ARENA_7_BYTES = 32'd16;

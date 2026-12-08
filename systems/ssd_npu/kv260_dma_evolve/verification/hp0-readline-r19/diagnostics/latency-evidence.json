@@ -1,0 +1,66 @@
+{
+  "scope": "Six historical short read commands at 200 MHz. Each uses 16-beat bursts and up to eight outstanding requests per port. The measured cycle interval includes setup, response, beat transfer and drain. Single-beat first-R and B latencies were not observed.",
+  "review_summary_sha256": "e60313ccc6008931a78c96e56061116f4d11a89fbbb99cefbcf5a8751ba75a59",
+  "read_command_samples": [
+    {
+      "image": "KHC1",
+      "ports": 1,
+      "beats_per_port": 512,
+      "cycles": 560,
+      "overhead_cycles": 48,
+      "overhead_ns_at_200MHz": 240,
+      "sha256": "1ddd2254d83bc5884e85779544d0e1dd33d3f5af7b785b6469b58e26ab74cfe3"
+    },
+    {
+      "image": "KHC1",
+      "ports": 2,
+      "beats_per_port": 256,
+      "cycles": 310,
+      "overhead_cycles": 54,
+      "overhead_ns_at_200MHz": 270,
+      "sha256": "1ddd2254d83bc5884e85779544d0e1dd33d3f5af7b785b6469b58e26ab74cfe3"
+    },
+    {
+      "image": "KHH2",
+      "ports": 1,
+      "beats_per_port": 512,
+      "cycles": 584,
+      "overhead_cycles": 72,
+      "overhead_ns_at_200MHz": 360,
+      "sha256": "b98f844edeff429f16e38ec67444d735f18e3177c32f120e78d13f2b7c8b53a2"
+    },
+    {
+      "image": "KHH2",
+      "ports": 2,
+      "beats_per_port": 256,
+      "cycles": 305,
+      "overhead_cycles": 49,
+      "overhead_ns_at_200MHz": 245,
+      "sha256": "b98f844edeff429f16e38ec67444d735f18e3177c32f120e78d13f2b7c8b53a2"
+    },
+    {
+      "image": "gen1 DMA",
+      "ports": 1,
+      "beats_per_port": 512,
+      "cycles": 618,
+      "overhead_cycles": 106,
+      "overhead_ns_at_200MHz": 530,
+      "sha256": "8e454743fce191844ce8610a7b3d9652df6fb709fe41f8ae25cb68aef8053644"
+    },
+    {
+      "image": "gen1 DMA",
+      "ports": 2,
+      "beats_per_port": 256,
+      "cycles": 303,
+      "overhead_cycles": 47,
+      "overhead_ns_at_200MHz": 235,
+      "sha256": "8e454743fce191844ce8610a7b3d9652df6fb709fe41f8ae25cb68aef8053644"
+    }
+  ],
+  "assumed_for_R19": {
+    "read_latency": 24,
+    "write_latency": 12,
+    "assumed_clock_hz": 125000000,
+    "status": "simulation assumption, not a physical measurement"
+  }
+}

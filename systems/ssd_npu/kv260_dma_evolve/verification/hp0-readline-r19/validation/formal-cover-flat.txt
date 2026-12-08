@@ -1,0 +1,3 @@
+summary: engine_0 (smtbmc z3) returned pass
+summary:   reached cover statement transport_formal._witness_.check_cover_transport_formal_sv_77_50 at transport_formal.sv:77.9-77.63 step 22
+DONE (PASS, rc=0)

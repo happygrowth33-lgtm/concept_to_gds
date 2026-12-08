@@ -1,0 +1,30 @@
+{
+  "bench_revision": "6ff4c4c2722a0c18ddd1423c4e540c2abb2f7c51",
+  "bounds_equivalence": "Combinational SAT miter over actual expressions; arbitrary address, all five independent 32-bit bases and 64-bit ends, session and state.",
+  "cycle_matched_non_reset_edges": 9925,
+  "negative_controls": {
+    "cancel_fill": "FATAL: BUILD/transport_tb.sv:82: expected miss at 00001310",
+    "cross_arena": "FATAL: BUILD/ranges_tb.sv:37: range 2 base=09000000 address=09036a00 expected=0",
+    "descriptor_flush": "FATAL: BUILD/transport_tb.sv:82: expected miss at 00001050",
+    "early_rlast": "FATAL: BUILD/transport_tb.sv:36: reply addr=000013f0 err=0/1 data=00000000000000000000000000000000/00000152000001500000014c0000014a",
+    "failed_write_alias": "FATAL: BUILD/transport_tb.sv:82: expected miss at 00001050",
+    "late_rlast": "FATAL: BUILD/transport_tb.sv:36: reply addr=00001310 err=0/1 data=00000144000001420000013e0000013c/00000144000001420000013e0000013c",
+    "prefetch_error": "FATAL: BUILD/transport_tb.sv:36: reply addr=00001200 err=1/0 data=00000133000001310000012d0000012b/00000133000001310000012d0000012b",
+    "reset_invalidation": "FATAL: BUILD/transport_tb.sv:56: expected hit at 000010f0",
+    "unaligned_first": "FATAL: BUILD/ranges_tb.sv:37: range 2 base=09000010 address=09000000 expected=0",
+    "unsafe_last": "FATAL: BUILD/ranges_tb.sv:37: range 2 base=09000000 address=09036a00 expected=0",
+    "wrong_beat": "FATAL: BUILD/transport_tb.sv:36: reply addr=000010f0 err=0/0 data=000001210000011f0000011b00000119/00000122000001200000011c0000011a",
+    "wrong_slot": "FATAL: BUILD/transport_tb.sv:36: reply addr=000010f0 err=0/0 data=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/00000122000001200000011c0000011a"
+  },
+  "reference_revision": "692b0fa99a6774530a119c5d3be207e87f4090b2",
+  "regressions": {
+    "designs/gemma_decoder/rtl/gemma_decoder.v": "PASS scheduler registered containment: 11024 probes, all 16 legal base offsets",
+    "designs/gemma_tensor_move/rtl/gemma_tensor_axi.sv": "PASS seed=19 reads=332 hits=55 misses=276 bursts=272 singles=4"
+  },
+  "result": "PASS",
+  "rtl_sha256": {
+    "designs/gemma_decoder/rtl/gemma_decoder.v": "d2be9a86bf068f88dedf8fbb78580b85f6c188c4fc92d4eae4211e20b26b66f7",
+    "designs/gemma_tensor_move/rtl/gemma_tensor_axi.sv": "4e6ff8b58173bf16854369a77c1af51236ee5c74af5ee0550fff6495b8976e57"
+  },
+  "transport_equivalence": "Of those cells 4545 are proven and 0 are unproven."
+}

@@ -1,0 +1,83 @@
+{
+  "compiled-harness": {
+    "source_commit": "56f89930e21d8774bc631e42aaf0ee0d990fefc2",
+    "files": {
+      "designs/gemma_decoder/tb/ffn4/ffn_system.cpp": "22d6bcab460432740f8efd678f8d63ce3306dffe8739b4ec34c015aff40b0b0e",
+      "designs/gemma_decoder/tb/ffn4/axi_memory.hpp": "f8b11666248f9b4f239d97a1770ee53809eab6ce659a73b9537bd5379fd08d48",
+      "designs/gemma_decoder/tb/ffn4/make_top.py": "3f892c4c497f0b6e2cd2c11b07a3a287a853c4617845fd576942f0ab178096ea",
+      "designs/gemma_decoder/tb/ffn4/ffn_system.sh": "7b601a433b880801099f4fa38383f85a6e29508d7875d3c396acbbf66f925cdd"
+    }
+  },
+  "response-checks": {
+    "source_commit": "c3f0892d091f0a01e3987f4f8f270b5b1cbb9a46",
+    "files": {
+      "designs/gemma_decoder/tb/ffn4/ddr_port_test.cpp": "e0efce5c36a042571ffdda8bbb17ac693aeb48a9c83439f46fac1b215afbb0d1"
+    }
+  },
+  "scorer": {
+    "source_commit": "77ec79402f1a783fd43370546b0b135bd5b86faa",
+    "files": {
+      "designs/gemma_decoder/tb/ffn4/ddr_score.py": "6a4c2bce6541ac3c803da0201ebe20d56539adfe49eac37571f1d9f3239a40da",
+      "designs/gemma_decoder/tb/ffn4/ddr-latency.md": "b6c0c474b64baeec7630164f62bf12ffc2bdf6b50aedc6831f4e3925d68d460f"
+    }
+  },
+  "candidate": {
+    "source_commit": "692b0fa99a6774530a119c5d3be207e87f4090b2",
+    "files": {
+      "designs/gemma_decoder/tb/readline/spec.md": "4e24107bdf1a4981cd3d6c6abc2beb2e3bdbfd16b6c2e27f8fea2c0f6366e661",
+      "designs/gemma_decoder/rtl/gemma_decoder.v": "b5b696f2ace713a5ad8da5836121353b2d95e1c0a0df1c84fb6f26d4ebed92a5",
+      "designs/gemma_decoder/rtl/gemma_decoder_kv260.sv": "af1aa3e76e885135d7f9a5a2106ce91d260fdfbd1872b498a6758c0a2ede7289",
+      "designs/gemma_decoder/rtl/gemma_decoder_system.sv": "931c1d0eb6ff847e9feeb388767de44640a240657f0cd24118c74c5556839b4c",
+      "designs/gemma_tensor_move/rtl/gemma_tensor_axi.sv": "b8646d86e3fe90e2982a9feefa43bda3e26c42555cf2a011e264e4a8b3703e44"
+    }
+  },
+  "readline-tests": {
+    "source_commit": "6ff4c4c2722a0c18ddd1423c4e540c2abb2f7c51",
+    "files": {
+      "designs/gemma_decoder/tb/gemma_decoder_kv260_tb.sv": "5b0898a93542264997e66557d64d43c2adcd01e775dc6535b43e68f16b283271",
+      "designs/gemma_decoder/tb/readline/check.sh": "4281e619e17d4cdbba0bf95dc8d48b5b5f4833628c2b78d92a1683ce4b5066bc",
+      "designs/gemma_decoder/tb/readline/compare.py": "11c9f7d13d86e81f33d7b81119a2dc59508e2b205d69aee349bf1889584f2ee6",
+      "designs/gemma_decoder/tb/readline/mutations.py": "0274a9a28a120a3385e6b92ff120d539af23026cf6bf2c20c3925ad304261f4a",
+      "designs/gemma_decoder/tb/readline/ranges_tb.sv": "3e22ad16c3f9f3a01d67e5d865fb598396b0d579abc3b6ef5c6bf3fd313ec75c",
+      "designs/gemma_decoder/tb/readline/spec.md": "b68a03ed9c5ba8f845303d0014aca4b22bbe05831b746020e5051c0ba3966ea9",
+      "designs/gemma_decoder/tb/readline/synth.py": "5128d6bef4ceebbf4c70012ee2396dbcd9faaf43605521ec41232bac83a31ea7",
+      "designs/gemma_decoder/tb/readline/transport.sby": "b2f684acc21207caecb2fa9edb3a3ec1e13b2053ea92b0dff97b2f237bea2868",
+      "designs/gemma_decoder/tb/readline/transport_formal.sv": "ffb47ae04698fd6cb5bad80bb71679dae68697b89c432fb4d3c0f0f7eedfbc0d",
+      "designs/gemma_decoder/tb/readline/transport_tb.sv": "675fed643fc979678e91007dcc7526fb570054dd2b26883ed0df7fa388ededcd"
+    }
+  },
+  "second-address-model": {
+    "source_commit": "398a9836684d41866fcb007dae29c34847086598",
+    "files": {
+      "designs/gemma_decoder/tb/ffn4/ddr_lines.py": "0b64b81f0a4b76b6c3426180cb3b5bee4bb4c77331b3ab10d10a2bad8d061d9b",
+      "designs/gemma_decoder/tb/ffn4/ddr-latency.md": "5522245b8059ff243bd7d383a7a00ca5043f191c0879389da0006ac831825c80"
+    }
+  },
+  "area-child": {
+    "source_commit": "08ab61b37b9196ad4f780693acbd6e888c721659",
+    "files": {
+      "designs/gemma_decoder/rtl/gemma_decoder.v": "d2be9a86bf068f88dedf8fbb78580b85f6c188c4fc92d4eae4211e20b26b66f7",
+      "designs/gemma_tensor_move/rtl/gemma_tensor_axi.sv": "4e6ff8b58173bf16854369a77c1af51236ee5c74af5ee0550fff6495b8976e57",
+      "designs/gemma_decoder/tb/readline/spec.md": "c9f9f6356dc6ebd6e370acc25f71026030331a5ad1e44526bcc8d323a242d1d9",
+      "designs/gemma_decoder/tb/readline/check_area.py": "11dece221ee006368789101ec5346138491d8746c2e5cdb561ba1bd8a6f13745"
+    }
+  },
+  "comparison": {
+    "source_commit": "df023bcd0db1f9663fe6e33d4f3b4b6968428402",
+    "files": {
+      "designs/gemma_decoder/tb/readline/compare.py": "6c8cafdc435740191e9e531f7957e075ddc9ccd35ec08d9b018a6f8237785708"
+    }
+  },
+  "measured-ddr-latency": {
+    "source_commit": "d3649ea0ab36f228a7538bf960053aa96d57eb90",
+    "files": {
+      "designs/gemma_decoder/tb/ffn4/ddr-latency.md": "2e9f0d735c7e4cf6b282c80256650252be940c57c13b85ed060f0f039dfdb0c6"
+    }
+  },
+  "measured-readline": {
+    "source_commit": "02a21a1cebe18ae901e29fdcba38692a7493ec8f",
+    "files": {
+      "designs/gemma_decoder/tb/readline/spec.md": "cd204b70d4a92007ced9975a3c41e50a2f13654142faa4e590e5556fffad4d0f"
+    }
+  }
+}

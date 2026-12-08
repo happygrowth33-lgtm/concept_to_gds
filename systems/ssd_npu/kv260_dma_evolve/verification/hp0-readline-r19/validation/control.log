@@ -1,0 +1,5 @@
+PASS GDE1 native capability/epoch, protected writes, DDR-fault drain, rejection and restart
+- designs/gemma_decoder/tb/gemma_decoder_kv260_tb.sv:144: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 3us; walltime 0.013 s; speed 214.896 us/s
+- Verilator: cpu 0.012 s on 1 threads; allocated 3 MB

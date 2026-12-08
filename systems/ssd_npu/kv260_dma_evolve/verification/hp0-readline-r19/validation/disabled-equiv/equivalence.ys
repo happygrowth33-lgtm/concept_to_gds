@@ -1,0 +1,9 @@
+read_verilog -sv gold.sv gemma_tensor_axi.sv
+proc
+memory
+opt
+equiv_make gold gemma_tensor_axi miter
+hierarchy -top miter
+equiv_simple -seq 2
+equiv_induct -seq 2
+equiv_status -assert

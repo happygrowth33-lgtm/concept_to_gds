@@ -1,0 +1,18 @@
+{
+  "unit.log": {
+    "original_sha256": "9ae9a86d1a71133dee5d4c49bcb33e74357a20158edb00b475901a985bddb334",
+    "original_file": "frozen-check/unit.log"
+  },
+  "ranges.log": {
+    "original_sha256": "5dcd8aa9b199b8c1b373217bb0e44eee1eab9ad8382f62aee4abf90c4bcffeca",
+    "original_file": "frozen-check/ranges.log"
+  },
+  "control.log": {
+    "original_sha256": "af403f9cba7550f5f617fc41a1d8849421a88bb00f084e3dc8bdf77845750d4f",
+    "original_file": "control/control.log"
+  },
+  "mutation-receipt.json": {
+    "original_sha256": "6f284b3025a77724ccedac62da57e56260824e509353c7164d1e32b8ee33b85d",
+    "original_file": "frozen-check/mutations/receipt.json"
+  }
+}

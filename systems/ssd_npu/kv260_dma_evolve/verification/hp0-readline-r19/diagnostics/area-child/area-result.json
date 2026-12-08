@@ -1,0 +1,112 @@
+{
+  "baseline_line_buffer": "692b0fa99a6774530a119c5d3be207e87f4090b2",
+  "candidate": "08ab61b37b9196ad4f780693acbd6e888c721659",
+  "checker_sha256": "11dece221ee006368789101ec5346138491d8746c2e5cdb561ba1bd8a6f13745",
+  "comparison": {
+    "custom": {
+      "DSP": 0,
+      "FF": 969,
+      "LUT1_to_LUT6": 2383,
+      "RAM32M16": 10,
+      "RAMB18": 7,
+      "RAMB36": 0,
+      "raw_stat_sha256": "3af2a812d97dec09576e62024ed6796369f681404412ad0d89ee87f7dc5683e5",
+      "summary_sha256": "7ba2d9114cfe447dcbda07eea68b0bc727c93b667f3393a2ab2191286c2a5541",
+      "synth_log_sha256": "12752acedb292203c87bafedd7ba533ba1efec08137f7cee510f0bbc50fceaef"
+    },
+    "narrow_fullend": {
+      "DSP": 0,
+      "FF": 970,
+      "LUT1_to_LUT6": 2621,
+      "RAM32M16": 0,
+      "RAMB18": 7,
+      "RAMB36": 2,
+      "raw_stat_sha256": "aa405547139f767e333f0d5ce3f647cad6d6b927662a0d2182463a18340c628e",
+      "summary_sha256": "55d38b69b6578e5b2a4eed24cc440ab78f19abc96fa0bbc0477c853ce9c26044",
+      "synth_log_sha256": "98b6289aff56c9c231d60fd2d4f9925cb6aa129f13b5d97b7a8b7756b7d8557e"
+    },
+    "narrow_fullend_tdp": {
+      "DSP": 0,
+      "FF": 970,
+      "LUT1_to_LUT6": 2388,
+      "RAM32M16": 0,
+      "RAMB18": 7,
+      "RAMB36": 2,
+      "raw_stat_sha256": "ee389257d8f86c43d37f6ed4ea88e0e9a8cde3f710f79eb2814ec2368cac856b",
+      "summary_sha256": "daf8ae4b05023cad18d4b6630874b971f99f49fbcf0c1c3aac01fd33874e6308",
+      "synth_log_sha256": "b457e38887ff76a8358835b7d1d7cc3d3fcf726c6017d787cf6275a90b1bc5e7"
+    },
+    "original": {
+      "DSP": 0,
+      "FF": 905,
+      "LUT1_to_LUT6": 2037,
+      "RAM32M16": 0,
+      "RAMB18": 7,
+      "RAMB36": 0,
+      "raw_stat_sha256": "a8410a3977e28e44e792435382bd8733774dec817faf0df82fa2553a3faa5481",
+      "summary_sha256": "961fd58c2a700ba2cd923bd941f8fe05829b783cc55f7d811b9220967a964df9",
+      "synth_log_sha256": "dce3a089d1ed688debc5007a3abf6e4beb24c4de7f4f779a5617593a23df297c"
+    },
+    "parent": {
+      "DSP": 0,
+      "FF": 970,
+      "LUT1_to_LUT6": 2775,
+      "RAM32M16": 0,
+      "RAMB18": 7,
+      "RAMB36": 2,
+      "raw_stat_sha256": "7cbc7d8274459bcbedee904cb596edc50f6238543fc75360c62cbda2b4638ed5",
+      "summary_sha256": "93f91eabed651aaafc8e2bbbc005e9e6e89b8c4aa1bbe256e4b6113b870ebc80",
+      "synth_log_sha256": "6a7bea4205cd28d76ea0ce32809134ebdcaaa96d018d688ef21dad8e458caab6"
+    }
+  },
+  "disabled_instance_equivalence": {
+    "matched_points": 448,
+    "proof_sha256": "53943578c523e00f27fbe0b8dd62a890081d8b7b4ec02033c0546d6da1d0967b"
+  },
+  "extra_request_or_response_pipeline_cycles": 0,
+  "incremental_raw_lut1_lut6": 346,
+  "incremental_sites_charging_eight_per_ram32m16": 426,
+  "proof_sha256": {
+    "bounds.log": "435e560ada6af38f87ff6e0bc5bcbfb0067d74cc1b71718f9e1620ba67c5a2cb",
+    "differential.log": "bd5a241161dbb906759369bd4e21243049c898b0012a2e2fedbd84fa70c68c4b",
+    "lemma.log": "e9a9d619bda50cf224308bbafb0d2842beb65d4d953560d25e74ce6c754ad54f",
+    "transport_equivalence.log": "11457e82915854869524b53901a1f7e91b4a18ebcbfb6b6ac21c0850edacec8d"
+  },
+  "qualification": {
+    "bench_revision": "6ff4c4c2722a0c18ddd1423c4e540c2abb2f7c51",
+    "bounds_equivalence": "Combinational SAT miter over actual expressions; arbitrary address, all five independent 32-bit bases and 64-bit ends, session and state.",
+    "cycle_matched_non_reset_edges": 9925,
+    "negative_controls": {
+      "cancel_fill": "FATAL: BUILD/transport_tb.sv:82: expected miss at 00001310",
+      "cross_arena": "FATAL: BUILD/ranges_tb.sv:37: range 2 base=09000000 address=09036a00 expected=0",
+      "descriptor_flush": "FATAL: BUILD/transport_tb.sv:82: expected miss at 00001050",
+      "early_rlast": "FATAL: BUILD/transport_tb.sv:36: reply addr=000013f0 err=0/1 data=00000000000000000000000000000000/00000152000001500000014c0000014a",
+      "failed_write_alias": "FATAL: BUILD/transport_tb.sv:82: expected miss at 00001050",
+      "late_rlast": "FATAL: BUILD/transport_tb.sv:36: reply addr=00001310 err=0/1 data=00000144000001420000013e0000013c/00000144000001420000013e0000013c",
+      "prefetch_error": "FATAL: BUILD/transport_tb.sv:36: reply addr=00001200 err=1/0 data=00000133000001310000012d0000012b/00000133000001310000012d0000012b",
+      "reset_invalidation": "FATAL: BUILD/transport_tb.sv:56: expected hit at 000010f0",
+      "unaligned_first": "FATAL: BUILD/ranges_tb.sv:37: range 2 base=09000010 address=09000000 expected=0",
+      "unsafe_last": "FATAL: BUILD/ranges_tb.sv:37: range 2 base=09000000 address=09036a00 expected=0",
+      "wrong_beat": "FATAL: BUILD/transport_tb.sv:36: reply addr=000010f0 err=0/0 data=000001210000011f0000011b00000119/00000122000001200000011c0000011a",
+      "wrong_slot": "FATAL: BUILD/transport_tb.sv:36: reply addr=000010f0 err=0/0 data=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/00000122000001200000011c0000011a"
+    },
+    "reference_revision": "692b0fa99a6774530a119c5d3be207e87f4090b2",
+    "regressions": {
+      "designs/gemma_decoder/rtl/gemma_decoder.v": "PASS scheduler registered containment: 11024 probes, all 16 legal base offsets",
+      "designs/gemma_tensor_move/rtl/gemma_tensor_axi.sv": "PASS seed=19 reads=332 hits=55 misses=276 bursts=272 singles=4"
+    },
+    "result": "PASS",
+    "rtl_sha256": {
+      "designs/gemma_decoder/rtl/gemma_decoder.v": "d2be9a86bf068f88dedf8fbb78580b85f6c188c4fc92d4eae4211e20b26b66f7",
+      "designs/gemma_tensor_move/rtl/gemma_tensor_axi.sv": "4e6ff8b58173bf16854369a77c1af51236ee5c74af5ee0550fff6495b8976e57"
+    },
+    "transport_equivalence": "Of those cells 4545 are proven and 0 are unproven."
+  },
+  "qualification_receipt_sha256": "ec9085dd78c6e1454799d60482e485984b04bd8da55bc54aa2add5fe217990e4",
+  "result": "PASS",
+  "scope": "Matched scheduler, local mux and transport synthesis. Four unchanged local actors are black boxes. Source equivalence and transport regression. No additional full-system workload, placed timing or board measurement.",
+  "tests": "6ff4c4c2722a0c18ddd1423c4e540c2abb2f7c51",
+  "uncached_m4": "29b79f25c8cfccabf56875ad9622e35e278cac34",
+  "yosys": "Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)",
+  "yosys_script_sha256": "5128d6bef4ceebbf4c70012ee2396dbcd9faaf43605521ec41232bac83a31ea7"
+}

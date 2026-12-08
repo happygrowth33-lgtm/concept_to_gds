@@ -1,0 +1,3 @@
+engine_0: No output asserted in 52 frames. Resource limit reached (conf limit 0). Time =    23.64 sec
+summary: engine_0 (abc bmc3) returned PASS
+DONE (PASS, rc=0)

@@ -1,0 +1,2 @@
+PASS seed=19 reads=332 hits=55 misses=276 bursts=272 singles=4
+designs/gemma_decoder/tb/readline/transport_tb.sv:145: $finish called at 99270000 (1ps)

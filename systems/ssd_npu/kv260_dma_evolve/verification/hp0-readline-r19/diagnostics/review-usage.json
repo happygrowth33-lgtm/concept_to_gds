@@ -1,0 +1,27 @@
+{
+  "scope": "Two separately authorized Claude CLI reviews, one invocation per row. Costs are CLI valuations. Duration is CLI wall time. Full campaign cost unknown.",
+  "calls": [
+    {
+      "scope": "R15 calibrated roofline review",
+      "usage": {
+        "input_tokens": 38,
+        "cache_creation_input_tokens": 113699,
+        "cache_read_input_tokens": 1416747,
+        "output_tokens": 24823
+      },
+      "duration_ms": 389849,
+      "total_cost_usd": 3.0957574
+    },
+    {
+      "scope": "R19 DDR latency qualification review",
+      "usage": {
+        "input_tokens": 64,
+        "cache_creation_input_tokens": 154982,
+        "cache_read_input_tokens": 2983921,
+        "output_tokens": 36517
+      },
+      "duration_ms": 476617,
+      "total_cost_usd": 4.537688199999999
+    }
+  ]
+}
