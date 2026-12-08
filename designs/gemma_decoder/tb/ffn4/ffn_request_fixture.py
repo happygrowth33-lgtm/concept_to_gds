@@ -11,7 +11,7 @@ import re
 import shutil
 
 from gguf import GGUFReader
-from ffn_system_fixture import BASE, sha
+from ffn_system_fixture import BASE, HOLDOUT_NATIVE, HOLDOUT_OLLAMA, ollama_request, sha
 
 
 def check(value, message):
@@ -53,7 +53,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("base", "deck_dir", "model", "native", "ollama", "out"):
         parser.add_argument(name, type=Path)
-    parser.add_argument("--prompt", choices=("short", "storage"), default="short")
+    parser.add_argument("--prompt", choices=("short", "storage", "holdout"), default="short")
     args = parser.parse_args()
     pinned = json.loads((args.base/"fixture.json").read_text())
     for name, digest in pinned["fixture_files_sha256"].items():
@@ -70,7 +70,7 @@ def main():
     check((args.deck_dir/"deck.vh").read_bytes() == (args.base/"deck.vh").read_bytes(), "ROM constants differ")
     old = json.loads((args.base/"request.json").read_text())
     app = json.loads(args.native.read_text())
-    ref = json.loads(args.ollama.read_text())["prompts"][args.prompt]
+    ref = ollama_request(args.ollama, args.prompt)
     prompt, outputs = app["prompt_ids"], app["output_ids"]
     check(len(outputs) == 16 and not app["eog"] and app["threads"] == 3, "wrong native workload")
     check(ref["request"]["options"]["num_predict"] == ref["response"]["eval_count"] == len(outputs)
@@ -79,7 +79,10 @@ def main():
     if args.prompt == "short":
         check(sha(args.native) == old["native_source_sha256"] and prompt == old["prompt_ids"]
               and outputs[:2] == old["expected_ids"], "archived A53 control differs from frozen fixture")
-    check(sha(args.ollama) == old["ollama_source_sha256"], "Ollama capture hash mismatch")
+    if args.prompt == "holdout":
+        check(sha(args.native) == HOLDOUT_NATIVE, "changed independent native holdout")
+    expected_capture = HOLDOUT_OLLAMA if args.prompt == "holdout" else old["ollama_source_sha256"]
+    check(sha(args.ollama) == expected_capture, "Ollama capture hash mismatch")
     vocab = GGUFReader(args.model).get_field("tokenizer.ggml.tokens")
     pieces = {i: piece(vocab, i).hex() for i in outputs}
     delivered = "".join(pieces[i] for i in outputs)

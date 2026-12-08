@@ -20,6 +20,20 @@ def sha(path):
         return hashlib.file_digest(reader, "sha256").hexdigest()
 
 
+# The separately recorded suite holdout is a single Ollama request/response document.
+HOLDOUT_OLLAMA = "9d7d80868ab35f613b1b18cc8c60abf6de61f40c37f6ca6ed209fe8ac6992ecd"
+HOLDOUT_NATIVE = "73506c6a2f5bcded9992c8bb92f1cfe7e6c06188e00c13d4f9490b77f3f888b0"
+
+
+def ollama_request(path, prompt):
+    capture = json.loads(path.read_text())
+    if prompt == "holdout":
+        if sha(path) != HOLDOUT_OLLAMA:
+            raise ValueError("changed independent holdout oracle")
+        return capture
+    return capture["prompts"][prompt]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base_fixture", type=Path)

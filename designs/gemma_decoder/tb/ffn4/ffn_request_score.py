@@ -6,7 +6,7 @@ import csv
 import json
 from pathlib import Path
 
-from ffn_system_fixture import sha
+from ffn_system_fixture import HOLDOUT_NATIVE, ollama_request, sha
 from ddr_score import LOCAL, check_local_decode, check_stats
 
 
@@ -21,7 +21,9 @@ def score(fixture, run, trace, native_path, ollama_path):
     for name, digest in pinned["fixture_files_sha256"].items():
         check(sha(fixture/name) == digest, f"changed fixture file {name}")
     native = json.loads(native_path.read_text())
-    ollama = json.loads(ollama_path.read_text())["prompts"][request["prompt"]]["response"]
+    ollama = ollama_request(ollama_path, request["prompt"])["response"]
+    if request["prompt"] == "holdout":
+        check(sha(native_path) == HOLDOUT_NATIVE, "changed independent native holdout")
     check(sha(native_path) == request["native_source_sha256"] == pinned["native_source_sha256"]
           and sha(ollama_path) == request["ollama_source_sha256"] == pinned["ollama_source_sha256"],
           "changed independent reference")
