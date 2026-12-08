@@ -3,7 +3,10 @@
 #include "Vhead_cut_test.h"
 #include "absolute_service.hpp"
 #include <algorithm>
-#include <limits>
+#include <fcntl.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <unistd.h>
 #include <array>
 #include <cstdint>
 #include <cstring>
@@ -24,6 +27,29 @@ static Bytes load(const std::string& p){
     std::ifstream f(p,std::ios::binary|std::ios::ate); need(bool(f),p);
     Bytes v(f.tellg());f.seekg(0);f.read(reinterpret_cast<char*>(v.data()),v.size());need(bool(f),p);return v;
 }
+// Borrow clean file-backed pages from the local fixture. Four shard streams
+// can progress independently without a private full-vocabulary weight copy.
+class FileView {
+    const uint8_t* ptr=nullptr;size_t length=0;
+public:
+    FileView()=default;
+    explicit FileView(const std::string& path){open(path);}
+    FileView(const FileView&)=delete;
+    FileView& operator=(const FileView&)=delete;
+    ~FileView(){if(ptr)munmap(const_cast<uint8_t*>(ptr),length);}
+    void open(const std::string& path){
+        if(path.empty())return;
+        need(!ptr,"mapping already open");
+        int fd=::open(path.c_str(),O_RDONLY);need(fd>=0,"fixture open");
+        struct stat st{};
+        if(fstat(fd,&st)!=0 || st.st_size<=0){close(fd);throw std::runtime_error("fixture length");}
+        length=static_cast<size_t>(st.st_size);
+        void* m=mmap(nullptr,length,PROT_READ,MAP_PRIVATE,fd,0);close(fd);
+        need(m!=MAP_FAILED,"fixture mmap");ptr=static_cast<const uint8_t*>(m);
+    }
+    size_t size()const{return length;}
+    const uint8_t* data()const{return ptr;}
+};
 struct Job{std::string name;unsigned op,width,rows;uint32_t src1,src2;Bytes act,result;};
 struct Burst{uint32_t addr;unsigned remain;uint64_t accepted=0;bool first=true;};
 struct WBeat{Beat data;unsigned strb;bool last;uint64_t accepted=0;};
@@ -42,11 +68,12 @@ public:
     Vhead_cut_test d;
     unsigned sh=4000,hh,phase;
     uint64_t next_s,next_h,time=0,head_count=0,sys_count=0;
-    const Bytes arena;
+    const FileView arena;
     AbsoluteService service;
-    Bytes weights;unsigned expected_token=7;
+    FileView weights;unsigned expected_token=7;
     std::array<PortStats,4> stats;
     std::array<uint64_t,4> b_aw{},b_w{};
+    uint32_t active_addr=ACT,out_addr=DST;
     uint64_t issue_ps=0,issue_h=0,issue_s=0;
     const Job* job=nullptr;
     bool err_r=false,err_b=false;
@@ -57,14 +84,14 @@ public:
     std::array<std::vector<std::pair<uint32_t,unsigned>>,4> arlog,awlog;
     unsigned rb=0,wb=0,bc=0,resets=0;Bytes actual;
     Sys sample{};
-    Replay(const std::string& ap,unsigned period,unsigned phase_ps):hh(period/2),phase(phase_ps),next_s(sh),next_h(hh+phase),arena(load(ap)){
+    Replay(const std::string& ap,unsigned period,unsigned phase_ps):hh(period/2),phase(phase_ps),next_s(sh),next_h(hh+phase),arena(ap){
         d.clk=d.head_clk=d.resetn=d.head_resetn=0;d.eval();
     }
     Beat fetch(uint32_t a,unsigned p){
         Beat v{};
         if(a>=SMALL && a<SMALL+65536){need(scratch.count(a),"uninitialized slow read");return scratch.at(a);}
         need(job!=nullptr,"DMA without job");
-        if(a>=ACT && uint64_t(a)+16<=ACT+job->act.size()){need(p==0,"activation HP owner");memcpy(v.data(),job->act.data()+a-ACT,16);return v;}
+        if(a>=active_addr && uint64_t(a)+16<=active_addr+job->act.size()){need(p==0,"activation HP owner");memcpy(v.data(),job->act.data()+a-active_addr,16);return v;}
         if(job->op==14){
             if(service.enabled){
                 need(a>=HEAD && uint64_t(a)+16<=HEAD+size_t(job->rows)*680,"real head outside mapped rows");
@@ -168,9 +195,9 @@ public:
                     need(i==(d.use_legacy?2u:0u),"slow write wrong HP lane");
                     for(unsigned k=0;k<16;k++)if(w.strb&(1u<<k))scratch[aw.addr][k]=w.data[k];
                 }else{
-                    need(job && i==0 && aw.addr>=DST && aw.addr<DST+actual.size(),"head write address/owner");
+                    need(job && i==0 && aw.addr>=out_addr && aw.addr<out_addr+actual.size(),"head write address/owner");
                     for(unsigned k=0;k<16;k++)if(w.strb&(1u<<k)){
-                        need(aw.addr-DST+k<actual.size(),"write red zone");actual[aw.addr-DST+k]=w.data[k];
+                        need(aw.addr-out_addr+k<actual.size(),"write red zone");actual[aw.addr-out_addr+k]=w.data[k];
                     }
                 }
                 aw.addr+=16;
@@ -178,6 +205,40 @@ public:
             }
         }
     }
+#ifdef ABS_SCHEDULED
+    std::map<unsigned,Job> deck;
+    unsigned retired=0;
+    void observe_scheduler(){
+        need(!d.begin_mem_valid,"cache begin unexpectedly accessed memory");
+        if(d.observe_issue){
+            job=&deck.at(d.observed_op);
+            unsigned offset=job->op==16?0:job->op==17?1:2;
+            active_addr=ACT+offset*4096;out_addr=DST+offset*0x3000;
+            need(d.observed_input==active_addr && d.observed_output==out_addr,"scheduled arena address");
+            actual.assign(job->result.size(),0xa5);clear_counts();issue_ps=time;
+        }
+        if(d.observe_retire){
+            const unsigned op=job->op;
+            const unsigned expected_read=job->act.size()+(op==17 ? 3*1392640u : op==14 ? job->rows*680u : job->width/32*34*job->rows);
+            need(!d.retire_fault && d.retire_index==retired+1 && d.retire_epoch==51 && !d.retire_position,"scheduled retirement metadata");
+            need(d.retire_reads==expected_read && expected_read==16*rb &&
+                 d.retire_writes==wb && wb==job->result.size() && actual==job->result,"scheduled numerical/physical byte mismatch");
+            need(d.retire_token==(op==14?expected_token:0),"scheduled token");
+            ++retired;std::cout<<"SCHED,"<<op<<","<<retired<<","<<time-issue_ps<<","<<rb<<","<<wb<<"\n";
+        }
+    }
+    void run_decoder(){
+        d.host_begin=d.host_token=d.host_result_ready=0;reset();
+        d.host_begin=1;sys();d.host_begin=0;
+        while(!d.host_result)sys();
+        need(d.host_is_begin && !d.host_status && d.host_retired==1,"scheduled cache begin");
+        d.host_result_ready=1;sys();d.host_result_ready=0;
+        d.host_token=1;sys();d.host_token=0;
+        while(!d.host_result)sys();
+        need(!d.host_status && d.host_has_token && !d.host_is_begin && d.host_id==expected_token &&
+             d.host_issued==4 && d.host_retired==4 && !d.host_stale && retired==3,"scheduled final result");
+    }
+#endif
     unsigned step(){
         time=std::min(next_s,next_h);need(time<500000000000ull,"global watchdog");
         bool s=time==next_s,h=time==next_h,sp=s&&!d.clk,hp=h&&!d.head_clk;
@@ -185,6 +246,9 @@ public:
         else drive();
         d.eval();
         if(sp){
+#ifdef ABS_SCHEDULED
+            if(d.resetn)observe_scheduler();
+#endif
             sample={bool(d.cmd_valid&&d.cmd_ready),bool(d.retire_valid&&d.retire_ready),
                 bool(d.ss_arv&&d.ss_arr),bool(d.ss_awv&&d.ss_awr),bool(d.ss_wv&&d.ss_wr),
                 bool(d.ss_rv&&d.ss_rr),bool(d.ss_bv&&d.ss_br),{},d.ss_rresp,d.ss_bresp,bool(d.ss_rlast)};
@@ -323,7 +387,7 @@ public:
 };
 int main(int argc,char** argv)try{
     need(argc==6 || argc==11,"usage test ARENA FIXTURE HEAD_PERIOD_PS PHASE_PS WITNESS");
-    Replay sim(argv[1],std::stoul(argv[3]),std::stoul(argv[4]));std::ofstream witness(argv[5],std::ios::binary);
+    Replay sim(argc==11 && std::string(argv[10])=="lm" ? "" : argv[1],std::stoul(argv[3]),std::stoul(argv[4]));std::ofstream witness(argv[5],std::ios::binary);
     std::string fixture=argv[2];std::ifstream list(fixture+"/cases.tsv");std::map<unsigned,Job> cases;
     Job j;unsigned layer;while(list>>j.name>>j.op>>layer>>j.width>>j.rows>>j.src1>>j.src2){
         if(j.name!="L10-decode-0" && j.name!="op16-blk.0.attn_q.weight")continue;
@@ -339,10 +403,14 @@ int main(int argc,char** argv)try{
         sim.service.configure(std::stoul(argv[6]),std::stoul(argv[3]));
         sim.expected_token=want;
         if(mode!="body"){
-            sim.weights=load(argv[7]);need(sim.weights.size()==262144u*680,"frozen head arena length");
+            sim.weights.open(argv[7]);need(sim.weights.size()==262144u*680,"frozen head arena length");
             lm.name="lm"+std::to_string(rows);lm.rows=rows;lm.act.assign(688,0);lm.act[1]=0x3c;lm.act[2]=1;
             lm.result.resize(4);memcpy(lm.result.data(),&want,4);
         }
+#ifdef ABS_SCHEDULED
+        sim.deck=cases;sim.deck[14]=lm;sim.run_decoder();
+        std::cout<<"PASS\n";return 0;
+#endif
         sim.reset();
         if(mode!="body")sim.run(lm,1,0,witness);
         if(mode!="lm"){sim.run(cases.at(16),6,0,witness);sim.run(cases.at(17),7,0,witness);}

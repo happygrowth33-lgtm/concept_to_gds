@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import mmap
 import os
 import struct
 import subprocess
@@ -26,14 +27,15 @@ def compiled(out,mode,rows):
 def argmax(head,rows):
     # Exactly one nonzero activation code; all other integer block dots are zero.
     # fp16 scale times a signed int8 is exactly representable in float32.
-    with head.open("rb") as f:data=f.read(rows*680)
-    def score(row):
-        scale,code=struct.unpack_from("<eb",data,row*680)
-        return scale*code
-    return max(range(rows),key=score)
+    with head.open("rb") as f, mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as data:
+        def score(row):
+            scale,code=struct.unpack_from("<eb",data,row*680)
+            return scale*code
+        return max(range(rows),key=score)
+
 
 def run(args):
-    os.nice(15)
+    os.setpriority(os.PRIO_PROCESS,0,20)
     out=args.build.resolve();out.mkdir(exist_ok=True)
     head=args.head.resolve();proj=args.projections.resolve();fixtures=args.fixtures.resolve()
     saved=json.loads((TB/"fixture-sha256.json").read_text())
@@ -44,10 +46,10 @@ def run(args):
     jobs=[]
     if args.profile=="bounded":
         for clock in CLOCKS:
-            for rate in (12,6,0):jobs.append((4096,clock,rate,"matrix"))
+            for rate in (12,9,6,0):jobs.append((4096,clock,rate,"matrix"))
     elif args.profile=="full":
-        for clock in ("dual200","single","dual166"):
-            for rate in args.rates:jobs.append((262144,clock,rate,"lm"))
+        for rate in args.rates:
+            for clock in ("single","dual166","dual200"):jobs.append((262144,clock,rate,"lm"))
     else:
         jobs=[(args.rows,args.clock,args.rates[0],args.scope)]
     results=[];tokens={}
