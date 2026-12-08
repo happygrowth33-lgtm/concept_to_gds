@@ -54,12 +54,20 @@ The finite Yosys SAT miter covers every single failing location in a 16-word run
 
 An alternative with separate acceptance criteria could keep scratch in PL, give the existing oracle a coherent logical readback view at each retirement, and explicitly test faults at the new storage boundary. Under the current first-error contract, independent compute may still run ahead of an outstanding DDR store if the design suppresses later externally visible writes, preserves read and error ordering, and retires only after the real acknowledgment. Neither optimization has a measured scalar whole-request gain here. Physical integration is rejected for this candidate.
 
+## Separate private-scratch profile and clock placement
+
+For a future split backend, READ_LINES=1 needs permission for the complete aligned 256-byte interval. Physical BEGIN permits 16-byte arena-base alignment. The original scheduler tests that both ends belong to one registered arena. That check alone cannot see an interior SRAM/DDR split. With base 0x20000010 and prefix end 0x20010010, the original scheduler permits a line at 0x20010000. This line comprises 16 private bytes and 240 DDR bytes. An additional same-backend test must make demands at 0x20010000 and 0x20010010 independent single-beat reads to their respective owners. At the original arena start and end, the scheduler itself rejects partially contained lines. The staged real scheduler and original tensor RTL accepted the predicted ARADDR and ARLEN on 96 probes across all 16 legal base residues modulo 256. The same-backend predicate in the testbench is a prospective rule; this check leaves the frozen RTL intact. [Probe results](line-boundary.txt) · [Actual RTL boundary test](line_boundary_tb.sv)
+
+Local traffic accounts for 944,914 private transactions (78,398 reads and 866,516 writes). The head contributes 23,106 (6,474 reads and 16,632 writes). For a new private-storage contract, this count supports testing one system-clock SRAM, with only head-side private traffic crossing to it and the four DDR weight lanes retaining the head clock. R38's actual owner select is generated in the head domain from a buffered job or an in-flight command. The local AR/AW/W and returning R/B channels cross FIFOs. The head drops its in-flight state when the completion bridge accepts its retirement; the system side blocks new commands until its buffered retirement is consumed. A system-clock RAM integration would additionally need captured head request ownership, a return path that drains before the completion bridge can retire, consistent resets for both domains and the fabric, and proof that a new owner cannot consume a stale response. Existing R38 checks cover its external HP mux. The candidate SRAM has only a single tested clock. Neither a two-clock RAM port nor its cost or achieved frequency is verified here. [R38 owner and lifecycle](https://github.com/happygrowth33-lgtm/concept_to_gds/blob/f66fbab2b4fba518ff09f78f6bae5e39cce58485/designs/gemma_decoder/dual_head/gemma_clocked_resident_head.sv) · [HP FIFO and owner mux](https://github.com/happygrowth33-lgtm/concept_to_gds/blob/f66fbab2b4fba518ff09f78f6bae5e39cce58485/designs/gemma_decoder/dual_head/gemma_hp_lane_cdc.sv)
+
 ## Reproduction
 
 Run from this directory. The formal check and fence ledger require Yosys and the public R42 trace checkout. The 36-case numeric replay additionally requires Icarus 12.0, Python 3.11+, and the licensed local scalar campaign named by the runner. Private weight and activation bytes stay in its new output directory.
 
 ```sh
 ./formal.sh /tmp/r43-new-formal
+./line_check.sh "$CAMPAIGN/physical/resident-ffn4-rope-m4-img03-stage" /tmp/r43-new-line > /tmp/r43-line.txt
+cmp line-boundary.txt /tmp/r43-line.txt
 python3 fences.py "$SHORT16_ARCHIVE" > /tmp/r43-fences.json
 cmp fences.json /tmp/r43-fences.json
 nice -n 10 python3 run.py "$CAMPAIGN" "$NEW_PRIVATE_OUTPUT" > /tmp/r43-scheduler.json
