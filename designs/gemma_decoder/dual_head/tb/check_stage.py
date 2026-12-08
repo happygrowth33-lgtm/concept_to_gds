@@ -38,13 +38,21 @@ def main():
     newstub=out/"dual_ps_interface_fixture.v"
     newstub.write_text(s.replace(anchor,anchor+"\n    output wire head_clk,\n    output wire head_resetn,"))
     lint(frozen,stub,out/"scalar-lint.log",False)
-    expected_bd={"valid":"","hp_ps":"same BD net","hp_reset":"same BD net","csr_clk":"same BD net",
+    expected_bd={"valid":"","same_leaf":"same BD net","hp_ps":"same BD net","hp_reset":"same BD net","csr_clk":"same BD net",
                  "hp_iface":"Incorrect AXI link","csrbundle":"Wrong ASSOCIATED_BUSIF","split_reset":"same BD net"}
-    expected_xdc={"valid":"","missing":"Wrong width","replica":"Wrong width","misindexed":"Renamed or duplicate",
+    expected_xdc={"valid":"","legitimate_mode":"","user_disabled":"Unreviewed inactive","stale_receipt":"Stale or mis-scoped",
+                  "wrong_mode":"Primitive mode receipt mismatch","no_receipt":"Unreviewed inactive","missing":"Wrong width","replica":"Wrong width","misindexed":"Renamed or duplicate",
                   "wrong_driver":"Unexpected producer","masked":"No active timing path","shadowed":"Expected 5.0ns",
                   "external_producer":"Unexpected producer","extra_producer":"Unexpected producer",
                   "wrong_clear":"Wrong reset clear fanin","lost_clear":"Scoped async clear exception missing",
-                  "broad_reset":"Untimed/violated ordinary reset","violated_skew":"Missing or violated routed bus-skew"}
+                  "partial_mask":"Ignored decoder reset max", "partial_min":"Ignored decoder reset min",
+                  "partial_clock":"Incomplete decoder reset max endpoint coverage",
+                  "partial_disabled":"Incomplete decoder reset max endpoint coverage",
+                  "relaxed_exception":"Nonordinary decoder reset","scope_collision":"No structural reset consumers",
+                  "raw_bypass":"Raw reset bypass","raw_missing":"Raw reset bypass","wrong_domain":"Wrong-domain decoder reset",
+                  "relaxed_max":"Wrong ordinary decoder reset max requirement","relaxed_min":"Wrong ordinary decoder reset min requirement",
+                  "min_lost":"Incomplete decoder reset min endpoint coverage","all_unconstrained":"Missing worst decoder reset max",
+                  "negative_slack":"negative decoder reset","broad_reset":"Ignored decoder reset","violated_skew":"Missing or violated routed bus-skew"}
     receipt={}
     for freq in ("166.667","200"):
         stage=out/("head-"+freq)
@@ -60,10 +68,18 @@ def main():
             run(["tclsh",TB/"bd_fixture.tcl",stage,mutation],prefix/("bd-"+mutation+".log"),msg)
         for mutation,msg in expected_xdc.items():
             run(["tclsh",TB/"xdc_fixture.tcl",stage/"cdc_constraints.tcl",mutation],prefix/("xdc-"+mutation+".log"),msg)
+        scale=[]
+        for count in (4,4096):
+            log=prefix/f"scale-{count}.log"
+            run(["tclsh",TB/"xdc_fixture.tcl",stage/"cdc_constraints.tcl","valid",str(count)],log)
+            line=next(x for x in log.read_text().splitlines() if x.startswith("FANOUT "))
+            fields={k:int(v) for k,v in (item.split("=") for item in line.split()[1:])}
+            if fields["scoped_worst_ignored_coverage_queries"]!=12:raise ValueError("Reset audit query count changed")
+            scale.append(fields)
         receipt[freq]={"stage_manifest_sha256":hashlib.sha256((stage/"SHA256SUMS").read_bytes()).hexdigest(),
-                       "bd_fixture_cases":len(expected_bd),"mapped_design_fixture_cases":len(expected_xdc),"board_declarations":155}
+                       "bulk_reset_query_scaling":scale,"bd_fixture_cases":len(expected_bd),"mapped_design_fixture_cases":len(expected_xdc),"board_declarations":155}
     (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
-    print("PASS scalar + 2 dual top elaborations; 18 negative graph/exception controls per candidate")
+    print(f"PASS scalar + 2 dual top elaborations, {sum(bool(msg) for msg in [*expected_xdc.values(),*expected_bd.values()])} negative graph/exception controls per candidate")
 
 if __name__=="__main__":
     main()

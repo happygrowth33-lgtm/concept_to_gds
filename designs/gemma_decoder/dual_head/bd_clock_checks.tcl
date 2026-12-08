@@ -2,10 +2,16 @@
 # reset sink. PS HP slave interfaces use their associated ACLK and the shared
 # PS reset; SmartConnect and external fabric resets come from the named reset IP.
 namespace eval headbd {
+    proc path {objects} {
+        if {[llength $objects]!=1} {error "Expected one block design object"}
+        set value [get_property PATH $objects]
+        if {![string match {/*} $value]} {error "Missing absolute BD PATH"}
+        return $value
+    }
     proc same_net {driver sink} {
         set dn [get_bd_nets -quiet -of_objects $driver]
         set sn [get_bd_nets -quiet -of_objects $sink]
-        if {[llength $dn]!=1 || [llength $sn]!=1 || $dn ne $sn} {
+        if {[llength $dn]!=1 || [llength $sn]!=1 || [path $dn] ne [path $sn]} {
             error "Expected the same BD net: $driver ($dn) and $sink ($sn)"
         }
     }
@@ -16,12 +22,12 @@ namespace eval headbd {
     proc linked {external internal} {
         set a [get_bd_intf_nets -quiet -of_objects $external]
         set b [get_bd_intf_nets -quiet -of_objects $internal]
-        if {[llength $a]!=1 || $a ne $b} {error "Incorrect AXI link: $external ($a) and $internal ($b)"}
+        if {[llength $a]!=1 || [llength $b]!=1 || [path $a] ne [path $b]} {error "Incorrect AXI link: $external ($a) and $internal ($b)"}
     }
     proc check {} {
         set sys [get_bd_pins fabric_clock/clk_out1]
         set head [get_bd_pins fabric_clock/clk_out2]
-        if {[get_bd_nets -of_objects $sys] eq [get_bd_nets -of_objects $head]} {error "Head and system clocks shorted"}
+        if {[path [get_bd_nets -of_objects $sys]] eq [path [get_bd_nets -of_objects $head]]} {error "Head and system clocks shorted"}
         foreach {port name reset interfaces} {decoder_clk rst decoder_resetn csr head_clk head_rst head_resetn {hp0 hp1 hp2 hp3}} {
             set c [get_bd_ports $port];set r [get_bd_ports $reset]
             assoc $c ASSOCIATED_BUSIF $interfaces

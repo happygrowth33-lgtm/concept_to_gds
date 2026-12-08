@@ -14,6 +14,8 @@ proc set_property {args} {
     foreach {k v} $p {set ::properties($obj,$k) $v}
 }
 proc get_property {k obj} {
+    if {$k eq "NAME"} {return [file tail $obj]}
+    if {$k eq "PATH"} {return /$obj}
     if {$k eq "CONFIG.FREQ_HZ"} {return 100000000}
     return $::properties($obj,$k)
 }
@@ -32,6 +34,7 @@ if {$begin<0 || $end<=$begin} {error "BD construction missing"}
 eval [string range $code $begin [expr {$end-1}]]
 switch $mutation {
     valid {}
+    same_leaf {set ::nodes(ps/saxihp2_fpd_aclk) other_scope/clk_out2}
     hp_ps {set ::nodes(ps/saxihp2_fpd_aclk) fabric_clock/clk_out1}
     hp_reset {set ::nodes(dma1/aresetn) rst/interconnect_aresetn}
     csr_clk {set ::nodes(control/aclk) fabric_clock/clk_out2}
@@ -40,4 +43,16 @@ switch $mutation {
     split_reset {set ::nodes(head_rst/ext_reset_in) rogue_reset}
     default {error "unknown mutation $mutation"}
 }
+proc get_bd_pins {args} {
+    set i [lsearch -exact $args -of_objects]
+    if {$i>=0} {return [lindex $args [expr {$i+1}]]}
+    return [lindex $args end]
+}
+source [file join [file dirname [info script]] opaque_objects.tcl]
+opaque::install {get_bd_pins get_bd_ports get_bd_intf_pins get_bd_intf_ports get_bd_nets get_bd_intf_nets} {get_property}
+# Include the inherited generated-driver identity check from the real stage.
+set start [string first {foreach {sink source}} $code $end]
+set stop [string first "\nif " $code $start]
+if {$start<0 || $stop<=$start} {error "Missing generated clock driver contract"}
+eval [string range $code $start [expr {$stop-1}]]
 source $stage/bd_clock_checks.tcl
