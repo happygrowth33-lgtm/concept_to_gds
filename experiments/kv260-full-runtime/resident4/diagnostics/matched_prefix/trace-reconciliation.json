@@ -1,0 +1,65 @@
+{
+  "source": "terminal 6-input/16-output short16; earliest R/B 24/12",
+  "raw_sha256": {
+    "full.csv": "f81a043915ea7710825f0713e4d53942e5ef1e9e78c12d20080a7148d877040e",
+    "axi.csv": "22841f38cf1230dc3ab37050a46414bac7ca946590fdbf5f68c33cd7914dfe3e",
+    "position-timing.csv": "6a730563f94dd5ab17925e8e4ecc7302e5b8cb84a7093d2fa11afa6e2436c32f"
+  },
+  "short_prefix_ids": [
+    2,
+    818,
+    5279,
+    529,
+    7001,
+    563
+  ],
+  "short_first_gather_mmio_result": 9079,
+  "tail_by_pc": {
+    "543": {
+      "read_bytes": 5120,
+      "wstrb_bytes": 2560,
+      "ar": 20,
+      "aw": 160,
+      "w_beats": 160,
+      "b": 160,
+      "issue_to_retire_clocks": 7156
+    },
+    "544": {
+      "read_bytes": 2560,
+      "wstrb_bytes": 688,
+      "ar": 10,
+      "aw": 43,
+      "w_beats": 43,
+      "b": 43,
+      "issue_to_retire_clocks": 5230
+    },
+    "545": {
+      "read_bytes": 178258608,
+      "wstrb_bytes": 4,
+      "ar": 696323,
+      "aw": 1,
+      "w_beats": 1,
+      "b": 1,
+      "issue_to_retire_clocks": 3145849
+    }
+  },
+  "tail_total": {
+    "read_bytes": 178266288,
+    "wstrb_bytes": 3252,
+    "ar": 696353,
+    "aw": 204,
+    "w_beats": 204,
+    "b": 204,
+    "issue_to_retire_clocks": 3158235
+  },
+  "gqa_common_growth": 10962,
+  "common_PC_1_to_542_growth": 10959,
+  "adjacent_mmio_growth": 3169316,
+  "adjacent_mmio_residue_growth": 122,
+  "adjacent_minus_previous_slope_minus_tail": -205,
+  "conditional_same_common_service_extra_busy_clocks": 3158241,
+  "conditional_assumption": "Each of the three additional descriptors adds one FETCH and one accepted ISSUE clock. Common service and control must match.",
+  "observed_same_position_pairs": 0,
+  "observed_csr_0x50": null,
+  "observed_board_times": null
+}
