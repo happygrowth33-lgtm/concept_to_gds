@@ -1,0 +1,12 @@
+{
+  "bench_commit": "6ff4c4c2722a0c18ddd1423c4e540c2abb2f7c51",
+  "bench_sha256": {
+    "ranges_tb.sv": "3e22ad16c3f9f3a01d67e5d865fb598396b0d579abc3b6ef5c6bf3fd313ec75c",
+    "transport_tb.sv": "675fed643fc979678e91007dcc7526fb570054dd2b26883ed0df7fa388ededcd"
+  },
+  "checks": {
+    "board_params": "PASS board.decoder.system.transport READ_LINES=1, 32 x 128-bit store",
+    "ranges_tb": "PASS scheduler registered containment: 11024 probes, all 16 legal base offsets",
+    "transport_tb": "PASS seed=19 reads=332 hits=55 misses=276 bursts=272 singles=4"
+  }
+}

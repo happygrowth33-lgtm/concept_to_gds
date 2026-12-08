@@ -1,0 +1,27 @@
+[tasks]
+prove
+bmc
+cover
+
+[options]
+prove: mode prove
+prove: depth 4
+bmc: mode bmc
+bmc: depth 60
+cover: mode cover
+cover: depth 70
+
+[engines]
+smtbmc z3
+
+[script]
+prove: read -formal -sv gemma_tensor_axi_formal.sv top.sv
+~prove: read -formal -sv gemma_tensor_axi_narrow.sv top_narrow.sv
+prep -top top
+
+[files]
+gemma_tensor_axi_formal.sv
+gemma_tensor_axi_narrow.sv
+top.sv
+top_narrow.sv
+props.vh

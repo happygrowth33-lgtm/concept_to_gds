@@ -1,0 +1,328 @@
+{
+  "head_only_mapping": {
+    "bridge_in_head_manifest": false,
+    "head_files_checked": 31,
+    "physical_timing_proven": false,
+    "src_manifest_sha256": "0477af600f70b3304244f7306167a1e03d712a7ddc83a34e25b8b9ecc306c4f1",
+    "stat_module": [
+      "\\gemma_resident_head"
+    ],
+    "stat_sha256": "73a57469038e937f33a0ae8f8f43536a30ad5d5a287cb97ee5066f216d61e9f9",
+    "synthesis_script_sha256": "c5206bd76f2414ff0e3b886c639884474bfea9ac985304b7de4a8b471683f48b"
+  },
+  "hp_formal_copy": "Exact 128-bit original + one verification include before endmodule; no functional RTL edits.",
+  "jobs": {
+    "dual-clock-head200/bridge_cover": {
+      "cover_steps": [
+        27
+      ],
+      "cover_trace_sha256": {
+        "trace0.vcd": "51268d597f223824f8226015cbb8b54d2f6fdf3dd2215577d66147cfc0dbb7e7"
+      },
+      "executed_source_sha256": {
+        "bridge_props.vh": "1fd5fcb787bb9e1dde776de36e1090f7ac645439cac953ceeb4cbd9c49121abe",
+        "gemma_head_cdc_bridge.v": "f5a950c61352092dded9121c9c166a9dcaefee98c5a70fc97d39f0412c826560",
+        "top.v": "544249e43a479c5b259869389da169f3f63c52f3f5c3e930b8b1a74e9b5bfca1"
+      },
+      "full_log_sha256": "c387d440d628ecbadbd2fb304b3476e71ac6f4d79036fa454b5ead36b7fae13e",
+      "resolved_config_sha256": "56fdd45058b1702256d292bb56a2e15e3d1d1fe52b139106b87d6e26c51fd516",
+      "status": "PASS"
+    },
+    "dual-clock-head200/bridge_prove": {
+      "basecase_and_induction": "PASS",
+      "executed_source_sha256": {
+        "bridge_props.vh": "1fd5fcb787bb9e1dde776de36e1090f7ac645439cac953ceeb4cbd9c49121abe",
+        "gemma_head_cdc_bridge.v": "f5a950c61352092dded9121c9c166a9dcaefee98c5a70fc97d39f0412c826560",
+        "top.v": "544249e43a479c5b259869389da169f3f63c52f3f5c3e930b8b1a74e9b5bfca1"
+      },
+      "full_log_sha256": "ae0d8512c1b040ff0d052c1e0372abde81f9a17999a9e3f9961093a4eacb0030",
+      "resolved_config_sha256": "1deaad55381aa69fd81cacc0ee27556a3b32762bd41bb9dfe51aba3cf5b0707e",
+      "status": "PASS"
+    },
+    "hp0-transport/formal/readline_bmc": {
+      "executed_source_sha256": {
+        "gemma_tensor_axi_formal.sv": "d4ffe5b87890a3ad5e7c554b797b3864174c03d853f97393ad76221a0f3ab5f9",
+        "gemma_tensor_axi_narrow.sv": "cfd5f8f8dac5480d60b4b9cfe10b3abe1d3bde1187a1432183613a96963642d2",
+        "props.vh": "12fcc2c2acd4168e2ce688000eb575dfe09ffa593dbb46b124c4d562ee71f530",
+        "top.sv": "27c3195da5650006960ec618df65d09e5412197996be22972fee0fc843a4f3a4",
+        "top_narrow.sv": "998fb357a74817e4a5000104937ccb09c196250bfe1d5651745de2f497ef9934"
+      },
+      "full_log_sha256": "4f4135e3fb07a1913cf84930bbbf2adf3458338f789943ff3414f221eb8984fa",
+      "last_assertion_step_started": 37,
+      "last_assumption_step_started": 38,
+      "reported_stopped": true,
+      "requested_depth": 60,
+      "resolved_config_sha256": "436853f78795dc572b831314aac2cb19d4c5d56dd60d48e4535f2e1c8d897173",
+      "status": "INCOMPLETE"
+    },
+    "hp0-transport/formal/readline_cover": {
+      "cover_steps": [
+        3,
+        20,
+        22,
+        22,
+        39
+      ],
+      "cover_trace_sha256": {
+        "trace0.vcd": "1fef94e78e037d796d2fc94984646f302b5f798d43919a349c9c2c806e2336df",
+        "trace1.vcd": "e4f18f22b3c9297a05739bfc995736adb429dea4fb1f4af01ed1547f72720d62",
+        "trace2.vcd": "50fce1aae9e90d2801af16dad3dc46f0a59c6ad8258d24ab0c6016dbfdec47f6",
+        "trace3.vcd": "636d8d9e94a71eab633dd0628ef575f44b5b33d965e895fa89d59153a6a090d4",
+        "trace4.vcd": "ea167c4e78314fcaea231aff6cd439481918d2c4a6f1cd8bb78ebee6276fcc22"
+      },
+      "executed_source_sha256": {
+        "gemma_tensor_axi_formal.sv": "d4ffe5b87890a3ad5e7c554b797b3864174c03d853f97393ad76221a0f3ab5f9",
+        "gemma_tensor_axi_narrow.sv": "cfd5f8f8dac5480d60b4b9cfe10b3abe1d3bde1187a1432183613a96963642d2",
+        "props.vh": "12fcc2c2acd4168e2ce688000eb575dfe09ffa593dbb46b124c4d562ee71f530",
+        "top.sv": "27c3195da5650006960ec618df65d09e5412197996be22972fee0fc843a4f3a4",
+        "top_narrow.sv": "998fb357a74817e4a5000104937ccb09c196250bfe1d5651745de2f497ef9934"
+      },
+      "full_log_sha256": "286b7ed9436c788b621449760f6a1f35f77840cfefe23b8a3c84c89f7f787f38",
+      "resolved_config_sha256": "f3900c5cea427832e9d3efa9c6fb88c03e69eca716cbbda9572959405ad34859",
+      "status": "PASS"
+    },
+    "hp0-transport/formal/readline_prove": {
+      "basecase_and_induction": "PASS",
+      "executed_source_sha256": {
+        "gemma_tensor_axi_formal.sv": "d4ffe5b87890a3ad5e7c554b797b3864174c03d853f97393ad76221a0f3ab5f9",
+        "gemma_tensor_axi_narrow.sv": "cfd5f8f8dac5480d60b4b9cfe10b3abe1d3bde1187a1432183613a96963642d2",
+        "props.vh": "12fcc2c2acd4168e2ce688000eb575dfe09ffa593dbb46b124c4d562ee71f530",
+        "top.sv": "27c3195da5650006960ec618df65d09e5412197996be22972fee0fc843a4f3a4",
+        "top_narrow.sv": "998fb357a74817e4a5000104937ccb09c196250bfe1d5651745de2f497ef9934"
+      },
+      "full_log_sha256": "727fcfb2575eb65533e7a52e1cb0952184bfa1f8e26480184b483b5ad64eea28",
+      "resolved_config_sha256": "85b3f04523d16b3752c074330140dcd0d499d37b2004ffd0485d90abbcddb2e9",
+      "status": "PASS"
+    },
+    "hp0-transport/write-coalescer/coalescer_cover": {
+      "cover_steps": [
+        4,
+        11,
+        37
+      ],
+      "cover_trace_sha256": {
+        "trace0.vcd": "5b7e549f056069da2fee131265033a453c0d21ad87a234897119f45161e159d9",
+        "trace1.vcd": "42f01d1e0f0b3b2a5561e9078b6c7e78539c4e5dff9c5e572d126842054c742d",
+        "trace2.vcd": "2006a53f6a3c21f20689239f8fddfaf11dd9dc839ad52ef958adfe4c03fe8cef"
+      },
+      "executed_source_sha256": {
+        "coalescer_props.vh": "b9152e09a6b9ccc33750900f13cb81f34ab59adec9dd330aa75320782bafda8f",
+        "gemma_write_coalescer.v": "58230d4bdb59d4607476cdc8dae6f812c844143e8d0bf75a34b6bec98a8700a0",
+        "top.v": "75960ea1e4a1edbeeac96adc513b092b894c5915ff0ea479eab7e4b65792ae99"
+      },
+      "full_log_sha256": "c063687fc5165943b57113bbfc8d5e4379f1febabb0a018c3769f9154deebc60",
+      "resolved_config_sha256": "e3a194b3b4666ca420922a620c6b2fc16496a3f5fa9b36c841935cb3f1cbe5bb",
+      "status": "PASS"
+    },
+    "hp0-transport/write-coalescer/coalescer_prove": {
+      "basecase_and_induction": "PASS",
+      "executed_source_sha256": {
+        "coalescer_props.vh": "b9152e09a6b9ccc33750900f13cb81f34ab59adec9dd330aa75320782bafda8f",
+        "gemma_write_coalescer.v": "58230d4bdb59d4607476cdc8dae6f812c844143e8d0bf75a34b6bec98a8700a0",
+        "top.v": "75960ea1e4a1edbeeac96adc513b092b894c5915ff0ea479eab7e4b65792ae99"
+      },
+      "full_log_sha256": "8abf91d82f342990359f181aab7839486cfeb8da21c1a92e07f6e2fea53d51fd",
+      "resolved_config_sha256": "63f49aed8185956f609d6abadf0853358f56a1d0634561f1dda5366c6761eb45",
+      "status": "PASS"
+    }
+  },
+  "mapping_provenance_limit": "Standalone stat tables are archived measurement reports. The HP/coal stats lack an executable synthesis script or embedded input hash. Head-only mapping excludes the bridge and cannot qualify a 200 MHz path.",
+  "mutation_command_record_limit": "Original per-mutant SBY run directories were removed by their scripts. Remaining mutated sources, wrappers, properties and console logs have been cross-checked. HP0 independently exercised the same archived mutant source bytes.",
+  "mutations": {
+    "cdc": {
+      "ack_before_take": {
+        "mutant_sha256": "61156369d0df25b753ec5b3016fd2a8df6d2b46ece5996d8467cca1263c56749",
+        "raw_sby_log_sha256": "7c76c55f69fa72c493b5725d4b7c24a622e084a797fb4c383d417c6d312ee808",
+        "rc": 2,
+        "reported_sby": "FAIL",
+        "resolved_job_sha256": "9116f1454bb2d8407ad61e215543a86a3a1ea89b1004057b5b5b070a25f0329d"
+      },
+      "payload_not_held": {
+        "mutant_sha256": "788cc136311495fd3d8a8418f1685c31705023acc6f4e7d36b49e305dd5ee53a",
+        "raw_sby_log_sha256": "8aa8ef8fea4b7478bb07d463225f9064caf59c559787333c34b7668e458b8e3f",
+        "rc": 2,
+        "reported_sby": "FAIL",
+        "resolved_job_sha256": "9116f1454bb2d8407ad61e215543a86a3a1ea89b1004057b5b5b070a25f0329d"
+      },
+      "ready_ignores_ack": {
+        "mutant_sha256": "b50ae3daf021289cd47ad4dda868ab61c1b6b00f4a6362468eac0b38d063fca7",
+        "raw_sby_log_sha256": "7892de6b2bef7f1b10677af9f03b7f18232bbf30027d355baadbc9b77cbbc73e",
+        "rc": 0,
+        "reported_sby": "PASS",
+        "resolved_job_sha256": "9116f1454bb2d8407ad61e215543a86a3a1ea89b1004057b5b5b070a25f0329d"
+      },
+      "ready_ignores_busy": {
+        "mutant_sha256": "e9e084b594004adedd3f74f8f2d388c34d2ad78d3ada22e60cbf3da1c216a890",
+        "raw_sby_log_sha256": "ef69c97548abb6408ae7c147f30268e6bf20d76f5a008d6a362e747623808415",
+        "rc": 2,
+        "reported_sby": "FAIL",
+        "resolved_job_sha256": "9116f1454bb2d8407ad61e215543a86a3a1ea89b1004057b5b5b070a25f0329d"
+      },
+      "retire_ignores_ack": {
+        "mutant_sha256": "aa12b560c196c5f25b6890f5464981b92b1fd9477f86278eab4aa6fb537dfe80",
+        "raw_sby_log_sha256": "3f64d63fe0c8d95e77b93832d2d2bec2d48fa6248023b574870b4c3c0ed5af7e",
+        "rc": 2,
+        "reported_sby": "FAIL",
+        "resolved_job_sha256": "9116f1454bb2d8407ad61e215543a86a3a1ea89b1004057b5b5b070a25f0329d"
+      },
+      "retire_not_held": {
+        "mutant_sha256": "f8acaead3f49bf4ab9cf876ab5751238c8502a607e41ded146e5ab7b2d1e07f6",
+        "raw_sby_log_sha256": "e5c2a517eb33d9af0e844b7fab71ee8e9f96b90c02e2888b22ce13dd99a37c9d",
+        "rc": 2,
+        "reported_sby": "FAIL",
+        "resolved_job_sha256": "9116f1454bb2d8407ad61e215543a86a3a1ea89b1004057b5b5b070a25f0329d"
+      },
+      "valid_from_source": {
+        "mutant_sha256": "a1c9342572614aaea5c9a6a93d6c7e5435b6e96a6dc9f30756d11d440c589e79",
+        "raw_sby_log_sha256": "244954e405d02e8f30c2ec049e4dee5c7d50539529f4b31dadbc553880310fa5",
+        "rc": 2,
+        "reported_sby": "FAIL",
+        "resolved_job_sha256": "9116f1454bb2d8407ad61e215543a86a3a1ea89b1004057b5b5b070a25f0329d"
+      }
+    },
+    "hp0": {
+      "ignore_cancel": {
+        "mutant_sha256": "bae3327d699c0820e14c95a2c5e5a88be4ed7c6d14a5a82b409e91ccff18d74f",
+        "r19_sim_rejects": true,
+        "raw_sby_log_sha256": "b4f2aad84c28d4751d9f9ccc58f546cb5f7ca652ea2e83bf06f5178a928d3552",
+        "rc": 4,
+        "reported_sby": "UNKNOWN",
+        "resolved_job_sha256": "721b0697e1ad494534c76cf48e942de60eca1cc05d9c65e2bcf89d73534d4d46",
+        "supplemented_sim_rejects": true
+      },
+      "ignore_fill_bad": {
+        "mutant_sha256": "9aec7d606445124136042d05ce9ab175931649128c856cb212f370d2da9e004a",
+        "r19_sim_rejects": true,
+        "raw_sby_log_sha256": "5c0ab9a0d9d185fe274c5dbfc3186d7748ef559154c02caa70279bd22310ca28",
+        "rc": 4,
+        "reported_sby": "UNKNOWN",
+        "resolved_job_sha256": "721b0697e1ad494534c76cf48e942de60eca1cc05d9c65e2bcf89d73534d4d46",
+        "supplemented_sim_rejects": true
+      },
+      "ignore_flush_on_hit": {
+        "mutant_sha256": "5bcd05b9c85487d40b56bfe92b9b9262d25a49274173c79ea21ed330de5a03d7",
+        "r19_sim_rejects": false,
+        "raw_sby_log_sha256": "f55862c176452a77e2688da2917d6eff75b32a2a17f2ef784b7e14f263999c31",
+        "rc": 4,
+        "reported_sby": "UNKNOWN",
+        "resolved_job_sha256": "721b0697e1ad494534c76cf48e942de60eca1cc05d9c65e2bcf89d73534d4d46",
+        "supplemented_sim_rejects": true
+      },
+      "ignore_frame": {
+        "mutant_sha256": "8ab88bdf45b6b97c3097437c191ff093555e38791baa6a7e4cc010606de6188a",
+        "r19_sim_rejects": true,
+        "raw_sby_log_sha256": "0b5e034c4ca3bc32fdb1861187fa62d812360eb26d61f575230c933b0eef5c89",
+        "rc": 4,
+        "reported_sby": "UNKNOWN",
+        "resolved_job_sha256": "721b0697e1ad494534c76cf48e942de60eca1cc05d9c65e2bcf89d73534d4d46",
+        "supplemented_sim_rejects": true
+      },
+      "ignore_last_rresp": {
+        "mutant_sha256": "0210abb59c3e23374d97a5fbab1339e6d7b20bd36e8e83adf70436f3477c48aa",
+        "r19_sim_rejects": true,
+        "raw_sby_log_sha256": "d54fba8d263cbd048e0ba6d942a6f3f5238333923fbba5210bf977a100385269",
+        "rc": 4,
+        "reported_sby": "UNKNOWN",
+        "resolved_job_sha256": "721b0697e1ad494534c76cf48e942de60eca1cc05d9c65e2bcf89d73534d4d46",
+        "supplemented_sim_rejects": true
+      },
+      "no_flush_clear": {
+        "mutant_sha256": "9432e0b07b7aff38acb801ef39e050be16d77d057e89e8332c690d79aaddb924",
+        "r19_sim_rejects": true,
+        "raw_sby_log_sha256": "25bb48f8275f9a1ff2875f847a831bca967ee75a893a558f78d9297d4d0893ab",
+        "rc": 2,
+        "reported_sby": "FAIL",
+        "resolved_job_sha256": "721b0697e1ad494534c76cf48e942de60eca1cc05d9c65e2bcf89d73534d4d46",
+        "supplemented_sim_rejects": true
+      },
+      "no_victim_clear": {
+        "mutant_sha256": "593e02a49b340a1ba75da8cedf120e1b95cd86574984ca049bcb34cc6fc463b7",
+        "r19_sim_rejects": false,
+        "raw_sby_log_sha256": "b487a5e448c6e3015997a809f842355b18f39a59b491b044823a429ebfabef46",
+        "rc": 4,
+        "reported_sby": "UNKNOWN",
+        "resolved_job_sha256": "721b0697e1ad494534c76cf48e942de60eca1cc05d9c65e2bcf89d73534d4d46",
+        "supplemented_sim_rejects": true
+      },
+      "no_write_invalidate": {
+        "mutant_sha256": "b32ff518bbd27525ae01c93b9a6e95329f735b55eb9157ca08fa1dd1626c06a0",
+        "r19_sim_rejects": true,
+        "raw_sby_log_sha256": "2c04b84a34d39399e0246db4c11360824cf553eadda5c6186f56a8679528b47e",
+        "rc": 4,
+        "reported_sby": "UNKNOWN",
+        "resolved_job_sha256": "721b0697e1ad494534c76cf48e942de60eca1cc05d9c65e2bcf89d73534d4d46",
+        "supplemented_sim_rejects": true
+      },
+      "single_rresp": {
+        "mutant_sha256": "9958e9bebb9667a341cb401acdd64bf3dcc7c9cf9cbcc1f358110db063fb4488",
+        "r19_sim_rejects": false,
+        "raw_sby_log_sha256": "4b5cde04568961761e61474f4035146971571adf1e817c68bb45a68ab396097b",
+        "rc": 4,
+        "reported_sby": "UNKNOWN",
+        "resolved_job_sha256": "721b0697e1ad494534c76cf48e942de60eca1cc05d9c65e2bcf89d73534d4d46",
+        "supplemented_sim_rejects": true
+      },
+      "unaligned_line_base": {
+        "mutant_sha256": "42d2cea9f6a9c016f266fb1151b3ca2d056d83df14acb4ea2414d113d0ec3721",
+        "r19_sim_rejects": true,
+        "raw_sby_log_sha256": "c21b95593469ef6667771fe23795bb4ef6c98e2e5c9692caf1c620f3137a7644",
+        "rc": 2,
+        "reported_sby": "FAIL",
+        "resolved_job_sha256": "721b0697e1ad494534c76cf48e942de60eca1cc05d9c65e2bcf89d73534d4d46",
+        "supplemented_sim_rejects": true
+      },
+      "wrong_line_index": {
+        "mutant_sha256": "2726e63a546c9fa97329d7c23c1809b868eda8c37b50fda4acfcab18cad2c579",
+        "r19_sim_rejects": true,
+        "raw_sby_log_sha256": "722723f759cf2d9e6d381bb7bf224b3902208b741793963bf30616fe939046eb",
+        "rc": 4,
+        "reported_sby": "UNKNOWN",
+        "resolved_job_sha256": "721b0697e1ad494534c76cf48e942de60eca1cc05d9c65e2bcf89d73534d4d46",
+        "supplemented_sim_rejects": true
+      }
+    }
+  },
+  "raw_stat_files": {
+    "yosys-coal.json": {
+      "FF": 49,
+      "LUT1_to_6": 115,
+      "RAM32M16": 10,
+      "RAMB36E2": 0,
+      "module": [
+        "\\gemma_write_coalescer"
+      ],
+      "sha256": "d3e81aaea8943a61d01b736d84de03f24c2f1303b1d937e49ca9076141d17022"
+    },
+    "yosys-orig0.json": {
+      "FF": 329,
+      "LUT1_to_6": 157,
+      "RAM32M16": 0,
+      "RAMB36E2": 0,
+      "module": [
+        "\\gemma_tensor_axi"
+      ],
+      "sha256": "7d2adb8a9e4097fde8fb48bfb838ef2e57939e143251b4cf0e9a1559e7ef32ea"
+    },
+    "yosys-orig1.json": {
+      "FF": 394,
+      "LUT1_to_6": 279,
+      "RAM32M16": 0,
+      "RAMB36E2": 2,
+      "module": [
+        "\\gemma_tensor_axi"
+      ],
+      "sha256": "ab84ed102d1bf962d914392ef64a75066d08426762cd8c50c44d7c0a301ea321"
+    }
+  },
+  "silicon_parent": "692b0fa99a6774530a119c5d3be207e87f4090b2",
+  "sources": {
+    "dual-clock-head200/gemma_head_cdc_bridge.v": "f5a950c61352092dded9121c9c166a9dcaefee98c5a70fc97d39f0412c826560",
+    "hp0-transport/orig/gemma_tensor_axi.sv": "b8646d86e3fe90e2982a9feefa43bda3e26c42555cf2a011e264e4a8b3703e44",
+    "hp0-transport/write-coalescer/gemma_write_coalescer.v": "58230d4bdb59d4607476cdc8dae6f812c844143e8d0bf75a34b6bec98a8700a0"
+  },
+  "transport_git_path": "designs/gemma_tensor_move/rtl/gemma_tensor_axi.sv",
+  "upstream_manifest": {
+    "covers_any_three_assets": false,
+    "sha256": "7731a23544cf3e36db40d07fd15f7a89e7d16256d7965d6a90723b3e649010e7"
+  }
+}

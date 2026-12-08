@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "superseded_before_programming",
+  "subject": "R18 img02 M4 profile and KV260 manifest",
+  "reason": "Owner selected R25 img03 resident RTL with read-line changes. Its input manifest requires the new runtime geometry and physical archive.",
+  "superseded_r18_manifest_sha256": "c9ce4738cdf005f9203413a97f2ec7ebd9bf6166c83eb27149340bf3be5b937d",
+  "superseded_r18_profile_sha256": "d674e53835c85fe9af6e568a4b170d303957e2eeaf5b3c8ea316f4931bcee90e",
+  "superseded_r18_geometry_sha256": "1104d75e7e280566fa5beb4e93bcba52399a430ed9ba720daf8ff6149abf7aa8",
+  "superseded_r18_public_receipt_sha256": "3bbce0876e4db69a2ce2f74c1cd8495a2fdebf5769fcf0ce1eea8965cd98f339",
+  "successor_rtl_commit": "692b0fa99a6774530a119c5d3be207e87f4090b2",
+  "img02_programming_actions": 0,
+  "img02_accelerator_commands": 0,
+  "img02_promoted_performance_claims": 0
+}

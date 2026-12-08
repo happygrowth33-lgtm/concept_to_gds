@@ -1,0 +1,30 @@
+[
+  {
+    "test": "coalescer",
+    "args": [],
+    "observations": [
+      "OBSERVED 64 clocks AWVALID=1 WVALID=0 with AWREADY=WVALID and WREADY=1",
+      "PASS nominal issue, page boundary, held-line hazard, sticky BRESP, drain and AW/W dependency witness"
+    ]
+  },
+  {
+    "test": "bridge",
+    "args": [
+      "+SYS=4",
+      "+HEAD=3"
+    ],
+    "observations": [
+      "PASS three held payload round trips, coordinated mid-command reset, half-periods 4/3"
+    ]
+  },
+  {
+    "test": "bridge",
+    "args": [
+      "+SYS=3",
+      "+HEAD=5"
+    ],
+    "observations": [
+      "PASS three held payload round trips, coordinated mid-command reset, half-periods 3/5"
+    ]
+  }
+]

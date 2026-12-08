@@ -1,0 +1,17 @@
+[tasks]
+prove
+cover
+[options]
+prove: mode prove
+prove: depth 4
+cover: mode cover
+cover: depth 45
+[engines]
+smtbmc z3
+[script]
+read -formal -sv gemma_write_coalescer.v top.v
+prep -top top
+[files]
+gemma_write_coalescer.v
+coalescer_props.vh
+top.v

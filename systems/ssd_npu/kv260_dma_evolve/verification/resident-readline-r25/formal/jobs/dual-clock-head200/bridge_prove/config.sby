@@ -1,0 +1,13 @@
+[options]
+multiclock on
+mode prove
+depth 6
+[engines]
+smtbmc z3
+[script]
+read -formal -sv gemma_head_cdc_bridge.v top.v
+prep -top top
+[files]
+gemma_head_cdc_bridge.v
+bridge_props.vh
+top.v

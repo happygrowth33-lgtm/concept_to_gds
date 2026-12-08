@@ -1,0 +1,17 @@
+[options]
+mode prove
+depth 4
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal -sv gemma_tensor_axi_formal.sv top.sv
+prep -top top
+
+[files]
+gemma_tensor_axi_formal.sv
+gemma_tensor_axi_narrow.sv
+top.sv
+top_narrow.sv
+props.vh

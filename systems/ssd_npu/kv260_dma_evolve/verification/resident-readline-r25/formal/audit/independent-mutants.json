@@ -1,0 +1,140 @@
+{
+  "cases": {
+    "ignore_cancel": {
+      "r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:82: expected miss at 00001310"
+      },
+      "source_sha256": "bae3327d699c0820e14c95a2c5e5a88be4ed7c6d14a5a82b409e91ccff18d74f",
+      "targeted_plus_r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:82: expected miss at 00001310"
+      }
+    },
+    "ignore_fill_bad": {
+      "r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:82: expected miss at 00001210"
+      },
+      "source_sha256": "9aec7d606445124136042d05ce9ab175931649128c856cb212f370d2da9e004a",
+      "targeted_plus_r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:82: expected miss at 00001210"
+      }
+    },
+    "ignore_flush_on_hit": {
+      "r19": {
+        "exit": 0,
+        "first_observation": "PASS seed=19 reads=332 hits=55 misses=276 bursts=272 singles=4"
+      },
+      "source_sha256": "5bcd05b9c85487d40b56bfe92b9b9262d25a49274173c79ea21ed330de5a03d7",
+      "targeted_plus_r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:122: flush coinciding with cached request must issue an exact singleton AR"
+      }
+    },
+    "ignore_frame": {
+      "r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:82: expected miss at 00001310"
+      },
+      "source_sha256": "8ab88bdf45b6b97c3097437c191ff093555e38791baa6a7e4cc010606de6188a",
+      "targeted_plus_r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:82: expected miss at 00001530"
+      }
+    },
+    "ignore_last_rresp": {
+      "r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:82: expected miss at 000012f0"
+      },
+      "source_sha256": "0210abb59c3e23374d97a5fbab1339e6d7b20bd36e8e83adf70436f3477c48aa",
+      "targeted_plus_r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:82: expected miss at 000012f0"
+      }
+    },
+    "no_flush_clear": {
+      "r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:56: expected hit at 000010f0"
+      },
+      "source_sha256": "9432e0b07b7aff38acb801ef39e050be16d77d057e89e8332c690d79aaddb924",
+      "targeted_plus_r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:56: expected hit at 000010f0"
+      }
+    },
+    "no_victim_clear": {
+      "r19": {
+        "exit": 0,
+        "first_observation": "PASS seed=19 reads=332 hits=55 misses=276 bursts=272 singles=4"
+      },
+      "source_sha256": "593e02a49b340a1ba75da8cedf120e1b95cd86574984ca049bcb34cc6fc463b7",
+      "targeted_plus_r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:82: expected miss at 00001530"
+      }
+    },
+    "no_write_invalidate": {
+      "r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:82: expected miss at 00001050"
+      },
+      "source_sha256": "b32ff518bbd27525ae01c93b9a6e95329f735b55eb9157ca08fa1dd1626c06a0",
+      "targeted_plus_r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:82: expected miss at 00001050"
+      }
+    },
+    "original": {
+      "r19": {
+        "exit": 0,
+        "first_observation": "PASS seed=19 reads=332 hits=55 misses=276 bursts=272 singles=4"
+      },
+      "source_sha256": "b8646d86e3fe90e2982a9feefa43bda3e26c42555cf2a011e264e4a8b3703e44",
+      "targeted_plus_r19": {
+        "exit": 0,
+        "first_observation": "PASS seed=19 reads=337 hits=55 misses=281 bursts=276 singles=5"
+      }
+    },
+    "single_rresp": {
+      "r19": {
+        "exit": 0,
+        "first_observation": "PASS seed=19 reads=332 hits=55 misses=276 bursts=272 singles=4"
+      },
+      "source_sha256": "9958e9bebb9667a341cb401acdd64bf3dcc7c9cf9cbcc1f358110db063fb4488",
+      "targeted_plus_r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:36: reply addr=00000f10 err=0/1 data=0000010400000102000000fe000000fc/0000010400000102000000fe000000fc"
+      }
+    },
+    "unaligned_line_base": {
+      "r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:65: AR payload"
+      },
+      "source_sha256": "42d2cea9f6a9c016f266fb1151b3ca2d056d83df14acb4ea2414d113d0ec3721",
+      "targeted_plus_r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:65: AR payload"
+      }
+    },
+    "wrong_line_index": {
+      "r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:36: reply addr=000010f0 err=0/0 data=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/00000122000001200000011c0000011a"
+      },
+      "source_sha256": "2726e63a546c9fa97329d7c23c1809b868eda8c37b50fda4acfcab18cad2c579",
+      "targeted_plus_r19": {
+        "exit": 1,
+        "first_observation": "FATAL: bench.sv:36: reply addr=000010f0 err=0/0 data=00000152000001500000014c0000014a/00000122000001200000011c0000011a"
+      }
+    }
+  },
+  "frozen_bench_revision": "6ff4c4c2722a0c18ddd1423c4e540c2abb2f7c51",
+  "frozen_bench_sha256": "675fed643fc979678e91007dcc7526fb570054dd2b26883ed0df7fa388ededcd",
+  "simulator": "Icarus Verilog version 12.0 (stable) ()",
+  "targeted_bench_sha256": "9defefa8ee91936f84c6c367dd45ba967a5590edc3db385f198d08c632ce4704"
+}

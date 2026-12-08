@@ -1,0 +1,25 @@
+               total        used        free      shared  buff/cache   available
+Mem:            3913        3360         200           0         352         390
+Swap:           7167        2699        4468
+97566c49122125efede10a885a9074a4cd2556eed152b515e57879cc945dcade  linux-headers-5.15.0-1070-xilinx-zynqmp_5.15.0-1070.74_arm64.deb
+ae5d14021dd06c0660e0e89ef1231faf41adf65bb59fd45c52c0fd13c82ba8cf  linux-xilinx-zynqmp-headers-5.15.0-1070_5.15.0-1070.74_all.deb
+make: Entering directory 'BUILD_DIR/sysroot/usr/src/linux-headers-5.15.0-1070-xilinx-zynqmp'
+  CC [M]  BUILD_DIR/img03/gde1_ffn4.o
+  MODPOST BUILD_DIR/img03/Module.symvers
+  CC [M]  BUILD_DIR/img03/gde1_ffn4.mod.o
+  LD [M]  BUILD_DIR/img03/gde1_ffn4.ko
+  BTF [M] BUILD_DIR/img03/gde1_ffn4.ko
+Skipping BTF generation for BUILD_DIR/img03/gde1_ffn4.ko due to unavailability of vmlinux
+make: Leaving directory 'BUILD_DIR/sysroot/usr/src/linux-headers-5.15.0-1070-xilinx-zynqmp'
+filename:       BUILD_DIR/img03/gde1_ffn4.ko
+description:    KV260 resident Gemma decoder, four-port in-place FFN package (gde1-ffn4)
+license:        GPL
+gd4_geometry:   482648fbe38d845091225d5c99dda747f7bc29d72afc26e60ddd7846ce6dcadc
+srcversion:     9E7030D4B11A8AE2EF1A041
+alias:          of:N*T*Cnexus,kv260-gemma-decoder-ffn4-1.0C*
+alias:          of:N*T*Cnexus,kv260-gemma-decoder-ffn4-1.0
+depends:
+name:           gde1_ffn4
+vermagic:       5.15.0-1070-xilinx-zynqmp SMP mod_unload modversions aarch64
+4a2f5c0eed568188ac1377b1f4cfe2700d0ad3cc6d69970ae197029de5e9f332  img03/gde1_ffn4.ko
+img03/gde1_ffn4.ko: ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), BuildID[sha1]=39fc66d322433642d8fad4dc20aeaeda428beef7, with debug_info, not stripped

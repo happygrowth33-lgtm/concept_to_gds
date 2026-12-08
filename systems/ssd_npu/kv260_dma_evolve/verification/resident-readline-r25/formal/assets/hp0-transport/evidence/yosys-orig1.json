@@ -1,0 +1,69 @@
+{
+   "creator": "Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\gemma_tensor_axi": {
+         "num_wires":         353,
+         "num_wire_bits":     2061,
+         "num_pub_wires":     59,
+         "num_pub_wire_bits": 1009,
+         "num_ports":         38,
+         "num_port_bits":     676,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         1405,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "BUFG": 1,
+            "CARRY4": 1,
+            "FDRE": 394,
+            "IBUF": 305,
+            "INV": 4,
+            "LUT1": 1,
+            "LUT2": 55,
+            "LUT3": 145,
+            "LUT4": 15,
+            "LUT5": 9,
+            "LUT6": 54,
+            "MUXF7": 32,
+            "MUXF8": 15,
+            "MUXF9": 1,
+            "OBUF": 371,
+            "RAMB36E2": 2
+         }
+      }
+   },
+      "design": {
+         "num_wires":         353,
+         "num_wire_bits":     2061,
+         "num_pub_wires":     59,
+         "num_pub_wire_bits": 1009,
+         "num_ports":         38,
+         "num_port_bits":     676,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         1405,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "BUFG": 1,
+            "CARRY4": 1,
+            "FDRE": 394,
+            "IBUF": 305,
+            "INV": 4,
+            "LUT1": 1,
+            "LUT2": 55,
+            "LUT3": 145,
+            "LUT4": 15,
+            "LUT5": 9,
+            "LUT6": 54,
+            "MUXF7": 32,
+            "MUXF8": 15,
+            "MUXF9": 1,
+            "OBUF": 371,
+            "RAMB36E2": 2
+         }
+      }
+}
+

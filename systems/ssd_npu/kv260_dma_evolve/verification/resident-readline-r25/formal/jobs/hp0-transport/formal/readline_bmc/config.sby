@@ -1,0 +1,17 @@
+[options]
+mode bmc
+depth 60
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal -sv gemma_tensor_axi_narrow.sv top_narrow.sv
+prep -top top
+
+[files]
+gemma_tensor_axi_formal.sv
+gemma_tensor_axi_narrow.sv
+top.sv
+top_narrow.sv
+props.vh

@@ -1,0 +1,20 @@
+{
+  "time_utc": "2026-12-08T00:45:04.929229+00:00",
+  "state": "queued behind live hybrid host launcher and guest tool processes",
+  "img03_host_output_exists": false,
+  "img03_guest_output_exists": false,
+  "img02_guest_output_exists": false,
+  "release_qualified": false,
+  "archive_sha256": "0577a0241a8a62dadc13ef2cddb6d5e16a38a6a51017a84aaf359b1c777909ec",
+  "paths_sha256": "37aefd01cc80581f2a8ff148676f2b1991638fa307c2a8d04e329d9cb06b0849",
+  "smoke_sha256": "b43fb4554f8aac71d7821e76f03638edb03f2a59255f9ad52a2b34d89bcef32a",
+  "preflight_sha256": "95865b8b7d03e1a5ea0bb7bacc17311ba81cf259b58395514e95f21c18e202b0",
+  "disabled_readline_sha256": "64fd31690e8f7ef45a508bb8a296adc88a3a707d8771ebf8cd24de05caaed23a",
+  "readline_il_sha256": "2b6730d17d02c9c01f8d3ffda4fa6c2221ac4bb31667462f92bfe556093b543b",
+  "source_snapshot_sha256": "699a56c656da57d4ce3fdff6514cfd361e5b21f87dbc0ff39763f813a3d17cb7",
+  "controller_enqueued_utc": "2026-12-08T00:43:56Z",
+  "hybrid_host_launcher_live": true,
+  "img03_controller_live": true,
+  "hybrid_guest_tools_live": true,
+  "predecessor_r18_controller_retired_before_guest_launch": true
+}

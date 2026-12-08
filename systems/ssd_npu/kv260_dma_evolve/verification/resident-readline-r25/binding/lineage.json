@@ -1,0 +1,53 @@
+{
+  "runtime_revision": "fb0f575b4d5653fdb16fe3d0f7f4a8cb96942d2e",
+  "files": {
+    "release-allowlist.json": {
+      "original_sha256": "fe5eafb92a59d6ce771610c114cda71e8a4c596b7191051d9eb97f16a6652afe",
+      "archived_sha256": "fe5eafb92a59d6ce771610c114cda71e8a4c596b7191051d9eb97f16a6652afe"
+    },
+    "profile.json": {
+      "original_sha256": "8339f816542d5b71d83675c647e8e5dc0c7d7384d67be18e1c9df41f759bcf85",
+      "archived_sha256": "8339f816542d5b71d83675c647e8e5dc0c7d7384d67be18e1c9df41f759bcf85"
+    },
+    "release/read_lines.py": {
+      "original_sha256": "de3b9ca792b71d442c22dc43f60d10499a936da5513da64c2c5c7dfff20f656c",
+      "archived_sha256": "de3b9ca792b71d442c22dc43f60d10499a936da5513da64c2c5c7dfff20f656c"
+    },
+    "release/origin-sha256.sh": {
+      "original_sha256": "841f53d249db68b2ad7c8a18661ea7f6827682729e528adacdfa50fda5171be8",
+      "archived_sha256": "841f53d249db68b2ad7c8a18661ea7f6827682729e528adacdfa50fda5171be8"
+    },
+    "evidence/r25-binding.json": {
+      "original_sha256": "38e91536cda384107d0e59ba39a3402e198d9c9ba87624a93e76a407fa4311c7",
+      "archived_sha256": "33576326f1f59a09312436e3d446dad2d94ca26a0c2264de2904bac7886d5883"
+    },
+    "evidence/r25-package.json": {
+      "original_sha256": "e9ef5b1e0ed87cc32381c9d905454d01eefef007faab3d710730e2a75a92ac89",
+      "archived_sha256": "e9ef5b1e0ed87cc32381c9d905454d01eefef007faab3d710730e2a75a92ac89"
+    },
+    "evidence/board-module-r25.log": {
+      "original_sha256": "e061b8207a3e52e4f455314b90501d1f1a888266900f5115075e9d1866dbe49d",
+      "archived_sha256": "30dba6e69c1a5bb8d35880459afea59b98d696425c454ba275009d637df5e78b"
+    },
+    "evidence/board-r25.log": {
+      "original_sha256": "40f85aae1b4b0c011124a1525bbdacf3ec58566fa2201c9315731eb64a61b59e",
+      "archived_sha256": "40f85aae1b4b0c011124a1525bbdacf3ec58566fa2201c9315731eb64a61b59e"
+    },
+    "evidence/native-r25.log": {
+      "original_sha256": "2727e0f3d0983cb19c3adc9d0a17139434bcc2e2f180eee8c622513af24d8ab0",
+      "archived_sha256": "2727e0f3d0983cb19c3adc9d0a17139434bcc2e2f180eee8c622513af24d8ab0"
+    },
+    "evidence/rom-source-r25.json": {
+      "original_sha256": "533895d5b1717eea41ce58b2d37ec4b969b0e09c214abcea7b18bbee51ddc3b4",
+      "archived_sha256": "533895d5b1717eea41ce58b2d37ec4b969b0e09c214abcea7b18bbee51ddc3b4"
+    },
+    "evidence/runtime-r25.log": {
+      "original_sha256": "a243ac96f65bbdba87a7767ab85f4d2e260793385b1dcd6b629837347ed73bae",
+      "archived_sha256": "a243ac96f65bbdba87a7767ab85f4d2e260793385b1dcd6b629837347ed73bae"
+    },
+    "evidence/read-lines-r25.json": {
+      "original_sha256": "16ee4e6c4bd3b2bd84672dc801c9033ac47845734563d5f3d70e9229a8cba4ce",
+      "archived_sha256": "16ee4e6c4bd3b2bd84672dc801c9033ac47845734563d5f3d70e9229a8cba4ce"
+    }
+  }
+}

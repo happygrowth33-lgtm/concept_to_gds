@@ -1,0 +1,12 @@
+[options]
+mode prove
+depth 4
+[engines]
+smtbmc z3
+[script]
+read -formal -sv gemma_write_coalescer.v top.v
+prep -top top
+[files]
+gemma_write_coalescer.v
+coalescer_props.vh
+top.v

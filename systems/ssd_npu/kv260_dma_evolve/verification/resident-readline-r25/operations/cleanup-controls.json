@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "scope": "temporary host fixture and mocked guest operations",
+  "cases": [
+    "live controller cannot advance",
+    "failed controller preserves all checkpoints",
+    "missing origin report blocks export",
+    "foreign stage",
+    "consumer clearance missing",
+    "unbound archive",
+    "missing host reports",
+    "same-length host substitution",
+    "changed source rejects all unlinks",
+    "live consumer prevents unlink intent",
+    "all gate conditions permit only the three named checkpoint removals in a mocked guest"
+  ]
+}

@@ -1,0 +1,72 @@
+##   0:00:00  Solver: z3
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:00  Checking cover reachability in step 3..
+##   0:00:00  Reached cover statement in step 3 at top.dut: props.vh:194.9-194.48 (_witness_.check_cover_props_vh_194_537)
+##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+##   0:00:00  Checking cover reachability in step 3..
+##   0:00:00  Checking cover reachability in step 4..
+##   0:00:00  Checking cover reachability in step 5..
+##   0:00:00  Checking cover reachability in step 6..
+##   0:00:00  Checking cover reachability in step 7..
+##   0:00:00  Checking cover reachability in step 8..
+##   0:00:00  Checking cover reachability in step 9..
+##   0:00:01  Checking cover reachability in step 10..
+##   0:00:01  Checking cover reachability in step 11..
+##   0:00:03  Checking cover reachability in step 12..
+##   0:00:04  Checking cover reachability in step 13..
+##   0:00:06  Checking cover reachability in step 14..
+##   0:00:08  Checking cover reachability in step 15..
+##   0:00:11  Checking cover reachability in step 16..
+##   0:00:14  Checking cover reachability in step 17..
+##   0:00:18  Checking cover reachability in step 18..
+##   0:00:23  Checking cover reachability in step 19..
+##   0:00:31  Checking cover reachability in step 20..
+##   0:00:46  Reached cover statement in step 20 at top.dut: props.vh:192.9-192.72 (_witness_.check_cover_props_vh_192_524)
+##   0:00:46  Writing trace to VCD file: engine_0/trace1.vcd
+##   0:00:47  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+##   0:00:47  Writing trace to constraints file: engine_0/trace1.smtc
+##   0:00:47  Writing trace to Yosys witness file: engine_0/trace1.yw
+##   0:00:47  Checking cover reachability in step 20..
+##   0:00:51  Checking cover reachability in step 21..
+##   0:00:58  Checking cover reachability in step 22..
+##   0:01:12  Reached cover statement in step 22 at top.dut: props.vh:193.9-193.61 (_witness_.check_cover_props_vh_193_531)
+##   0:01:12  Writing trace to VCD file: engine_0/trace2.vcd
+##   0:01:12  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+##   0:01:12  Writing trace to constraints file: engine_0/trace2.smtc
+##   0:01:12  Writing trace to Yosys witness file: engine_0/trace2.yw
+##   0:01:12  Checking cover reachability in step 22..
+##   0:01:23  Reached cover statement in step 22 at top.dut: props.vh:190.9-190.59 (_witness_.check_cover_props_vh_190_517)
+##   0:01:23  Writing trace to VCD file: engine_0/trace3.vcd
+##   0:01:24  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+##   0:01:24  Writing trace to constraints file: engine_0/trace3.smtc
+##   0:01:24  Writing trace to Yosys witness file: engine_0/trace3.yw
+##   0:01:24  Checking cover reachability in step 22..
+##   0:01:30  Checking cover reachability in step 23..
+##   0:01:37  Checking cover reachability in step 24..
+##   0:01:51  Checking cover reachability in step 25..
+##   0:02:01  Checking cover reachability in step 26..
+##   0:02:18  Checking cover reachability in step 27..
+##   0:02:32  Checking cover reachability in step 28..
+##   0:02:54  Checking cover reachability in step 29..
+##   0:03:08  Checking cover reachability in step 30..
+##   0:03:30  Checking cover reachability in step 31..
+##   0:03:48  Checking cover reachability in step 32..
+##   0:04:29  Checking cover reachability in step 33..
+##   0:04:51  Checking cover reachability in step 34..
+##   0:05:38  Checking cover reachability in step 35..
+##   0:06:08  Checking cover reachability in step 36..
+##   0:06:42  Checking cover reachability in step 37..
+##   0:07:18  Checking cover reachability in step 38..
+##   0:08:12  Checking cover reachability in step 39..
+##   0:09:13  waiting for solver (1 minute)
+##   0:09:25  Reached cover statement in step 39 at top.dut: props.vh:191.9-191.30 (_witness_.check_cover_props_vh_191_522)
+##   0:09:25  Writing trace to VCD file: engine_0/trace4.vcd
+##   0:09:26  Writing trace to Verilog testbench: engine_0/trace4_tb.v
+##   0:09:27  Writing trace to constraints file: engine_0/trace4.smtc
+##   0:09:27  Writing trace to Yosys witness file: engine_0/trace4.yw
+##   0:09:28  Status: passed

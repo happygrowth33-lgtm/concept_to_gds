@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "purpose": "R25 img03 read-line resident immutable arena manifest rebinding on KV260",
+  "status": "input_manifest_verified_for_this_profile",
+  "superseded_manifest_sha256": "c9ce4738cdf005f9203413a97f2ec7ebd9bf6166c83eb27149340bf3be5b937d",
+  "superseded_status_sha256": "b71126ec9f554f0f2d444ab3d08d32ceca5fd5249bc3ba4c3e19b54851a14b1a",
+  "package": "gde1-ffn4",
+  "package_version": 4,
+  "profile_sha256": "8339f816542d5b71d83675c647e8e5dc0c7d7384d67be18e1c9df41f759bcf85",
+  "geometry_sha256": "482648fbe38d845091225d5c99dda747f7bc29d72afc26e60ddd7846ce6dcadc",
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "rom_sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+  "hardware_source_commit": "692b0fa99a6774530a119c5d3be207e87f4090b2",
+  "physical_source_commit": "cb952992c6248db7253c5cc91efaf6c4eefbde1d",
+  "physical_source_archive_sha256": "0577a0241a8a62dadc13ef2cddb6d5e16a38a6a51017a84aaf359b1c777909ec",
+  "prior_public_receipt_sha256": "f2f4c8577a73acb04d623844dc4c9428d918898fef64eb122bd7bb7ce7a217d2",
+  "prior_manifest_sha256": "5d6e0f0c3c2141bf641d63d372cee67cfbed28f19092d97da5ea04d88d751827",
+  "r25_manifest_sha256": "8dc9c21aa643033e103eff8d2d28511b9172cdbf2d1b7ba82edc505fae448418",
+  "prior_geometry_sha256": "bb13291aa503f69fe24be08556505ad81cd58f9a994e279ba963606ed8cb65e0",
+  "inputs": [
+    {
+      "id": 1,
+      "name": "projections",
+      "bytes": 106536960,
+      "sha256": "f32668d690a946517d499483e16e8ce6fab60181ab737def5b4a87342bdc09d1"
+    },
+    {
+      "id": 2,
+      "name": "vectors",
+      "bytes": 223744,
+      "sha256": "dfaf60911b5c0ba738d7ecfda228cf7bf77cc6a4133a9cfa6b3035f7c106c445"
+    },
+    {
+      "id": 3,
+      "name": "head",
+      "bytes": 178257920,
+      "sha256": "f04e39f80b7a3c7a79a1d49782d7d271a0a625758f6d18693fa742fa6906701b"
+    },
+    {
+      "id": 6,
+      "name": "rope",
+      "bytes": 4194304,
+      "sha256": "8525680202f4a2a4af1c7db6a52c952793e35719b802357d062bcc017da7a0bf"
+    }
+  ],
+  "total_payload_bytes": 289212928,
+  "board": {
+    "new_files": [
+      "arenas.json"
+    ],
+    "transferred_payload_bytes": 0,
+    "created_payload_files": 0,
+    "readback": "Fresh SHA-256 of four complete existing files. Verified owner-read-only regular files with stable file identity, byte counts, timestamps and permissions from hashing through final publication.",
+    "publication": "Verified the original and superseded R18 on-board manifest hashes and payload source paths. Published fsynced manifest by an exclusive hard link into a new owner-only directory, fsynced the directory, reread manifest digest and verified that the directory contains only the manifest.",
+    "coordination": "Real maintenance workers, starter firmware, absence of the board lease and candidate clients checked before, during and after hashing. No firmware changes, accelerator commands or benchmark runs.",
+    "coordination_checks": 8,
+    "private_readback_receipt_sha256": "53fa4b064ba8c6074de844c274259b1d0a4c6dc382f632ad1902178a983db2db"
+  },
+  "offline_verification": {
+    "scope": "Exact bytes and projection arithmetic against the original GGUF and native Cortex-A53 capture; no attention-endpoint or generation benchmark.",
+    "verifier_sha256": "9f3cb63474c2171a1ea11671244655a2d910700d626dbc3a432ae456e9bbfc95",
+    "shard_receipt_sha256": "8e7e2637c3b8459843d143e60068fedfa5c86354fd58b7ef3b1ab94bd1ef0763",
+    "checkpoint_matches": 432,
+    "projection_bytes_scored": 106536960,
+    "ffn_scores": 573056,
+    "attention_projection_scores": 274176,
+    "mismatches": 0,
+    "negatives": {
+      "single_bit_flips_detected": 12,
+      "swap-gate-up": {
+        "shards_with_mismatch": 288,
+        "of": 432
+      },
+      "rotate-ports": {
+        "shards_with_mismatch": 432,
+        "of": 432
+      },
+      "legacy-fused-offsets": {
+        "shards_with_mismatch": 432,
+        "of": 432
+      }
+    }
+  }
+}

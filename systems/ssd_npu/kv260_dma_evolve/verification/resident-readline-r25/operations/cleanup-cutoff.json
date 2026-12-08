@@ -1,0 +1,37 @@
+{
+  "existing_target_sizes_are_provisional": true,
+  "host_archive_bytes": 0,
+  "removed_files": 0,
+  "space_when_queued": {
+    "guest_available_bytes": 14208602112,
+    "host_available_bytes": 8286875648,
+    "sparse_vm_allocated_bytes": 52348956672,
+    "sparse_vm_logical_bytes": 68719476736,
+    "utc": "2026-12-08T00:43:46.189780+00:00"
+  },
+  "stage": "head4-body4-prefill-img02",
+  "schema": "r25-hybrid-checkpoint-hygiene-cutoff-v1",
+  "state": "waiting_for_hybrid_terminal",
+  "scope": [
+    "synthesized.dcp",
+    "placed.dcp",
+    "routed.dcp"
+  ],
+  "controller": "detached local host worker",
+  "script_sha256": "d1af3ee98eef10385c3bd6d47b85a12dc94e277356f8c37e31f40cf48df963db",
+  "mock_regression_sha256": "c211c1156b89a2fe5c8b9e31f464509f5331cdde5b2a4315923eda175980ed00",
+  "release_requirements": [
+    "successful terminal hybrid controller",
+    "16 original image/report hashes equal independently reread host files",
+    "all three source and recoverable host checkpoint hashes and sizes match",
+    "gate owner binds the origin and archive receipts and clears active consumers",
+    "final source stat/digest match and live consumer checks"
+  ],
+  "host_checkpoint_bytes_freed": 0,
+  "guest_checkpoint_bytes_freed": 0,
+  "worker_liveness_check": {
+    "utc": "2026-12-08T00:50:47.459461+00:00",
+    "parent_is_system_init": true,
+    "exclusive_lock_was_held": true
+  }
+}
