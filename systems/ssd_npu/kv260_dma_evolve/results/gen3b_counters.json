@@ -1,0 +1,28 @@
+{
+  "image_sha256": "c9ccc8b79b0b3742171b1d6745ca460d2f2b8b1ae3fd74325c573ef0caab9420",
+  "per_request": {
+    "short": {
+      "head_calls": 16,
+      "head_read_B": 2852148736,
+      "prefill_read_B": 47419936,
+      "prefill_tiles": 17,
+      "prefill_write_B": 3342336
+    },
+    "storage": {
+      "head_calls": 16,
+      "head_read_B": 2852148736,
+      "prefill_read_B": 189726528,
+      "prefill_tiles": 68,
+      "prefill_write_B": 15597568
+    }
+  },
+  "routed_cells": {
+    "Block RAM Tile": 84,
+    "CLB LUTs": 30651,
+    "CLB Registers": 18420,
+    "DSPs": 13,
+    "URAM": 0
+  },
+  "timed_requests": 12,
+  "utilization_report_sha256": "6352f0a399561912514b4103f3a0e42d2eba987cacd88b847d9403c67316f53f"
+}

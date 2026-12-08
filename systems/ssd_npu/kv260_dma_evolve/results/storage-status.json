@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-08T03:22:34Z",
+  "scoring": "pending",
+  "expected_positions": 43,
+  "original_position_timing_csv_prefix_sha256": "1c34f1e015d6f7dbc125f638c090e4e8a6d9960e8cb0d885cdaa41f6eed6f5a3",
+  "completed_position_rows": 25,
+  "last_completed_position": 24,
+  "simulator_process_observed_live": true,
+  "terminal_code_or_score_present": false,
+  "verified_short_predecessor": true
+}
