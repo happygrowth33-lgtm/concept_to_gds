@@ -1,0 +1,291 @@
+{
+  "scope": "single-clock scalar img03 gemma_resident_head op17 RTL simulation",
+  "compact_board_table_values": 37378,
+  "board_table_sha256": "b3975a17289009855950c7c44d48f1ac60111f2db173b8d575e4fdc93adec828",
+  "fixture_inputs": {
+    "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+    "projection_arena_sha256": "f32668d690a946517d499483e16e8ce6fab60181ab737def5b4a87342bdc09d1",
+    "native_capture_sha256": "395c176eb9babe053033d25f0d8b4b06e6f092937ead32eda273d683a66bf1f2",
+    "native_index_sha256": "db18abc5b35430e7fa8eaa7bfc738dd688c10bc97e185fee459a11179ad8b350",
+    "deck_rom_sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+    "ffn_cases": 121,
+    "op16_cases": 2,
+    "gguf_bytes_equal_arena_bytes_for": 54,
+    "cases_sha256": "185be5d8c6d9a917afe0d86e38cc25610578aa0ca024b8642d5c202c00fdf8c2"
+  },
+  "variants": {
+    "img03": {
+      "lat24": {
+        "passed": 121,
+        "fault_controls": 7,
+        "cycles_min": 73653,
+        "cycles_max": 73653,
+        "cycles_total": 8912013,
+        "csv_sha256": "7f8058d36c7349a49d992cb6d17056f2ea2c1b8d5839f2ab7c8871edca786468",
+        "first_r_latency_min_max": [
+          24,
+          129
+        ],
+        "b_latency_min_max": [
+          12,
+          12
+        ]
+      },
+      "hostile24": {
+        "passed": 121,
+        "fault_controls": 7,
+        "cycles_min": 113896,
+        "cycles_max": 113896,
+        "cycles_total": 13781416,
+        "csv_sha256": "9ccefff934da7a3831836569cd65a49806a88f0fc9b6a537aaa398a2e8753d40",
+        "first_r_latency_min_max": [
+          24,
+          229
+        ],
+        "b_latency_min_max": [
+          13,
+          38
+        ]
+      }
+    },
+    "legal2": {
+      "lat24": {
+        "passed": 121,
+        "fault_controls": 7,
+        "cycles_min": 73655,
+        "cycles_max": 73655,
+        "cycles_total": 8912255,
+        "csv_sha256": "5810bd57ff7631d546ddf3513880dc4724b775b9dca19359cb48ef071916efd6",
+        "first_r_latency_min_max": [
+          24,
+          129
+        ],
+        "b_latency_min_max": [
+          12,
+          12
+        ]
+      },
+      "hostile24": {
+        "passed": 121,
+        "fault_controls": 7,
+        "cycles_min": 113896,
+        "cycles_max": 113896,
+        "cycles_total": 13781416,
+        "csv_sha256": "a5bbd6ad8bd7ca6db441e4309a4f5ee451cb95458fa24c0a64e2f3046197c3c6",
+        "first_r_latency_min_max": [
+          24,
+          229
+        ],
+        "b_latency_min_max": [
+          13,
+          38
+        ]
+      }
+    },
+    "d4c": {
+      "lat24": {
+        "passed": 121,
+        "fault_controls": 7,
+        "cycles_min": 73880,
+        "cycles_max": 73880,
+        "cycles_total": 8939480,
+        "csv_sha256": "418bda1bf4d135024ed50d06dd727a565bb8f358109b7f4ae13610f78eaa6acb",
+        "first_r_latency_min_max": [
+          24,
+          129
+        ],
+        "b_latency_min_max": [
+          12,
+          12
+        ]
+      },
+      "hostile24": {
+        "passed": 121,
+        "fault_controls": 7,
+        "cycles_min": 114144,
+        "cycles_max": 114144,
+        "cycles_total": 13811424,
+        "csv_sha256": "604d3436bf251ad8199897eeb7f3e86d68be18869d4aeb186dc2f17c2893edc8",
+        "first_r_latency_min_max": [
+          24,
+          229
+        ],
+        "b_latency_min_max": [
+          18,
+          38
+        ]
+      }
+    },
+    "d4d": {
+      "lat24": {
+        "passed": 121,
+        "fault_controls": 7,
+        "cycles_min": 74836,
+        "cycles_max": 74836,
+        "cycles_total": 9055156,
+        "csv_sha256": "18526c43fff067fa49399db4def946cc0e9c5556cfa84204de97dab990f2ea82",
+        "first_r_latency_min_max": [
+          24,
+          129
+        ],
+        "b_latency_min_max": [
+          12,
+          12
+        ]
+      },
+      "hostile24": {
+        "passed": 121,
+        "fault_controls": 7,
+        "cycles_min": 113896,
+        "cycles_max": 113896,
+        "cycles_total": 13781416,
+        "csv_sha256": "a5bbd6ad8bd7ca6db441e4309a4f5ee451cb95458fa24c0a64e2f3046197c3c6",
+        "first_r_latency_min_max": [
+          24,
+          229
+        ],
+        "b_latency_min_max": [
+          13,
+          38
+        ]
+      }
+    },
+    "both": {
+      "lat24": {
+        "passed": 121,
+        "fault_controls": 7,
+        "cycles_min": 75061,
+        "cycles_max": 75061,
+        "cycles_total": 9082381,
+        "csv_sha256": "93a76462b3d9d8cc7ebfc8c4c20703193d12cbec355990299c0183af9802ff3c",
+        "first_r_latency_min_max": [
+          24,
+          129
+        ],
+        "b_latency_min_max": [
+          12,
+          12
+        ]
+      },
+      "hostile24": {
+        "passed": 121,
+        "fault_controls": 7,
+        "cycles_min": 114144,
+        "cycles_max": 114144,
+        "cycles_total": 13811424,
+        "csv_sha256": "604d3436bf251ad8199897eeb7f3e86d68be18869d4aeb186dc2f17c2893edc8",
+        "first_r_latency_min_max": [
+          24,
+          229
+        ],
+        "b_latency_min_max": [
+          18,
+          38
+        ]
+      }
+    }
+  },
+  "independent_weight_mutation_controls": {
+    "case": "L09-decode-0",
+    "variant": "both",
+    "controls": {
+      "gate": {
+        "return_code": 1,
+        "first_changed_row": 6
+      },
+      "up": {
+        "return_code": 1,
+        "first_changed_row": 6
+      },
+      "down": {
+        "return_code": 1,
+        "first_changed_row": 1
+      }
+    }
+  },
+  "fixture_range_crosscheck": {
+    "independent_icarus_head_bench": {
+      "clean_source": "head200-ready/evidence/sim-dropin-head-clean.txt",
+      "clean_log_sha256": "9bce3e164dfd2863bfab9e467fcc7cd8504e22ba0ecb8c7f6a05bc382653c554",
+      "overflow_source": "head200-ready/evidence/sim-dropin-head.txt",
+      "overflow_log_sha256": "167eb3180b3947fad23aa2e067665bbc21c530d10fb11eb29bf23c294c2ac253",
+      "bench_sha256": "acd5ec56c022477799d5d358b59117159bb0788d478b1bd26f1ea20a100b9de7",
+      "clean": "SCALED=1 SMALL=1 synthetic 34-byte Q8 records, FP16 scale exponent -8",
+      "overflow": "earlier synthetic bytes drove GEGLU products to approximately 2.8e8, causing the intended scale overflow and zero FFN W beats",
+      "clean_original_dropin_cycles": [
+        136448,
+        136674
+      ],
+      "overflow_original_dropin_cycles": [
+        90978,
+        91202
+      ],
+      "clean_W_delta_beats": 160,
+      "clean_write_sig64": "6dbff23593215414",
+      "both_legal2": true
+    },
+    "signed_native_fp16_scale_min_max": {
+      "matrices": [
+        5.888938903808594e-05,
+        0.00922393798828125
+      ],
+      "activations": [
+        0.00017750263214111328,
+        0.238037109375
+      ],
+      "hidden": [
+        7.152557373046875e-07,
+        1.046875
+      ]
+    }
+  },
+  "layer17_pruning": {
+    "graph_sha256": "1d8a01dfbddb6360b4b3964fdf9c999754323f6500f60ec9ffddef0d21237d46",
+    "native_gathers": [
+      {
+        "step": 712,
+        "selection": 5,
+        "index_sha256": "2594b6a92ebfb1c3312deb7d01c015fb95e9fbe9bd7bc6b527af07813ec7b910"
+      },
+      {
+        "step": 715,
+        "selection": 5,
+        "index_sha256": "2594b6a92ebfb1c3312deb7d01c015fb95e9fbe9bd7bc6b527af07813ec7b910"
+      }
+    ],
+    "layer_17_down_shape": [
+      640,
+      1,
+      1,
+      1
+    ]
+  },
+  "build": {
+    "bench_source_commit": "7d908536c891702afc49dd841f735a99ae8d6bee",
+    "physical_stage_commit": "cb952992c6248db7253c5cc91efaf6c4eefbde1d",
+    "physical_archive_sha256": "0577a0241a8a62dadc13ef2cddb6d5e16a38a6a51017a84aaf359b1c777909ec",
+    "verilator": "Verilator 5.046 2026-02-28 rev vUNKNOWN-built20260228",
+    "output_clocks": "simulated single head clock, achieved device clock pending routing",
+    "head_configuration": "BODY_PORTS=4 scalar img03 head, no CDC or full decoder"
+  },
+  "per_good_command": {
+    "gate_up_f32_per_matrix": 2048,
+    "hidden_q8_blocks": 64,
+    "down_f32": 640,
+    "read_bytes": 4178608,
+    "write_bytes": 2560,
+    "read_bursts": 16323,
+    "write_bursts": 10,
+    "error_responses": 0
+  },
+  "completed": {
+    "positive_commands": 1210,
+    "expected_fault_commands": 70,
+    "case_coverage": "103 prefill (17x6+1), 18 decode; last prefill slot at layer 17"
+  },
+  "physical_design_cut_files": {
+    "gemma_ffn_bridge_p2.sv": "042e2519c52a072fe7eef2cc2a9498c3e8fcd6b73c728e118e995aba5b9ff7a5",
+    "pfl_fused_input_fast.v": "18b0e4dcac9ad5672df07b0c3872bd285baa15f7a76978c29c8810e6b762c0f5",
+    "gemma_resident_head_legal2.sv": "68c817c2c876618abe6b2ce5644214db9e41ba8d604165325d62b1a578f5c4f6"
+  }
+}
