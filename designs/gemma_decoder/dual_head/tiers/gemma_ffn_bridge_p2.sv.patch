@@ -1,0 +1,85 @@
+--- 047_gemma_ffn_bridge.sv
++++ 047_gemma_ffn_bridge.sv
+@@ -27,7 +27,8 @@
+ );
+     `include "ffn_numeric.svh"
+     localparam PAIR=0, LOOKUP=1, PRODUCT=2, STORE=3, SCALE=4, SCALE_WAIT=5,
+-               INVERSE=6, INVERSE_WAIT=7, CODE_READ=8, CODE_MUL=9, CODE_STORE=10, SEND=11, READ_SHAPE=12;
++               INVERSE=6, INVERSE_WAIT=7, CODE_READ=8, CODE_MUL=9, CODE_STORE=10, SEND=11, READ_SHAPE=12,
++               PRODUCT2=13, CODE_MUL2=14;
+     reg [3:0] state;
+     reg [4:0] index;
+     reg [31:0] gate,up,gelu,product,maximum,inv,code_float,scaled;
+@@ -56,8 +57,50 @@
+     assign block_valid=resetn && state==SEND;
+     assign block_data={codes,scale_half};
+     // The same floating multiplier serves the GEGLU and code-generation phases.
+-    wire [31:0] multiplied=fp_mul(state==CODE_MUL ? code_float : gelu,
+-                                    state==CODE_MUL ? inv : up);
++    // Stage 1: product, exponent sum, sign and zero flag, registered. Stage 2: normalize and round.
++    wire [31:0] mul_a=state==CODE_MUL ? code_float : gelu;
++    wire [31:0] mul_b=state==CODE_MUL ? inv : up;
++    reg [47:0] m_p;
++    reg signed [10:0] m_ex;
++    reg m_sign,m_zero;
++    always @(posedge clk) if (state==PRODUCT || state==CODE_MUL) begin
++        m_p<={24'd0,1'b1,mul_a[22:0]}*{24'd0,1'b1,mul_b[22:0]};
++        m_ex<=$signed({3'b000,mul_a[30:23]})+$signed({3'b000,mul_b[30:23]})-11'sd127;
++        m_sign<=mul_a[31]^mul_b[31];
++        m_zero<=mul_a[30:23]==8'd0 || mul_b[30:23]==8'd0;
++    end
++    function automatic [31:0] fp_mul_finish(input [47:0] p, input signed [10:0] ex0, input sign, input zero);
++        reg signed [10:0] ex;
++        reg [22:0] frac;
++        reg [30:0] body;
++        reg guard;
++        reg sticky;
++        reg up;
++        begin
++            ex = ex0;
++            if (p[47]) begin
++                ex = ex + 11'sd1;
++                frac = p[46:24];
++                guard = p[23];
++                sticky = |p[22:0];
++            end else begin
++                frac = p[45:23];
++                guard = p[22];
++                sticky = |p[21:0];
++            end
++            up = guard & (sticky | frac[0]);
++            body = {ex[7:0], frac} + {30'd0, up};
++            if (zero || (ex < 11'sd0))
++                fp_mul_finish = {sign, 31'd0};
++            else if (ex >= 11'sd255)
++                fp_mul_finish = {sign, 8'hff, 23'd0};
++            else if (body[30:23] == 8'd0)
++                fp_mul_finish = {sign, 31'd0};
++            else
++                fp_mul_finish = {sign, body};
++        end
++    endfunction
++    wire [31:0] multiplied=fp_mul_finish(m_p,m_ex,m_sign,m_zero);
+     always @(posedge clk) begin
+         if (!resetn) begin
+             state<=PAIR; index<=0; maximum<=0; fault<=0;
+@@ -69,7 +112,8 @@
+                 else gelu<=half_fp(lookup);
+                 state<=PRODUCT;
+             end
+-            PRODUCT: begin
++            PRODUCT: state<=PRODUCT2;
++            PRODUCT2: begin
+                 product<=gate[31] && gate[30:0]>=31'h41200000 ? 32'd0 : multiplied;
+                 state<=STORE;
+             end
+@@ -90,7 +134,8 @@
+             INVERSE: state<=INVERSE_WAIT;
+             INVERSE_WAIT: if (div_done) begin inv<=div_out; state<=CODE_READ; end
+             CODE_READ: begin code_float<=values[index]; state<=CODE_MUL; end
+-            CODE_MUL: begin scaled<=multiplied; state<=CODE_STORE; end
++            CODE_MUL: state<=CODE_MUL2;
++            CODE_MUL2: begin scaled<=multiplied; state<=CODE_STORE; end
+             CODE_STORE: begin
+                 codes[index*8+:8]<=fp_code(scaled);
+                 index<=index+1'b1;

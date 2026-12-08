@@ -2,6 +2,8 @@
 import sys
 from pathlib import Path
 rtl=Path(__file__).resolve().parents[2]/"rtl/gemma_decoder_kv260.sv"
+if len(sys.argv)>3:
+    rtl=Path(sys.argv[3])
 s=rtl.read_text()
 hp=s[s.index("    output wire [127:0] m_axi_araddr"):s.index("\n);")]
 pins=s[s.index("    wire [31:0] local_araddr;"):s.index("    gemma_decoder_system #")]

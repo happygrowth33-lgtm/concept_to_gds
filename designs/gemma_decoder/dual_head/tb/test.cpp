@@ -186,6 +186,9 @@ public:
             if((d.m_axi_wvalid&d.m_axi_wready)&bit){
                 WBeat v{};v.accepted=time;++t.w;memcpy(v.data.data(),&d.m_axi_wdata[4*i],16);
                 v.strb=(d.m_axi_wstrb>>(16*i))&65535;v.last=d.m_axi_wlast&bit;ws[i].push_back(v);
+#ifdef ABS_SCHEDULED
+                scheduled_data[i].push_back(v);
+#endif
                 wb+=__builtin_popcount(v.strb);
             }
             if(!aws[i].empty() && !ws[i].empty()){
@@ -207,11 +210,14 @@ public:
     }
 #ifdef ABS_SCHEDULED
     std::map<unsigned,Job> deck;
+    std::ostream* scheduler_witness=nullptr;
+    std::array<std::vector<WBeat>,4> scheduled_data;
     unsigned retired=0;
     void observe_scheduler(){
         need(!d.begin_mem_valid,"cache begin unexpectedly accessed memory");
         if(d.observe_issue){
             job=&deck.at(d.observed_op);
+            for(auto& port:scheduled_data)port.clear();
             unsigned offset=job->op==16?0:job->op==17?1:2;
             active_addr=ACT+offset*4096;out_addr=DST+offset*0x3000;
             need(d.observed_input==active_addr && d.observed_output==out_addr,"scheduled arena address");
@@ -224,6 +230,21 @@ public:
             need(d.retire_reads==expected_read && expected_read==16*rb &&
                  d.retire_writes==wb && wb==job->result.size() && actual==job->result,"scheduled numerical/physical byte mismatch");
             need(d.retire_token==(op==14?expected_token:0),"scheduled token");
+            auto& w=*scheduler_witness;
+            w<<op<<","<<d.retire_index<<","<<rb<<","<<wb<<","<<bc<<"\n";
+            for(unsigned p=0;p<4;p++){
+                const auto& t=stats[p];
+                w<<p<<","<<t.ar<<","<<t.r<<","<<t.aw<<","<<t.w<<","<<t.b<<"\n";
+                for(const auto& [a,n]:arlog[p])w<<"R "<<a<<" "<<n<<"\n";
+                for(const auto& [a,n]:awlog[p])w<<"W "<<a<<" "<<n<<"\n";
+                for(const auto& beat:scheduled_data[p]){
+                    w<<"D "<<beat.strb<<" "<<beat.last<<"\n";
+                    w.write(reinterpret_cast<const char*>(beat.data.data()),beat.data.size());
+                }
+                need(reads[p].empty() && aws[p].empty() && ws[p].empty() && !bp[p],"scheduled retire before drain");
+            }
+            w.write(reinterpret_cast<const char*>(actual.data()),actual.size());
+            need(bool(w),"scheduled witness");
             ++retired;std::cout<<"SCHED,"<<op<<","<<retired<<","<<time-issue_ps<<","<<rb<<","<<wb<<"\n";
         }
     }
@@ -408,7 +429,7 @@ int main(int argc,char** argv)try{
             lm.result.resize(4);memcpy(lm.result.data(),&want,4);
         }
 #ifdef ABS_SCHEDULED
-        sim.deck=cases;sim.deck[14]=lm;sim.run_decoder();
+        sim.scheduler_witness=&witness;sim.deck=cases;sim.deck[14]=lm;sim.run_decoder();
         std::cout<<"PASS\n";return 0;
 #endif
         sim.reset();

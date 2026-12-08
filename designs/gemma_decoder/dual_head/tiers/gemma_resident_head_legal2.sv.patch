@@ -1,0 +1,87 @@
+--- 054_gemma_resident_head.sv
++++ 054_gemma_resident_head.sv
+@@ -41,33 +41,37 @@
+     reg [16:0] shard_rows;
+     reg [11:0] body_rows;
+     reg [31:0] shard_bytes,total_read;
+-    wire is_ffn=cmd_op==17;
+-    wire is_body=cmd_op==16 || is_ffn;
++    localparam CHECK=14,LEGAL=15;
++    reg [7:0] c_op; reg [9:0] c_index; reg [15:0] c_epoch,c_position;
++    reg [31:0] c_width,c_rows,c_src0,c_src1,c_src2,c_dst;
++    reg [32:0] act_end,wgt_end,down_end,dst_end;
++    wire is_ffn=c_op==17;
++    wire is_body=c_op==16 || is_ffn;
+     wire [3:0] active_mask=body && BODY_PORTS==1 ? 4'b0001 : 4'b1111;
+-    wire body_shape=(cmd_width==640 && (cmd_rows==256 || cmd_rows==1024 || cmd_rows==2048)) ||
+-        ((cmd_width==1024 || cmd_width==2048) && cmd_rows==640);
+-    wire [6:0] blocks_d=cmd_width==1024 ? 7'd32 : cmd_width==2048 ? 7'd64 : 7'd20;
+-    wire [7:0] act_beats_d=cmd_width==1024 ? 8'd68 : cmd_width==2048 ? 8'd136 : 8'd43;
++    wire body_shape=(c_width==640 && (c_rows==256 || c_rows==1024 || c_rows==2048)) ||
++        ((c_width==1024 || c_width==2048) && c_rows==640);
++    wire [6:0] blocks_d=c_width==1024 ? 7'd32 : c_width==2048 ? 7'd64 : 7'd20;
++    wire [7:0] act_beats_d=c_width==1024 ? 8'd68 : c_width==2048 ? 8'd136 : 8'd43;
+     // All legal descriptor products are constants (no variable-size multiplier on the command path).
+-    wire [31:0] body_weight_bytes=cmd_width==2048 ? 32'd1392640 : cmd_width==1024 ? 32'd696320 :
+-        cmd_rows==256 ? 32'd174080 : cmd_rows==1024 ? 32'd696320 : 32'd1392640;
++    wire [31:0] body_weight_bytes=c_width==2048 ? 32'd1392640 : c_width==1024 ? 32'd696320 :
++        c_rows==256 ? 32'd174080 : c_rows==1024 ? 32'd696320 : 32'd1392640;
+     wire [31:0] weight_bytes_d=is_body ? body_weight_bytes : WEIGHTS;
+     // Op17 reads gate then up from src1 (adjacent matrices) and down from src2.
+-    wire [32:0] act_end={1'b0,cmd_src0}+{act_beats_d,4'b0},
+-                wgt_end={1'b0,cmd_src1}+(is_ffn ? FFN_MATRIX<<1 : weight_bytes_d);
+-    wire [32:0] down_end={1'b0,cmd_src2}+FFN_MATRIX;
+-    wire [32:0] dst_end={1'b0,cmd_dst}+(is_body ? {19'b0,cmd_rows[11:0],2'b0} : 33'd16);
+-    wire ffn_legal=BODY_PORTS==4 && cmd_width==640 && cmd_rows==640 && cmd_src2[3:0]==0 &&
+-        down_end<=33'h080000000 && (act_end<=cmd_src2 || down_end<=cmd_src0) &&
+-        (dst_end<=cmd_src2 || down_end<=cmd_dst) && (wgt_end<=cmd_src2 || down_end<=cmd_src1);
++    wire [32:0] act_end_w={1'b0,c_src0}+{act_beats_d,4'b0},
++                wgt_end_w={1'b0,c_src1}+(is_ffn ? FFN_MATRIX<<1 : weight_bytes_d);
++    wire [32:0] down_end_w={1'b0,c_src2}+FFN_MATRIX;
++    wire [32:0] dst_end_w={1'b0,c_dst}+(is_body ? {19'b0,c_rows[11:0],2'b0} : 33'd16);
++    wire ffn_legal=BODY_PORTS==4 && c_width==640 && c_rows==640 && c_src2[3:0]==0 &&
++        down_end<=33'h080000000 && (act_end<=c_src2 || down_end<=c_src0) &&
++        (dst_end<=c_src2 || down_end<=c_dst) && (wgt_end<=c_src2 || down_end<=c_src1);
+     wire legal = VOCAB_ROWS>=8 && VOCAB_ROWS<=262144 && VOCAB_ROWS%8==0 &&
+         (BODY_PORTS==1 || BODY_PORTS==4) &&
+-        ((cmd_op==14 && cmd_width==640 && cmd_rows==VOCAB_ROWS) || (cmd_op==16 && body_shape) ||
++        ((c_op==14 && c_width==640 && c_rows==VOCAB_ROWS) || (c_op==16 && body_shape) ||
+          (is_ffn && ffn_legal)) &&
+-        cmd_src0[3:0]==0 && cmd_src1[3:0]==0 && cmd_dst[3:0]==0 &&
++        c_src0[3:0]==0 && c_src1[3:0]==0 && c_dst[3:0]==0 &&
+         act_end<=33'h080000000 && wgt_end<=33'h080000000 && dst_end<=33'h080000000 &&
+-        (act_end<=cmd_src1 || wgt_end<=cmd_src0) &&
+-        (dst_end<=cmd_src0 || act_end<=cmd_dst) && (dst_end<=cmd_src1 || wgt_end<=cmd_dst);
++        (act_end<=c_src1 || wgt_end<=c_src0) &&
++        (dst_end<=c_src0 || act_end<=c_dst) && (dst_end<=c_src1 || wgt_end<=c_dst);
+     assign capability=32'h48455801;
+     assign body_capability=32'h42505200 | BODY_PORTS;
+     assign cmd_ready=resetn && state==IDLE;
+@@ -157,13 +161,22 @@
+             end
+             case(state)
+                 IDLE: if (cmd_valid) begin
+-                    retire_index<=cmd_index;retire_epoch<=cmd_epoch;retire_position<=cmd_position;
++                    c_op<=cmd_op;c_index<=cmd_index;c_epoch<=cmd_epoch;c_position<=cmd_position;
++                    c_width<=cmd_width;c_rows<=cmd_rows;c_src0<=cmd_src0;c_src1<=cmd_src1;c_src2<=cmd_src2;c_dst<=cmd_dst;
++                    state<=CHECK;
++                end
++                CHECK: begin
++                    act_end<=act_end_w;wgt_end<=wgt_end_w;down_end<=down_end_w;dst_end<=dst_end_w;
++                    state<=LEGAL;
++                end
++                LEGAL: begin
++                    retire_index<=c_index;retire_epoch<=c_epoch;retire_position<=c_position;
+                     retire_token_id<=0;retire_read_bytes<=0;retire_write_bytes<=0;
+-                    act_base<=cmd_src0;weights_base<=cmd_src1;dst<=cmd_dst;
+-                    body<=is_body;ffn<=is_ffn;phase<=0;down_base<=cmd_src2;
++                    act_base<=c_src0;weights_base<=c_src1;dst<=c_dst;
++                    body<=is_body;ffn<=is_ffn;phase<=0;down_base<=c_src2;
+                     blocks<=blocks_d;act_beats<=act_beats_d;
+-                    body_rows<=cmd_rows[11:0];
+-                    shard_rows<=is_ffn ? 17'd512 : is_body ? (BODY_PORTS==1 ? cmd_rows[16:0] : cmd_rows[18:2]) : ROWS;
++                    body_rows<=c_rows[11:0];
++                    shard_rows<=is_ffn ? 17'd512 : is_body ? (BODY_PORTS==1 ? c_rows[16:0] : c_rows[18:2]) : ROWS;
+                     shard_bytes<=is_body ? (BODY_PORTS==1 ? body_weight_bytes : body_weight_bytes>>2) : SHARD_BYTES;
+                     total_read<=weight_bytes_d+{act_beats_d,4'b0};
+                     fault<=0;read_done_mask<=0;retire_fault<=!legal;

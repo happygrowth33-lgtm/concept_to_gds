@@ -1,0 +1,49 @@
+{
+  "054_gemma_resident_head.sv": {
+    "author_file": "gemma_resident_head_legal2.sv",
+    "author_sha256": "68c817c2c876618abe6b2ce5644214db9e41ba8d604165325d62b1a578f5c4f6",
+    "bench_file": "designs/gemma_resident_head/rtl/gemma_resident_head.sv",
+    "scalar_sha256": "cfbec0edeb47bd09ec907c402a33916d9fd7c2c3513b49d9929ba563c65f2fc2",
+    "patch_sha256": "4a0a1e7ea13ba33f0a66f9bf1b80a7d2805686ada4b04b5518bad8a41e69f8cc",
+    "selected_sha256": "a3641a7f14a9728d134294a645bfde18ab98f4996d63e2762c057b00c930f731",
+    "tiers": [
+      "tier1",
+      "tier2"
+    ]
+  },
+  "047_gemma_ffn_bridge.sv": {
+    "author_file": "gemma_ffn_bridge_p2.sv",
+    "author_sha256": "042e2519c52a072fe7eef2cc2a9498c3e8fcd6b73c728e118e995aba5b9ff7a5",
+    "bench_file": "designs/gemma_fused_ffn/rtl/gemma_ffn_bridge.sv",
+    "scalar_sha256": "03a991a1d03176367811b5fd545a3181bbb87931dbec037653d239a0a489f065",
+    "patch_sha256": "63ec4cf439bf710ff5af4f3a41058eb4e069d61e7cb4fa677ba42f11aeda7603",
+    "selected_sha256": "a87a0bc050c6b5db514ac3a5bbe691aeaf6c3051b060d1645f7477cb67818b65",
+    "tiers": [
+      "tier1",
+      "tier2"
+    ]
+  },
+  "045_pfl_fused_input.v": {
+    "author_file": "pfl_fused_input_fast_r.v",
+    "author_sha256": "d41b14d09070f48b31a2f9c4d9dd840cffcb971857f38e79f34e5a1f5ac84f1d",
+    "bench_file": "designs/gemma_fused_ffn/rtl/pfl_fused_input.v",
+    "scalar_sha256": "cb1e73ddd894abde90eb4bf1a5743c880513e3d5e87135250220fb8d110313d8",
+    "patch_sha256": "0df5a5c5b38ee83efb295f4f6770afb2a733230d255a6b3f913a28e6a8ce2246",
+    "selected_sha256": "9ae09c8f959cbf1fdffb1588d9866165d4b15cb6f8dbe4ad912b478300607bc2",
+    "tiers": [
+      "tier1",
+      "tier2"
+    ]
+  },
+  "049_gemma_q8_exact.sv": {
+    "author_file": "gemma_q8_exact_p2.sv",
+    "author_sha256": "ad6e17c2702f79c6975e9c87f507f4f14ca5f55e071337b2f218ec136cb803dd",
+    "bench_file": "designs/gemma_q8_exact/rtl/gemma_q8_exact.sv",
+    "scalar_sha256": "9de7d6f5bd17ab23215a1b2e36cb40af511bd2c04823bea51f53b454e2d09f04",
+    "patch_sha256": "96088aea6d58c370f4838e1c48d8f8d33245db157f38b9908c3a839bc7f671a8",
+    "selected_sha256": "ce4f4703210c107c5cdf36faf876a5daf17ead25bbc1867f88ce6182d7b9d079",
+    "tiers": [
+      "tier2"
+    ]
+  }
+}
