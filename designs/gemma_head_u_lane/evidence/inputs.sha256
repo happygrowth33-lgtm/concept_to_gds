@@ -1,0 +1,6 @@
+f04e39f80b7a3c7a79a1d49782d7d271a0a625758f6d18693fa742fa6906701b  kv260-gemma-dma-evolve/full-runtime-data/segments/head.bin
+e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881  kv260-gemma-board/build/local/model.gguf
+ab5cb0bfe59ac4f03b83f840fca555b72ba682a1fcbddedd78ea207c86243c6f  kv260-max-campaign/head-u-lane-run/hidden-short.bin
+b5603c2f90ff9f1cbded8874435a4686a2152bae12466e768299e8200d082077  kv260-max-campaign/head-u-lane-run/hidden-storage.bin
+96a49136413f9c127bf2167800138f0607fccf94af07908569d09aac2bfc6374  kv260-max-campaign/full-npu/exact-board/gcc-build/ggml/src/libggml-cpu.a
+aae9e3f522edf9b80ea81646139f583bd5e6564a08fac6819518bc0ebdb4d2d1  kv260-max-campaign/full-npu/holdout-q40/expf_board.c

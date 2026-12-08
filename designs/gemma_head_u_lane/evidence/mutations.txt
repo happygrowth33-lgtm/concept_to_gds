@@ -1,0 +1,7 @@
+Each mutation is one substitution in a copy of rtl/gemma_head_u_lane.sv, then `tb_u directed`.
+1: fill polarity inverted   ~(act[16+i*8+7]^flip) -> (act[16+i*8+7]^flip)
+2: scale sign ignored      wire flip = block_data[15]^act[15]; -> wire flip = 1'b0;
+3: nibble order swapped    block_data[16+i*4 +: 4] -> block_data[16+(i^1)*4 +: 4]
+mutation 1: directed failures 11 ['random', 'negative_activation_scale', 'nibbles_all_minus8_x_minus127', 'nibbles_all_plus7_x_plus127']
+mutation 2: directed failures 11 ['random', 'negative_activation_scale', 'nibbles_all_minus8_x_minus127', 'nibbles_all_plus7_x_plus127']
+mutation 3: directed failures 7 ['random', 'negative_activation_scale', 'backpressure_input', 'backpressure_output']

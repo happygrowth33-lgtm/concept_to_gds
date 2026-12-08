@@ -1,0 +1,34 @@
+
+15. Printing statistics.
+
+=== gemma_head_u_lane ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     9502 wires
+    50071 wire bits
+     1677 public wires
+    23336 public wire bits
+       21 ports
+      337 port bits
+    14444 cells
+      144   $scopeinfo
+        1   BUFG
+      475   CARRY4
+       42   DSP48E2
+     2154   FDRE
+        1   FDSE
+      184   IBUF
+      235   INV
+     1015   LUT1
+     1959   LUT2
+     1675   LUT3
+      780   LUT4
+      941   LUT5
+     1781   LUT6
+     1912   MUXF7
+      702   MUXF8
+      251   MUXF9
+      153   OBUF
+       39   RAM64M8
+

@@ -1,0 +1,24 @@
+{
+ "gemma_head_u_lane": {
+  "LUT": 8151,
+  "FF": 2155,
+  "DSP48E2": 42,
+  "CARRY8": 0,
+  "MUXF7": 1912,
+  "MUXF8": 702,
+  "RAM": {
+   "RAM64M8": 39
+  }
+ },
+ "gemma_head_lane": {
+  "LUT": 8240,
+  "FF": 2155,
+  "DSP48E2": 42,
+  "CARRY8": 0,
+  "MUXF7": 2054,
+  "MUXF8": 760,
+  "RAM": {
+   "RAM64M8": 39
+  }
+ }
+}
