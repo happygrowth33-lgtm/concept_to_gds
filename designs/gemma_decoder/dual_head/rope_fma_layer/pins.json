@@ -1,0 +1,24 @@
+{
+  "candidate_commit": "13f46ed0e2f46bd305bb2d9cae827891e54c1a6d",
+  "candidate_parent": "fb50247b35aa8a438bec6e1237e3c81d6463c0d1",
+  "files": {
+    "build/kv260-gemma-dma-evolve/full16-lines1-24-12-run/full.csv": "f81a043915ea7710825f0713e4d53942e5ef1e9e78c12d20080a7148d877040e",
+    "build/kv260-gemma-dma-evolve/full16-lines1-24-12-run/result.json": "e46ca444a7852c3368ad03796fb99bb9de3c18b653ae6b9f178e780b38ecda37",
+    "build/kv260-gemma-dma-evolve/full16-run/fixture/fixture.json": "b8f99016ff52adc2a5628a57caa8ecffd8f6f6a0efeb35a359716b31b923b21f",
+    "build/kv260-gemma-dma-evolve/l2-throughput-run/run03/scalar/O2/axi.csv": "d791ced5352e50657528e6d03c2f76a97e46b923adf005221ddc2748102e327c",
+    "build/kv260-gemma-dma-evolve/l2-throughput-run/run03/scalar/O2/ffn-in.bin": "d98ceb744f459dd3bfa9eec0a387741d907631ea0eba981b8f5d7a2bc8a55210",
+    "build/kv260-gemma-dma-evolve/l2-throughput-run/run03/scalar/O2/ffn-out.bin": "0d164bef5e1fa0eea78c186bb34e35141be116d7fec8e47d1518978b9ca67b38",
+    "build/kv260-gemma-dma-evolve/l2-throughput-run/run03/scalar/O2/full.csv": "274efe81e2ec0ac13aa48173d9adf81dcfce427db70f6572e528ebc50835a4fd",
+    "build/kv260-gemma-dma-evolve/l2-throughput-run/run03/scalar/O2/logical.csv": "a007a5e4e8cd0aa79d5028d3789fa9d8a3cb628928aa9d915f359d6d524de7ab",
+    "build/kv260-gemma-dma-evolve/l2-throughput-run/run03/scalar/O2/writes.bin": "52e2206346ce8c68e2e7998eaccadd76d0079c4f96d5a255d1e9f1f18d9f95a1",
+    "build/kv260-gemma-dma-evolve/l2-throughput-run/run03/scalar/axi_memory.hpp": "3023b42ce52fd3cc4730536bca17b2440e5d5ddb8c75e6f4b75929dc0caa2fbc",
+    "build/kv260-gemma-dma-evolve/tier1-whole-request-run03/scalar/ffn_system.cpp": "17b2a392166992434e8d78107330487327ffa2e55283ff226924d8f67907c51a",
+    "build/kv260-gemma-dma-evolve/tier1-whole-request-run03/scalar/observed_decoder.sv": "46a4317e7ee3d5ce32823fec9cd53760e6e9511fdf49187cc5965dae2d4e1367",
+    "build/kv260-gemma-dma-evolve/tier1-whole-request-run03/scalar/source.tar": "f02db4b0d74e189701eb3d9f9c1e695faaa6603a4992c990b2645300dbad9f29",
+    "build/n4h1-full-request/build/r2/fixture/expected.tsv": "7859d19ddc67197193763bc7a90b23bc5dcb1486a899384b4483c0d333c5e978",
+    "build/n4h1-full-request/designs/gemma_decoder/n4h1_full_request/layer.py": "ed6da5d5944cf0c73863e6ef2fc5d61b1c4e2dbf05e7702454afcc7c5cb63013",
+    "build/n4h1-full-request/designs/gemma_decoder/n4h1_full_request/native.py": "340009ddc4f5dc5aaf974f54fdc6393dbbea8dc0700be01922b3ba8169daeb04",
+    "build/n4h1-full-request/designs/gemma_decoder/n4h1_full_request/score.py": "280eff33d9e62b61b71545d21852bac133b439ddc32a6a3992438cdfee9d458c"
+  },
+  "vector": "09ea84d559bc501f1c8134bc58bfe6ea4daecc7052d009ce57ecae9c6933de29"
+}

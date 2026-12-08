@@ -1,0 +1,16 @@
+{
+  "scope": "existing scalar records and independent first-layer native oracle, before candidate execution",
+  "retirements": 33,
+  "verified_bytes": 53664,
+  "four_port_records": 132,
+  "pc32_endpoint": 221353,
+  "per_op8": {
+    "9": 2709,
+    "12": 2709,
+    "15": 2709,
+    "18": 2709,
+    "21": 2709
+  },
+  "scalar_service_cycles": 220209,
+  "old_24_12_service_cycles": 220209
+}
