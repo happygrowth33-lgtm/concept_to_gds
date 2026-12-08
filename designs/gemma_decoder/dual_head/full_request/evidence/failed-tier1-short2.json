@@ -1,0 +1,12 @@
+{
+  "case": "tier1-short2",
+  "scope": "unqualified RTL simulation",
+  "state": {
+    "controller_pid": 16181,
+    "reason": "ValueError('predecessor requires owner disposition: failed')",
+    "state": "failed",
+    "updated": "2026-12-08T05:34:20.234374+00:00"
+  },
+  "stderr": null,
+  "stdout_last": null
+}
