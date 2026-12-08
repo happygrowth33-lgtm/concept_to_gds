@@ -1,0 +1,4 @@
+PASS tier1-200 source archive and all 99 staged inputs
+PASS actual container image, Vivado, bootgen, Python, tini and board manifest
+PASS 115 board definition files
+scalar_controller_active True

@@ -1,0 +1,18 @@
+REJECT unobservable guest
+REJECT failed scalar verdict
+REJECT stale scalar run
+REJECT stale scalar source_archive_sha256
+REJECT stale scalar release_commit
+REJECT stale scalar review_sha256
+REJECT scalar rc=2
+REJECT fixture-only scalar
+REJECT owner hold
+REJECT new OOC disposition
+REJECT consumed one-shot directory
+REJECT 169-port scalar wrapper
+REJECT wrong width in actual wrapper
+REJECT different tier archive
+REJECT 446 crossing
+REJECT head min 0.000
+REJECT ps/S_AXI_HP3_FPD 125000000
+PASS offline controls only
