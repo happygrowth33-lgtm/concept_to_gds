@@ -1,0 +1,98 @@
+{
+  "arm": "scalar",
+  "base_archive": "ff3b93da8cfc3d864048d6822f1599cbeca40ce56c96002b662f7a4676478842",
+  "candidate_archive": "aadcc6b5b29576d38cf5c415a0a299219ba1b195e21ec44428d2501fbc767c8d",
+  "inputs": {
+    "winner": 2,
+    "bits": 1107738437,
+    "query_sha256": "d98ceb744f459dd3bfa9eec0a387741d907631ea0eba981b8f5d7a2bc8a55210",
+    "all_score_words_sha256": "23040af4832b9d1c0d0dfd4052b083292f19997bc7ad1fc978217809bb3279fd"
+  },
+  "diagnostic_rom": "2658664ae909af82f55022c33d551a9f1b01945def6c2d6c8bc26509911ab78a",
+  "driver_source": "4022f94a78a1097865d55ce91ab45b9de520b4279bf810e737a3a6d9ab7eb308",
+  "original_hot_bytes": 1006224,
+  "candidate_hot_bytes": 315768,
+  "full_candidate_sha256": "23c1d91ff527784887c247a9e883d1d5a332a80fbb24c3f5fe43933d103d06a6",
+  "compile": {
+    "wall_s": 4.76,
+    "cpu_s": 4.05,
+    "user_s": 3.85,
+    "system_s": 0.2,
+    "instructions": 73474106,
+    "host_cycles": 36888406,
+    "rss_bytes": 172179456,
+    "footprint_bytes": 2294784
+  },
+  "runs": [
+    {
+      "mode": "O2",
+      "score": 1107738437,
+      "token": 2,
+      "end_cycle": 3367204,
+      "axi_handshakes_sha256": "6181f7c899c7aa06282cefcffa87469ef94442620d11c207421e2d0cbf0c4922",
+      "body_cycle": 221353,
+      "body_wall_s": 8.46388,
+      "body_cpu_s": 7.48233,
+      "head_wall_s": 122.62012,
+      "head_cpu_s": 107.74867,
+      "all_writes_sha256": "52e2206346ce8c68e2e7998eaccadd76d0079c4f96d5a255d1e9f1f18d9f95a1",
+      "head_descriptor": [
+        178258608,
+        4,
+        178258608,
+        4,
+        696323,
+        1,
+        3145849
+      ],
+      "wall_s": 131.68,
+      "cpu_s": 115.27,
+      "user_s": 112.18,
+      "system_s": 3.09,
+      "instructions": 771451146605,
+      "host_cycles": 278802078466,
+      "rss_bytes": 23805952,
+      "footprint_bytes": 5130176
+    },
+    {
+      "mode": "O1",
+      "score": 1107738437,
+      "token": 2,
+      "end_cycle": 3367204,
+      "axi_handshakes_sha256": "6181f7c899c7aa06282cefcffa87469ef94442620d11c207421e2d0cbf0c4922",
+      "body_cycle": 221353,
+      "body_wall_s": 5.42482,
+      "body_cpu_s": 4.82406,
+      "head_wall_s": 86.65368,
+      "head_cpu_s": 74.84994,
+      "all_writes_sha256": "52e2206346ce8c68e2e7998eaccadd76d0079c4f96d5a255d1e9f1f18d9f95a1",
+      "head_descriptor": [
+        178258608,
+        4,
+        178258608,
+        4,
+        696323,
+        1,
+        3145849
+      ],
+      "wall_s": 92.85,
+      "cpu_s": 79.7,
+      "user_s": 77.29,
+      "system_s": 2.41,
+      "instructions": 850731876221,
+      "host_cycles": 189536409671,
+      "rss_bytes": 24461312,
+      "footprint_bytes": 5015552
+    }
+  ],
+  "trace_digests": {
+    "writes.bin": "52e2206346ce8c68e2e7998eaccadd76d0079c4f96d5a255d1e9f1f18d9f95a1",
+    "axi.csv": "d791ced5352e50657528e6d03c2f76a97e46b923adf005221ddc2748102e327c",
+    "logical.csv": "a007a5e4e8cd0aa79d5028d3789fa9d8a3cb628928aa9d915f359d6d524de7ab",
+    "ffn-in.bin": "d98ceb744f459dd3bfa9eec0a387741d907631ea0eba981b8f5d7a2bc8a55210",
+    "ffn-out.bin": "0d164bef5e1fa0eea78c186bb34e35141be116d7fec8e47d1518978b9ca67b38",
+    "decode-local.csv": "ff394878bae1b3c644bb0e79a67b3917e9bfb8604b0ae10603ad16273bac55d8",
+    "position-timing.csv": "8d09114acb27d0b680ee3163773d3c873b9d61e85778ce2b0cd9df3e2fb0ab9f",
+    "timing_free_console": "99164c4ee417e1812285ee2b3cd44dea7be335f54767fef11442bdeca2a4c460"
+  }
+}
