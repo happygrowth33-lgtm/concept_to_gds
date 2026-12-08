@@ -22,7 +22,7 @@ def rejects(name, fn):
 
 
 def main():
-    assert c.has_vivado("S vivado\nZ bootgen") and c.has_vivado("Sl parallel_synth_")
+    assert c.has_vivado("S guest task\nS vivado\nZ bootgen") and c.has_vivado("Sl parallel_synth_")
     assert not c.has_vivado("Z vivado\nSs init\nR ps")
     rejects("unobservable guest", lambda: c.has_vivado(""))
     args = {"verdict": "BUILD_FAILED"}

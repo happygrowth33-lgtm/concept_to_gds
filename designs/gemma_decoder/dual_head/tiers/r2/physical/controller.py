@@ -47,7 +47,7 @@ def command(args, **kwargs):
 def has_vivado(listing):
     need(bool(listing.strip()), "empty guest process listing")
     for line in listing.splitlines():
-        stat, comm = line.split()
+        stat, comm = line.split(maxsplit=1)
         if not stat.startswith("Z") and comm.startswith(("vivado", "parallel_synth", "task_worker", "bootgen")):
             return True
     return False
