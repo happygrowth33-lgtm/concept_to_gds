@@ -1,0 +1,9 @@
+# Four-lane paired op16 experiment
+
+CTX1. One private command projects consecutive positions 0 and 1 of A53 graph 0 step 36 using the full 2048-by-640 layer-0 gate matrix. Four lanes each own 512 consecutive rows. For all 4,096 binary32 outputs the independent oracle is the frozen A53 capture used by the eight-lane comparison.
+
+CTX2. Use the same four 128-bit native readers, outstanding bursts, 24-clock read latency, 12-clock write response and deterministic extra stall profile as the existing control. Broadcast the 43 padded activation beats for each position from port 0. Read each contiguous 348,160-byte shard once. The two native output buffers turn 4,096 scores into 1,024 complete physical W beats on one shared write interface. Retire only after both writers complete. No new command encoding in the production interface.
+
+CTX3. Share one native integer/HardFloat execution pipeline per physical port across two positions. A weight block remains at the head of the canonical gearbox for two accepted slots. Interleave activation bank and forward the accepted position tag alongside native parity. Preserve scale, native integer groups, FP32 rounding, parity-bank accumulation and reduction order independently for each position. For 20 blocks per row the no-starvation input/drain/reduce/handshake floor is 40+4+8=52 clocks per row pair. Record actual interval and transport effects separately.
+
+CTX4. Single rising-edge clock; synchronous active-low reset cancels all work. Compare request-to-retirement clocks and physical channel handshakes to the separately preserved two-B1 and eight-lane receipts. Re-run with extra backpressure and reject a one-bit corruption at the final A53 word. Inputs are legal aligned commands, two disjoint destinations, finite fixture, and successful AXI responses. This experiment measures the private subsystem; routed area, clocks and scheduler behavior remain outside this run.
