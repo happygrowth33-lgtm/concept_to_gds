@@ -1,0 +1,289 @@
+position	pc	layer	stage	predecessors_and_completion
+4	30	0	activation	prior Q8 scratch producer and activation DMA completion
+4	30	0	gate	activation; four weight shard readers and 2048 ordered row scores
+4	30	0	up	activation; gate all four readers quiescent and row counters complete
+4	30	0	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	30	0	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	30	0	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	30	0	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	30	0	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	30	0	activation	prior Q8 scratch producer and activation DMA completion
+5	30	0	gate	activation; four weight shard readers and 2048 ordered row scores
+5	30	0	up	activation; gate all four readers quiescent and row counters complete
+5	30	0	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	30	0	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	30	0	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	30	0	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	30	0	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	60	1	activation	prior Q8 scratch producer and activation DMA completion
+4	60	1	gate	activation; four weight shard readers and 2048 ordered row scores
+4	60	1	up	activation; gate all four readers quiescent and row counters complete
+4	60	1	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	60	1	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	60	1	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	60	1	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	60	1	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	60	1	activation	prior Q8 scratch producer and activation DMA completion
+5	60	1	gate	activation; four weight shard readers and 2048 ordered row scores
+5	60	1	up	activation; gate all four readers quiescent and row counters complete
+5	60	1	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	60	1	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	60	1	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	60	1	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	60	1	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	90	2	activation	prior Q8 scratch producer and activation DMA completion
+4	90	2	gate	activation; four weight shard readers and 2048 ordered row scores
+4	90	2	up	activation; gate all four readers quiescent and row counters complete
+4	90	2	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	90	2	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	90	2	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	90	2	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	90	2	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	90	2	activation	prior Q8 scratch producer and activation DMA completion
+5	90	2	gate	activation; four weight shard readers and 2048 ordered row scores
+5	90	2	up	activation; gate all four readers quiescent and row counters complete
+5	90	2	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	90	2	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	90	2	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	90	2	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	90	2	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	120	3	activation	prior Q8 scratch producer and activation DMA completion
+4	120	3	gate	activation; four weight shard readers and 2048 ordered row scores
+4	120	3	up	activation; gate all four readers quiescent and row counters complete
+4	120	3	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	120	3	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	120	3	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	120	3	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	120	3	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	120	3	activation	prior Q8 scratch producer and activation DMA completion
+5	120	3	gate	activation; four weight shard readers and 2048 ordered row scores
+5	120	3	up	activation; gate all four readers quiescent and row counters complete
+5	120	3	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	120	3	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	120	3	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	120	3	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	120	3	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	150	4	activation	prior Q8 scratch producer and activation DMA completion
+4	150	4	gate	activation; four weight shard readers and 2048 ordered row scores
+4	150	4	up	activation; gate all four readers quiescent and row counters complete
+4	150	4	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	150	4	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	150	4	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	150	4	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	150	4	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	150	4	activation	prior Q8 scratch producer and activation DMA completion
+5	150	4	gate	activation; four weight shard readers and 2048 ordered row scores
+5	150	4	up	activation; gate all four readers quiescent and row counters complete
+5	150	4	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	150	4	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	150	4	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	150	4	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	150	4	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	180	5	activation	prior Q8 scratch producer and activation DMA completion
+4	180	5	gate	activation; four weight shard readers and 2048 ordered row scores
+4	180	5	up	activation; gate all four readers quiescent and row counters complete
+4	180	5	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	180	5	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	180	5	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	180	5	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	180	5	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	180	5	activation	prior Q8 scratch producer and activation DMA completion
+5	180	5	gate	activation; four weight shard readers and 2048 ordered row scores
+5	180	5	up	activation; gate all four readers quiescent and row counters complete
+5	180	5	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	180	5	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	180	5	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	180	5	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	180	5	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	210	6	activation	prior Q8 scratch producer and activation DMA completion
+4	210	6	gate	activation; four weight shard readers and 2048 ordered row scores
+4	210	6	up	activation; gate all four readers quiescent and row counters complete
+4	210	6	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	210	6	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	210	6	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	210	6	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	210	6	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	210	6	activation	prior Q8 scratch producer and activation DMA completion
+5	210	6	gate	activation; four weight shard readers and 2048 ordered row scores
+5	210	6	up	activation; gate all four readers quiescent and row counters complete
+5	210	6	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	210	6	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	210	6	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	210	6	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	210	6	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	240	7	activation	prior Q8 scratch producer and activation DMA completion
+4	240	7	gate	activation; four weight shard readers and 2048 ordered row scores
+4	240	7	up	activation; gate all four readers quiescent and row counters complete
+4	240	7	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	240	7	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	240	7	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	240	7	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	240	7	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	240	7	activation	prior Q8 scratch producer and activation DMA completion
+5	240	7	gate	activation; four weight shard readers and 2048 ordered row scores
+5	240	7	up	activation; gate all four readers quiescent and row counters complete
+5	240	7	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	240	7	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	240	7	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	240	7	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	240	7	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	270	8	activation	prior Q8 scratch producer and activation DMA completion
+4	270	8	gate	activation; four weight shard readers and 2048 ordered row scores
+4	270	8	up	activation; gate all four readers quiescent and row counters complete
+4	270	8	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	270	8	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	270	8	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	270	8	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	270	8	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	270	8	activation	prior Q8 scratch producer and activation DMA completion
+5	270	8	gate	activation; four weight shard readers and 2048 ordered row scores
+5	270	8	up	activation; gate all four readers quiescent and row counters complete
+5	270	8	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	270	8	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	270	8	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	270	8	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	270	8	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	300	9	activation	prior Q8 scratch producer and activation DMA completion
+4	300	9	gate	activation; four weight shard readers and 2048 ordered row scores
+4	300	9	up	activation; gate all four readers quiescent and row counters complete
+4	300	9	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	300	9	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	300	9	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	300	9	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	300	9	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	300	9	activation	prior Q8 scratch producer and activation DMA completion
+5	300	9	gate	activation; four weight shard readers and 2048 ordered row scores
+5	300	9	up	activation; gate all four readers quiescent and row counters complete
+5	300	9	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	300	9	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	300	9	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	300	9	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	300	9	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	330	10	activation	prior Q8 scratch producer and activation DMA completion
+4	330	10	gate	activation; four weight shard readers and 2048 ordered row scores
+4	330	10	up	activation; gate all four readers quiescent and row counters complete
+4	330	10	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	330	10	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	330	10	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	330	10	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	330	10	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	330	10	activation	prior Q8 scratch producer and activation DMA completion
+5	330	10	gate	activation; four weight shard readers and 2048 ordered row scores
+5	330	10	up	activation; gate all four readers quiescent and row counters complete
+5	330	10	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	330	10	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	330	10	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	330	10	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	330	10	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	360	11	activation	prior Q8 scratch producer and activation DMA completion
+4	360	11	gate	activation; four weight shard readers and 2048 ordered row scores
+4	360	11	up	activation; gate all four readers quiescent and row counters complete
+4	360	11	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	360	11	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	360	11	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	360	11	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	360	11	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	360	11	activation	prior Q8 scratch producer and activation DMA completion
+5	360	11	gate	activation; four weight shard readers and 2048 ordered row scores
+5	360	11	up	activation; gate all four readers quiescent and row counters complete
+5	360	11	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	360	11	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	360	11	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	360	11	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	360	11	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	390	12	activation	prior Q8 scratch producer and activation DMA completion
+4	390	12	gate	activation; four weight shard readers and 2048 ordered row scores
+4	390	12	up	activation; gate all four readers quiescent and row counters complete
+4	390	12	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	390	12	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	390	12	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	390	12	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	390	12	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	390	12	activation	prior Q8 scratch producer and activation DMA completion
+5	390	12	gate	activation; four weight shard readers and 2048 ordered row scores
+5	390	12	up	activation; gate all four readers quiescent and row counters complete
+5	390	12	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	390	12	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	390	12	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	390	12	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	390	12	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	420	13	activation	prior Q8 scratch producer and activation DMA completion
+4	420	13	gate	activation; four weight shard readers and 2048 ordered row scores
+4	420	13	up	activation; gate all four readers quiescent and row counters complete
+4	420	13	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	420	13	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	420	13	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	420	13	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	420	13	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	420	13	activation	prior Q8 scratch producer and activation DMA completion
+5	420	13	gate	activation; four weight shard readers and 2048 ordered row scores
+5	420	13	up	activation; gate all four readers quiescent and row counters complete
+5	420	13	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	420	13	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	420	13	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	420	13	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	420	13	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	450	14	activation	prior Q8 scratch producer and activation DMA completion
+4	450	14	gate	activation; four weight shard readers and 2048 ordered row scores
+4	450	14	up	activation; gate all four readers quiescent and row counters complete
+4	450	14	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	450	14	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	450	14	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	450	14	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	450	14	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	450	14	activation	prior Q8 scratch producer and activation DMA completion
+5	450	14	gate	activation; four weight shard readers and 2048 ordered row scores
+5	450	14	up	activation; gate all four readers quiescent and row counters complete
+5	450	14	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	450	14	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	450	14	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	450	14	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	450	14	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	480	15	activation	prior Q8 scratch producer and activation DMA completion
+4	480	15	gate	activation; four weight shard readers and 2048 ordered row scores
+4	480	15	up	activation; gate all four readers quiescent and row counters complete
+4	480	15	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	480	15	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	480	15	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	480	15	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	480	15	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	480	15	activation	prior Q8 scratch producer and activation DMA completion
+5	480	15	gate	activation; four weight shard readers and 2048 ordered row scores
+5	480	15	up	activation; gate all four readers quiescent and row counters complete
+5	480	15	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	480	15	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	480	15	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	480	15	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	480	15	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	510	16	activation	prior Q8 scratch producer and activation DMA completion
+4	510	16	gate	activation; four weight shard readers and 2048 ordered row scores
+4	510	16	up	activation; gate all four readers quiescent and row counters complete
+4	510	16	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	510	16	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	510	16	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	510	16	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	510	16	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	510	16	activation	prior Q8 scratch producer and activation DMA completion
+5	510	16	gate	activation; four weight shard readers and 2048 ordered row scores
+5	510	16	up	activation; gate all four readers quiescent and row counters complete
+5	510	16	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	510	16	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	510	16	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	510	16	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	510	16	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+4	540	17	activation	prior Q8 scratch producer and activation DMA completion
+4	540	17	gate	activation; four weight shard readers and 2048 ordered row scores
+4	540	17	up	activation; gate all four readers quiescent and row counters complete
+4	540	17	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+4	540	17	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+4	540	17	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+4	540	17	scratch_write	down readers and row counters complete; private 640 F32 destination
+4	540	17	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger
+5	540	17	activation	prior Q8 scratch producer and activation DMA completion
+5	540	17	gate	activation; four weight shard readers and 2048 ordered row scores
+5	540	17	up	activation; gate all four readers quiescent and row counters complete
+5	540	17	GEGLU[index]	gate[index] and up[index] available in this context; 32 ordered row pairs per block
+5	540	17	hidden_q8[0:64]	all 64 GEGLU blocks staged; up readers complete; lanes idle; ordered hidden load
+5	540	17	down	all hidden Q8 blocks loaded; four readers and 640 ordered score completions
+5	540	17	scratch_write	down readers and row counters complete; private 640 F32 destination
+5	540	17	retire	scratch_write accepted; successful B completion; tagged position/index/epoch; exact byte ledger

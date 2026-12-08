@@ -1,0 +1,291 @@
+{
+  "boundary_rows_read_all_layers": {
+    "510": 18414,
+    "511": 18435,
+    "512": 18441
+  },
+  "delivered_hex": "2050617269732e",
+  "fault_publication_prefixes_checked": [
+    0,
+    1
+  ],
+  "groups": [
+    {
+      "dispatch_groups": 994,
+      "kv_rows_read": 54,
+      "logical_commands": 1084,
+      "positions": [
+        0,
+        1
+      ],
+      "provenance_sha256": "c935f42b0c91b5eec633129ca4b47eb86e473900012a5da41fe7775271dd2319",
+      "shared_weight_groups": 90
+    },
+    {
+      "dispatch_groups": 994,
+      "kv_rows_read": 126,
+      "logical_commands": 1084,
+      "positions": [
+        2,
+        3
+      ],
+      "provenance_sha256": "545bfc07a7c667162168b8684aca41a7e12e0211a6edd5d957f350415a82bb79",
+      "shared_weight_groups": 90
+    },
+    {
+      "dispatch_groups": 997,
+      "kv_rows_read": 198,
+      "logical_commands": 1087,
+      "positions": [
+        4,
+        5
+      ],
+      "provenance_sha256": "d673be033fe72e80db570bd03dad5cc2f6312dcd6c2a29798b72392e22dce123",
+      "shared_weight_groups": 90
+    },
+    {
+      "dispatch_groups": 545,
+      "kv_rows_read": 126,
+      "logical_commands": 545,
+      "positions": [
+        6
+      ],
+      "provenance_sha256": "b0ccaf4cb188a57b073466573671229835e49096afddf75f3992e8c1638c1f41",
+      "shared_weight_groups": 0
+    }
+  ],
+  "logical_reference_retire_records": 3801,
+  "long_native": {
+    "all_layer_boundary_mask_rows": 54,
+    "long_prompt_flash_sha256": "7d0764a57e75f8d9bdaaa0733c09fc01bf6f6e3f066205280b135cefcc86c4ce",
+    "position510": "all 18 masks captured; no Q/output snapshot in this boundary capture",
+    "samples": [
+      {
+        "layer": 4,
+        "negative": "early ring overwrite",
+        "negative_changed_fp32": 1024,
+        "position511_gold_sha256": "1d695c90aa4db4fa48a3d1253749c855cd68b203d6f548f9c9848f85775c3eed",
+        "position512_gold_sha256": "c74e24ca1df981968b46de6528b96f6e0be74b1a97df9dc19bc3b0848f5e7bdf",
+        "positions": [
+          511,
+          512
+        ],
+        "words_equal": 2048
+      },
+      {
+        "layer": 5,
+        "negative": "future K/V",
+        "negative_changed_fp32": 1024,
+        "position511_gold_sha256": "3257d003364a9360f0df084ffd10bd5e5bd44bfb2984767bbaf29f08350ad469",
+        "position512_gold_sha256": "e5cf9f5c0a502697d303d80706db173f0f22e306aa09becb906067804575821c",
+        "positions": [
+          511,
+          512
+        ],
+        "words_equal": 2048
+      },
+      {
+        "layer": 17,
+        "negative": "future K/V",
+        "negative_changed_fp32": 1024,
+        "position511_gold_sha256": "fb4f3271d0805fd0fda99ad7130fdad21baf9221b94d6686f538ab9c97959d04",
+        "position512_gold_sha256": "e08d1517277a7546c178e73b3087294b36b2aaf8cc5ee30ba39554eea6da5ca7",
+        "positions": [
+          511,
+          512
+        ],
+        "words_equal": 2048
+      }
+    ]
+  },
+  "negative": {
+    "bad_DMA_byte_count": "rejected",
+    "bad_token_id": "position/token argument",
+    "context_overflow": "position/token argument",
+    "different_epoch_per_position": "retire position/index/epoch",
+    "early_next_append": "KV overwritten before last read",
+    "future_key": "future K/V visible",
+    "pending_DMA": "held until quiescent",
+    "reordered_public_result": "public session order/epoch",
+    "scratch_alias": "missing/aliased scratch producer",
+    "stale_descriptor_index": "ignored without PC advance",
+    "stale_epoch": "ignored without PC advance",
+    "stale_position": "ignored without PC advance",
+    "unknown_next_input": "position/token argument"
+  },
+  "ordered_public_results": [
+    [
+      0,
+      "ok"
+    ],
+    [
+      1,
+      "ok"
+    ],
+    [
+      2,
+      "ok"
+    ],
+    [
+      3,
+      "ok"
+    ],
+    [
+      4,
+      "ok"
+    ],
+    [
+      5,
+      "ok"
+    ],
+    [
+      6,
+      "ok"
+    ]
+  ],
+  "output_ids": [
+    9079,
+    236761
+  ],
+  "peak_live_value_bytes_conservative": 24576,
+  "private_KV_bytes_two_positions": 36864,
+  "qualification": "transaction-level retire events, symbolic scratch/KV version equivalence; numerical cuts tested separately",
+  "resolved_reference_rows": 3816,
+  "rom": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+  "scratch_bytes_per_position": 90112,
+  "serial_full_csv_sha256": "1fc0746416ccb116065750078787041e8938e068817adc4417e736795f83193b",
+  "short_native": {
+    "argmax": [
+      [
+        5,
+        9079
+      ],
+      [
+        6,
+        236761
+      ]
+    ],
+    "cache_store_callback": {
+      "file_digest_list_sha256": "9cb2deaa5e96daaf075024eb9ea9ed10208c81a969f64502371e37426d3bb0a7",
+      "half_words_equal": 64512,
+      "native_k_and_v_rows": 252,
+      "primary_vs_separate_v_differences_position_layer_words": [
+        [
+          2,
+          15,
+          256
+        ],
+        [
+          2,
+          16,
+          256
+        ],
+        [
+          3,
+          16,
+          256
+        ],
+        [
+          4,
+          16,
+          256
+        ],
+        [
+          5,
+          16,
+          256
+        ],
+        [
+          2,
+          17,
+          256
+        ],
+        [
+          3,
+          17,
+          256
+        ],
+        [
+          4,
+          17,
+          256
+        ],
+        [
+          5,
+          17,
+          256
+        ],
+        [
+          6,
+          16,
+          256
+        ],
+        [
+          6,
+          17,
+          256
+        ]
+      ],
+      "primary_vs_separate_v_f32_words_equal": 29440,
+      "projection_sha256": "bdaaa33e87b7cd50a0f44d4a8efc0652e02390083e2df53a12015f346b63945c",
+      "same_capture_v_f32_words_equal": 32256
+    },
+    "crosschecked_early_watchers": 9,
+    "ffn_dump_hashes": [
+      "75b9588aaa64c993fe6f1598c61c05bd4af09cd262edb41feeecd9cfd7b01571",
+      "5ed2dded4c6476942ac56817f7e3358358dd5778757af309a9cfb3e38e1279e9"
+    ],
+    "ffn_integrated_input_output_pairs": 121,
+    "fp32_words_by_role": {
+      "attn_k": 32256,
+      "attn_output": 80640,
+      "attn_q": 129024,
+      "attn_v": 32256,
+      "ffn_down": 77440,
+      "ffn_gate": 247808,
+      "ffn_up": 247808,
+      "head": 524288
+    },
+    "fp32_words_equal": 1371520,
+    "native_post_GEGLU_Q8_bytes_checked": 263296,
+    "native_records": 254,
+    "native_sha256": "395c176eb9babe053033d25f0d8b4b06e6f092937ead32eda273d683a66bf1f2",
+    "numerically_recomputed_vectors": 869,
+    "pruned_ffn_positions_layers": [
+      [
+        0,
+        17
+      ],
+      [
+        1,
+        17
+      ],
+      [
+        2,
+        17
+      ],
+      [
+        3,
+        17
+      ],
+      [
+        4,
+        17
+      ]
+    ]
+  },
+  "short_tail_and_decode": "scalar ROM",
+  "single_begin_epoch": 9,
+  "source_files": {
+    "designs/gemma_attention_endpoint/rtl/gemma_attention_endpoint.sv": "d8cd25e07de71402710b5adb691e4056bad683bdf046ae82a92391451a0b1417",
+    "designs/gemma_decoder/compile_program.py": "173d898039449f146458527e01abd0ae6c58b3a9ea435b8d2a2c3604d345e06e",
+    "designs/gemma_decoder/rtl/gemma_decoder.v": "b5b696f2ace713a5ad8da5836121353b2d95e1c0a0df1c84fb6f26d4ebed92a5",
+    "designs/gemma_decoder/rtl/gemma_decoder_control.v": "d66873161dfe2092fa3afa1e5ba9140108739db93d18c8d9d56b0e169d38df33",
+    "designs/gemma_decoder/tb/ffn4/ffn_system.cpp": "5d7615245c4e15c48ec952564b28bfdeca0fd2aeb737e7e4327e84b78c6460f3",
+    "designs/gemma_resident_head/rtl/gemma_ffn_pairs.sv": "6fa5f06cf2a3ec7e35fc82550059d83605086baacbf064e6025b5e1383cc7343",
+    "designs/gemma_resident_head/rtl/gemma_resident_head.sv": "cfbec0edeb47bd09ec907c402a33916d9fd7c2c3513b49d9929ba563c65f2fc2",
+    "designs/gemma_tensor_move/rtl/gemma_tensor_move.sv": "15092dfd74149e25d9ad55f55ae25c57a3c7fac4d7fa6f071db3209c90332825",
+    "designs/gemma_tensor_move/rtl/tensor_layout.svh": "8102936f4bc8f5bc9fd11a006f2eae78b4118a4012b43479192d652d03dd79aa"
+  },
+  "source_revision": "692b0fa99a6774530a119c5d3be207e87f4090b2"
+}
