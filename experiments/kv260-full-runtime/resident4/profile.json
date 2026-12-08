@@ -1,19 +1,22 @@
 {
   "package": "gde1-ffn4",
-  "package_version": 3,
+  "package_version": 4,
   "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
   "hardware": {
-    "source_commit": "29b79f25c8cfccabf56875ad9622e35e278cac34",
-    "source_branch": "experiment/kv260-attention-m4-integrated",
+    "source_commit": "692b0fa99a6774530a119c5d3be207e87f4090b2",
+    "source_branch": "experiment/hp0-readline-r19",
     "source_sha256": {
       "designs/gemma_decoder/compile_program.py": "173d898039449f146458527e01abd0ae6c58b3a9ea435b8d2a2c3604d345e06e",
       "designs/gemma_decoder/rtl/gemma_decoder_control.v": "d66873161dfe2092fa3afa1e5ba9140108739db93d18c8d9d56b0e169d38df33",
-      "designs/gemma_decoder/rtl/gemma_decoder_kv260.sv": "5069a11036362e0f2ab5ad5b05b8bdf58befcfa752895d9c2f37069aea20a647",
+      "designs/gemma_decoder/rtl/gemma_decoder_kv260.sv": "af1aa3e76e885135d7f9a5a2106ce91d260fdfbd1872b498a6758c0a2ede7289",
       "designs/gemma_vector_ops/rtl/gemma_vector_ops.sv": "0f14c7dd1910338d733c7ff97a9ac86d4d80729ba512d8f75553b81ecaffb451",
       "designs/gemma_attention_endpoint/rtl/gemma_attention_endpoint.sv": "d8cd25e07de71402710b5adb691e4056bad683bdf046ae82a92391451a0b1417",
       "designs/gemma_gqa_attention/rtl/parallel/gemma_gqa_attention.sv": "ca895857845d1f20d5ad277f96557245bac1380485e4eebed2c5e3b93da4da47",
       "designs/gemma_gqa_attention/rtl/parallel/gqa_lane.sv": "f343eca12975a6507594cb97a611de22b2de4d1beb386292c46cb22c62ea48c6",
-      "designs/gemma_gqa_attention/rtl/parallel/gqa_states.vh": "6752d8d73b97a9c6e001ba0f468b0b96df32338353b5008841da1887cc55266f"
+      "designs/gemma_gqa_attention/rtl/parallel/gqa_states.vh": "6752d8d73b97a9c6e001ba0f468b0b96df32338353b5008841da1887cc55266f",
+      "designs/gemma_decoder/rtl/gemma_decoder.v": "b5b696f2ace713a5ad8da5836121353b2d95e1c0a0df1c84fb6f26d4ebed92a5",
+      "designs/gemma_decoder/rtl/gemma_decoder_system.sv": "931c1d0eb6ff847e9feeb388767de44640a240657f0cd24118c74c5556839b4c",
+      "designs/gemma_tensor_move/rtl/gemma_tensor_axi.sv": "b8646d86e3fe90e2982a9feefa43bda3e26c42555cf2a011e264e4a8b3703e44"
     },
     "device_id": 1195656449,
     "profile_id": 17301511,
@@ -33,8 +36,8 @@
       "shard_bytes": 348160,
       "read_bytes_per_command": 4178608
     },
-    "physical_source_commit": "cddbf3d8994523d876bcf92058f8ebfe21b98a84",
-    "stage_archive_sha256": "824a866efe8cecdf4fd559e930e0e135320a32f41e5a642b49557b9da05b9e3f",
+    "physical_source_commit": "cb952992c6248db7253c5cc91efaf6c4eefbde1d",
+    "stage_archive_sha256": "0577a0241a8a62dadc13ef2cddb6d5e16a38a6a51017a84aaf359b1c777909ec",
     "rope_fix_commit": "3f98cc6782ba7468b1ee9bbbc9ef5c0137dcf06e",
     "attention": {
       "lanes": 4,
@@ -43,6 +46,17 @@
         "GQA_FOLDED_EXP",
         "GQA_OUTPUT_LOOKAHEAD"
       ]
+    },
+    "local_transport": {
+      "read_lines": 1,
+      "port": "HP0",
+      "line_bytes": 256,
+      "line_count": 2,
+      "max_beats": 16,
+      "beat_bytes": 16,
+      "burst": "INCR",
+      "alignment": 256,
+      "boundary_bytes": 4096
     }
   },
   "rom": {

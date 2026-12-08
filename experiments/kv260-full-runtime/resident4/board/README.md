@@ -1,11 +1,11 @@
 # FFN4 board launch
 
-Use the v3 M4 product from the independently reviewed binding procedure in the parent README. The release owner builds `gde1_ffn4.ko` from that product's driver source against the running KV260 kernel and supplies its SHA-256 separately. Keep the product manifest digest from the independent review. A fixture or an empty release allowlist fails before assembly.
+Use the v4 M4 READ_LINES=1 product from the independently reviewed binding procedure in the parent README. The release owner builds `gde1_ffn4.ko` from that product's driver source against the running KV260 kernel and supplies its SHA-256 separately. Keep the product manifest digest from the independent review. A fixture or an empty release allowlist fails before assembly.
 
 Run the following on a staging machine with the Linux ARM inputs available. `PACKED` points to the original packed GGUF segment directory containing `projections.bin`, `vectors.bin` and `head.bin`. The four FFN ports address consecutive rows in the same projections file. `TABLES` contains the verified `gelu/target.bin` and `tables2048/rope-{local,global}.bin`. `PRIVATE` is a new directory. The module, client, baseline libraries, model and oracle paths refer to files accessible on the staging machine.
 
 ```sh
-# For fresh weights. A verified v3 manifest using the four existing input files can also be passed directly.
+# For fresh weights. A verified v4 manifest using the four existing input files can also be passed directly.
 python3 ../pack_arenas.py "$PACKED" "$TABLES" "$PRIVATE"
 python3 package.py --product "$PRODUCT" --product-sha256 "$REVIEWED_PRODUCT_SHA" \
   --module "$MODULE" --module-sha256 "$REVIEWED_MODULE_SHA" \
@@ -14,7 +14,7 @@ python3 package.py --product "$PRODUCT" --product-sha256 "$REVIEWED_PRODUCT_SHA"
   --oracles "$BASE/bulk-v1" --out "$STAGE"
 ```
 
-The img02 staging receipt `3bbce0876e4db69a2ce2f74c1cd8495a2fdebf5769fcf0ce1eea8965cd98f339` records readback of the existing four files. The rebinding published one fresh manifest with SHA-256 `c9ce4738cdf005f9203413a97f2ec7ebd9bf6166c83eb27149340bf3be5b937d`. Set `--arenas` to that manifest on the target to assemble the sealed bundle.
+The R25 img03 input-owner manifest SHA-256 is `8dc9c21aa643033e103eff8d2d28511b9172cdbf2d1b7ba82edc505fae448418`. The separate target readback receipt SHA-256 is `021c826c065cacc6e2273ea428c5a1ff4a4df31518e1ab362b0480f745c9f83b`. Before assembly, verify the manifest against that receipt. It references the four existing files, whose sizes and digests remain identical across v2, v3 and v4.
 
 The packer records absolute source paths in the staging manifest. The assembler copies those files under `data/` and writes relative paths into the packaged `arenas.json`. The runtime resolves relative sources from the directory containing the manifest. Both staging and runtime accept absolute paths. The launcher starts each physical child with the bundle root as its working directory.
 

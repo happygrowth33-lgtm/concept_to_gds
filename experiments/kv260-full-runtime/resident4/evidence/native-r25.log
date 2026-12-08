@@ -1,0 +1,10 @@
+PASS archived v3 img02 fixture image and geometry refused.
+PASS archived FFN4 v2 fixture .bit.bin and v2 overlay geometry refused.
+PASS production release table is empty: no overlay content yields approval.
+PASS 4 pinned read-only arenas, 289212928 bytes, 277 successful LOAD chunks, 397836288 page-rounded bytes reserved largest-first; arena seven is 16 zero bytes and unloadable; CSR double only.
+PASS partial 0x171e and unreleased full masks exposed via INFO; zero allocations, zero doorbells on refusal.
+PASS 32 single-bit mask changes, offline Q40 refusal, partial native refusal, fallback, context/layout/profile, retired/work counters, feedback/EOG, epoch, copy fault, digest rejection, stale publication and quarantine.
+PASS synthetic release: approval needs image, ROM and geometry digests together; an image-only overlay, the HP2 ROM digest, another geometry or profile is refused.
+PASS 4 pinned read-only arenas, 289212928 bytes, 277 successful LOAD chunks, 397836288 page-rounded bytes reserved largest-first; arena seven is 16 zero bytes and unloadable; CSR double only.
+PASS partial 0x171e and unreleased full masks exposed via INFO; zero allocations, zero doorbells on refusal.
+PASS 32 single-bit mask changes, offline Q40 refusal, partial native refusal, fallback, context/layout/profile, retired/work counters, feedback/EOG, epoch, copy fault, digest rejection, stale publication and quarantine.

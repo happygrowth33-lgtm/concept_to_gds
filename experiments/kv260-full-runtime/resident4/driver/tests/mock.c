@@ -146,6 +146,10 @@ int main(int argc,char **argv)
     assert(!release_match(NATIVE_2048,
         "532eeafe531f32f5e65f7e32706b60c4e182d281e90b8332a5575abb0e712b00",GD4_ROM_SHA256,
         "bb13291aa503f69fe24be08556505ad81cd58f9a994e279ba963606ed8cb65e0"));
+    assert(!release_match(NATIVE_2048,
+        "532eeafe531f32f5e65f7e32706b60c4e182d281e90b8332a5575abb0e712b00",GD4_ROM_SHA256,
+        "1104d75e7e280566fa5beb4e93bcba52399a430ed9ba720daf8ff6149abf7aa8"));
+    puts("PASS archived v3 img02 fixture image and geometry refused.");
     puts("PASS archived FFN4 v2 fixture .bit.bin and v2 overlay geometry refused.");
     puts("PASS production release table is empty: no overlay content yields approval.");
 #else

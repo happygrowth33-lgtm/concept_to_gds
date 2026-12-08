@@ -21,7 +21,7 @@ sha256sum -c --strict SHA256SUMS >/dev/null
 for tool in xmutil flock modinfo fdtget setpriv setfacl getfacl insmod rmmod taskset timeout; do command -v "$tool" >/dev/null; done
 exec 9>/run/lock/kv260-pulse-counter.lock
 flock -n 9 || die 75 "KV260 lease occupied"
-app=kv260-gemma-resident-ffn4-m4
+app=kv260-gemma-resident-ffn4-m4-rl1
 starter=k26-starter-kits
 node=/dev/kv260-gemma-decoder-ffn4
 module=gde1_ffn4
@@ -52,7 +52,7 @@ bind_driver() {
 idle() { /usr/bin/python3 -I -B "$bundle/trial.py" quiet "$1" && [[ $(cat "/sys/module/$module/refcnt") == 0 ]]; }
 verify_module() {
     local image_hash expected_geometry module_file="$bundle/$module.ko"
-    expected_geometry=1104d75e7e280566fa5beb4e93bcba52399a430ed9ba720daf8ff6149abf7aa8
+    expected_geometry=482648fbe38d845091225d5c99dda747f7bc29d72afc26e60ddd7846ce6dcadc
     image_hash=$(sha256sum "$bundle/firmware/$app.bit.bin") || return 1
     [[ $(modinfo -F name "$module_file") == "$module" && $(modinfo -F vermagic "$module_file") == "$(uname -r) "* &&
        $(modinfo -F gd4_geometry "$module_file") == "$expected_geometry" ]] || return 1

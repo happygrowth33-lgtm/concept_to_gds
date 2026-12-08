@@ -8,9 +8,9 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-APP = "kv260-gemma-resident-ffn4-m4"
+APP = "kv260-gemma-resident-ffn4-m4-rl1"
 ROM = "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4"
-GEOMETRY = "1104d75e7e280566fa5beb4e93bcba52399a430ed9ba720daf8ff6149abf7aa8"
+GEOMETRY = "482648fbe38d845091225d5c99dda747f7bc29d72afc26e60ddd7846ce6dcadc"
 MODEL = "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881"
 CONTROL = {
     "affinity_client": "0a0e6fbe4c6392491b3c685a2ee746e34ef88f0bea3e5a28a19d73dc58387772",
@@ -52,9 +52,9 @@ def admit(product):
     receipt = read(product / "physical-receipt.json")
     require(receipt.get("scope") == "verified-physical-run", "physical review required; fixture refused")
     runtime = read(product / "runtime-receipt.json")
-    require(receipt["schema"] == "gde1-ffn4-postroute-v3" and
+    require(receipt["schema"] == "gde1-ffn4-postroute-v4" and
             receipt["source"]["geometry_sha256"] == GEOMETRY and receipt["source"]["roms"]["deck.hex"] == ROM and
-            runtime["package"] == "gde1-ffn4" and runtime["package_version"] == 3 and runtime["releases"] > 0 and
+            runtime["package"] == "gde1-ffn4" and runtime["package_version"] == 4 and runtime["releases"] > 0 and
             (runtime["geometry_sha256"], runtime["rom_sha256"], runtime["model_sha256"]) == (GEOMETRY, ROM, MODEL),
             "wrong FFN4 release identity")
     return receipt, runtime

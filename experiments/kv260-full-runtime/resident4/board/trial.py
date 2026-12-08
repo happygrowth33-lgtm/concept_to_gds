@@ -13,12 +13,12 @@ from contextlib import ExitStack
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-APP = "kv260-gemma-resident-ffn4-m4"
+APP = "kv260-gemma-resident-ffn4-m4-rl1"
 BIT = HERE / "firmware" / (APP + ".bit.bin")
 DTBO = BIT.with_name(APP + ".dtbo")
 NODE = "/fragment@1/__overlay__/gemma-decoder@a0800000"
 ROM = "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4"
-GEOMETRY = "1104d75e7e280566fa5beb4e93bcba52399a430ed9ba720daf8ff6149abf7aa8"
+GEOMETRY = "482648fbe38d845091225d5c99dda747f7bc29d72afc26e60ddd7846ce6dcadc"
 
 
 def module(name, path):

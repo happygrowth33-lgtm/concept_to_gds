@@ -65,13 +65,14 @@ modinfo() {
     for geometry, kernel, digest, expected in (
         (package.GEOMETRY, target_kernel, sha, 0),
         ("bb13291aa503f69fe24be08556505ad81cd58f9a994e279ba963606ed8cb65e0", target_kernel, sha, 1),
+        ("1104d75e7e280566fa5beb4e93bcba52399a430ed9ba720daf8ff6149abf7aa8", target_kernel, sha, 1),
         (package.GEOMETRY, "wrong-kernel", sha, 1),
         (package.GEOMETRY, target_kernel, "", 1),
     ):
         proc = subprocess.run(["bash", "-c", env+check+"\nverify_module", "test", str(fixture), package.APP,
                                geometry, kernel, digest], cwd=temp, capture_output=True)
         assert proc.returncode == expected, (proc, expected)
-    print("PASS board module gate: exact kernel/geometry/image, v2 geometry, former kernel and empty table")
+    print("PASS board module gate: exact kernel/geometry/image, v2/v3 geometries, former kernel and empty table")
 
 
 def rollback(temp):
@@ -82,7 +83,7 @@ def rollback(temp):
 set -u
 node=/dev/null
 module=fixture-never-loaded
-app=kv260-gemma-resident-ffn4-m4
+app=kv260-gemma-resident-ffn4-m4-rl1
 starter=k26-starter-kits
 observed_image=$app.bit.bin
 exec 3>"$1"
@@ -104,7 +105,7 @@ xmutil() {
         r = subprocess.run(["bash", "-c", pre + func + "\nrollback 86", "sh", str(log)], capture_output=True)
         assert r.returncode == want, (r,log.read_text())
         events = log.read_text().splitlines()
-        assert events[:4] == ["revoke","await:kv260-gemma-resident-ffn4-m4","bind","idle:unbind"]
+        assert events[:4] == ["revoke","await:kv260-gemma-resident-ffn4-m4-rl1","bind","idle:unbind"]
         if drained:
             assert events[4:] == ["rmmod","xmutil:unloadapp 0","await:","await:","xmutil:loadapp k26-starter-kits",
                                   "await:k26-starter-kits"]

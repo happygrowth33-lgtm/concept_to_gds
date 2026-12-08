@@ -1,6 +1,6 @@
 # Resident Gemma runtime, four-port in-place FFN package (`gde1-ffn4`)
 
-This package drives the resident decoder whose feed-forward command reads gate, up and down directly from the projection arena over the four shared HP ports. It is pinned to hardware source `29b79f25c8cfccabf56875ad9622e35e278cac34`, command ROM `c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4` and geometry digest `1104d75e7e280566fa5beb4e93bcba52399a430ed9ba720daf8ff6149abf7aa8`. `profile.json` is the single source for all three.
+This package drives the resident decoder whose feed-forward command reads gate, up and down directly from the projection arena over the four shared HP ports. It is pinned to hardware source `692b0fa99a6774530a119c5d3be207e87f4090b2`, command ROM `c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4` and geometry digest `482648fbe38d845091225d5c99dda747f7bc29d72afc26e60ddd7846ce6dcadc`. `profile.json` is the single source for all three.
 
 **No bitstream is released. `release-allowlist.json` is empty, so the driver refuses LOAD, BEGIN and TOKEN on every board.** Nothing in this package has executed on an FPGA.
 
@@ -51,17 +51,17 @@ python3 resident4/pack_arenas.py SEGMENT_DIR BOARD_TABLE_DIR PRIVATE_DIR
 
 It binds `projections.bin`, `vectors.bin`, `head.bin` and a generated `rope.bin` to the pinned digests and writes `PRIVATE_DIR/arenas.json`. It builds no fused copy and refuses a directory that contains one. Lengths and digests are fixed; the JSON holds local paths, so regenerate it on the target.
 
-## R18 physical release
+## R25 physical release
 
-Version 3 binds the four-lane counter-scheduled attention RTL at the full decoder commit, the physical build commit and the complete frozen input archive into the geometry digest. The source archive includes the Vivado Tcl, board wrapper, generated GQA sources, compact GELU ROMs and the 546-word command deck. The release bridge checks the directly compiled RTL against Git and regenerates the namespaced GQA modules and includes from the hardware commit. Package v2 shares the descriptor ROM, arena lengths, kernel ABI 2 and identity CSRs. The new geometry and image bindings distinguish these builds. PC 0 executes cache-begin opcode 1. The scheduled mask is `0x35f3e`, the connected CSR mask is `0x35ffe`, and the immutable arena mask is `0x4e`.
+Version 4 binds the four-lane counter-scheduled attention and two-line HP0 transport RTL at the full decoder commit, the physical build commit and the complete frozen input archive into the geometry digest. The source archive includes the Vivado Tcl, board wrapper, generated GQA sources, compact GELU ROMs and the 546-word command deck. The release bridge checks the directly compiled RTL against Git and regenerates the namespaced GQA modules and includes from the hardware commit. Packages v2 and v3 share the descriptor ROM, arena lengths, kernel ABI 2 and identity CSRs. Production inspection runs Icarus Verilog on the board wrapper’s actual READ_LINES parameter chain and both SHA-pinned protocol benches. The new geometry and image bindings distinguish these builds. PC 0 executes cache-begin opcode 1. The scheduled mask is `0x35f3e`, the connected CSR mask is `0x35ffe`, and the immutable arena mask is `0x4e`.
 
 Run the commands below in `experiments/kv260-full-runtime/resident4` of this integration checkout. The physical controller verifies its frozen archive and captures the origin manifest from the M4 job independently of the bulk artifact copy. Wait for its single successful FINISH and final PACKAGED-UNQUALIFIED line.
 
 ```sh
 CAMPAIGN=$(cd ../../../.. && pwd)
-PATHS=$CAMPAIGN/physical/resident-ffn4-rope-m4-img02.paths.json
-export GD4_STAGE_ARCHIVE=$CAMPAIGN/physical/resident-ffn4-rope-m4-img02-stage.tar
-export GD4_PHYSICAL_RUN=$CAMPAIGN/physical/resident-ffn4-rope-m4-img02
+PATHS=$CAMPAIGN/physical/resident-ffn4-rope-m4-img03.paths.json
+export GD4_STAGE_ARCHIVE=$CAMPAIGN/physical/resident-ffn4-rope-m4-img03-stage.tar
+export GD4_PHYSICAL_RUN=$CAMPAIGN/physical/resident-ffn4-rope-m4-img03
 python3 bind_image.py inspect --paths "$PATHS" --out "$GD4_PHYSICAL_RUN/review.json"
 ```
 
@@ -69,16 +69,16 @@ An independent reviewer compares the originating job, binary and report hashes w
 
 ```sh
 python3 generate.py && python3 generate.py --check
-PKG=$CAMPAIGN/ffn4-r18-reviewed
+PKG=$CAMPAIGN/ffn4-r25-reviewed
 ARM_BASE=$CAMPAIGN/ffn4-runtime-data/package/gde1-ffn4-arm-runtime.tgz
-mkdir -p "$CAMPAIGN/ffn4-r18-inputs"
-tar -xOf "$ARM_BASE" libresident.so >"$CAMPAIGN/ffn4-r18-inputs/libresident.so"
+mkdir -p "$CAMPAIGN/ffn4-r25-inputs"
+tar -xOf "$ARM_BASE" libresident.so >"$CAMPAIGN/ffn4-r25-inputs/libresident.so"
 python3 bind_image.py package --paths "$PATHS" --out "$PKG" \
-    --library "$CAMPAIGN/ffn4-r18-inputs/libresident.so" --companions "$ARM_BASE"
+    --library "$CAMPAIGN/ffn4-r25-inputs/libresident.so" --companions "$ARM_BASE"
 (cd "$PKG" && sha256sum -c SHA256SUMS)
 ```
 
-The production application directory is `kv260-gemma-resident-ffn4-m4/`. Its DTBO names the matching firmware file and the three identity properties. `runtime.tgz`, `driver-source.tgz`, `runtime-receipt.json` and `physical-receipt.json` sit beside it. The board owner receives these files and the independently transferred digest of `SHA256SUMS`. Build the module from this reviewed driver archive against the exact target kernel headers. Before changing firmware the launcher checks its kernel vermagic, geometry and approved image digest.
+The production application directory is `kv260-gemma-resident-ffn4-m4-rl1/`. Its DTBO names the matching firmware file and the three identity properties. `runtime.tgz`, `driver-source.tgz`, `runtime-receipt.json` and `physical-receipt.json` sit beside it. The board owner receives these files and the independently transferred digest of `SHA256SUMS`. Build the module from this reviewed driver archive against the exact target kernel headers. Before changing firmware the launcher checks its kernel vermagic, geometry and approved image digest.
 
 ```sh
 # On the target in the reviewed package, before programming.
@@ -91,7 +91,7 @@ nice -n 19 make -j1 -C "/lib/modules/$(uname -r)/build" M="$PWD/driver" W=1 modu
 (cd runtime && sha256sum -c SHA256SUMS)
 ```
 
-The board-owner deployment wrapper owns image installation, the exclusive board lock, module loading, quiescence and rollback. It uses `xmutil loadapp kv260-gemma-resident-ffn4-m4` and the reviewed `gde1_ffn4.ko`. The board assembly, rollback drill and measured launch commands are in [board/README.md](board/README.md). A private v3 arena manifest can reuse the four verified files in place. Per-request trace, output tokens and measured board timing remain pending until that independent trial.
+The board-owner deployment wrapper owns image installation, the exclusive board lock, module loading, quiescence and rollback. It uses `xmutil loadapp kv260-gemma-resident-ffn4-m4-rl1` and the reviewed `gde1_ffn4.ko`. The board assembly, rollback drill and measured launch commands are in [board/README.md](board/README.md). A private v4 arena manifest can reuse the four verified files in place. Per-request trace, output tokens and measured board timing remain pending until that independent trial.
 
 For a local integration test with the frozen inputs and synthetic physical outputs, run:
 
@@ -99,7 +99,8 @@ For a local integration test with the frozen inputs and synthetic physical outpu
 python3 test_binding.py --archive "$GD4_STAGE_ARCHIVE" --input-bundle "$ARM_BASE" \
     --refused-archive "$CAMPAIGN/physical/resident-ffn4-rope-img01-stage.tar" \
     --refused-archive "$CAMPAIGN/physical/resident-ffn4-rope-m4-img01-stage.tar" \
-    --out "$CAMPAIGN/ffn4-fixture-new"
+    --refused-archive "$CAMPAIGN/physical/resident-ffn4-rope-m4-img02-stage.tar" \
+    --out "$CAMPAIGN/ffn4-r25-fixture-new"
 ```
 
 Fixture output has a disabled decoder overlay, an empty driver release table and zero programming images. The regression swaps a complete internally consistent pair of bitstreams, alters raw reports, mutates source lineage and substitutes the RoPE RTL. Each mutation must fail. The source-run and release decisions assume the physical owner controls the build host and an independent reviewer controls the tracked allowlist.

@@ -1,4 +1,4 @@
-"""R18 integration replay. The controller, bitstream and reports here are synthetic."""
+"""R25 integration replay. The controller, bitstream and reports here are synthetic."""
 import argparse
 import hashlib
 import json
@@ -89,7 +89,8 @@ def run(archive, input_bundle, out, refused_archives=()):
             rejected('fixture marker outside image: '+name, lambda: check_extra_reports(extra_only),
                      'synthetic supplementary report: '+name)
     legacy = {'49aef61d1f06221c705bef0f5b9ad36872a47e2d623a20f37a0d6f19b584e7f4': 'actual v2 source archive',
-              '82a2610097f37e6a87d0de3e21fb44ff97e4c54b963604855d8f8c54e08d5191': 'superseded M4 img01 archive'}
+              '82a2610097f37e6a87d0de3e21fb44ff97e4c54b963604855d8f8c54e08d5191': 'superseded M4 img01 archive',
+              '824a866efe8cecdf4fd559e930e0e135320a32f41e5a642b49557b9da05b9e3f': 'former v3 img02 archive'}
     for path in refused_archives:
         rejected(legacy[digest(path)], lambda: verify_run(path, controller, True), 'wrong physical source archive')
     rejected('production mode rejects fixture', lambda: verify_run(archive, controller), 'synthetic')
@@ -119,6 +120,11 @@ def run(archive, input_bundle, out, refused_archives=()):
             rejected('substituted M4 '+name, lambda: verify_source(stage), 'regenerated M4 '+expect+' differs')
     with edit(path, encoded({**old, 'm4': {**old['m4'], 'lanes': 8}})):
         rejected('eight attention lanes', lambda: verify_source(stage), 'wrong M4 attention parameters')
+    wrapper = stage/'rtl/gemma_resident_top.v'
+    before = b'gemma_decoder_kv260 decoder('
+    require(before in wrapper.read_bytes(), 'missing wrapper parameter regression input')
+    with edit(wrapper, wrapper.read_bytes().replace(before, b'gemma_decoder_kv260 #(.READ_LINES(0)) decoder(')):
+        rejected('disabled physical-wrapper READ_LINES', lambda: verify_source(stage), 'read-line board_params')
     new_archive = out/'wrong-source.tar'
     new_archive.write_bytes(archive.read_bytes()+b'\0')
     rejected('one-byte archive change', lambda: verify_run(new_archive, controller, True), 'wrong physical source archive')

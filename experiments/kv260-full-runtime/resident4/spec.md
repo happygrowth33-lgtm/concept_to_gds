@@ -2,7 +2,25 @@
 
 The archived version 2 covers merged hardware source `45165b397e5f185daa53e842737ba80e8979da01` and frozen physical source `2cf813b7e2a0ae2dcc7f9c56e6829942937b95b7`. The original version-1 runtime and its archived results were built at runtime commit `81d350e37b4363ee1f0a84d7c6053922d21d1590` for RTL `361f3f6`. The application contract is unchanged from `../resident/spec.md` (RES-1 to RES-4). This document adds what the new geometry requires.
 
-## R18 four-lane M4 contract
+## R25 M4 HP0 read-line release
+
+Package version 4 binds the complete READ_LINES=1 decoder at `692b0fa99a6774530a119c5d3be207e87f4090b2`. The host uses ABI 2, the 546-word command ROM and the same immutable input bytes. Each contained read miss on the local HP0 path may fetch 16 aligned 128-bit beats into a two-entry buffer. Partial arena boundaries use one beat. Invalidation and error behavior are specified in the hardware's RL-1 to RL-5 contract.
+
+| ID | Acceptance rule |
+| --- | --- |
+| R25-1 | Bind the R25 hardware and physical source, archive, source manifest, runtime geometry, unique firmware name and review schema. Reject previously packaged FFN4 images and manifests including img02. |
+| R25-2 | Elaborate the actual archived board adapter, decoder, system and transport. Assert READ_LINES=1 through the hierarchy. Exercise containment, 4 KiB burst boundaries, fault and invalidation behavior against the staged RTL. |
+| R25-3 | Reproduce the independent post-route, clock, source-origin and image gates. The new kernel's release table starts empty and requires an independently reviewed img03 bitstream. |
+
+The physical revision is `cb952992c6248db7253c5cc91efaf6c4eefbde1d`, archive SHA-256 `0577a0241a8a62dadc13ef2cddb6d5e16a38a6a51017a84aaf359b1c777909ec`, geometry `482648fbe38d845091225d5c99dda747f7bc29d72afc26e60ddd7846ce6dcadc`. BTF generation was skipped because the unprivileged AArch64 build lacked vmlinux. The module linked against Ubuntu 5.15.0-1070-xilinx-zynqmp headers. The module contains zero approved image hashes.
+
+| Requirement | Evidence |
+| --- | --- |
+| R25-1 | `evidence/r25-binding.json`, `evidence/rom-source-r25.json` and `evidence/r25-package.json` bind the frozen source and reject all three archived alternatives. |
+| R25-2 | `evidence/read-lines-r25.json` records the actual archive-based Icarus parameter chain, 272 fill bursts, four single-beat misses and 11,024 scheduler containment probes. The transport bench checks every issued burst against a 4 KiB boundary. Unrelated board children are omitted only in the parameter probe. |
+| R25-3 | `evidence/runtime-r25.log`, `evidence/native-r25.log`, `evidence/board-r25.log`, `evidence/board-module-r25.log`. The host suite exercises the real release gates on synthetic post-route files. Board execution and production timing still require the genuine physical receipt and separately admitted image. |
+
+## Historical R18 four-lane M4 contract
 
 Package version 3 targets full decoder RTL `29b79f25c8cfccabf56875ad9622e35e278cac34`. The functional contract and board-facing interfaces match version 2. Only the internal attention scheduling and release identity change. The frozen workload and measured equivalence are tracked by the full-decoder verification owner.
 

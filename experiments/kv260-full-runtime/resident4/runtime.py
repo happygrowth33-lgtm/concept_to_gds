@@ -49,6 +49,7 @@ def geometry_digest(profile=PROFILE):
         'source_commit': hw['source_commit'], 'physical_source_commit': hw['physical_source_commit'],
         'stage_archive_sha256': hw['stage_archive_sha256'], 'rope_fix_commit': hw['rope_fix_commit'],
         'source_sha256': hw['source_sha256'], 'attention': hw['attention'],
+        'local_transport': hw['local_transport'],
         'scheduled_mask': profile['rom']['scheduled_mask'], 'rom_sha256': profile['rom']['sha256'],
         'arenas': [[a['id'], a['name'], a['bytes'], a['access'], a.get('sha256')] for a in profile['arenas']],
     }

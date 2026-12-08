@@ -1,4 +1,4 @@
-"""Verify the merged R18 build from frozen inputs through the programmable image."""
+"""Verify the merged R25 build from frozen inputs through the programmable image."""
 import functools
 import hashlib
 import io
@@ -12,16 +12,17 @@ import zipfile
 from pathlib import Path
 
 from . import physical_gates as gates
+from .read_lines import verify as verify_read_lines
 from runtime import (ARENA_BYTES, GEOMETRY, HW, IMMUTABLE_MASK, LINUX, PROFILE,
                      ROM, digest, read_deck, require)
 
 HERE = Path(__file__).resolve().parent.parent
-RTL = '29b79f25c8cfccabf56875ad9622e35e278cac34'
-PHYSICAL = 'cddbf3d8994523d876bcf92058f8ebfe21b98a84'
-ARCHIVE = '824a866efe8cecdf4fd559e930e0e135320a32f41e5a642b49557b9da05b9e3f'
-GEOMETRY_PIN = '1104d75e7e280566fa5beb4e93bcba52399a430ed9ba720daf8ff6149abf7aa8'
-APP = 'kv260-gemma-resident-ffn4-m4'
-JOB = 'resident-ffn4-rope-m4-img02'
+RTL = '692b0fa99a6774530a119c5d3be207e87f4090b2'
+PHYSICAL = 'cb952992c6248db7253c5cc91efaf6c4eefbde1d'
+ARCHIVE = '0577a0241a8a62dadc13ef2cddb6d5e16a38a6a51017a84aaf359b1c777909ec'
+GEOMETRY_PIN = '482648fbe38d845091225d5c99dda747f7bc29d72afc26e60ddd7846ce6dcadc'
+APP = 'kv260-gemma-resident-ffn4-m4-rl1'
+JOB = 'resident-ffn4-rope-m4-img03'
 EXTRA = ('stdout.log', 'placed-timing.rpt', 'synthesized-utilization.rpt', 'synthesized-hierarchy.rpt')
 
 
@@ -79,6 +80,8 @@ def verify_source(stage):
     require(m4['hardware_commit'] == RTL and
             all(m4[k] == v for k, v in HW['attention'].items()) and manifest['defines'] == m4['defines'],
             'wrong M4 attention parameters')
+    require(m4['read_lines'] == HW['local_transport']['read_lines'] == 1 and
+            m4['attention_parent'] == '29b79f25c8cfccabf56875ad9622e35e278cac34', 'wrong HP0 read-line lineage')
     for path, object_id in m4['hardware_input_objects'].items():
         for commit in (RTL, PHYSICAL):
             require(subprocess.check_output(['git', 'rev-parse', f'{commit}:{path}'], cwd=HERE,
@@ -102,7 +105,7 @@ def verify_source(stage):
             'source ROM, routing or RoPE mismatch')
     return {'physical_commit': PHYSICAL, 'rtl_commit': RTL, 'archive_sha256': ARCHIVE,
             'source_manifest_sha256': digest(stage/'source-manifest.json'), 'roms': manifest['rom_files'],
-            'm4': m4,
+            'm4': m4, 'hp0_read_lines': verify_read_lines(stage),
             'geometry_sha256': GEOMETRY, 'arena_bytes': ARENA_BYTES, 'immutable_mask': IMMUTABLE_MASK,
             'scheduled_op_mask': mask, 'connected_op_mask': HW['op_mask'], 'rope': manifest['rope']}
 
@@ -154,7 +157,7 @@ def verify_run(archive, run, fixture=False):
                 'source-container digest record differs from collected image or reports')
         require(hashes['image.bit.bin'] == payload['bitstream_bin_sha256'] and
                 hashes['image.bit'] == payload['image_bit_sha256'], 'image changed during verification')
-        return {'schema': 'gde1-ffn4-postroute-v3', 'scope': 'fixture-only' if fixture else 'verified-physical-run',
+        return {'schema': 'gde1-ffn4-postroute-v4', 'scope': 'fixture-only' if fixture else 'verified-physical-run',
                 'source': source, 'payload': payload, 'physical': physical,
                 'controller_sha256': {name: digest(run/name) for name in
                                       ('source-verified.log', 'remote-source-verified.log', 'remote-archive-verified.log', 'source-manifest.json',

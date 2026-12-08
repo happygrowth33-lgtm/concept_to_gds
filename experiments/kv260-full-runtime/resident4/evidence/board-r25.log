@@ -1,0 +1,24 @@
+PASS refusal fixture refused
+PASS active apt detection and idle shutdown helper
+PASS board module gate: exact kernel/geometry/image, v2/v3 geometries, former kernel and empty table
+PASS rollback True 86 ['revoke', 'await:kv260-gemma-resident-ffn4-m4-rl1', 'bind', 'idle:unbind', 'rmmod', 'xmutil:unloadapp 0', 'await:', 'await:', 'xmutil:loadapp k26-starter-kits', 'await:k26-starter-kits']
+PASS rollback False 72 ['revoke', 'await:kv260-gemma-resident-ffn4-m4-rl1', 'bind', 'idle:unbind']
+PASS matched short {'expected_ffn4_read_bytes': 1579513824, 'expected_ffn4_commands': 378, 'issued': 11431, 'retired': 11431, 'stale': 0, 'cycles': 2442, 'uploaded_immutable_bytes': 289212928, 'axi_beat_counters': None}
+PASS refusal oracle mismatch
+PASS refusal driver receipt
+PASS refusal driver receipt
+PASS refusal host fallback
+PASS refusal staging
+PASS matched storage {'expected_ffn4_read_bytes': 3234242592, 'expected_ffn4_commands': 774, 'issued': 23355, 'retired': 23355, 'stale': 0, 'cycles': 4884, 'uploaded_immutable_bytes': 289212928, 'axi_beat_counters': None}
+PASS refusal oracle mismatch
+PASS refusal driver receipt
+PASS refusal driver receipt
+PASS refusal host fallback
+PASS refusal staging
+PASS matched holdout {'expected_ffn4_read_bytes': 2557308096, 'expected_ffn4_commands': 612, 'issued': 18477, 'retired': 18477, 'stale': 0, 'cycles': 3885, 'uploaded_immutable_bytes': 289212928, 'axi_beat_counters': None}
+PASS refusal oracle mismatch
+PASS refusal driver receipt
+PASS refusal driver receipt
+PASS refusal host fallback
+PASS refusal staging
+PASS offline only; no board, image programming, physical tokens or physical timing
