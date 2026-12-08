@@ -1,0 +1,111 @@
+{
+  "arms": {
+    "q0-neon": {
+      "disposition": "complete",
+      "failures": [],
+      "median_decode_tokens_per_s": 13.687211402752313,
+      "median_delivered_tokens_per_s": 9.558506469886588,
+      "qualification_passed": 3,
+      "rounds": [
+        {
+          "decode_tokens_per_s": 13.393205928247598,
+          "delivered_tokens_per_s": 8.232676221647557,
+          "quiet": false,
+          "round": 1,
+          "ttft_s": {
+            "short": 0.752052067,
+            "storage": 0.894956165
+          }
+        },
+        {
+          "decode_tokens_per_s": 13.687211402752313,
+          "delivered_tokens_per_s": 9.558506469886588,
+          "quiet": true,
+          "round": 2,
+          "ttft_s": {
+            "short": 0.260550901,
+            "storage": 0.895425415
+          }
+        },
+        {
+          "decode_tokens_per_s": 13.701012968363631,
+          "delivered_tokens_per_s": 9.567578035451463,
+          "quiet": true,
+          "round": 3,
+          "ttft_s": {
+            "short": 0.260178624,
+            "storage": 0.894831362
+          }
+        }
+      ]
+    },
+    "q0-scalar": {
+      "disposition": "complete",
+      "failures": [],
+      "median_decode_tokens_per_s": 13.69633994008933,
+      "median_delivered_tokens_per_s": 9.368721297990922,
+      "qualification_passed": 3,
+      "rounds": [
+        {
+          "decode_tokens_per_s": 13.696061262460113,
+          "delivered_tokens_per_s": 9.35481831692791,
+          "quiet": true,
+          "round": 1,
+          "ttft_s": {
+            "short": 0.2725521,
+            "storage": 0.957734249
+          }
+        },
+        {
+          "decode_tokens_per_s": 13.69633994008933,
+          "delivered_tokens_per_s": 9.368721297990922,
+          "quiet": true,
+          "round": 2,
+          "ttft_s": {
+            "short": 0.273625404,
+            "storage": 0.951629272
+          }
+        },
+        {
+          "decode_tokens_per_s": 13.713586167798994,
+          "delivered_tokens_per_s": 9.379417530708844,
+          "quiet": true,
+          "round": 3,
+          "ttft_s": {
+            "short": 0.272449152,
+            "storage": 0.951664978
+          }
+        }
+      ]
+    }
+  },
+  "generation": "gen3b",
+  "paired": {
+    "all_groups_quiet": false,
+    "cohort": "diagnostic_contended",
+    "contrast": "q0-neon over q0-scalar",
+    "decode_percent": [
+      -2.2112586123035127,
+      -0.06664946530933191,
+      -0.09168425590153628
+    ],
+    "delivered_percent": [
+      -11.99533820180978,
+      2.025731856666124,
+      2.006100102981545
+    ],
+    "median_decode_percent": -0.09168425590153628,
+    "median_delivered_percent": 2.006100102981545,
+    "positive_rounds": 2
+  },
+  "passed_requests": 20,
+  "prior_rejection": {
+    "arm": "q18-scalar",
+    "reason": "decode head certified 14/15, fallback=1, errors=0, token IDs matched",
+    "stderr_sha256": "9d7790828909e519870bad902c6db0aa7d39f8b2802cc7e561492b2b805777e1",
+    "timed_rounds": 0,
+    "trial": "0-holdout-q18-scalar-qualify",
+    "validated_performance": null
+  },
+  "requests": 20
+}

@@ -1,0 +1,124 @@
+{
+  "attested_by_invocation_journal": true,
+  "cohort": "diagnostic_contended",
+  "device_endpoints": {
+    "head-end": {
+      "pending": 0,
+      "pl0_ref_hz": 99999999,
+      "quiescent": 1,
+      "status": 2
+    },
+    "head-start": {
+      "pending": 0,
+      "pl0_ref_hz": 99999999,
+      "quiescent": 1,
+      "status": 0
+    },
+    "prefill-end": {
+      "pending": 0,
+      "pl0_ref_hz": 99999999,
+      "quiescent": 1,
+      "status": 2
+    },
+    "prefill-start": {
+      "pending": 0,
+      "pl0_ref_hz": 99999999,
+      "quiescent": 1,
+      "status": 0
+    }
+  },
+  "endpoint_temperatures_millideg_C": {
+    "after": [
+      30122,
+      30852,
+      29430
+    ],
+    "before": [
+      32282,
+      31894,
+      30604
+    ]
+  },
+  "environment": {
+    "package_events_during_model_trial": [],
+    "system_versions_after": {
+      "libc6:arm64": "2.35-0ubuntu3.18",
+      "libgcc-s1:arm64": "12.3.0-1ubuntu1~22.04.3",
+      "libgomp1:arm64": "12.3.0-1ubuntu1~22.04.3",
+      "libstdc++6:arm64": "12.3.0-1ubuntu1~22.04.3"
+    },
+    "system_versions_before": {
+      "libc6:arm64": "2.35-0ubuntu3.18",
+      "libgcc-s1:arm64": "12.3.0-1ubuntu1~22.04.3",
+      "libgomp1:arm64": "12.3.0-1ubuntu1~22.04.3",
+      "libstdc++6:arm64": "12.3.0-1ubuntu1~22.04.3"
+    },
+    "version_drift": false
+  },
+  "gold": {
+    "holdout_qualification": 2,
+    "holdout_timed": 2,
+    "matched_requests": 20,
+    "matched_tokens": 320,
+    "primary_timed_requests": 12,
+    "qualification_requests": 6
+  },
+  "oracle_sha256": {
+    "holdout.json": "9d7d80868ab35f613b1b18cc8c60abf6de61f40c37f6ca6ed209fe8ac6992ecd",
+    "ollama.json": "7b613736c5a13d3abbb8983e87661b55bb9f404a45558d3c5c19fea908593957"
+  },
+  "qualified_pair": null,
+  "request_schedule": [
+    "0-short-q0-scalar-qualify",
+    "0-storage-q0-scalar-qualify",
+    "0-holdout-q0-scalar-qualify",
+    "0-short-q0-neon-qualify",
+    "0-storage-q0-neon-qualify",
+    "0-holdout-q0-neon-qualify",
+    "1-short-q0-scalar",
+    "1-short-q0-neon",
+    "1-storage-q0-neon",
+    "1-storage-q0-scalar",
+    "2-short-q0-neon",
+    "2-short-q0-scalar",
+    "2-storage-q0-scalar",
+    "2-storage-q0-neon",
+    "3-short-q0-scalar",
+    "3-short-q0-neon",
+    "3-storage-q0-neon",
+    "3-storage-q0-scalar",
+    "0-holdout-q0-scalar",
+    "0-holdout-q0-neon"
+  ],
+  "restoration_exit": 0,
+  "runtime_input_sha256": {
+    "affinity_client": "0a0e6fbe4c6392491b3c685a2ee746e34ef88f0bea3e5a28a19d73dc58387772",
+    "check_transport": "a757893f37b5a16dea63905851267064868caa4e1cb6e30d8840d81cf12daf5c",
+    "gen3.tgz": "7d49c660341e9144ffa4f9abd6b23a41a773a2710a27e63990061534ace891a1",
+    "gen3_trial.py": "6339146f2539739a9dc8efd522e4acf41e9c7765d20159f39d63140e59179844",
+    "khh.ko": "269ccb2192f2d1bebca1cde446bacfe26301bb642b84f2fb010671ddd7190567",
+    "kv260-head-prefill-dma.bit.bin": "c9ccc8b79b0b3742171b1d6745ca460d2f2b8b1ae3fd74325c573ef0caab9420",
+    "libggml-base.so": "fb052f040b8576ab2b48dc71d804416041a0d366918baf6f073ebfcbb4f6ea1f",
+    "libggml-cpu.so": "615b92685fc966d2cb362a09fa9461d0ac5e6518d2a220adc40b171fa1833190",
+    "libggml.so": "0758b3beb6eb627fafd8c0c188c54d3e14b268355480f4c7b36e057e7cb27130",
+    "libkhh_user.so": "04bbe9a4ca1841b6e24dba07bfcd3a6ff2760a33a18cad0f98bb99653507ad3c",
+    "libllama.so": "f14f6a4f972a3fb527d7e677bfda17ed6ac447fbb169df98918c19a2bd603eca",
+    "libpfl_project.so": "dac92b0dfdca27a12d793b6c47e88c46a6790a6e5d92d3a172730b63706f36d2",
+    "model.gguf": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+    "noise.py": "e27ca5a28f91629440893544a655a8da1bea08222ccb916b3ff4dd28b25798f8",
+    "pfl1.ko": "958904ab6c5c0381d487107a26dd580681123c4da90063a4b3dbabb2bf1215cf"
+  },
+  "runtime_revision": "241c722aff7c36df6baec5e341cd80a3c33f8e46",
+  "source_sha256": {
+    "COLLECTION.json": "13b18e19081dbf0b94f377d3b25a2eb7ea7b8733af9eac7bc2da1ab057d8be3d",
+    "manifest.json": "081ee7ef392a634791f2ef85d3475f54367c796299c04f3fa28b19bbefa4cbbd",
+    "runs.jsonl": "d4566898256a0dcb1920507012da6238352416fecf84de4fdab85e6be25fb414",
+    "summary.json": "58f3b422e60a8bcefc06e5ce13c5273c9f121609af989d468b01df2a24118e19",
+    "terminal.json": "86e83704130524b77f925a6051fd2369920b2e3b4de7b8fa20715244182de1af",
+    "verification.json": "7f7557e413799219fbd468f5bac0f381f85e27ca50d145294b46718653c90c6e"
+  },
+  "starter_image_restored": true,
+  "trial_sha256": "d87edf3a2910d65d29d2f1c81f8422c533c007524a03027068e078f37b79a8a4",
+  "verified_inventory_files": 155,
+  "workload_exit": 0
+}
