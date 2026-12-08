@@ -1,0 +1,13 @@
+Verilator 5.046 2026-02-28 rev vUNKNOWN-built20260228
+LATENCY kind=0 accepted_to_accepted_cycles=4 count=43
+LATENCY kind=1 accepted_to_accepted_cycles=19 count=16
+LATENCY kind=2 accepted_to_accepted_cycles=1 count=240
+PASS inject=0 fault=0 local_W=43 head_scratch_AR=3 head_AW=16 head_W=256 head_B=16 weight_R=43520 head_Rbytes=697008 head_Wbytes=4096 local_consumer_demands=256
+PASS inject=1 fault=1 local_W=43 head_scratch_AR=2 head_AW=0 head_W=0 head_B=0 weight_R=0 head_Rbytes=512 head_Wbytes=0 local_consumer_demands=0
+PASS inject=2 fault=1 local_W=43 head_scratch_AR=3 head_AW=1 head_W=16 head_B=1 weight_R=43520 head_Rbytes=697008 head_Wbytes=256 local_consumer_demands=0
+Icarus Verilog version 12.0 (stable) ()
+PASS target 4-beat burst, partial strobe, backpressure, W before AW, non-page base, prefix/4KiB/alignment/shape errors
+Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)
+mapping memory common_scratch_aperture.memory via $__XILINX_BLOCKRAM_TDP_
+       16   RAMB36E2
+   Estimated number of LCs:        255

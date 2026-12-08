@@ -1,0 +1,7 @@
+# Shared scratch aperture feasibility
+
+S42-1 measures the selected 21-position img03 request. Classify directly captured local addresses by the seven run-time arena bases at decode position 6. Classify all physical writes by the ROM command destination, verify each against AXI WSTRB byte totals, and distinguish the final token write. For mixed-source reads without a direct address capture, derive classes only when the pinned RTL access sequence and per-position counters establish them. Otherwise report bounds.
+
+S42-2 tests one 64 KiB internal prefix of the 90,112-byte scratch window. Use the same 128-bit AXI scratch target for the real scalar local tensor transport and HP0 of the real four-port resident head. The remaining scratch bytes, including the op14 token slot, remain DDR-backed. Exercise position 6 PCs 4, 5 and 8 using the captured quantized A53 activation, actual q_proj matrix and the independent A53 float result. Hold R and B until accepted, honor strobes, enforce burst bounds and expose write success only after committing every beat. Source drivers may insert backpressure. The experiment does not change img03.
+
+S42-3 separates observed DDR transfers, conditional removable transactions, projected primitive count, host visibility and product fault/initialization requirements. The selected production profile assigns scratch to low DDR. Internal scratch requires a separate release contract.
