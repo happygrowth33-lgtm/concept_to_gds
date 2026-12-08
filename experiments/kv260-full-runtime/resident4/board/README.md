@@ -80,3 +80,16 @@ The offline lifecycle test uses temporary files for every image, module and ACL 
 python3 -B test_bracket.py --historical "$HISTORICAL_KHH2/model" --oracles "$ORACLES" --fixture-product "$FIXTURE_PRODUCT"
 python3 -B test_board.py --fixture-product "$FIXTURE_PRODUCT" --search "$ORACLES/ollama.json" --heldout "$ORACLES/holdout.json"
 ```
+
+## Building the reviewed module and assembling on the target
+
+The Mac release owner produces the reviewed product using the pending independent physical review procedure in the parent README. Supply its complete directory, its independently communicated `SHA256SUMS` digest and this board source directory to the unprivileged KV260 staging account. Keep the model, arenas, oracles and both KHH stacks on the board. A private account path can contain the product and scripts. The root-owned deployment directory is created later by the board owner.
+
+From the transferred board source directory, run these commands in separate release steps. `WORK` is a new private directory with an existing parent. The module reviewer must independently check the built module and communicate `REVIEWED_MODULE_SHA` before assembly. The assembler verifies the module's target kernel, geometry and approved image binding and fully hashes the model, private arenas, oracles, firmware, and all runtime members as it copies them.
+
+```sh
+bash stage_reviewed.sh build "$PRODUCT" "$REVIEWED_PRODUCT_SHA" "$WORK"
+bash stage_reviewed.sh assemble "$PRODUCT" "$REVIEWED_PRODUCT_SHA" "$WORK" "$REVIEWED_MODULE_SHA" "$ARENAS"
+```
+
+The second step creates `$WORK/sealed` and prints the deployment and manifest digests. The target needs its installed AArch64 compiler, matching kernel build tree and driver build tools. Schedule full assembly outside active board measurements and package maintenance. Both steps check maintenance and current board lease availability without acquiring a lease. The independently approved product and board-owner install, rollback drill, qualification and bracket remain distinct release steps.

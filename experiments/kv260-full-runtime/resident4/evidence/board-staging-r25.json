@@ -1,0 +1,121 @@
+{
+  "scope": "split staging readiness; independent release approval and measured hardware pending",
+  "board_source_base": "c2e3c524abde08c4776af25fff192808b1f50a93",
+  "runtime_source_base": "fb0f575b4d5653fdb16fe3d0f7f4a8cb96942d2e",
+  "utc": "2026-12-08T01:14:01.897799+00:00",
+  "kernel": "5.15.0-1070-xilinx-zynqmp",
+  "kernel_build": "/usr/src/linux-headers-5.15.0-1070-xilinx-zynqmp",
+  "compiler_target": "aarch64-linux-gnu",
+  "board_python": "3.10.12",
+  "apt_active_state": "activating",
+  "account_uid": 1000,
+  "available_bytes": 106690547712,
+  "system_elf_digests": {
+    "libc.so.6": "00da885fa75663f9c2463eac537c041b71716674cab7d7e8d5ab9b9d1f93b636",
+    "libm.so.6": "a3f650e70ff4a897ba4b2c1e18ce4bed425561eb4f03c1ef7f3ddc9131d7e879",
+    "ld-linux-aarch64.so.1": "3213b75b3e2a415ab89f3b73644d6c12cdecc6f04269c09281137b9aaaa0cbc4"
+  },
+  "live_full_hashes": {
+    "dma-evolve-v1/package/kv260-head4/kv260-head4.bit.bin": "baccdc8b192613ff22e19d579073371e015ceebf1e1f1e844b13ecd6c9990c9d",
+    "dma-evolve-v1/package/kv260-head4/kv260-head4.dtbo": "1a737e9cb5748f62c3cc9a60f7a756dd4635366d5a7f84984e10840b7b9f173e",
+    "dma-evolve-v1/package/kv260-head4/shell.json": "870c32038d56a0b9ed3bba84c4ce3e458327304568a08d37be7343a78cb1944b",
+    "bulk-v1/fullhead4/driver/khh2.ko": "730307f2790887bd162844726ac73b314bf4fb201581b38d230c79fd1790d45d",
+    "bulk-v1/driver/khb_quiescent": "cb01d2d08ab8d97f94e0a71812fa34eca971317a37a9cc65038ea3e23c58d7ad",
+    "bulk-v1/libkhh2_user.so": "76536fe6700bbae8c75e7a017529a48264a71de90ee99af37cd7699630dfabca",
+    "bulk-v1/khh2/libggml-base.so": "fb052f040b8576ab2b48dc71d804416041a0d366918baf6f073ebfcbb4f6ea1f",
+    "bulk-v1/khh2/libggml.so": "0758b3beb6eb627fafd8c0c188c54d3e14b268355480f4c7b36e057e7cb27130",
+    "bulk-v1/khh2/libggml-cpu.so": "f245d9aaf58f9b977b5e2db1fb004fa5c8f16782adb5fcb8ec58db140efe4fd0",
+    "bulk-v1/khh2/libllama.so": "54b95d6b179e49514b2ae09bdc4de1ebd07468d975c7a1330b5fa9e67e710d99",
+    "live-ffn-v1/profiler/affinity_client": "0a0e6fbe4c6392491b3c685a2ee746e34ef88f0bea3e5a28a19d73dc58387772",
+    "bulk-v1/khh1/libggml-base.so": "fb052f040b8576ab2b48dc71d804416041a0d366918baf6f073ebfcbb4f6ea1f",
+    "bulk-v1/khh1/libggml-cpu.so": "51329094f1c88b0c1bf744e628be9fe6e657222c867d50480aba66813c6711a1",
+    "bulk-v1/khh1/libggml.so": "0758b3beb6eb627fafd8c0c188c54d3e14b268355480f4c7b36e057e7cb27130",
+    "bulk-v1/khh1/libllama.so": "54b95d6b179e49514b2ae09bdc4de1ebd07468d975c7a1330b5fa9e67e710d99",
+    "bulk-v1/ollama.json": "7b613736c5a13d3abbb8983e87661b55bb9f404a45558d3c5c19fea908593957",
+    "bulk-v1/holdout.json": "9d7d80868ab35f613b1b18cc8c60abf6de61f40c37f6ca6ed209fe8ac6992ecd",
+    "arenas.json": "8dc9c21aa643033e103eff8d2d28511b9172cdbf2d1b7ba82edc505fae448418"
+  },
+  "board_inputs_prior_full_hashes": {
+    "projections": {
+      "bytes": 106536960,
+      "sha256": "f32668d690a946517d499483e16e8ce6fab60181ab737def5b4a87342bdc09d1",
+      "method": "full earlier board SHA-256; fresh exact seven-field stat identity"
+    },
+    "vectors": {
+      "bytes": 223744,
+      "sha256": "dfaf60911b5c0ba738d7ecfda228cf7bf77cc6a4133a9cfa6b3035f7c106c445",
+      "method": "full earlier board SHA-256; fresh exact seven-field stat identity"
+    },
+    "head": {
+      "bytes": 178257920,
+      "sha256": "f04e39f80b7a3c7a79a1d49782d7d271a0a625758f6d18693fa742fa6906701b",
+      "method": "full earlier board SHA-256; fresh exact seven-field stat identity"
+    },
+    "rope": {
+      "bytes": 4194304,
+      "sha256": "8525680202f4a2a4af1c7db6a52c952793e35719b802357d062bcc017da7a0bf",
+      "method": "full earlier board SHA-256; fresh exact seven-field stat identity"
+    },
+    "model.gguf": {
+      "bytes": 291543744,
+      "sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+      "method": "prior board SHA-256; current readable path, size, mtime and ctime precede check"
+    }
+  },
+  "previous_board_full_arena_readback_sha256": "53fa4b064ba8c6074de844c274259b1d0a4c6dc382f632ad1902178a983db2db",
+  "prior_board_model_manifest_sha256": "b6db93129da3e011f030e910de71b89a11638e3e60a9d7a2c8bd0927a04807c4",
+  "arm_runtime_companion_archive_sha256": "cbad3ae36bc91ceb99d1da240dd34623bf15da929744855d1ddb2a8df0359a58",
+  "separately_verified_arm_libraries": {
+    "libggml-base.so": "fb052f040b8576ab2b48dc71d804416041a0d366918baf6f073ebfcbb4f6ea1f",
+    "libggml-cpu.so": "5a78e79c08c675cd5db9966eba3f8e546a5d96746cef5c2da85ad9370a44f2f6",
+    "libggml.so": "0758b3beb6eb627fafd8c0c188c54d3e14b268355480f4c7b36e057e7cb27130",
+    "libllama.so": "2f22ba3f70c9c662201d7600ed77b8a79c587d0254b9c53eabe0fcef71a3f9dc",
+    "libresident.so": "f0d2087c4a1efe6e425faadb243a2c14d542cdbf3072109973d8e5ea919c3bbc"
+  },
+  "release_tool_inventory": [
+    "dtc",
+    "fdtget",
+    "git",
+    "iverilog",
+    "python3",
+    "vvp"
+  ],
+  "expected_board_tools_verified": [
+    "fdtget",
+    "flock",
+    "gcc",
+    "getfacl",
+    "insmod",
+    "ionice",
+    "make",
+    "modinfo",
+    "rmmod",
+    "setfacl",
+    "setpriv",
+    "sha256sum",
+    "tar",
+    "taskset",
+    "timeout",
+    "xmutil"
+  ],
+  "allowlist_entries": 0,
+  "disabled_product_refusals": [
+    {
+      "mode": "build",
+      "rc": 1,
+      "rejection": "ValueError: physical review required; fixture refused",
+      "work_dir_created": false
+    },
+    {
+      "mode": "assemble",
+      "rc": 1,
+      "rejection": "ValueError: physical review required; fixture refused",
+      "work_dir_created": false
+    }
+  ],
+  "package_installed": false,
+  "kernel_module_built_on_board": false,
+  "lease_acquired": false,
+  "benchmark_run": false,
+  "private_inventory_sha256": "868033ea58144f7a629031cf8a80bfc4fd6896260019dcb353b922c2ecdc104f"
+}
