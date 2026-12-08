@@ -10,6 +10,7 @@ import time
 
 from prepare import D, HERE, PINS, RUN, check, read, sha
 from score import inputs, score
+import interleave
 
 def predecessor():
     plan=read(HERE/"evidence/predecessor-recovery.json")
@@ -115,11 +116,49 @@ def compare(shape,count):
     put(RUN/f"matched-{shape}{count}.json",out)
 
 
+def verify_idle_boundary():
+    # The original waiter is retired by the owner while the heldout model still
+    # owns the host; it has no candidate children, launches, or completed work.
+    previous=read(RUN/"status.json")
+    events=[json.loads(row) for row in (RUN/"events.jsonl").read_text().splitlines()]
+    check(len(events)==1 and previous==events[0] and previous["controller_pid"]==30253 and
+          previous["state"]=="waiting_for_scalar_heldout","old waiter no longer at safe boundary")
+    for shape,count,arm in ORDER:check(not (RUN/f"{arm}-{shape}{count}").exists(),"an old arm was already started")
+    for arm in ("tier1","scalar"):
+        check(not (RUN/(arm+"-illegal")).exists(),"illegal control already started")
+        check_binary(arm)
+    for shape in ("short","storage"):inputs(shape)
+    original=D/"full16-run/fixture"
+    lines=(original/"request.tsv").read_text().splitlines()
+    lines[1]=" ".join(lines[1].split()[:2])
+    for name in ("short2-fixture","illegal-fixture"):
+        if name=="illegal-fixture":lines[0]=" ".join(["262144",*lines[0].split()[1:]])
+        for f in original.iterdir():
+            stored=RUN/name/f.name
+            if f.name=="request.tsv":check(stored.read_text()=="\n".join(lines)+"\n","changed shortened request")
+            else:check(stored.resolve()==f.resolve(),"changed linked fixture member")
+    return previous
+
+
+def adopt_idle_waiter():
+    check(not sp.run(["ps","-p","30253","-o","comm="],capture_output=True).stdout.strip(),"old waiter still alive")
+    interleave.record(RUN/"retired-waiter.json",verify_idle_boundary())
+
+
 def main():
-    (RUN/"controller.lock").touch(exist_ok=False)
-    prepare_inputs()
+    resume=sys.argv[1:]==["--resume-idle"]
+    check(resume or len(sys.argv)==1,"unknown queue mode")
+    lock=RUN/("interleave-controller.lock" if resume else "controller.lock")
+    try:lock.touch(exist_ok=False)
+    except FileExistsError:raise SystemExit("existing one-shot controller")
+    if resume:adopt_idle_waiter()
+    else:prepare_inputs()
     heldout,plan=predecessor()
-    put(RUN/"order.json",dict(order=ORDER,heldout=str(heldout),scope="whole decoder RTL simulation"))
+    if not resume:put(RUN/"order.json",dict(order=ORDER,heldout=str(heldout),scope="whole decoder RTL simulation"))
+    interleave.record(RUN/"interleave-order.json",dict(controller_pid=os.getpid(),initial_waiter=30253,
+                      pinned_launchers=sha(HERE/"evidence/interleave-pins.json"),
+                      sequence=["heldout","tier1-short2","scalar-short2","n4-short2","n4rms-short2",
+                                "tier1-short16","scalar-short16","tier1-storage16","scalar-storage16","dense-rms"]))
     state("waiting_for_scalar_heldout",predecessor=str(heldout/plan["status_file"]),active_full_sim=active())
     while not ready():time.sleep(30)
     for arm in ("tier1","scalar"):
@@ -136,6 +175,7 @@ def main():
         put(out/"result.json",result)
         if arm=="scalar":compare(shape,count)
         state("case_verified",case=out.name,result_sha256=sha(out/"result.json"))
+        if (shape,count,arm)==("short",2,"scalar"):interleave.insert(state)
     state("complete",comparisons=[str(RUN/f"matched-{s}{n}.json") for s,n in (("short",2),("short",16),("storage",16))])
 
 

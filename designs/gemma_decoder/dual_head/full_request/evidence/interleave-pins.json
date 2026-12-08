@@ -1,0 +1,45 @@
+{
+  "n4": {
+    "argv": [
+      "build/n4h1-full-request/designs/gemma_decoder/n4h1_full_request/interleave.py",
+      "."
+    ],
+    "commit": "d84942948e22f953c97b6fa74360513c88b507f0",
+    "files": {
+      "build/n4h1-full-request/build/r2/obj/Vobserved_decoder": "9ac4f67f47a3ce0db6b1c90c1f91392e1d4d9807d9201f4ce0406a3055efb2e5",
+      "build/n4h1-full-request/build/r2/pins.json": "54707cae72a97f37cbaae39ffac2b6c1f66720d55c0b7270219fee3fa986f44e",
+      "build/n4h1-full-request/build/r2/prefix/result.json": "c0a38163b9b0e9f681c6c4bb05595c661bf4826f4071dc8623d63e72435eaf6d",
+      "build/n4h1-full-request/designs/gemma_decoder/dual_head/full_request/evidence/predecessor-recovery.json": "1c045ea5d6fc9cd8ac95f281abc93d2fcf53a2996c82174728d34b5e303f3008",
+      "build/n4h1-full-request/designs/gemma_decoder/n4h1_full_request/interleave.py": "6e765facb8873029b62dad5163b6ba7c02c60f3645c5dffb8168fbd94f4f10ca",
+      "build/n4h1-full-request/designs/gemma_decoder/n4h1_full_request/native.py": "340009ddc4f5dc5aaf974f54fdc6393dbbea8dc0700be01922b3ba8169daeb04",
+      "build/n4h1-full-request/designs/gemma_decoder/n4h1_full_request/queue.py": "0a1e6127f9d1cdcea05392c191d2c69e5f63612da37a4f050bacfe236d1e0e50",
+      "build/n4h1-full-request/designs/gemma_decoder/n4h1_full_request/score.py": "280eff33d9e62b61b71545d21852bac133b439ddc32a6a3992438cdfee9d458c"
+    },
+    "tail_extra": [
+      "--after-original-order"
+    ]
+  },
+  "n4rms": {
+    "argv": [
+      "build/n4rms-source/designs/n4rms/short2.py",
+      "run",
+      ".",
+      "build/n4h1-full-request/build/r2",
+      "build/n4rms-pair01",
+      "build/n4rms-board-inputs/n4rms",
+      "build/n4rms-short2-prepared"
+    ],
+    "commit": "30f75708662632a83309190ce9a02fc9d6d858bb",
+    "files": {
+      "build/n4rms-short2-prepared/obj/Vobserved_decoder": "f0caaad3580511f6ebc893c7d9424ba37fa293ec30dd03e625da368238b2e096",
+      "build/n4rms-short2-prepared/pins.json": "16ed802e58f614ea46fae1110c1451a0a24e704d5f145425f769b1913f71b4a8",
+      "build/n4rms-short2-prepared/scorer/native.py": "340009ddc4f5dc5aaf974f54fdc6393dbbea8dc0700be01922b3ba8169daeb04",
+      "build/n4rms-short2-prepared/scorer/score.py": "280eff33d9e62b61b71545d21852bac133b439ddc32a6a3992438cdfee9d458c",
+      "build/n4rms-source/designs/n4rms/evidence/prefix/result.json": "5ee21804a87d2a96d98bdc01fdc9794b67d4f7dbdca4c3327e36ce422be255ec",
+      "build/n4rms-source/designs/n4rms/layer_compare.py": "dc4ff702f3aceece2513480df2ca7495b7853804819c72d528955797efd2221e",
+      "build/n4rms-source/designs/n4rms/prefix.py": "ffd6ef1849fe31b59361d674b521b7265c8ce4112721f42829651317e82c2054",
+      "build/n4rms-source/designs/n4rms/short2.py": "1af1303c5a4c3d89f59b86b9552f39a22ace5ea19847fdfd76bda88e98c6122f",
+      "build/n4rms-source/designs/n4rms/stage.py": "11a9ef3f089ece31e77f6e7210b40a4bdb6042561953a43824cfd1ec307143b3"
+    }
+  }
+}

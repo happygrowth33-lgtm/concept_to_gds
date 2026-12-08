@@ -17,3 +17,11 @@ For dual clocks, 192 ns and 96 ns first become visible at 195 ns and 100 ns on t
 
 
 The first waiter stopped before either arm launched because its predecessor failed an obsolete receipt-key check. The owner repaired the predecessor and launched the heldout model under controller 29340. The replacement queue has its own `run03` outputs and uses the unchanged, previously compiled and hashed `run02` binaries. The mandatory heldout disposition is pinned in `evidence/predecessor-recovery.json`.
+
+## Serial short2 checkpoint
+
+Run03 preserves the original heldout validation, two illegal-input controls and six matched cases. After both short2 models retire 3,801 commands and their per-command writes agree, the controller publishes a SHA-bound grant under `n4-interleave/`. It runs N4 short2 synchronously and validates its owner receipt before launching the matched N4RMS short2. Both runners retain their existing binaries, native oracles, scorers and output paths. The four 16-token cases follow. The source, binary and command pins are in `evidence/interleave-pins.json`.
+
+A consumed launch claim or output directory prevents automatic replay. A prelaunch refusal leaves the four long cases eligible and defers only the unconsumed pilot to the original tail. The release watcher validates each original matched pair, waits for controller exit and an idle process table, and gives the dense RMS owner its original marker. A deferred pilot can run at that tail only upon verified dense completion and an idle slot. Persistent controller locks prohibit a second queue owner. Any unexpected controller termination leaves the one-shot artifacts intact for owner review.
+
+The transfer from the initial unlaunched waiter uses `queue.py --resume-idle` at its single initial waiting event. The binary, fixture and oracle checks run again. `interleave-order.json` binds the new controller and `n4-interleave/outcome.json` records actual dispatch or deferral. Run `python3 -B check_interleave.py` for the model-free ordering and exclusivity controls.
