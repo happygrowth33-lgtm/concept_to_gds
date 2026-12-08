@@ -11,7 +11,8 @@ module gemma_tensor_move(
     input wire rsp_valid, output wire rsp_ready, input wire rsp_error, input wire [127:0] rsp_data,
     input wire pair_valid, output wire pair_ready, input wire [31:0] pair_k, pair_v,
     output wire out_valid, input wire out_ready, output wire [31:0] out_data,
-    output wire out_last, output reg [14:0] out_position
+    output wire out_last, output reg [14:0] out_position,
+    input wire pair_rewind,input wire [15:0] rewind_position,rewind_epoch,input wire [31:0] rewind_base
 );
     `include "ffn_numeric.svh"
     localparam START=0, EMBED=1, GATHER=2, APPEND=3, REPLAY=4;
@@ -74,6 +75,11 @@ module gemma_tensor_move(
         if(reset) begin
             state<=IDLE; cache_valid<=0;
             for(i=0;i<18;i=i+1) lengths[i]<=0;
+        end else if(pair_rewind) begin
+            // The public prefix is still intact. Discard the speculative append cursors
+            // before the scheduler replays position zero of the failed pair.
+            state<=IDLE;cache_valid<=1;cache_base<=rewind_base;epoch<=rewind_epoch;
+            for(i=0;i<18;i=i+1) lengths[i]<=rewind_position;
         end else case(state)
             IDLE: if(cmd_valid) begin
                 done_tag<=cmd_tag; done_error<=0; done_bytes<=0;

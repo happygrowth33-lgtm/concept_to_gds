@@ -2,7 +2,7 @@
 `default_nettype none
 // Decoder command adapter for real embedding and cache movement.
 module gemma_move_endpoint (
-    input wire clk, resetn,
+    input wire clk, resetn,pair_rewind,input wire [15:0] rewind_position,input wire [31:0] rewind_base,
     input wire cmd_valid, output wire cmd_ready,
     input wire [7:0] cmd_op, cmd_layer,
     input wire [9:0] cmd_index,
@@ -60,7 +60,7 @@ module gemma_move_endpoint (
     assign retire_valid = resetn && state == COMPLETE;
 
     gemma_tensor_move move(
-        .clk(clk), .reset(!resetn || state==ABORT_MOVE),
+        .clk(clk), .reset(!resetn || state==ABORT_MOVE),.pair_rewind,.rewind_position,.rewind_base,.rewind_epoch(cmd_epoch),
         .cmd_valid(state==ISSUE), .cmd_ready(move_cmd_ready),
         .cmd_op(op==CACHE_BEGIN ? 8'd0 : op==EMBED ? 8'd1 : 8'd3),
         .cmd_tag({6'd0,retire_index}), .cmd_epoch(retire_epoch), .cmd_layer(layer[4:0]),

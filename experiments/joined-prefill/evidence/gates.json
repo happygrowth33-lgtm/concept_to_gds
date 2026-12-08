@@ -1,0 +1,33 @@
+{
+  "kind": "bounded integrations only",
+  "top": "gemma_decoder_kv260",
+  "verilator_complete_top_lint_error_count": 0,
+  "bounded_numerical": {
+    "mode0": [
+      "CUT 5 15959 697696 8192 32 2048",
+      "CUT 6 4127 175456 2048 8 512",
+      "CUT 7 4127 175456 2048 8 512",
+      "CUT 25 14093 698496 5120 20 1280",
+      "CUT 30 81440 4179296 5120 20 1280",
+      "DONE 1633 1633 0"
+    ],
+    "mode1": [
+      "CUT 5 17130 697696 8192 32 2048",
+      "CUT 6 4478 175456 2048 8 512",
+      "CUT 7 4517 175456 2048 8 512",
+      "CUT 25 16430 698496 5120 20 1280",
+      "CUT 30 90837 4179296 5120 20 1280",
+      "DONE 1633 1633 0"
+    ]
+  },
+  "boundary_tests": {
+    "kv_tb": "PASS 2304 shadow beats; sliding 511/512, global, prior read; 1152 position-0 public B fences; position-1 B error at beat 502; clear/incomplete refusal",
+    "publication_tb": "PASS public 511/512 second copy error publishes only 511, blocks 512 and new-session stale prefix; pre-copy second-position failure replays first before poisoning second",
+    "rewind_tb": "PASS native tensor_move restores 18 append lengths and replays position 511 after speculative 511/512"
+  },
+  "endpoint_adversarial_source": "4534987ad578ca9f0c6930bd65a8898b5a5918aa",
+  "trace_hashes": {
+    "mode0.log": "dafd86231883fb1ad858f11caa2adcb261dd2ddd31c453eb9b051a046a3f2d40",
+    "mode1.log": "fd799df5f188b192c0aa5774f531629312c7866839c0a746966c01b9b28bb8d2"
+  }
+}

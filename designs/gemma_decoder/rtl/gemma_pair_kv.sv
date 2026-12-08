@@ -27,7 +27,7 @@ module gemma_pair_kv(
     wire hit1=addr>=row1 && (addr-row1)<1024;
     wire stage_write=pair_active && op==10 && wr;
     wire stage_read=pair_active && op==11 && !wr &&
-        ((hit0 && complete[0][which]) || (hit1 && complete[1][which]));
+        ((hit0 && complete[0][which]) || (context_one && hit1 && complete[1][which]));
     wire intercept=stage_write || stage_read;
     wire owner=stage_write ? context_one : hit1;
     wire [31:0] offset=addr-(owner ? row1 : row0);

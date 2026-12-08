@@ -71,7 +71,7 @@ module gemma_decoder_system #(parameter DECK_FILE = "deck.hex", parameter READ_L
     assign scheduler_ready=local_route ? local_ready[active] : cmd_ready;
     assign external_retire_ready=retire_active && !local_route;
 
-    wire pair_active,context_one,kv_commit_one,pair_clear,commit_done,commit_fault;
+    wire pair_active,pair_rewind,context_one,kv_commit_one,pair_clear,commit_done,commit_fault;
     wire [31:0] kv_base;
     wire [15:0] pair_first_position;
     wire line_allowed;
@@ -98,7 +98,7 @@ module gemma_decoder_system #(parameter DECK_FILE = "deck.hex", parameter READ_L
     wire mem_ready,rsp_valid,rsp_error;
     wire [127:0] rsp_data;
 
-    gemma_move_endpoint movement(
+    gemma_move_endpoint movement(.pair_rewind,.rewind_position(pair_first_position),.rewind_base(kv_base),
         .cmd_valid(scheduler_valid && local_select[0]), .cmd_ready(local_ready[0]),
         .retire_valid(local_retire[0]), .retire_ready(retire_active && local_select[0]),
         .retire_fault(local_fault[0]), .retire_index(local_index[0]),

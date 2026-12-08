@@ -16,7 +16,7 @@ module gemma_decoder #(parameter DECK_FILE = "deck.hex") (
     input wire token_gather,token_pair,input wire [31:0] token_second_id,pair_scratch,
     output wire pair_active,cmd_shared,context_one,kv_commit,kv_commit_one,
     output wire [15:0] pair_first_position,output wire [31:0] kv_base,cmd_second_src0,cmd_second_dst,
-    output wire pair_clear,output reg first_published,input wire commit_done,commit_fault,
+    output wire pair_clear,output reg pair_rewind,first_published,input wire commit_done,commit_fault,
     input wire second_retire_ok,second_only_failed,
 
     output wire cmd_valid,
@@ -153,7 +153,7 @@ module gemma_decoder #(parameter DECK_FILE = "deck.hex") (
     integer i;
     always @(posedge clk) begin
         if (!resetn) begin
-            state <= IDLE;paired<=0;second<=0;copy_second<=0;replaying<=0;first_published<=0;
+            state <= IDLE;paired<=0;second<=0;copy_second<=0;replaying<=0;pair_rewind<=0;first_published<=0;
             session_valid <= 0;
             begin_job <= 0;
             gather_job <= 0;
@@ -173,7 +173,7 @@ module gemma_decoder #(parameter DECK_FILE = "deck.hex") (
             stale_completions <= 0;
             command <= 0;
         end else begin
-            first_published<=0;
+            first_published<=0;pair_rewind<=0;
             case (state)
                 IDLE: if (begin_valid) begin
                     paired<=0;second<=0;replaying<=0;
@@ -250,7 +250,7 @@ module gemma_decoder #(parameter DECK_FILE = "deck.hex") (
                             (!begin_job && terminal_token && gather_job && (!paired || second) && retire_token_id >= 262144)) begin
                             if(paired && ((second && !cmd_shared) || (cmd_shared && second_only_failed))) begin
                                 // No public copy has begun. Re-run the earlier token alone.
-                                paired<=0;second<=0;replaying<=1;gather_job<=0;pc<=1;state<=FETCH;
+                                paired<=0;second<=0;replaying<=1;pair_rewind<=1;gather_job<=0;pc<=1;state<=FETCH;
                             end else begin
                                 session_valid<=0;result_status<=ENDPOINT_FAIL;state<=RESPOND;
                             end
