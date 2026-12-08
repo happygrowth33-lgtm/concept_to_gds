@@ -138,7 +138,7 @@ module gemma_paired_head (
     end
     assign awaddr=wa[write_position];assign awlen=len[write_position];assign awvalid=av[write_position];
     assign wdata=wd[write_position];assign wvalid=wv[write_position];assign wlast=wl[write_position];
-    assign wstrb=16'hffff;assign bready=br[write_position];assign fault={2{sticky_fault}};
+    assign wstrb=16'hffff;assign bready=br[write_position];assign fault={2{sticky_fault}} & ~finished;
     always @(posedge clk) begin
         if(!resetn) begin
             state<=IDLE;phase<=0;finished<=0;base_position<=0;down_base<=0;act_position<=0;write_position<=0;read_finished<=0;

@@ -17,7 +17,7 @@ module gemma_decoder #(parameter DECK_FILE = "deck.hex") (
     output wire pair_active,cmd_shared,context_one,kv_commit,kv_commit_one,
     output wire [15:0] pair_first_position,output wire [31:0] kv_base,cmd_second_src0,cmd_second_dst,
     output wire pair_clear,output reg first_published,input wire commit_done,commit_fault,
-    input wire second_retire_ok,
+    input wire second_retire_ok,second_only_failed,
 
     output wire cmd_valid,
     input wire cmd_ready,
@@ -248,7 +248,7 @@ module gemma_decoder #(parameter DECK_FILE = "deck.hex") (
                         if (retire_fault || (cmd_shared && !second_retire_ok) || retire_read_bytes != cmd_read_bytes ||
                             retire_write_bytes != cmd_write_bytes ||
                             (!begin_job && terminal_token && gather_job && (!paired || second) && retire_token_id >= 262144)) begin
-                            if(paired && second && !cmd_shared) begin
+                            if(paired && ((second && !cmd_shared) || (cmd_shared && second_only_failed))) begin
                                 // No public copy has begun. Re-run the earlier token alone.
                                 paired<=0;second<=0;replaying<=1;gather_job<=0;pc<=1;state<=FETCH;
                             end else begin

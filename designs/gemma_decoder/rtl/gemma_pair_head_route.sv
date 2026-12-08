@@ -1,6 +1,6 @@
 module gemma_pair_head_route #(parameter integer VOCAB_ROWS=262144, BODY_PORTS=4)(
     input wire clk,resetn,cmd_shared,input wire [31:0] cmd_second_src0,cmd_second_dst,cmd_read_bytes,cmd_write_bytes,
-    output wire second_retire_ok,
+    output wire second_retire_ok,second_only_failed,
     input wire cmd_valid,output wire cmd_ready,input wire [7:0] cmd_op,
     input wire [9:0] cmd_index,input wire [15:0] cmd_epoch,cmd_position,
     input wire [31:0] cmd_width,cmd_rows,cmd_src0,cmd_src1,cmd_src2,cmd_dst,
@@ -93,6 +93,7 @@ module gemma_pair_head_route #(parameter integer VOCAB_ROWS=262144, BODY_PORTS=4
     wire [15:0] epochs[2],positions[2];wire [9:0] indices[2];
     wire [63:0] reads,writes;
     wire [1:0] complete;
+    assign second_only_failed=cmd_shared && complete[0] && faults==2'b10;
     assign paired_retire_fault=|faults;
     assign paired_retire_token_id=0;
     assign paired_retire_index=indices[0];assign paired_retire_epoch=epochs[0];assign paired_retire_position=positions[0];

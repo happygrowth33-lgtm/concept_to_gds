@@ -13,7 +13,7 @@ module gemma_decoder_system #(parameter DECK_FILE = "deck.hex", parameter READ_L
     input wire [31:0] token_id,
     input wire token_gather,token_pair,input wire [31:0] token_second_id,pair_scratch,
     output wire cmd_shared,kv_commit,first_published,output wire [31:0] cmd_second_src0,cmd_second_dst,
-    input wire second_retire_ok,
+    input wire second_retire_ok,second_only_failed,
 
     output wire local_memory_idle,
     output wire cmd_valid,

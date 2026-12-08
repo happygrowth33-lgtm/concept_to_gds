@@ -39,7 +39,7 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex", parameter READ_LI
     input wire [7:0] m_axi_bresp
 );
     localparam [31:0] BUILT_OPS = 32'h00035ffe;
-    wire token_pair,cmd_shared,second_retire_ok,kv_commit,first_published;
+    wire token_pair,cmd_shared,second_retire_ok,second_only_failed,kv_commit,first_published;
     wire [31:0] token_second_id,pair_scratch,cmd_second_src0,cmd_second_dst;
     wire local_memory_idle, projection_ready, head_ready;
     wire all_endpoints_idle=local_memory_idle && projection_ready && head_ready;
