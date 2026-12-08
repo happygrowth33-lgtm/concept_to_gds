@@ -1,0 +1,51 @@
+{
+  "head_clk_ns": 5,
+  "phase": "decode",
+  "median_decimal_gbs": 12.228618098008088,
+  "model_decimal_gbs": 12.229,
+  "scope": "KHH2 sustained full-vocabulary four-port read service; mixed R/W assumption for simulation",
+  "samples": [
+    {
+      "file": "1-head-short.stderr",
+      "sha256": "7f3e8e1e36ef9005880b22e072362323e7ae6232aedf776c6e9771e28412a9a8",
+      "cycles": 43784805,
+      "bytes": 2673910080,
+      "decimal_gbs": 12.213872278293806
+    },
+    {
+      "file": "1-head-storage.stderr",
+      "sha256": "1d8b773ad4f0df91a6723e4716f8aa84207330cdb384ad69678cd069a061d9cf",
+      "cycles": 43721293,
+      "bytes": 2673910080,
+      "decimal_gbs": 12.231614833532028
+    },
+    {
+      "file": "2-head-short.stderr",
+      "sha256": "2c5aa77e851fd7611016fd73b43c6cb77e4cfcfc44b39698a6a3595805298c0e",
+      "cycles": 43723401,
+      "bytes": 2673910080,
+      "decimal_gbs": 12.231025120850045
+    },
+    {
+      "file": "2-head-storage.stderr",
+      "sha256": "50f0f4b2edc093639d7c5e717bd4d4098ced4b8873d8888f70fc98809fb1a70f",
+      "cycles": 43740617,
+      "bytes": 2673910080,
+      "decimal_gbs": 12.226211075166132
+    },
+    {
+      "file": "3-head-short.stderr",
+      "sha256": "787b9dc6e7cf9e701513e0568c2080be14975d6667ecb5a9b68b4e10d761a32e",
+      "cycles": 43756142,
+      "bytes": 2673910080,
+      "decimal_gbs": 12.22187312583454
+    },
+    {
+      "file": "3-head-storage.stderr",
+      "sha256": "69a0af47b1acfa7586149bd89891296911d9e8b0a8b4a5d643fb041411b57142",
+      "cycles": 43713637,
+      "bytes": 2673910080,
+      "decimal_gbs": 12.2337570767676
+    }
+  ]
+}
