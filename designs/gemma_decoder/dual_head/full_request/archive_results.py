@@ -30,7 +30,7 @@ def main(push):
         while not (out/"result.json").is_file():
             state=read(RUN/"status.json")
             if state["state"]=="failed":
-                archive("failed-"+case,dict(case=case,state=state,scope="unqualified RTL simulation",
+                archive(("failed-"+case if (out/"launch.json").exists() else "blocked-before-"+case)+"-"+RUN.name,dict(case=case,state=state,scope="unqualified RTL simulation",
                      stdout_last=(out/"full.csv").read_bytes()[-450:].decode(errors="replace") if (out/"full.csv").is_file() else None,
                      stderr=(out/"full.err").read_text()[-800:] if (out/"full.err").is_file() else None),push)
                 return
@@ -38,7 +38,7 @@ def main(push):
         r=read(out/"result.json")
         a=audit(out)
         check(a["sha256"]==r["writes_sha256"] and a["commands"]==r["retirements"],"independent write audit failed")
-        archive(case,dict(simulator_source=SOURCE,receipt_sha256=sha(out/"result.json"),**r,independent_write_audit=a),push)
+        archive(case,dict(simulator_source=SOURCE,receipt_sha256=sha(out/"result.json"),**r,observer_write_audit=a),push)
         if arm=="scalar":
             match=RUN/f"matched-{shape}{n}.json"
             while not match.exists():

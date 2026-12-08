@@ -4,6 +4,7 @@ from collections import Counter
 from itertools import zip_longest
 from pathlib import Path
 from prepare import D, PINS, RUN, check, read, sha
+from audit_writes import audit
 
 SOURCE={"short":("full16-lines1-24-12-run","full16-run/fixture","e46ca444a7852c3368ad03796fb99bb9de3c18b653ae6b9f178e780b38ecda37"),
         "storage":("storage16-lines1-24-12-run","storage16-lines1-24-12-run/fixture","bb39eb53427579a24f7030ed63128837473ed2a62d1051371a4d5b988ff0f77e")}
@@ -112,7 +113,9 @@ def score(arm,shape,count,out):
     for row in full:
         if row[0]=="retire":ops[int(row[3])]+=int(row[-1])
     first=intervals[len(prompt)-1]["end_cycle"]; end=intervals[-1]["end_cycle"]; start=intervals[0]["start_cycle"]
-    return dict(arm=arm,prompt=shape,outputs=count,positions=n,retirements=nret,ffn_commands=ffn,
+    write_check=audit(out)
+    check(write_check['commands']==nret,'per-descriptor write transcript count mismatch')
+    return dict(independent_write_audit=write_check,arm=arm,prompt=shape,outputs=count,positions=n,retirements=nret,ffn_commands=ffn,
                 output_ids=ids,delivered_hex="".join(req["pieces_hex"][str(t)] for t in ids),
                 hardware_feedback_edges=count-1,per_op_service_sys_cycles=ops,prompt_to_first_ns=(first-start)*8,
                 post_first_to_final_ns=(end-first)*8,prompt_to_final_ns=(end-start)*8,

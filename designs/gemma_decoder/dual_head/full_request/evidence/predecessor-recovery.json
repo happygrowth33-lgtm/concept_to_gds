@@ -1,0 +1,9 @@
+{
+  "directory": "holdout16-lines1-24-12-run",
+  "status_file": "queue-status.json",
+  "pid": 29340,
+  "identity": "Tue Dec  8 14:35:36 2026     /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+  "plan_sha256": "1b851ee9d5ac25998dc43bbcc12d03992f3c68cd6dc187537cb59b75be387989",
+  "joined_receipt_sha256": "e75170bce4e00635183f3f1251ef3bb4b82cc7d3e7b3652bf450a237573c087e",
+  "predecessor_failed_before_launch": true
+}

@@ -10,7 +10,7 @@ import tarfile
 
 HERE=Path(__file__).resolve().parent
 D=Path("/Users/brian/Desktop/Project/Concept_To_GDS/build/kv260-gemma-dma-evolve")
-RUN=D/"tier1-whole-request-run02"
+RUN=D/"tier1-whole-request-run03"
 PINS={"scalar":"f02db4b0d74e189701eb3d9f9c1e695faaa6603a4992c990b2645300dbad9f29",
       "tier1":"db341fb74a24fb87cd47c09222a603ac7b108bd7a4c9018e556b3fe1eb499a8f"}
 

@@ -11,7 +11,10 @@ import time
 from prepare import D, HERE, PINS, RUN, check, read, sha
 from score import inputs, score
 
-HOLDOUT=D/"holdout16-lines1-24-12-run"
+def predecessor():
+    plan=read(HERE/"evidence/predecessor-recovery.json")
+    return D/plan["directory"],plan
+
 ORDER=[(shape,n,arm) for shape,n in (("short",2),("short",16),("storage",16)) for arm in ("tier1","scalar")]
 
 
@@ -33,18 +36,20 @@ def active():
 
 
 def ready():
-    s=read(HOLDOUT/"queue-status.json")
-    check(s["controller_pid"]==94470 and s["controller_identity"].startswith("Tue Dec  8 13:33:59 2026"),"heldout identity changed")
+    heldout,plan=predecessor()
+    check(sha(heldout/"queue-plan.json")==plan["plan_sha256"],"heldout recovery plan drift")
+    s=read(heldout/plan["status_file"])
+    check(s["controller_pid"]==plan["pid"] and s["controller_identity"]==plan["identity"],"heldout identity changed")
     check(s["state"] not in ("failed","blocked_joined_error"),"predecessor requires owner disposition: "+s["state"])
     if s["state"]!="complete":return False
-    f=HOLDOUT/"result.json"
+    f=heldout/"result.json"
     check(s["result_sha256"]==sha(f),"heldout receipt digest")
     r=read(f)
     check(r["complete"] and r["sim_return"]=="0" and r["input_positions"]==34 and r["feedback_edges"]==15
           and r["retirements"]==18477 and len(r["ddr_ids"])==16 and r["ddr_ids"]==r["mmio_ids"],"incomplete heldout")
-    ps=sp.run(["ps","-p","94470","-o","lstart=,comm="],capture_output=True,text=True)
+    ps=sp.run(["ps","-p",str(plan["pid"]),"-o","lstart=,comm="],capture_output=True,text=True)
     check(ps.returncode in (0,1),"heldout PID unobservable")
-    return (not ps.stdout.strip().startswith("Tue Dec  8 13:33:59 2026")) and not active()
+    return (not ps.stdout.strip().startswith(plan["identity"].split("     /")[0])) and not active()
 
 
 def check_binary(arm):
@@ -113,8 +118,9 @@ def compare(shape,count):
 def main():
     (RUN/"controller.lock").touch(exist_ok=False)
     prepare_inputs()
-    put(RUN/"order.json",dict(order=ORDER,heldout=str(HOLDOUT),scope="whole decoder RTL simulation"))
-    state("waiting_for_scalar_heldout",predecessor=str(HOLDOUT/"queue-status.json"),active_full_sim=active())
+    heldout,plan=predecessor()
+    put(RUN/"order.json",dict(order=ORDER,heldout=str(heldout),scope="whole decoder RTL simulation"))
+    state("waiting_for_scalar_heldout",predecessor=str(heldout/plan["status_file"]),active_full_sim=active())
     while not ready():time.sleep(30)
     for arm in ("tier1","scalar"):
         bad=RUN/(arm+"-illegal")
