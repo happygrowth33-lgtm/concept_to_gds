@@ -7,5 +7,6 @@
   "last_completed_position": 24,
   "simulator_process_observed_live": true,
   "terminal_code_or_score_present": false,
-  "verified_short_predecessor": true
+  "verified_short_predecessor": true,
+  "superseded_by_accepted_storage_trace": "f0da16387295273d874e0f2a6173803bdacd23d7"
 }

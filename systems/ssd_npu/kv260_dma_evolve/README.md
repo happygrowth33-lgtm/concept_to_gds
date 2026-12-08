@@ -1,6 +1,6 @@
 # KV260 Gemma evolution campaign
 
-The physical objective is delivered Gemma 3 270M output tokens/s. The current board reference uses the four-port KHH2 vocabulary head and a CPU model body. The Gen3b result uses a two-port head and offloads 17 prefill FFNs. The selected img03 decoder runs the whole graph in RTL simulation. [Original fixed physical contract](physical-contract.md)
+The physical objective is delivered Gemma 3 270M output tokens/s. The current board reference uses the four-port KHH2 vocabulary head and a CPU model body. The Gen3b result uses a two-port head and offloads 17 prefill FFNs. Hybrid img02 reached the board and failed the held-out token gate. The separate img03 scalar decoder completed both whole-request RTL simulations. [Original fixed physical contract](physical-contract.md)
 
 ## Current results
 
@@ -9,8 +9,10 @@ The physical objective is delivered Gemma 3 270M output tokens/s. The current bo
 | KHH2 img04, board, libc .18 | **10.5558** | **16.7478** | Head-only physical incumbent. Matched CPU control 7.0475 / 9.3561. [Board control](roofline/khh2-libc18-control/README.md) |
 | Gen3b stock, board, libc .18 | 9.5652 | 13.7035 | Coherent result buffer, 17 prefill FFNs, QKV off, NEON. |
 | Gen3b cacheable, board, libc .18 | **9.9187** | **13.7002** | Same firmware as stock. Median paired changes **+3.6414% / −0.0442%**. [Board crossover](gen23/cacheable-return/README.md) |
+| Hybrid img02, board, libc .18 | Rejected | Rejected | Routed and programmed; four shadowed short/storage qualifications passed. Per-call holdout first diverged at token 8 (expected 506, got 496). The timed cohort never started. Starter restored. [Route, board and rejection receipt](results/hybrid-img02/README.md) |
 | Resident img03 short, RTL MMIO cycles at assumed 125 MHz | **15.0339** | **17.5569** | Single six-position prompt, 16 outputs, 15 feedback positions, synthetic 24/12 DDR response. Host tokenization, launch and delivery fall outside the timing interval. [Accepted short trace](https://github.com/happygrowth33-lgtm/concept_to_gds/tree/c9e44e1f978a7596c35abc9ca2a3c600aed4aaa8/designs/gemma_decoder/tb/ffn4/evidence/short16-lines1-24-12) |
-| Resident img03 storage, RTL | Pending | Pending | At 03:22 UTC on 8 Dec 2026, 25 of 43 positions had completed. [Live checkpoint](results/storage-status.json). A scored two-prompt resident result requires the terminal storage oracle. |
+| Resident img03 storage, RTL MMIO cycles at assumed 125 MHz | **8.9028** | **16.9817** | 28 prompt positions plus 15 feedback positions. All 16 native and Ollama IDs and all 83 delivered bytes matched. [Accepted storage trace](https://github.com/happygrowth33-lgtm/concept_to_gds/tree/f0da16387295273d874e0f2a6173803bdacd23d7/designs/gemma_decoder/tb/ffn4/evidence/storage16-lines1-24-12) |
+| Resident img03 short + storage, same RTL and clock assumption | **11.1832** | **17.2645** | 32 outputs divided by the summed MMIO intervals and 30 divided by the summed post-first intervals. One deterministic simulation per prompt; physical rates remain unmeasured. [Reproduction and traffic](results/README.md) |
 
 Board rates use three rounds of the six-position short and 28-position storage prompts, each delivering 16 tokens. Each round divides 32 by the sum of in-process prompt-to-final seconds and 30 by the sum of post-first seconds. Each column uses its own median. KHH2 and Gen3b used different firmware and were benchmarked in separate trials. The two Gen3b arms were interleaved. [Traffic, footprint, clock domains and applicable ceiling](results/README.md)
 

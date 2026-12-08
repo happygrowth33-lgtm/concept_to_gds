@@ -1,0 +1,32 @@
+{
+  "allocated_bytes": 547340288,
+  "archive_and_unlink": {
+    "guest_available_bytes_delta": 547336192,
+    "host_available_bytes_delta": -539205632,
+    "sparse_vm_allocated_bytes_delta": 49152
+  },
+  "archive_manifest_sha256": "89a93e82fc320b7d9c6d494bbcb91002e98cf93a5afd537c707879608a152482",
+  "cleanup_receipt_sha256": "94f53030605b695f5be3d6889910a1fb88881d0da2c8495f3039fb96fbf7920e",
+  "clearance_sha256": "3bbcaed9a8bee05950a1d253fbd3209f3e1efda3c825caef942076344f68afb0",
+  "guest_files": {
+    "placed.dcp": {
+      "bytes": 185561337,
+      "sha256": "2f63be04e84bee1fba5f6d56ccf78d79ce63d8b25879a8a63368800c354aff66"
+    },
+    "routed.dcp": {
+      "bytes": 197942853,
+      "sha256": "6758409d0bc7a132bf02f93dc0816093d7b36471510a59276deb658b3476c2e6"
+    },
+    "synthesized.dcp": {
+      "bytes": 163817367,
+      "sha256": "3019167c30c5bc1ee586d938c35f00484ee3d9cb1c8c4e7824a0d4274ec17d36"
+    }
+  },
+  "logical_bytes": 547321557,
+  "physical_gate_sha256": "813e1175f971fe46fc574aa66b8207c586a19deb2cabc135c6e748ebf3e580a8",
+  "unlink_interval": {
+    "guest_available_bytes_delta": 547336192,
+    "host_available_bytes_delta": -12288,
+    "sparse_vm_allocated_bytes_delta": 16384
+  }
+}

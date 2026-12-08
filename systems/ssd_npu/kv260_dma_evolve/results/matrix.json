@@ -49,5 +49,50 @@
         "write_payload_B": 18509184
       }
     }
+  },
+  "img03_short_storage_rtl": {
+    "post_first": {
+      "mmio_tokens_s_at_assumed_125MHz": 17.264485621639157,
+      "summed_mmio_clocks": 217208904,
+      "tokens": 30,
+      "wire_only_tokens_s_upper_at_125MHz": 27.374754475827107
+    },
+    "prompt_to_final": {
+      "mmio_tokens_s_at_assumed_125MHz": 11.183174055765333,
+      "summed_mmio_clocks": 357680206,
+      "tokens": 32,
+      "wire_only_tokens_s_upper_at_125MHz": 19.742647482709785
+    }
+  },
+  "img03_storage_rtl": {
+    "clock_assumption_Hz": 125000000,
+    "commands": 23355,
+    "excluded_startup_clocks": 1072,
+    "phases": {
+      "post_first": {
+        "max_port_direction_beats": 68683845,
+        "mmio_clocks": 110413290,
+        "mmio_tokens_s_at_assumed_125MHz": 16.981651393595826,
+        "read_B": 4302859856,
+        "wire_only_tokens_s_upper_at_125MHz": 27.298995855575644,
+        "write_payload_B": 13232460
+      },
+      "prefill_through_first": {
+        "max_port_direction_beats": 52299659,
+        "mmio_clocks": 114234320,
+        "mmio_tokens_s_at_assumed_125MHz": 1.0942420806636743,
+        "read_B": 3207718320,
+        "wire_only_tokens_s_upper_at_125MHz": 2.3900729448350706,
+        "write_payload_B": 24612788
+      },
+      "prompt_to_final": {
+        "max_port_direction_beats": 120983504,
+        "mmio_clocks": 224647610,
+        "mmio_tokens_s_at_assumed_125MHz": 8.902832307007406,
+        "read_B": 7510578176,
+        "wire_only_tokens_s_upper_at_125MHz": 16.53117932507559,
+        "write_payload_B": 37845248
+      }
+    }
   }
 }

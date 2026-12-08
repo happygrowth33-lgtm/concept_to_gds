@@ -1,0 +1,125 @@
+{
+  "accepted_delivered_tokens_s": null,
+  "accepted_post_first_tokens_s": null,
+  "bitstream_sha256": "72af9b074013d6b980f21d6cc88c4892f0e89b53b29d6551cf09e30c16c09292",
+  "board_programming_observed": true,
+  "cdc_constraint_groups": 85,
+  "collection_sha256": "20eebcc5de70940602e00edffef57852e6fd360e03ac3dcdf9c1337519dfc2b7",
+  "completed_shadowed_qualifications": [
+    {
+      "children": 8076,
+      "collectives": 2019,
+      "copied_at_stage_B": 0,
+      "copied_during_commands_B": 1708769280,
+      "prompt_slot": "short",
+      "weight_mode": "per_call"
+    },
+    {
+      "children": 8076,
+      "collectives": 2019,
+      "copied_at_stage_B": 106536960,
+      "copied_during_commands_B": 0,
+      "prompt_slot": "short",
+      "weight_mode": "resident"
+    },
+    {
+      "children": 8076,
+      "collectives": 2019,
+      "copied_at_stage_B": 0,
+      "copied_during_commands_B": 1708769280,
+      "prompt_slot": "storage",
+      "weight_mode": "per_call"
+    },
+    {
+      "children": 8076,
+      "collectives": 2019,
+      "copied_at_stage_B": 106536960,
+      "copied_during_commands_B": 0,
+      "prompt_slot": "storage",
+      "weight_mode": "resident"
+    }
+  ],
+  "domain_slacks_ns": {
+    "head_max": 0.206,
+    "head_min": 0.009,
+    "prefill_max": 1.126,
+    "prefill_min": 0.01
+  },
+  "first_attempt_prelaunch_exit": 75,
+  "fully_routed_nets": 134394,
+  "heldout": {
+    "expected_token": 506,
+    "first_different_token_one_based": 8,
+    "mode": "per_call",
+    "observed_token": 496,
+    "request_receipt_sha256": "671457e4384c8bd06e93617d96e8f7041f991f71a7840e3a3de2ff00e206ae03"
+  },
+  "heldout_localization": {
+    "head_shadow_errors": 0,
+    "head_shadows_including_warmup": 17,
+    "hybrid": {
+      "first": 496,
+      "lead_q40": 17796095012672,
+      "radius_q40": 3860491908,
+      "runner_q40": 17758125577168,
+      "second": 506
+    },
+    "khh2_cpu_body": {
+      "first": 506,
+      "lead_q40": 17853354498624,
+      "radius_q40": 3851479172,
+      "runner_q40": 17796271667488,
+      "second": 496
+    },
+    "sample_errors": 0,
+    "sampled_matrices": 2142,
+    "sampled_q40_values": 13068
+  },
+  "libc": "2.35-0ubuntu3.18",
+  "physical_gate_sha256": "813e1175f971fe46fc574aa66b8207c586a19deb2cabc135c6e748ebf3e580a8",
+  "physical_job": "head4-body4-prefill-img02",
+  "qualification": "rejected",
+  "replay_sha256": "72c6c0808e66a0bb44ba27b1b53806188697db696bda3f96534a5c92d4abc4f6",
+  "resource_usage_and_capacity": {
+    "Block RAM Tile": [
+      78.0,
+      144
+    ],
+    "CLB LUTs": [
+      81954.0,
+      117120
+    ],
+    "CLB Registers": [
+      65905.0,
+      234240
+    ],
+    "DSPs": [
+      30.0,
+      1248
+    ],
+    "URAM": [
+      8.0,
+      64
+    ]
+  },
+  "routed_skew_check": "unmeasured; frozen run did not emit report_bus_skew",
+  "same_boot_as_khh2_control": true,
+  "second_attempt_exit": 1,
+  "source_archive_sha256": "7819454d5add630158c9c8ae616ea80aff034d89171343b6584831adfcc350f0",
+  "source_revision": "44d666df8d1108e2b28a70e92c23aaf280a6f1bc",
+  "starter_restored": true,
+  "terminal_sha256": "81d2609eb49bf42c13e298b97c25c6e28335ae829f73f04dc1b59356b7a1a21e",
+  "timed_cohort_requests": 0,
+  "timing_ns": {
+    "WHS": 0.009,
+    "WNS": 0.206,
+    "WPWS": 1.0,
+    "endpoints": [
+      208898,
+      207938,
+      76354
+    ]
+  },
+  "verified_collection_files": 27,
+  "verified_origin_files": 16
+}

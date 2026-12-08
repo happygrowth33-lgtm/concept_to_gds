@@ -12,11 +12,12 @@ from statistics import median
 HERE = Path(__file__).resolve().parent
 CAMPAIGN = HERE.parent
 SHORT = "c9e44e1f978a7596c35abc9ca2a3c600aed4aaa8"
-SOURCE = "designs/gemma_decoder/tb/ffn4/evidence/short16-lines1-24-12"
+STORAGE = "f0da16387295273d874e0f2a6173803bdacd23d7"
 
 
-def file_at(rev, name):
-    return subprocess.check_output(["git", "-C", HERE, "show", f"{rev}:{SOURCE}/{name}"])
+def file_at(rev, prompt, name):
+    path = f"designs/gemma_decoder/tb/ffn4/evidence/{prompt}16-lines1-24-12"
+    return subprocess.check_output(["git", "-C", HERE, "show", f"{rev}:{path}/{name}"])
 
 
 def pair_rate(pair):
@@ -46,11 +47,11 @@ def board():
             "khh2_active_GB_s": size * 199999998 / ticks / 1e9}
 
 
-def resident():
-    result = json.loads(file_at(SHORT, "result.json"))
-    assert result["complete"] and result["input_positions"] == 21 and result["feedback_edges"] == 15
+def resident(rev, prompt, prefill_positions):
+    result = json.loads(file_at(rev, prompt, "result.json"))
+    assert result["complete"] and result["input_positions"] == prefill_positions + 15 and result["feedback_edges"] == 15
     assert result["source_binding"]["physical_stage_revision"] == "cb952992c6248db7253c5cc91efaf6c4eefbde1d"
-    axi = gzip.decompress(file_at(SHORT, "axi.csv.gz"))
+    axi = gzip.decompress(file_at(rev, prompt, "axi.csv.gz"))
     assert hashlib.sha256(axi).hexdigest() == result["raw_sha256"]["axi.csv"]
     rows = csv.DictReader(io.StringIO(axi.decode("ascii")))
     mmio = result["mmio_intervals"]
@@ -62,7 +63,7 @@ def resident():
         ports = list(group)
         assert [int(r["hp"]) for r in ports] == list(range(4))
         counts += 1
-        phase = phases["post_first" if key[0] >= 6 else "prefill_through_first"]
+        phase = phases["post_first" if key[0] >= prefill_positions else "prefill_through_first"]
         for r, total in zip(ports, sum_hp):
             rd, wr = 16 * int(r["r"]), int(r["wbytes"])
             phase["read_B"] += rd
@@ -84,4 +85,15 @@ def resident():
 
 
 if __name__ == "__main__":
-    print(json.dumps({"board": board(), "img03_short_rtl": resident()}, indent=2, sort_keys=True))
+    short = resident(SHORT, "short", 6)
+    storage = resident(STORAGE, "storage", 28)
+    pair = {}
+    for phase, tokens in (("prompt_to_final", 32), ("post_first", 30)):
+        observations = [r["phases"][phase] for r in (short, storage)]
+        clocks = sum(x["mmio_clocks"] for x in observations)
+        beats = sum(x["max_port_direction_beats"] for x in observations)
+        pair[phase] = {"tokens": tokens, "summed_mmio_clocks": clocks,
+                       "mmio_tokens_s_at_assumed_125MHz": tokens * 125000000 / clocks,
+                       "wire_only_tokens_s_upper_at_125MHz": tokens * 125000000 / beats}
+    print(json.dumps({"board": board(), "img03_short_rtl": short, "img03_storage_rtl": storage,
+                      "img03_short_storage_rtl": pair}, indent=2, sort_keys=True))
