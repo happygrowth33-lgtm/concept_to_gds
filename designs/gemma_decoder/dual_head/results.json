@@ -1,0 +1,188 @@
+{
+  "rtl_and_harness_commit": "4cc37bd1c5d2f8ee161b17bfa541c7c9070565f9",
+  "base_commit": "692b0fa99a6774530a119c5d3be207e87f4090b2",
+  "bridge_author_source_sha256": "f5a950c61352092dded9121c9c166a9dcaefee98c5a70fc97d39f0412c826560",
+  "derived_bridge_sha256": "c5d273d211c7ed3fe372312aa8b3ab924d2576a08f901e72bec1ff4422d179d7",
+  "original_and_replayed_property_set_sha256": "1fd5fcb787bb9e1dde776de36e1090f7ac645439cac953ceeb4cbd9c49121abe",
+  "candidate_input_manifest_sha256": "03e1e33eec9189eb1c800711edb1bb39185f912a76a2c67357706fb1d48b8695",
+  "native_input_hashes": {
+    "projections.bin": "f32668d690a946517d499483e16e8ce6fab60181ab737def5b4a87342bdc09d1",
+    "cases.tsv": "185be5d8c6d9a917afe0d86e38cc25610578aa0ca024b8642d5c202c00fdf8c2",
+    "op16-blk.0.attn_q.weight/act.bin": "71d7a6836e96ef76cd081586290e3f277c453680929527dda0af69591a254303",
+    "op16-blk.0.attn_q.weight/gate.bin": "c5870b17f9c814ba0cf8bcc594835f508a8e42e306c27d6970a5d9690213e9a0",
+    "L10-decode-0/act.bin": "ada698ac97d53b1540eee9d6b97f4ab01257c531690c34e6a0f6ade7c86965c2",
+    "L10-decode-0/down.bin": "ec04e50c53eb35fa9ebea70cfd98151c353cc56e39ba4c413f9e323f621536ed"
+  },
+  "all_nine_witnesses_sha256": "2eb4a90782f39e63483f1fd8eb52481179c58c9d23253f5faa5f927a8ec7a902",
+  "witness_bytes": 368968,
+  "phase_definition": "offset added to the first half-period head edge, system first rising edge 4000ps; scalar edges coincide",
+  "job_elapsed_boundaries": "from driver issuing command through seven cycles of retirement backpressure before final retirement handshake; synthetic HP responder scales with the head clock",
+  "numeric_profiles": [
+    {
+      "mode": "single",
+      "head_period_ps": 8000,
+      "first_edge_offset_ps": 0,
+      "projected_command_elapsed_ps": {
+        "op16-blk.0.attn_q.weight": 106112000,
+        "L10-decode-0": 599336000
+      }
+    },
+    {
+      "mode": "dual",
+      "head_period_ps": 5000,
+      "first_edge_offset_ps": 731,
+      "projected_command_elapsed_ps": {
+        "op16-blk.0.attn_q.weight": 66384000,
+        "L10-decode-0": 374632000
+      }
+    },
+    {
+      "mode": "dual",
+      "head_period_ps": 5000,
+      "first_edge_offset_ps": 0,
+      "projected_command_elapsed_ps": {
+        "op16-blk.0.attn_q.weight": 66392000,
+        "L10-decode-0": 374632000
+      }
+    },
+    {
+      "mode": "dual",
+      "head_period_ps": 5000,
+      "first_edge_offset_ps": 1,
+      "projected_command_elapsed_ps": {
+        "op16-blk.0.attn_q.weight": 66392000,
+        "L10-decode-0": 374632000
+      }
+    },
+    {
+      "mode": "dual",
+      "head_period_ps": 5000,
+      "first_edge_offset_ps": 2499,
+      "projected_command_elapsed_ps": {
+        "op16-blk.0.attn_q.weight": 66384000,
+        "L10-decode-0": 374632000
+      }
+    },
+    {
+      "mode": "dual",
+      "head_period_ps": 6000,
+      "first_edge_offset_ps": 1177,
+      "projected_command_elapsed_ps": {
+        "op16-blk.0.attn_q.weight": 79648000,
+        "L10-decode-0": 449560000
+      }
+    },
+    {
+      "mode": "dual",
+      "head_period_ps": 6000,
+      "first_edge_offset_ps": 0,
+      "projected_command_elapsed_ps": {
+        "op16-blk.0.attn_q.weight": 79640000,
+        "L10-decode-0": 449544000
+      }
+    },
+    {
+      "mode": "dual",
+      "head_period_ps": 6000,
+      "first_edge_offset_ps": 1,
+      "projected_command_elapsed_ps": {
+        "op16-blk.0.attn_q.weight": 79640000,
+        "L10-decode-0": 449544000
+      }
+    },
+    {
+      "mode": "dual",
+      "head_period_ps": 6000,
+      "first_edge_offset_ps": 2999,
+      "projected_command_elapsed_ps": {
+        "op16-blk.0.attn_q.weight": 79648000,
+        "L10-decode-0": 449560000
+      }
+    }
+  ],
+  "job_traffic": {
+    "lm8": {
+      "accepted_read_beats": 383,
+      "accepted_write_bytes": 4,
+      "accepted_b": 1
+    },
+    "op16_a53": {
+      "accepted_read_beats": 43563,
+      "accepted_write_bytes": 4096,
+      "accepted_b": 16
+    },
+    "op17_a53": {
+      "accepted_read_beats": 261163,
+      "accepted_write_bytes": 2560,
+      "accepted_b": 10
+    }
+  },
+  "scheduled_sequence": [
+    1,
+    2,
+    14,
+    2,
+    14
+  ],
+  "scheduled_witness": {
+    "final_epoch": 9,
+    "issued": 5,
+    "retired": 5,
+    "stale": 0,
+    "local_f32_checked": 1280,
+    "lm_token_writes_checked": 2,
+    "committed_token": 7,
+    "abort_on_either_reset": true,
+    "external_axi_fabric_reset_on_abort": true
+  },
+  "formal": {
+    "bridge_induction": {
+      "status": "PASS",
+      "status_sha256": "4d489b9bfaac73d73a64a4023bf4d947ca1d4216d9f72864c97bfb6a2bc07d56"
+    },
+    "bridge_cover": {
+      "status": "PASS",
+      "status_sha256": "cc738ba80399aa89c77984a8ed44a7d391c3f0e429624f66e5696894862bb383"
+    },
+    "fifo_bmc16": {
+      "status": "PASS",
+      "status_sha256": "457b80d6f7a2536b96d56dff265993f0d47bd372a336a03686ed6c23a0d81097"
+    },
+    "fifo_cover": {
+      "status": "PASS",
+      "status_sha256": "c64cd1e86b7f62337279d990860d37ca6636f5812efd86b6d24dfd010434d5f0"
+    }
+  },
+  "fifo_seeded_transfers": 40000,
+  "physical_stage": {
+    "166.667": {
+      "stage_manifest_sha256": "6e83e9bfef845b1cb45bcc66208779e0b6218dceec2a6b68e6de138314d296e6",
+      "bd_fixture_cases": 7,
+      "mapped_design_fixture_cases": 13,
+      "board_declarations": 155
+    },
+    "200": {
+      "stage_manifest_sha256": "32fc30b4f413ddd1be576d4314889004a96b1d0ee86ba6ffce13f8362a3999a3",
+      "bd_fixture_cases": 7,
+      "mapped_design_fixture_cases": 13,
+      "board_declarations": 155
+    }
+  },
+  "source_negative_controls": [
+    "missing_bd_clock_checks",
+    "corrupt_bd_clock_checks"
+  ],
+  "physical_state": "offline logic and graph fixtures only; actual Vivado validation/synthesis/CDC/routed slack, board and full-device token rates unmeasured",
+  "local_evidence_relative_to_head_cdc_r30_run": [
+    "r36-contract",
+    "r36-source-controls",
+    "r36-numeric",
+    "r36-scheduled-dual",
+    "r36-scheduled-single",
+    "bridge-r35_prove",
+    "bridge-r35_cover",
+    "fifo-r35_bmc",
+    "fifo-r35_cover",
+    "fifo-r36-stress.log"
+  ]
+}
