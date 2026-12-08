@@ -1,0 +1,276 @@
+{
+  "all_issue_to_retire": {
+    "candidate": 223104,
+    "old_24_12": 220209,
+    "scalar": 220209
+  },
+  "bytes_per_descriptor": {
+    "1": 2560,
+    "2": 2560,
+    "3": 2560,
+    "4": 688,
+    "5": 4096,
+    "6": 1024,
+    "7": 1024,
+    "8": 1024,
+    "9": 1024,
+    "10": 1024,
+    "11": 1024,
+    "12": 1024,
+    "13": 1024,
+    "14": 1024,
+    "15": 1024,
+    "16": 1024,
+    "17": 1024,
+    "18": 1024,
+    "19": 1024,
+    "20": 1024,
+    "21": 1024,
+    "22": 1024,
+    "23": 4096,
+    "24": 1088,
+    "25": 2560,
+    "26": 2560,
+    "27": 2560,
+    "28": 2560,
+    "29": 688,
+    "30": 2560,
+    "31": 2560,
+    "32": 2560
+  },
+  "candidate_endpoint_clock": 224248,
+  "credited_scope": "first token layer zero through PC32, rotary position zero, no generated tokens",
+  "ffn_in_sha": "d98ceb744f459dd3bfa9eec0a387741d907631ea0eba981b8f5d7a2bc8a55210",
+  "ffn_out_sha": "0d164bef5e1fa0eea78c186bb34e35141be116d7fec8e47d1518978b9ca67b38",
+  "independent_native_bytes": 53664,
+  "matched_bus_rows": 132,
+  "op8_issue_to_retire": {
+    "9": {
+      "candidate": 3288,
+      "old_24_12": 2709,
+      "scalar": 2709
+    },
+    "12": {
+      "candidate": 3288,
+      "old_24_12": 2709,
+      "scalar": 2709
+    },
+    "15": {
+      "candidate": 3288,
+      "old_24_12": 2709,
+      "scalar": 2709
+    },
+    "18": {
+      "candidate": 3288,
+      "old_24_12": 2709,
+      "scalar": 2709
+    },
+    "21": {
+      "candidate": 3288,
+      "old_24_12": 2709,
+      "scalar": 2709
+    }
+  },
+  "pc_intervals": {
+    "0": {
+      "delta_clocks": 0,
+      "observed_clocks": 3,
+      "op": 1,
+      "scalar_clocks": 3
+    },
+    "1": {
+      "delta_clocks": 0,
+      "observed_clocks": 3250,
+      "op": 2,
+      "scalar_clocks": 3250
+    },
+    "2": {
+      "delta_clocks": 0,
+      "observed_clocks": 5364,
+      "op": 3,
+      "scalar_clocks": 5364
+    },
+    "3": {
+      "delta_clocks": 0,
+      "observed_clocks": 7155,
+      "op": 4,
+      "scalar_clocks": 7155
+    },
+    "4": {
+      "delta_clocks": 0,
+      "observed_clocks": 5230,
+      "op": 5,
+      "scalar_clocks": 5230
+    },
+    "5": {
+      "delta_clocks": 0,
+      "observed_clocks": 13373,
+      "op": 16,
+      "scalar_clocks": 13373
+    },
+    "6": {
+      "delta_clocks": 0,
+      "observed_clocks": 3425,
+      "op": 16,
+      "scalar_clocks": 3425
+    },
+    "7": {
+      "delta_clocks": 0,
+      "observed_clocks": 3425,
+      "op": 16,
+      "scalar_clocks": 3425
+    },
+    "8": {
+      "delta_clocks": 0,
+      "observed_clocks": 2931,
+      "op": 4,
+      "scalar_clocks": 2931
+    },
+    "9": {
+      "delta_clocks": 579,
+      "observed_clocks": 3288,
+      "op": 8,
+      "scalar_clocks": 2709
+    },
+    "10": {
+      "delta_clocks": 0,
+      "observed_clocks": 2148,
+      "op": 9,
+      "scalar_clocks": 2148
+    },
+    "11": {
+      "delta_clocks": 0,
+      "observed_clocks": 2930,
+      "op": 4,
+      "scalar_clocks": 2930
+    },
+    "12": {
+      "delta_clocks": 579,
+      "observed_clocks": 3288,
+      "op": 8,
+      "scalar_clocks": 2709
+    },
+    "13": {
+      "delta_clocks": 0,
+      "observed_clocks": 2148,
+      "op": 9,
+      "scalar_clocks": 2148
+    },
+    "14": {
+      "delta_clocks": 0,
+      "observed_clocks": 2931,
+      "op": 4,
+      "scalar_clocks": 2931
+    },
+    "15": {
+      "delta_clocks": 579,
+      "observed_clocks": 3288,
+      "op": 8,
+      "scalar_clocks": 2709
+    },
+    "16": {
+      "delta_clocks": 0,
+      "observed_clocks": 2148,
+      "op": 9,
+      "scalar_clocks": 2148
+    },
+    "17": {
+      "delta_clocks": 0,
+      "observed_clocks": 2930,
+      "op": 4,
+      "scalar_clocks": 2930
+    },
+    "18": {
+      "delta_clocks": 579,
+      "observed_clocks": 3288,
+      "op": 8,
+      "scalar_clocks": 2709
+    },
+    "19": {
+      "delta_clocks": 0,
+      "observed_clocks": 2148,
+      "op": 9,
+      "scalar_clocks": 2148
+    },
+    "20": {
+      "delta_clocks": 0,
+      "observed_clocks": 2930,
+      "op": 4,
+      "scalar_clocks": 2930
+    },
+    "21": {
+      "delta_clocks": 579,
+      "observed_clocks": 3288,
+      "op": 8,
+      "scalar_clocks": 2709
+    },
+    "22": {
+      "delta_clocks": 0,
+      "observed_clocks": 1795,
+      "op": 10,
+      "scalar_clocks": 1795
+    },
+    "23": {
+      "delta_clocks": 0,
+      "observed_clocks": 7104,
+      "op": 11,
+      "scalar_clocks": 7104
+    },
+    "24": {
+      "delta_clocks": 0,
+      "observed_clocks": 8354,
+      "op": 5,
+      "scalar_clocks": 8354
+    },
+    "25": {
+      "delta_clocks": 0,
+      "observed_clocks": 12424,
+      "op": 16,
+      "scalar_clocks": 12424
+    },
+    "26": {
+      "delta_clocks": 0,
+      "observed_clocks": 7156,
+      "op": 4,
+      "scalar_clocks": 7156
+    },
+    "27": {
+      "delta_clocks": 0,
+      "observed_clocks": 6084,
+      "op": 12,
+      "scalar_clocks": 6084
+    },
+    "28": {
+      "delta_clocks": 0,
+      "observed_clocks": 7156,
+      "op": 4,
+      "scalar_clocks": 7156
+    },
+    "29": {
+      "delta_clocks": 0,
+      "observed_clocks": 5230,
+      "op": 5,
+      "scalar_clocks": 5230
+    },
+    "30": {
+      "delta_clocks": 0,
+      "observed_clocks": 73654,
+      "op": 17,
+      "scalar_clocks": 73654
+    },
+    "31": {
+      "delta_clocks": 0,
+      "observed_clocks": 7154,
+      "op": 4,
+      "scalar_clocks": 7154
+    },
+    "32": {
+      "delta_clocks": 0,
+      "observed_clocks": 6084,
+      "op": 12,
+      "scalar_clocks": 6084
+    }
+  },
+  "retirements": 33,
+  "scalar_endpoint_clock": 221353
+}

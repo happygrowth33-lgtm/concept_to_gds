@@ -1,0 +1,50 @@
+{
+  "binary": "9744ec46d934d037cbf0e584918a317789692e016c8e6a5e3a6b31654f88b24f",
+  "compilation": "- Verilator: Walltime 18.670 s (elab=0.183, cvt=1.913, bld=16.288); cpu 2.299 s on 1 threads; allocated 148.219 MB",
+  "max_resident_bytes": 9781248,
+  "observed_next_case": "tier1-short2",
+  "observed_next_sim_pid": 1386,
+  "predecessor": {
+    "heldout": "869bf3511c73ed0dfb90dfaf88ff144bb2c033f6d98aff7293f77cec83c821ab",
+    "predecessor_status": "ff392aabe9b37968f7c7289062a6d00088be859bc52261e50f08b93c313276ac"
+  },
+  "raw_sha256": {
+    "argv.json": "78a4abb7087506dff43c0d7cfb286f87c19c7c6d6e284811e0d17e42e03a1c78",
+    "axi.csv": "63d0c04250d9e7b49979e8b2e4c7e127e9d2a42092e08109eb0679e9f3caad6e",
+    "decode-local.csv": "ff394878bae1b3c644bb0e79a67b3917e9bfb8604b0ae10603ad16273bac55d8",
+    "ffn-in.bin": "d98ceb744f459dd3bfa9eec0a387741d907631ea0eba981b8f5d7a2bc8a55210",
+    "ffn-out.bin": "0d164bef5e1fa0eea78c186bb34e35141be116d7fec8e47d1518978b9ca67b38",
+    "full.code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "full.csv": "3fc3a35ef2c0dfe6615c7b8153f12a340214661002033ff3edd04b116cff4ecb",
+    "logical.csv": "a007a5e4e8cd0aa79d5028d3789fa9d8a3cb628928aa9d915f359d6d524de7ab",
+    "position-timing.csv": "8d09114acb27d0b680ee3163773d3c873b9d61e85778ce2b0cd9df3e2fb0ab9f",
+    "time.log": "f1a266a05244ea447424a40acf64a61559af21fb0c4d9176886b86cb0d353f26",
+    "writes.bin": "061099502385b419c6a0863b2553ff10d40a59e002c4f9cd8e8c311c4284ee4e"
+  },
+  "release": {
+    "resumed": true,
+    "run03_pid": 65364
+  },
+  "result_sha256": "5cee58feedcc513bc2e712419741eaacd31d16fdbdbf5e0de04788e007722d0c",
+  "scope": "real single scalar R2 candidate through first-token PC32",
+  "simulator_exit": 0,
+  "source": "13f46ed0e2f46bd305bb2d9cae827891e54c1a6d",
+  "stage": {
+    "base": "f02db4b0d74e189701eb3d9f9c1e695faaa6603a4992c990b2645300dbad9f29",
+    "changed": [
+      "rtl/011_gemma_vector_ops.sv"
+    ],
+    "deck": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+    "harness": "dd9fa0d6f9a0db1b69ee0b5c8a2f60c4bbeb122c3bdfa703dad1c5acdabbb290",
+    "memory": "3023b42ce52fd3cc4730536bca17b2440e5d5ddb8c75e6f4b75929dc0caa2fbc",
+    "old_vector": "0f14c7dd1910338d733c7ff97a9ac86d4d80729ba512d8f75553b81ecaffb451",
+    "top": "46a4317e7ee3d5ce32823fec9cd53760e6e9511fdf49187cc5965dae2d4e1367",
+    "vector": "09ea84d559bc501f1c8134bc58bfe6ea4daecc7052d009ce57ecae9c6933de29"
+  },
+  "status_completed": "2026-12-08T07:43:59.967331+00:00",
+  "wall_user_sys_seconds": [
+    4.44,
+    3.58,
+    0.11
+  ]
+}
