@@ -124,8 +124,14 @@ def assemble(a, dst):
     (dst / "arenas.json").write_text(json.dumps(private, indent=2) + "\n")
     for name in ("deploy.sh", "trial.py", "board_state.py"):
         copy(HERE / name, dst / name)
+    if a.bracket_base:
+        import bracket
+        for name in ("bracket.sh", "bracket.py"):
+            copy(HERE/name, dst/name)
+        for name, (origin, expected) in bracket.INPUTS.items():
+            copy(a.bracket_base/origin, dst/"khh2"/name, expected)
     for p in dst.rglob("*"):
-        p.chmod(0o755 if p.is_dir() or p.name in ("deploy.sh", "affinity_client") else 0o644)
+        p.chmod(0o755 if p.is_dir() or p.name in ("deploy.sh", "affinity_client", "khb_quiescent") else 0o644)
     (dst / "SHA256SUMS").write_text("".join(f"{sha(p)}  {p.relative_to(dst)}\n" for p in sorted(dst.rglob("*")) if p.is_file()))
 
 
@@ -133,6 +139,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("product", "module", "client", "baseline-libs", "oracles", "model", "arenas", "out"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--bracket-base", type=Path, help="include independently pinned incumbent files from this gemma-kv260 root")
     p.add_argument("--module-sha256", required=True)
     p.add_argument("--product-sha256", required=True)
     a = p.parse_args()

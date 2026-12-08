@@ -197,6 +197,7 @@ def rates(row):
 
 
 def run_child(arm, name, epoch, logs):
+    require(arm in ('physical', 'control', 'khh2'), 'unknown measurement arm')
     physical_arm = arm == "physical"
     cap = "-all,+sys_rawio" if physical_arm else "-all"
     command = ["setpriv", "--reuid=nobody", "--regid=nogroup", "--clear-groups", "--no-new-privs",
@@ -206,9 +207,15 @@ def run_child(arm, name, epoch, logs):
         command += ["/usr/bin/python3", "-I", "-B", str(HERE/"trial.py"), "physical", name, str(epoch)]
         env.update(LD_LIBRARY_PATH=str(HERE/"runtime"))
     else:
+        env.update(GEMMA_POOL="pinned", GEMMA_POLL="0", GEMMA_BATCH_THREADS="3",
+                   GEMMA_UBATCH="128", GEMMA_FLASH="auto", GEMMA_SAMPLER="neon")
+        if arm == "khh2":
+            # Restrict the incumbent hook to the unprivileged final client.
+            command += ["/usr/bin/env", "LD_LIBRARY_PATH="+str(HERE/"khh2/lib"),
+                        "LD_PRELOAD="+str(HERE/"khh2/lib/libkhh2_user.so"), "KHH_ENABLE=1", "KHH_VERIFY=0"]
+        else:
+            env["LD_LIBRARY_PATH"] = str(HERE/"control")
         command += [str(HERE/"control/affinity_client"), str(HERE/"model.gguf"), "3", oracle(name)[0], "16"]
-        env.update(LD_LIBRARY_PATH=str(HERE/"control"), GEMMA_POOL="pinned", GEMMA_POLL="0",
-                   GEMMA_BATCH_THREADS="3", GEMMA_UBATCH="128", GEMMA_FLASH="auto", GEMMA_SAMPLER="neon")
     start = time.monotonic_ns()
     stdout, stderr = logs.with_suffix(".json"), logs.with_suffix(".stderr")
     samples = []
@@ -242,14 +249,18 @@ def run_child(arm, name, epoch, logs):
     for k,v in oracle(name)[1].items():
         require(result[k] == v, f"{arm} oracle mismatch on {k}")
     if physical_arm:
+        require(result["host_affinity"] == [0,1,2], "resident host affinity drift")
         counters = audit(result, oracle(name)[1], epoch)
     else:
         raw = stderr.read_text()
         workers = re.findall(r"^GEMMA_POOL_WORKER tid=(\d+) main=\d cpus=(\d+)$", raw, re.M)
         require(result["threads"] == 3 and sorted(n for _,n in workers) == ["0","1","2"] and
-                "GEMMA_POOL mode=pinned members=3 poll=0 checked=3" in raw and "KHH_DMA" not in raw,
+                "GEMMA_POOL mode=pinned members=3 poll=0 checked=3" in raw and (arm == "khh2" or "KHH_DMA" not in raw),
                 "control worker affinity, polling or backend")
         counters = {"observed_control_workers": workers}
+        if arm == 'khh2':
+            bracket = module("gd4_bracket", HERE/"bracket.py")
+            counters["head"] = bracket.audit_khh2(raw, result["output_ids"])
     return {"request": rates(result), "process_wall_s": (end-start)/1e9, "samples": samples, **counters}
 
 

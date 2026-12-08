@@ -4,8 +4,13 @@ set -euo pipefail
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 umask 077
 die() { printf '%s\n' "$2" >&2; exit "$1"; }
-(( EUID == 0 && $# == 2 )) || die 64 "expected root deploy.sh MANIFEST_SHA {rollback-test|measure}"
-[[ $1 =~ ^[a-f0-9]{64}$ && ( $2 == measure || $2 == rollback-test ) ]] || die 64 "invalid request"
+(( EUID == 0 && $# >= 2 )) || die 64 "expected root deploy.sh MANIFEST_SHA mode"
+[[ $1 =~ ^[a-f0-9]{64}$ ]] || die 64 "invalid digest"
+case $2 in
+    measure|rollback-test) [[ $# == 2 ]] || die 64 "unexpected argument" ;;
+    bracket) [[ $# == 3 && $3 =~ ^/var/tmp/kv260-ffn4-run[.][a-zA-Z0-9]+$ ]] || die 64 "expected previous qualification directory" ;;
+    *) die 64 "unknown mode" ;;
+esac
 bundle=$(cd -- "$(dirname -- "$0")" && pwd -P)
 [[ $bundle == /var/lib/kv260-ffn4/* && ${bundle%/*} == /var/lib/kv260-ffn4 ]] || die 77 "untrusted bundle location"
 cd "$bundle"
@@ -100,12 +105,20 @@ if [[ ! -e $fwroot ]]; then
     mv -Tn -- "$temp" "$fwroot"
 fi
 [[ ! -L $fwroot && $(stat -c '%u:%a' "$fwroot") == 0:755 &&
-   $(find "$fwroot" -mindepth 1 -maxdepth 1 -printf x | wc -c) == 3 ]] || die 65 "firmware directory mismatch"
+   $(find "$fwroot" -mindepth 1 -maxdepth 1 -printf x | wc -c) -eq 3 ]] || die 65 "firmware directory mismatch"
 for f in firmware/*; do
     dest=$fwroot/${f##*/}
     [[ ! -L $dest && $(stat -c '%u:%a' "$dest") == 0:644 ]] && cmp "$f" "$dest" || die 65 "firmware differs"
 done
 taskset -c 3 python3 -I -B board_state.py > "$out/preprogram.json"
+if [[ $2 == bracket ]]; then
+    [[ -f $bundle/bracket.sh && -f $bundle/bracket.py && -d $3 && ! -L $3 &&
+       $(stat -c '%u:%a' "$3") == 0:700 ]] || die 65 "unsealed qualification or missing bracket files"
+    [[ -z $(find "$3" \( ! -uid 0 -o -perm /022 -o ! \( -type d -o -type f \) \) -print -quit) ]] || die 65 "invalid qualification tree"
+    source "$bundle/bracket.sh"
+    taskset -c 3 python3 -I -B bracket.py freeze "$out" "$3"
+    run_incumbent before
+fi
 trap '' PIPE
 trap restore EXIT
 trap 'exit 129' HUP
@@ -122,4 +135,14 @@ idle execute >> "$out/live.json"
 setfacl -m u:nobody:rw "$node"
 [[ $2 != rollback-test ]] || die 86 "injected failure after bind and grant"
 # Controller retains root, immutable inputs and root-only logs. Children inherit neither lease nor rollback FD.
-/usr/bin/timeout -k 15 2100 /usr/bin/taskset -c 3 /usr/bin/python3 -I -B trial.py measure "$out" 8>&- 9>&-
+if [[ $2 == bracket ]]; then
+    /usr/bin/timeout -k 15 2100 /usr/bin/taskset -c 3 /usr/bin/python3 -I -B bracket.py candidate "$out" 8>&- 9>&-
+    trap '' HUP INT TERM
+    trap - EXIT
+    rollback 0 >&8 2>&1 || exit $?
+    trap - HUP INT TERM
+    run_incumbent after
+    taskset -c 3 python3 -I -B bracket.py summary "$out"
+else
+    /usr/bin/timeout -k 15 2100 /usr/bin/taskset -c 3 /usr/bin/python3 -I -B trial.py measure "$out" 8>&- 9>&-
+fi

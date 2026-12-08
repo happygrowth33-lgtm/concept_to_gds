@@ -57,3 +57,26 @@ python3 test_board.py --fixture-product "$FIXTURE_PRODUCT" --search "$SEARCH_JSO
 ```
 
 The test executes the deployed rollback function with recorded device operations, rejects the actual disabled fixture, checks the three prompt traces and injects bad byte streams, counters, fences, staged bytes and CPU fallback. Physical loading, driver capability transition, rollback and timing require the reviewed bitstream and a subsequent board run.
+
+## Adjacent KHH2 physical comparison
+
+Build the staging bundle above with the additional argument `--bracket-base "$BASE"`. This includes the hash-pinned four-port KHH2 bitstream, compiled overlay, module, quiescence helper and host libraries from the historical incumbent. Use one sealed bundle for the rollback drill, ordinary three-prompt qualification and this bracket. Record the evidence directory printed by the successful `measure` command as `QUALIFICATION`.
+
+After the original three-prompt qualification and starter restoration, the designated board owner can run this command in that installed bundle.
+
+```sh
+env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin /bin/bash ./deploy.sh "$MANIFEST_SHA" bracket "$QUALIFICATION"
+```
+
+The launcher checks the independently approved img03 package, running-kernel module, data, prior nine-pair result, matching suite hash, boot, system libraries and successful restoration. The board needs its sole operating starter overlay, a free board lease and a quiet 1,333,333 kHz CPU profile. The frozen system ELF digests in `bracket.py` correspond to Ubuntu arm64 libc6 2.35-0ubuntu3.18. A changed environment requires a separately reviewed baseline series. Firmware installation, driver loading, the device grant and cleanup require the board-owner deployment entry point. The runner acquires one lease across all three image blocks.
+
+Each block runs three rounds of short (6 prompt tokens) then storage (28 prompt tokens), with 16 greedy output tokens and a discarded BOS warm-up per request. KHH2 uses the original pinned three-worker client, polling disabled, with the head in PL. The resident candidate uses vocabulary-only host code and full PL inference. Both child processes run on CPUs 0–2. The coordinator runs on CPU 3. Every arm checks the complete token and delivered-byte oracles. A drift or partial run produces no bracket summary. An uncertain DMA state retains the active driver and firmware for recovery.
+
+`bracket-results.json` contains per-prompt TTFT and separate delivered/decode rates, three paired rates per block, and candidate changes relative to each physical incumbent. Within a round the primary rate is 32 divided by both prompt-to-final times added together. The secondary rate is 30 divided by both post-first-token times added together. Process startup, image loading, immutable uploads and BOS warm-up are outside both request timers. Raw per-request JSON and stderr preserve the two sets of hardware counters and delivery traces. The resident logs retain every completed command's position, cycles, issued/retired counts, PC, drained fence, output token and final bytes. The bracket measures the whole resident img03 product against KHH2. The isolated board gain from enabling READ_LINES remains unmeasured because the previous unbuffered M4 image did not route.
+
+The offline lifecycle test uses temporary files for every image, module and ACL action. Replay the six historical KHH2 requests with the archived oracles and run the existing board gate tests.
+
+```sh
+python3 -B test_bracket.py --historical "$HISTORICAL_KHH2/model" --oracles "$ORACLES" --fixture-product "$FIXTURE_PRODUCT"
+python3 -B test_board.py --fixture-product "$FIXTURE_PRODUCT" --search "$ORACLES/ollama.json" --heldout "$ORACLES/holdout.json"
+```
