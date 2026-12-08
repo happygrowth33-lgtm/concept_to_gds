@@ -90,13 +90,13 @@ public:
             std::fill(p.born.begin(),p.born.end(),0);
         }
     }
-    Beat read(uint32_t a) {
+    Beat read(uint32_t a,bool speculative_neighbor=false) {
         auto &p=region(a,16);
         const auto off=a-p.base;
         Beat b{};
         if(p.rom) std::memcpy(b.data(),p.rom+off,16);
         else {
-            if(!std::all_of(p.born.begin()+off,p.born.begin()+off+16,[](uint8_t x){return x!=0;}))
+            if(!speculative_neighbor && !std::all_of(p.born.begin()+off,p.born.begin()+off+16,[](uint8_t x){return x!=0;}))
                 throw std::runtime_error("Read of unwritten DDR beat at "+std::to_string(a));
             std::memcpy(b.data(),p.ram.data()+off,16);
         }

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Build one revision's linked gemma_decoder_kv260 and replay the frozen seven-position request.
-# usage: ffn_system.sh REVISION TENSOR_MANIFEST FIXTURE NEW_OUTPUT normal|stalls CYCLE_LIMIT fused|striped
+# usage: ffn_system.sh REVISION TENSOR_MANIFEST FIXTURE NEW_OUTPUT normal|stalls CYCLE_LIMIT fused|striped [READ_LATENCY WRITE_LATENCY]
 set -euo pipefail
-[[ $# == 7 ]] || { sed -n 2,3p "$0" >&2; exit 2; }
+[[ $# == 7 || $# == 9 ]] || { sed -n 2,3p "$0" >&2; exit 2; }
 umask 077
 here=$(cd "$(dirname "$0")" && pwd)
 revision=$(git -C "$here" rev-parse "$1^{commit}")
@@ -24,6 +24,6 @@ cd "$out/native"
 verilator --cc --exe --build -j 2 -O2 -CFLAGS '-std=c++17 -O2' -Wno-fatal --top-module observed_decoder \
     --Mdir "$out/obj" -f sources.f "$out/observed_decoder.sv" "$here/ffn_system.cpp" >"$out/build.log" 2>&1
 rc=0
-"$out/obj/Vobserved_decoder" "$fixture" "$5" "$6" "$7" "$out" >"$out/full.csv" 2>"$out/full.err" || rc=$?
+"$out/obj/Vobserved_decoder" "$fixture" "$5" "$6" "$7" "$out" "${@:8}" >"$out/full.csv" 2>"$out/full.err" || rc=$?
 printf '%s\n' "$rc" >"$out/full.code"
 [[ $rc == 0 ]] || { cat "$out/full.err" >&2; exit "$rc"; }
