@@ -1,0 +1,23 @@
+{
+  "original_generated_decisions": 80,
+  "four_arm_top_two_matches": 68,
+  "four_arm_delivered_ids_matching_host": 64,
+  "matching_input_fingerprints": 8564,
+  "total_input_fingerprints": 8568,
+  "differing_fingerprint_rows_zero_based": {
+    "none": [
+      780,
+      2040
+    ],
+    "multi": [
+      220
+    ],
+    "b1": [],
+    "all": [
+      220
+    ]
+  },
+  "offline_exact_values_compared": 4144896,
+  "offline_exact_values_changed": 0,
+  "offline_exact_vs_native_equal_generation_records": 16
+}

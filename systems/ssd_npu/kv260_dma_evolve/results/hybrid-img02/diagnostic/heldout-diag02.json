@@ -1,0 +1,181 @@
+{
+  "schema": "kv260.hybrid-heldout-diagnostic.v1",
+  "sample": "Gemma 3 270M Q8_0, one frozen held-out prompt, 16 generated tokens, physical KHH2 head enabled in every arm",
+  "physical": {
+    "acceptance": "IMG02 trial02 failed delivered token and byte equivalence before the timed cohort.",
+    "source_commit": "fc56e0d1acd1cf525eab21005b1bc0c360bea3cc",
+    "sha256": {
+      "model": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+      "bitstream": "72af9b074013d6b980f21d6cc88c4892f0e89b53b29d6551cf09e30c16c09292",
+      "diagnostic_backend": "9ee77c05b370677378e59260440b9504ed8206c8a9e2edf7c5a7e32b1c2731f6",
+      "heldout_oracle": "9d7d80868ab35f613b1b18cc8c60abf6de61f40c37f6ca6ed209fe8ac6992ecd",
+      "reference": "f1496a659e0dcc4d564b125972c3dcbcec30bd37beac906f1db0d395b77d9923",
+      "launcher": "725ef20821f6c881c8a43f0dfe5d38b1a09a798f2d343c1a694155acae8698df"
+    },
+    "controls": "For both frozen controls the diagnostic reproduced every delivered byte, all 16 generated token IDs and all 17 top-two Q40 decisions including warm-up.",
+    "arms": {
+      "none": {
+        "physical_matrices": 0,
+        "native_matrices": 2142,
+        "four_b1_commands": 0,
+        "multi_fifth_commands": 0,
+        "projected_body_rows_checked": 0,
+        "oracle_match": true,
+        "first_diff_1based": null,
+        "native_head_fallbacks": [],
+        "token8": {
+          "output_id": 506,
+          "head": {
+            "first": 506,
+            "second": 496,
+            "lead_q40": 17853354498624,
+            "runner_q40": 17796271667488,
+            "radius_q40": 3851479172,
+            "token": 506
+          },
+          "margin_506_minus_496_q40": 57082831136
+        }
+      },
+      "all": {
+        "physical_matrices": 2142,
+        "native_matrices": 0,
+        "four_b1_commands": 2019,
+        "multi_fifth_commands": 369,
+        "projected_body_rows_checked": 13068,
+        "oracle_match": false,
+        "first_diff_1based": 8,
+        "native_head_fallbacks": [],
+        "token8": {
+          "output_id": 496,
+          "head": {
+            "first": 496,
+            "second": 506,
+            "lead_q40": 17796095012672,
+            "runner_q40": 17758125577168,
+            "radius_q40": 3860491908,
+            "token": 496
+          },
+          "margin_506_minus_496_q40": -37969435504
+        }
+      },
+      "multi": {
+        "physical_matrices": 123,
+        "native_matrices": 2019,
+        "four_b1_commands": 0,
+        "multi_fifth_commands": 369,
+        "projected_body_rows_checked": 7011,
+        "oracle_match": true,
+        "first_diff_1based": null,
+        "native_head_fallbacks": [
+          {
+            "decision_index": 8,
+            "phase": "decode",
+            "output_id": 506,
+            "first": 506,
+            "second": 496,
+            "gap_q40": 5823154848,
+            "two_radii_q40": 7750421608
+          }
+        ],
+        "token8": {
+          "output_id": 506,
+          "head": {
+            "first": 506,
+            "second": 496,
+            "lead_q40": 18005859504704,
+            "runner_q40": 18000036349856,
+            "radius_q40": 3875210804,
+            "token": -1
+          },
+          "margin_506_minus_496_q40": 5823154848
+        }
+      },
+      "b1": {
+        "physical_matrices": 2019,
+        "native_matrices": 123,
+        "four_b1_commands": 2019,
+        "multi_fifth_commands": 0,
+        "projected_body_rows_checked": 6057,
+        "oracle_match": true,
+        "first_diff_1based": null,
+        "native_head_fallbacks": [],
+        "token8": {
+          "output_id": 506,
+          "head": {
+            "first": 506,
+            "second": 496,
+            "lead_q40": 17851080626864,
+            "runner_q40": 17808920376784,
+            "radius_q40": 3876396164,
+            "token": 506
+          },
+          "margin_506_minus_496_q40": 42160250080
+        }
+      }
+    },
+    "first_distinct_projection_input_vs_none": {
+      "all": {
+        "sequence": 4,
+        "tensor": "blk.0.attn_output.weight",
+        "positions": 1
+      },
+      "multi": {
+        "sequence": 130,
+        "tensor": "blk.0.attn_output.weight",
+        "positions": 19
+      },
+      "b1": {
+        "sequence": 4,
+        "tensor": "blk.0.attn_output.weight",
+        "positions": 1
+      }
+    },
+    "rollback": {
+      "service_exit": 0,
+      "starter_firmware": "k26-starter-kits.bit.bin",
+      "sole_overlay": "k26-starter-kits_image_1",
+      "absent_candidate_devices": 3,
+      "absent_candidate_modules": 3
+    },
+    "scope": "Combining B=1 and multi-position physical projections changed token 8. Each individual selection returned the expected bytes. The multi-position selection used the documented native full-head fallback once. The activation traces bound the first observed input change to the block 0 attention output projection.",
+    "receipt_sha256": {
+      "result.tgz": "8b2b32b667fbd7fb63cf14d0d42cd440024a29fe1c198d965162b0a04ac2ddf1",
+      "result/COLLECTION.json": "8aa9028bf0d427249cdcbd2fb83e3344e3d379fac5828322537a81ab19655a7b",
+      "result/status.json": "d27d30ccf60869216ef0ee49cabe726ef6eb1d13942f384b3e1a22fa63edc268",
+      "diagnosis.json": "e52f0d02a8793ba9ee159733de88ea045c93ccbce8daf813c35b37fef173699d",
+      "terminal.json": "a13f7f57f7d459dcdc070b3cb3be8196c0b4795d5280a54bbd956524f59c5270",
+      "original_qualification_mismatch": "37da75bdc77de8bd743c50541d498f931d320891d8e0a16604b01292e7b4c698",
+      "current_boot_incumbent": "a88456faebb600619b8aee9ffd22bc5dd4093d7c50c9c36758bbb8d5709e0790"
+    }
+  },
+  "independent_offline_reproduction": {
+    "source": "Claude, build/kv260-max-campaign/full-npu/holdout-q40",
+    "scope": "Five original IMG02 full-body exposures across three prompts, including the held-out per-call failure. Comparison covers generated token, top-two token IDs and both integer scores at each step.",
+    "board_steps_reproduced": 80,
+    "explanation": "The hybrid publishes the scaled exact Q40 sum. A53 GGML rounds float32 intermediates in a fixed lane order. The host reproduction found this difference sufficient to flip token 8 on the held-out prompt.",
+    "sha256": {
+      "summary.json": "3586acb950898b7ef1227688a954d9cf43408db8c11b54b1ddeed944cba751d5",
+      "summary.py": "c694d7e0b6e3b8ec5e930a518f78ab88c972a5be8c4876311288f9200ef6f557",
+      "inputs.sha256": "af861a7c4c9c9d7e5606bafa223d7c80cc1fb042ca445da1dcc0e05fd5aeb96d",
+      "probe.cpp": "86b56fa1ca261d1bd2b2b34a153ba57ed78c5a3e978047bfa7d231222652228a",
+      "runs/gcc-holdout-q40-all.jsonl": "4e3aa0298be63ec05433796b3502fc517a01ee7f06b310c45301eb35d1e3eb13",
+      "runs/gcc-short-q40-all.jsonl": "50cb86a4b958e172b0d03dde8172de12f3b6824bc708f95f2e5ba19ed1cc81e7",
+      "runs/gcc-storage-q40-all.jsonl": "e7119f02ea5a31b4041f86ffe963d828bee0006c55cd52b8841ba46f38fff098",
+      "diag02-compare.json": "ab318dc46a4b70e7c7ab36be6a6939c5cf2b9d7ecaec5776edca967dfd91fe10",
+      "compare_diag.py": "0bfe7d0bbe6a7e331ab772cd5b67f97e0b1e0f3a30dc033d892134c18bf21281"
+    },
+    "four_arm_comparison": {
+      "head_decisions": 68,
+      "matched_top_two_ids_and_both_q40_scores": 68,
+      "delivered_ids_matched": 64,
+      "projection_input_fingerprints_compared": 8568,
+      "matching_fingerprints_by_arm": {
+        "none": 2140,
+        "multi": 2141,
+        "b1": 2142,
+        "all": 2141
+      },
+      "certificate_radius": "Observed on the board only."
+    }
+  }
+}
