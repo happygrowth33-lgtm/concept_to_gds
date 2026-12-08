@@ -1,8 +1,11 @@
 `timescale 1ns/1ps
 `default_nettype none
-// All four HP ports share one command clock in this implementation.
+// The four HP ports share a clock. The optional head has its own clock and reset.
 module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex", parameter READ_LINES=1) (
     input wire clk, resetn,
+`ifdef GEMMA_DUAL_HEAD
+    input wire head_clk, head_resetn,
+`endif
     input wire [15:0] s_axi_awaddr, input wire [2:0] s_axi_awprot,
     input wire s_axi_awvalid, output wire s_axi_awready,
     input wire [31:0] s_axi_wdata, input wire [3:0] s_axi_wstrb,
@@ -38,6 +41,13 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex", parameter READ_LI
     input wire [3:0] m_axi_bvalid,
     input wire [7:0] m_axi_bresp
 );
+`ifdef GEMMA_DUAL_HEAD
+    wire sys_run,head_run;
+    (* KEEP_HIERARCHY="YES" *) gemma_dual_reset reset_fence(.*);
+    `define GEMMA_DECODER_RUN sys_run
+`else
+    `define GEMMA_DECODER_RUN resetn
+`endif
     localparam [31:0] BUILT_OPS = 32'h00035ffe;
     wire local_memory_idle, projection_ready, head_ready;
     wire all_endpoints_idle=local_memory_idle && projection_ready && head_ready;
@@ -79,11 +89,11 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex", parameter READ_LI
     assign cmd_ready=selected_head ? head_ready : selected_projection ? projection_ready : !unsupported;
 
     always @(posedge clk) begin
-        if (!resetn || (unsupported && external_retire_ready)) unsupported<=0;
+        if (!`GEMMA_DECODER_RUN || (unsupported && external_retire_ready)) unsupported<=0;
         else if (unsupported_op && cmd_valid && cmd_ready) unsupported<=1;
     end
 
-    gemma_decoder_control #(.OP_MASK(BUILT_OPS), .FALLBACK_MASK(0)) host_control(.*);
+    gemma_decoder_control #(.OP_MASK(BUILT_OPS), .FALLBACK_MASK(0)) host_control(.resetn(`GEMMA_DECODER_RUN),.*);
 
     wire [31:0] local_araddr;
     wire [7:0] local_arlen;
@@ -187,7 +197,7 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex", parameter READ_LI
         .m_axi_wready(local_wready),
         .m_axi_bvalid(local_bvalid),
         .m_axi_bresp(local_bresp),
-        .*
+        .resetn(`GEMMA_DECODER_RUN),.*
     );
 
     wire [18:0] cfg_awaddr;
@@ -208,6 +218,7 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex", parameter READ_LI
     wire cfg_rvalid;
     wire cfg_rready;
     gemma_pfl_endpoint projection_dispatch(
+        .resetn(`GEMMA_DECODER_RUN),
         .cmd_valid(cmd_valid && selected_projection), .cmd_ready(projection_ready),
         .retire_valid(projection_retire), .retire_ready(external_retire_ready && selected_projection),
         .retire_fault(projection_fault), .retire_index(projection_index),
@@ -215,7 +226,7 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex", parameter READ_LI
         .retire_read_bytes(projection_read_bytes), .retire_write_bytes(projection_write_bytes), .*
     );
     kv260_live_prefill #(.DECODE_ONLY(1),.ENABLE_EXACT_Q8(0),.ENABLE_EXACT_FFN(0)) projection(
-        .clk(clk), .resetn(resetn), .s_axi_awprot(0), .s_axi_arprot(0),
+        .clk(clk), .resetn(`GEMMA_DECODER_RUN), .s_axi_awprot(0), .s_axi_arprot(0),
         .s_axi_awaddr(cfg_awaddr),
         .s_axi_awvalid(cfg_awvalid),
         .s_axi_awready(cfg_awready),
@@ -259,7 +270,12 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex", parameter READ_LI
         .m_axi_bvalid(projection_bvalid),
         .m_axi_bresp(projection_bresp)
     );
+ `ifdef GEMMA_DUAL_HEAD
+    wire head_owner;
+    (* KEEP_HIERARCHY="yes" *) gemma_clocked_resident_head head(.head_clk(head_clk),.head_resetn(head_run),.resetn(sys_run),.head_owner(head_owner),
+`else
     gemma_resident_head head(
+`endif
         .cmd_valid(cmd_valid && selected_head), .cmd_ready(head_ready),
         .retire_valid(head_retire), .retire_ready(external_retire_ready && selected_head),
         .retire_fault(head_fault), .retire_index(head_index), .retire_epoch(head_epoch),
@@ -301,6 +317,11 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex", parameter READ_LI
     // FP32 lanes. Legacy Q40 projection uses HP2. Local DDR and head
     // return traffic share HP0 at different points in the token sequence.
     genvar port;
+`ifdef GEMMA_DUAL_HEAD
+    generate
+`include "dual_head_hp.svh"
+    endgenerate
+`else
     generate for (port=0; port<4; port=port+1) begin : hp
         assign m_axi_araddr[port*32 +: 32] = selected_head ? head_araddr[port*32 +: 32] :
                  (port==2 && selected_projection) ? projection_araddr :
@@ -378,5 +399,7 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex", parameter READ_LI
     assign head_bresp=selected_head ? m_axi_bresp[0 +: 2] : 2'd0;
     assign projection_bresp=selected_projection ? m_axi_bresp[4 +: 2] : 2'd0;
     assign local_bresp=!selected_head && !selected_projection ? m_axi_bresp[0 +: 2] : 2'd0;
+`endif
+`undef GEMMA_DECODER_RUN
 endmodule
 `default_nettype wire

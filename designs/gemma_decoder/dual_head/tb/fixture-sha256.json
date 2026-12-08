@@ -1,0 +1,10 @@
+{
+  "arena_sha256": "f32668d690a946517d499483e16e8ce6fab60181ab737def5b4a87342bdc09d1",
+  "fixtures_sha256": {
+    "cases.tsv": "185be5d8c6d9a917afe0d86e38cc25610578aa0ca024b8642d5c202c00fdf8c2",
+    "op16-blk.0.attn_q.weight/act.bin": "71d7a6836e96ef76cd081586290e3f277c453680929527dda0af69591a254303",
+    "op16-blk.0.attn_q.weight/gate.bin": "c5870b17f9c814ba0cf8bcc594835f508a8e42e306c27d6970a5d9690213e9a0",
+    "L10-decode-0/act.bin": "ada698ac97d53b1540eee9d6b97f4ab01257c531690c34e6a0f6ade7c86965c2",
+    "L10-decode-0/down.bin": "ec04e50c53eb35fa9ebea70cfd98151c353cc56e39ba4c413f9e323f621536ed"
+  }
+}
