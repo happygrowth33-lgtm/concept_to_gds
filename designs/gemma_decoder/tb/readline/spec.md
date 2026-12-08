@@ -34,7 +34,7 @@ The safety harness checks the complete payload under stall, one-reply ownership,
 
 ## Measured seven-position outcome
 
-All four cases passed the shared scorer. The 3,801 retirements, descriptor byte budgets, 30 watched results, raw input and output of all 126 FFNs, and ordered tokens 9079 and 236761 matched. The A53 capture independently covered 121 FFN pairs. The remaining five position/layer pairs rely on the archived M4 outputs. Sequential equivalence also proved all 376 matched control signals and data bits in the default-disabled transport against original M4. Full replay used the two unchanged numeric engines and the complete integrated command graph.
+All four cases passed the shared scorer. The 3,801 retirements, descriptor byte budgets, 30 watched results, raw input and output of all 126 FFNs, and ordered tokens 9079 and 236761 matched. The A53 capture independently covered 121 FFN pairs. The remaining five position/layer pairs rely on the archived M4 outputs. Sequential equivalence also proved all 376 matched control signals and data bits in the default-disabled transport against original M4. Full replay exercised the local and external endpoints across the complete integrated command graph.
 
 | Simulated channel | Prompt to final, M4 → line buffer (clocks) | After first token, M4 → line buffer (clocks) | Whole simulation including 1,072 startup clocks |
 | --- | ---: | ---: | ---: |
