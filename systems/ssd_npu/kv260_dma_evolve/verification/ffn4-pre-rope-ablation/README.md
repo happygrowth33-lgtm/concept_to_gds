@@ -1,0 +1,7 @@
+# Pre-RoPE FFN port-striping ablation
+
+A direct rerun of the one-port baseline simulator exited 0. The earlier wrapper exited 2 and left the simulator exit unknown. The direct rerun reproduced its complete event trace, FFN input and output captures, revision record and empty stderr byte for byte. The scorer rejected missing, empty and nonzero exit records and nonempty stderr. The four-port run also exited 0. [Baseline exit evidence](baseline-exit.json) · [Matched score](comparison.json)
+
+On the same six prompt positions and one feedback position, the four-port FFN reduced its 126-command total from 36,706,446 to 9,254,952 clocks. The whole simulated request fell from 57,162,740 to 29,712,110 clocks. Both arms returned token IDs 9079 and 236761 and had identical FFN input and output bytes. The earlier independent A53 comparison matched 108 of 121 available input/output pairs. This historical comparison used the pre-RoPE decoder and has its own fixture and numeric scope. Both times are from source simulation.
+
+The archive contains one copy of each arm's raw event trace and its direct exit, stderr and revision files. The baseline exit summary retains the source receipt's digest. The original rerun process identifier and working directory were omitted. Run `python3 -B verify.py` to score the public traces and `shasum -a 256 -c SHA256SUMS` to check every member. [Source and scoring evidence](https://github.com/happygrowth33-lgtm/concept_to_gds/tree/f07fd6801cf7ce010de245385bc968fd96cd130d/designs/gemma_decoder/evidence/ffn4)

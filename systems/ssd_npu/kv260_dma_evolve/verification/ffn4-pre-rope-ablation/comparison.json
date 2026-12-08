@@ -1,0 +1,192 @@
+{
+  "request": "six prompt positions and one generated position, 3,801 retirements, no AXI stalls",
+  "baseline_revision": "75b59b5981cafbe8d8a48b98b98797ab19588165",
+  "candidate_revision": "361f3f673f42620a0be78776921d2fc57393ff0e",
+  "recorded_exit_status": {
+    "baseline": "0",
+    "candidate": "0"
+  },
+  "trace_sha256": {
+    "baseline": "51f65c6dd4248024218ed06ff7ab1cc3a3b03649557f9ad0d2b77729f3ace665",
+    "candidate": "ea1cab58459ded2e6eacccbca73a933936be29ea4f0a4a05e9fcfd0cc31dfbfd"
+  },
+  "delivered_token_ids": [
+    9079,
+    236761
+  ],
+  "tokens_equal": true,
+  "ffn_input_sha256": "3e14075d8c849d6a7dac0d5de43f2e309b063dfea04f68710d58975df517e035",
+  "ffn_output_sha256": "0cf005eabfc837ba0320263290ee0cb455057b9efdc6dc6c26f655aa3316f009",
+  "ffn_inputs_and_outputs_identical_between_runs": true,
+  "ffn_commands": 126,
+  "ffn_cycles": {
+    "baseline": {
+      "commands": 126,
+      "total": 36706446,
+      "min": 291321,
+      "max": 291321
+    },
+    "candidate": {
+      "commands": 126,
+      "total": 9254952,
+      "min": 73452,
+      "max": 73452
+    },
+    "saved": 27451494,
+    "ratio": 3.9661
+  },
+  "whole_request_cycles": {
+    "baseline": 57162740,
+    "candidate": 29712110,
+    "saved": 27450630,
+    "ratio": 1.9239
+  },
+  "engine_cycles": {
+    "baseline": {
+      "1": 3,
+      "2": 10192,
+      "3": 24668,
+      "4": 4011224,
+      "5": 2130186,
+      "8": 1294020,
+      "9": 711648,
+      "10": 129402,
+      "11": 748872,
+      "12": 1049328,
+      "14": 6291584,
+      "16": 4043214,
+      "17": 36706446
+    },
+    "candidate": {
+      "1": 3,
+      "2": 10192,
+      "3": 24668,
+      "4": 4011224,
+      "5": 2130186,
+      "8": 1294020,
+      "9": 711648,
+      "10": 129402,
+      "11": 748872,
+      "12": 1049328,
+      "14": 6291584,
+      "16": 4043214,
+      "17": 9254952
+    }
+  },
+  "ffn_read_bytes_per_command": {
+    "baseline": {
+      "gate": [
+        0,
+        0,
+        1392640,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1392640,
+        0
+      ],
+      "down": [
+        0,
+        0,
+        1392640,
+        0
+      ],
+      "activation": [
+        0,
+        0,
+        688,
+        0
+      ],
+      "other": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "candidate": {
+      "gate": [
+        348160,
+        348160,
+        348160,
+        348160
+      ],
+      "up": [
+        348160,
+        348160,
+        348160,
+        348160
+      ],
+      "down": [
+        348160,
+        348160,
+        348160,
+        348160
+      ],
+      "activation": [
+        688,
+        0,
+        0,
+        0
+      ],
+      "other": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "hp_read_write_bytes": {
+    "baseline": [
+      [
+        153819536,
+        5836328
+      ],
+      [
+        143964160,
+        0
+      ],
+      [
+        670468768,
+        322560
+      ],
+      [
+        143964160,
+        0
+      ]
+    ],
+    "candidate": [
+      [
+        285510704,
+        6158888
+      ],
+      [
+        275568640,
+        0
+      ],
+      [
+        275568640,
+        0
+      ],
+      [
+        275568640,
+        0
+      ]
+    ]
+  },
+  "ffn_weight_arena_bytes": {
+    "baseline": 75202560,
+    "candidate": 0,
+    "saved": 75202560,
+    "reserved_region_seven_bytes": 16
+  },
+  "native_a53_capture": {
+    "cases": 121,
+    "input_equal": 108,
+    "output_equal": 108,
+    "output_equal_given_input": 108
+  }
+}

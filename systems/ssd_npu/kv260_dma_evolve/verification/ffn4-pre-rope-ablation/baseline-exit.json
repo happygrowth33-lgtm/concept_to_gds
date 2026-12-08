@@ -1,0 +1,52 @@
+{
+  "scope": "finite seven-position source simulation; 1-port HP2 versus four striped FFN ports",
+  "original_runner_exit": 2,
+  "original_simulator_exit": null,
+  "rerun_simulator_exit": 0,
+  "original_revision": "75b59b5981cafbe8d8a48b98b98797ab19588165",
+  "compiled_binary_sha256": "3c80e73525f2e0021e5ef865472ec795ead6a316098a9da8a2650954dbb62465",
+  "native_memories": {
+    "deck.hex": "c71d25822c35f940976d87d25ef349f394ca938bb8b294bbbe7fcd4b412dbdf9",
+    "gelu_groups.hex": "c90dc242db4e559bb159e45ea4c39f273cb52ff9401ad13903e841484804c79e",
+    "gelu_shapes.hex": "ae95bcb3e59c2718f22af421c40f529ef506b4992ffac3bc751dd20e4929a4d0"
+  },
+  "raw_byte_equality_original_vs_rerun": {
+    "full.csv": {
+      "bytes": 349003,
+      "sha256": "51f65c6dd4248024218ed06ff7ab1cc3a3b03649557f9ad0d2b77729f3ace665"
+    },
+    "ffn-in.bin": {
+      "bytes": 86688,
+      "sha256": "3e14075d8c849d6a7dac0d5de43f2e309b063dfea04f68710d58975df517e035"
+    },
+    "ffn-out.bin": {
+      "bytes": 322560,
+      "sha256": "0cf005eabfc837ba0320263290ee0cb455057b9efdc6dc6c26f655aa3316f009"
+    },
+    "full.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "system-revision": {
+      "bytes": 41,
+      "sha256": "6e4094905fa7a8d2a91966a58cdbae0e7fc1f67ff5bd422c136550686464a0a1"
+    }
+  },
+  "old_score_sha256": "46af44d14c8a545f7e636c2e9426829ef627be600a4c4390ec3fff82a8444d63",
+  "clean_score_sha256": "3b6f282bf8325ea5a4f508381de01b5460ae0f7a19638a3a5eb34ab1b52a6fe5",
+  "scorer_commit": "0f8dd4da09470917fcea79e9f534a3bc599c1e57",
+  "scorer_sha256": "c6d59e0063ff200b4940b8fc0b72679453da136c2da08f6a924aeaaef2593857",
+  "native_index_sha256": "db18abc5b35430e7fa8eaa7bfc738dd688c10bc97e185fee459a11179ad8b350",
+  "native_capture_sha256": "395c176eb9babe053033d25f0d8b4b06e6f092937ead32eda273d683a66bf1f2",
+  "negative_tests": {
+    "missing": 1,
+    "nonzero": 1,
+    "empty": 1,
+    "stderr": 1
+  },
+  "old_new_score_differences": [
+    "recorded_exit_status.baseline from null to 0"
+  ],
+  "source_receipt_sha256": "c40a59ed97ffb6c2940dfdd2edbc339dafea79e674706fd22e9d7b201725bb65",
+  "evidence_source_commit": "f07fd6801cf7ce010de245385bc968fd96cd130d"
+}
