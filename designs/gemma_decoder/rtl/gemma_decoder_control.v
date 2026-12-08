@@ -17,7 +17,7 @@ module gemma_decoder_control #(
     output reg [15:0] begin_epoch, output reg [223:0] begin_bases,
     output reg token_valid, input wire token_ready,
     output wire [15:0] token_epoch, output reg [15:0] token_position,
-    output reg [31:0] token_id, output reg token_gather,
+    output reg [31:0] token_id, output reg token_gather,token_pair,output reg [31:0] token_second_id,pair_scratch,input wire first_published,
 
     input wire result_valid, output wire result_ready,
     input wire result_is_begin, result_has_token,
@@ -42,6 +42,7 @@ module gemma_decoder_control #(
     assign s_axi_wready=resetn && !s_axi_bvalid && !have_w;
     assign s_axi_arready=resetn && !s_axi_rvalid;
 
+    reg first_committed;
     reg active, published, is_begin, has_token;
     reg [1:0] status;
     reg [31:0] saved_token, cycles;
@@ -56,12 +57,14 @@ module gemma_decoder_control #(
             s_axi_rvalid<=0; s_axi_rresp<=0; s_axi_rdata<=0;
             begin_valid<=0; token_valid<=0;
             begin_epoch<=0; begin_bases<=0; token_position<=0; token_id<=0; token_gather<=0;
+            first_committed<=0;token_pair<=0;token_second_id<=0;pair_scratch<=0;
             active<=0; published<=0; is_begin<=0; has_token<=0; status<=0; saved_token<=0; cycles<=0;
         end else begin
             if (s_axi_bvalid && s_axi_bready) s_axi_bvalid<=0;
             if (s_axi_rvalid && s_axi_rready) s_axi_rvalid<=0;
             if (aw_accept) begin have_aw<=1; saved_addr<=s_axi_awaddr; end
             if (w_accept) begin have_w<=1; saved_data<=s_axi_wdata; saved_strb<=s_axi_wstrb; end
+            if(first_published) first_committed<=1;
             if (busy) cycles<=cycles+1'b1;
             if (begin_valid && begin_ready) begin begin_valid<=0; active<=1; end
             if (token_valid && token_ready) begin token_valid<=0; active<=1; end
@@ -78,13 +81,15 @@ module gemma_decoder_control #(
                 s_axi_bvalid<=1; s_axi_bresp<=SLVERR;
                 if (!busy && wr_strb==4'hf) begin
                     case (wr_addr)
-                        16'h0004: if (quiescent && (wr_data==1 || wr_data==2)) begin
+                        16'h0004: if (quiescent && (wr_data==1 || wr_data==2 || wr_data==3)) begin
                             begin_valid<=wr_data==1;
-                            token_valid<=wr_data==2;
+                            token_valid<=wr_data!=1;token_pair<=wr_data==3;first_committed<=0;
                             published<=0; is_begin<=0; has_token<=0;
                             status<=0; saved_token<=0; cycles<=0;
                             s_axi_bresp<=OKAY;
                         end
+                        16'h0080: begin token_second_id<=wr_data;s_axi_bresp<=OKAY;end
+                        16'h0084: begin pair_scratch<=wr_data;s_axi_bresp<=OKAY;end
                         16'h000c: if (wr_data[31:16]==0) begin begin_epoch<=wr_data[15:0]; s_axi_bresp<=OKAY; end
                         16'h0010: begin token_id<=wr_data; s_axi_bresp<=OKAY; end
                         16'h0014: if (wr_data[31:16]==0) begin token_position<=wr_data[15:0]; s_axi_bresp<=OKAY; end
@@ -103,6 +108,9 @@ module gemma_decoder_control #(
             if (s_axi_arvalid && s_axi_arready) begin
                 s_axi_rvalid<=1; s_axi_rresp<=OKAY;
                 case (s_axi_araddr)
+                    16'h0080: s_axi_rdata<=token_second_id;
+                    16'h0084: s_axi_rdata<=pair_scratch;
+                    16'h0088: s_axi_rdata<={30'd0,(token_pair && published && status==0),first_committed};
                     16'h0000: s_axi_rdata<=32'h47444501;
                     16'h0008: s_axi_rdata<={25'd0,status,is_begin,has_token,status!=0,published,busy};
                     16'h000c: s_axi_rdata<={16'd0,begin_epoch};

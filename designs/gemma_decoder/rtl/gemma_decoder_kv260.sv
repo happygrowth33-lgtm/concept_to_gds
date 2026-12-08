@@ -39,6 +39,8 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex", parameter READ_LI
     input wire [7:0] m_axi_bresp
 );
     localparam [31:0] BUILT_OPS = 32'h00035ffe;
+    wire token_pair,cmd_shared,second_retire_ok,kv_commit,first_published;
+    wire [31:0] token_second_id,pair_scratch,cmd_second_src0,cmd_second_dst;
     wire local_memory_idle, projection_ready, head_ready;
     wire all_endpoints_idle=local_memory_idle && projection_ready && head_ready;
     wire begin_valid,begin_ready,token_valid,token_ready,token_gather;
@@ -56,7 +58,7 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex", parameter READ_LI
     wire [17:0] cmd_token_id;
     wire [31:0] cmd_width,cmd_rows,cmd_src0,cmd_src1,cmd_src2,cmd_dst,cmd_read_bytes,cmd_write_bytes;
     // Head, native projection and native FFN time-share the four resident lanes.
-    wire selected_head=cmd_op==14 || cmd_op==16 || cmd_op==17;
+    wire selected_head=!kv_commit && (cmd_op==14 || cmd_op==16 || cmd_op==17);
     wire selected_projection=cmd_op==6;
     wire external_retire_ready,projection_retire,head_retire,projection_fault,head_fault;
     wire [9:0] projection_index,head_index;
@@ -259,7 +261,7 @@ module gemma_decoder_kv260 #(parameter DECK_FILE = "deck.hex", parameter READ_LI
         .m_axi_bvalid(projection_bvalid),
         .m_axi_bresp(projection_bresp)
     );
-    gemma_resident_head head(
+    gemma_pair_head_route head(
         .cmd_valid(cmd_valid && selected_head), .cmd_ready(head_ready),
         .retire_valid(head_retire), .retire_ready(external_retire_ready && selected_head),
         .retire_fault(head_fault), .retire_index(head_index), .retire_epoch(head_epoch),

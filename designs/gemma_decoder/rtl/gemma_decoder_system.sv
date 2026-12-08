@@ -11,7 +11,9 @@ module gemma_decoder_system #(parameter DECK_FILE = "deck.hex", parameter READ_L
     output wire token_ready,
     input wire [15:0] token_epoch, token_position,
     input wire [31:0] token_id,
-    input wire token_gather,
+    input wire token_gather,token_pair,input wire [31:0] token_second_id,pair_scratch,
+    output wire cmd_shared,kv_commit,first_published,output wire [31:0] cmd_second_src0,cmd_second_dst,
+    input wire second_retire_ok,
 
     output wire local_memory_idle,
     output wire cmd_valid,
@@ -69,6 +71,9 @@ module gemma_decoder_system #(parameter DECK_FILE = "deck.hex", parameter READ_L
     assign scheduler_ready=local_route ? local_ready[active] : cmd_ready;
     assign external_retire_ready=retire_active && !local_route;
 
+    wire pair_active,context_one,kv_commit_one,pair_clear,commit_done,commit_fault;
+    wire [31:0] kv_base;
+    wire [15:0] pair_first_position;
     wire line_allowed;
     wire [31:0] mem_addr;
     gemma_decoder #(.DECK_FILE(DECK_FILE)) scheduler(
@@ -139,6 +144,15 @@ module gemma_decoder_system #(parameter DECK_FILE = "deck.hex", parameter READ_L
     // host owns DMA memory only when no command is active. Never retain a
     // line across the retirement edge, including a failed command.
     wire line_flush = !retire_active || !local_route || local_retire[active];
-    gemma_tensor_axi #(.READ_LINES(READ_LINES)) transport(.reset(!resetn), .*);
+    wire bus_req,bus_wr,bus_ready,bus_valid,bus_error,bus_accept;
+    wire [31:0] bus_addr;
+    wire [127:0] bus_wdata,bus_rdata;
+    gemma_pair_kv overlay(.clk,.resetn,.clear(pair_clear),.pair_active,.context_one,.op(cmd_op),.layer(cmd_layer),
+        .first_position(pair_first_position),.kv_base,.commit(kv_commit),.commit_one(kv_commit_one),.commit_done,.commit_fault,
+        .req(mem_valid),.wr(mem_write),.addr(mem_addr),.wdata(mem_wdata),.ready(mem_ready),.valid(rsp_valid),
+        .error(rsp_error),.rdata(rsp_data),.accept(rsp_ready),.mem_valid(bus_req),.mem_write(bus_wr),.mem_addr(bus_addr),
+        .mem_wdata(bus_wdata),.mem_ready(bus_ready),.rsp_valid(bus_valid),.rsp_error(bus_error),.rsp_data(bus_rdata),.rsp_ready(bus_accept));
+    gemma_tensor_axi #(.READ_LINES(READ_LINES)) transport(.reset(!resetn),.mem_valid(bus_req),.mem_write(bus_wr),.mem_addr(bus_addr),.mem_wdata(bus_wdata),
+        .mem_ready(bus_ready),.rsp_valid(bus_valid),.rsp_error(bus_error),.rsp_data(bus_rdata),.rsp_ready(bus_accept), .*);
 endmodule
 `default_nettype wire
