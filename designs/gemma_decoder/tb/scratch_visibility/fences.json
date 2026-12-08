@@ -1,0 +1,32 @@
+{
+  "selected_short21": {
+    "local_strict_AW_B": 866516,
+    "local_descriptor_dirty_write_bytes": 13864256,
+    "local_optimistic_descriptor_flush_bursts": 54682,
+    "local_writer_descriptors": 9146,
+    "head_strict_AW_B": 16632,
+    "head_descriptor_dirty_write_bytes": 4257792,
+    "head_optimistic_descriptor_flush_bursts": 16632,
+    "head_writer_descriptors": 1890,
+    "per_position_union_dirty_bytes": 861504,
+    "per_position_union_optimistic_bursts": 3381,
+    "all_position_union_dirty_bytes": 41024,
+    "all_position_union_optimistic_bursts": 161,
+    "positions": 21
+  },
+  "heldout_storage_position28": {
+    "local_strict_AW_B": 41311,
+    "local_descriptor_dirty_write_bytes": 660976,
+    "local_optimistic_descriptor_flush_bursts": 2607,
+    "local_writer_descriptors": 436,
+    "head_strict_AW_B": 792,
+    "head_descriptor_dirty_write_bytes": 202752,
+    "head_optimistic_descriptor_flush_bursts": 792,
+    "head_writer_descriptors": 90,
+    "per_position_union_dirty_bytes": 41024,
+    "per_position_union_optimistic_bursts": 161,
+    "all_position_union_dirty_bytes": 41024,
+    "all_position_union_optimistic_bursts": 161,
+    "positions": 1
+  }
+}

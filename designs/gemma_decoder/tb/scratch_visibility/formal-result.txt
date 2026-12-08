@@ -1,0 +1,15 @@
+Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 17.0.0 -fPIC -O3)
+SAT proof finished - no model found: SUCCESS!
+ERROR: Called with -verify and proof did fail!
+  \burst_bresp_a                    2         2                  10
+  \burst_bresp_b                    2         2                  10
+  \burst_visible                    0         0    0000000000000000
+  \first_bad_a                      6         6                0110
+  \first_bad_b                     11         b                1011
+  \guessed_good                     6         6               00110
+  \lossless_burst                   0         0                   0
+  \observation_equal                1         1                   1
+  \strict_count_a                   6         6               00110
+  \strict_count_b                  11         b               01011
+  \strict_mask_a                   63        3f    0000000000111111
+  \strict_mask_b                 2047       7ff    0000011111111111
