@@ -1,0 +1,153 @@
+{
+  "rtl_revision": "45165b397e5f185daa53e842737ba80e8979da01",
+  "prompt": "short",
+  "model_sha256": "e00cf79514204dfe2f4d6943f277ffea7fd8a4c8e955b4b7a869cfc157694881",
+  "rom_sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+  "input_positions": 21,
+  "feedback_edges": 15,
+  "mmio_ids": [
+    9079,
+    236761,
+    1030,
+    563,
+    506,
+    1346,
+    13896,
+    3207,
+    528,
+    506,
+    1902,
+    236761,
+    1030,
+    563,
+    506,
+    1346
+  ],
+  "ddr_ids": [
+    9079,
+    236761,
+    1030,
+    563,
+    506,
+    1346,
+    13896,
+    3207,
+    528,
+    506,
+    1902,
+    236761,
+    1030,
+    563,
+    506,
+    1346
+  ],
+  "delivered_hex": "2050617269732e20497420697320746865206d6f73742076697369746564206369747920696e2074686520776f726c642e20497420697320746865206d6f7374",
+  "text": " Paris. It is the most visited city in the world. It is the most",
+  "retirements": 11431,
+  "watched_results": 46,
+  "ffn_commands": 378,
+  "request_cycles": 121936452,
+  "hp_read_write_ar_b": [
+    [
+      1304970096,
+      18509184,
+      6923897,
+      907356
+    ],
+    [
+      1272350720,
+      0,
+      4970120,
+      0
+    ],
+    [
+      1272350720,
+      0,
+      4970120,
+      0
+    ],
+    [
+      1272350720,
+      0,
+      4970120,
+      0
+    ]
+  ],
+  "native_sha256": "9fdf14588bd3f4559262f316c86076f56b36a32ab601d649899bd0f070a455c4",
+  "ollama_sha256": "7b613736c5a13d3abbb8983e87661b55bb9f404a45558d3c5c19fea908593957",
+  "ffn_input_sha256": "b3cf3bab33eb3ccbcff5eb289a8bb2778c623a53e19747c12a0b5bd82289f5e6",
+  "ffn_output_sha256": "6168349fbf20d17bcb32eae875cb092ea09f98d85092c96e7adce45566aa9095",
+  "logit_comparison": "Compared the winning token ID at each of the 16 output positions.",
+  "rejected_mutations": [
+    {
+      "injected": "token,0,262144",
+      "rejection": "MMIO token mismatch at output 0: got 262144, expected 9079"
+    },
+    {
+      "injected": "submit,6,2,1",
+      "rejection": "decode feedback mismatch at position 6: got 2, prior hardware result [9079]"
+    }
+  ],
+  "trace_sha256": "633ea3165d192a076ad25f8d0e5d5458296eb47173273378257880a4577f5393",
+  "verified": true,
+  "test_commit": "69d36c698d9208dc27d0c54e15cd6da0df3af67b",
+  "release_rtl_revision": "2cf813b7e2a0ae2dcc7f9c56e6829942937b95b7",
+  "mode": "normal",
+  "sim_exit_code": 0,
+  "prompt_text": "The capital of France is",
+  "delivered_bytes": 64,
+  "evidence_scope": "Full-device GDE1 RTL replay with an ideal always-ready AXI memory and host MMIO feedback",
+  "source_gate": {
+    "native_ffn": "shared-head-four-ports",
+    "ffn_descriptors": 18,
+    "ffn_weight_arena_bytes": 0,
+    "reserved_region_seven_bytes": 16,
+    "saved_arena_bytes": 75202560,
+    "frozen_sources": 10,
+    "rom_sha256": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4"
+  },
+  "archive_sha256": "eb6885b204a1bb7a76cbbbd2564d751b16b0d0318e347bf1c4519fbd5992a7ce",
+  "memory_image_sha256": {
+    "proj": "f32668d690a946517d499483e16e8ce6fab60181ab737def5b4a87342bdc09d1",
+    "coeff": "dfaf60911b5c0ba738d7ecfda228cf7bf77cc6a4133a9cfa6b3035f7c106c445",
+    "head": "f04e39f80b7a3c7a79a1d49782d7d271a0a625758f6d18693fa742fa6906701b",
+    "rope": "8525680202f4a2a4af1c7db6a52c952793e35719b802357d062bcc017da7a0bf"
+  },
+  "build_input_sha256": {
+    "deck.hex": "c5d443cf226155362ddb5c71faf1a9a590ef8e4ff3f2446bc75ad4acbe0450a4",
+    "deck.vh": "eba37171b227944d68e5f97ee344367ec6e7e6933008df7d1f835764c48fa856",
+    "source-manifest.json": "1b12f41876ab5333926f1512fe7bb26ee89c043596beff725f8fce5cd1a565a4",
+    "gelu_groups.hex": "c90dc242db4e559bb159e45ea4c39f273cb52ff9401ad13903e841484804c79e",
+    "gelu_shapes.hex": "ae95bcb3e59c2718f22af421c40f529ef506b4992ffac3bc751dd20e4929a4d0",
+    "Vobserved_decoder__ALL.a": "af9b36551b8e84ba83d5d97d06e0bf3b8ee527698fadb06742b9be11c36a00da",
+    "verilated.o": "0908e950d959486412387d62be1692292681cce1a0185f21fce3c7700b1ee565",
+    "verilated_threads.o": "8e96d6b06861fc33b8672087110f5d8e6575605a247e32355030829cf6390579",
+    "system-revision": "8c4b6a8690c52a32ba09a1838e141ca86a999c46184dd960054f5dbdb435f209",
+    "source-gate.json": "39a722bf3b6ddfa890226fc276aba6c8a319bda5ee94e8580807410251ad7a4e",
+    "build.log": "cdf748ce7e355d35fa5a31418baae5882aa2612467702fa87b5edf86f1e7246b",
+    "observed_decoder.sv": "eab9d89eba2b6a8e8e5a1d91a0d0d8c296d2005edefe00f88e2aa263af1ececf",
+    "ffn_system.cpp": "ee866dda90bdc651188e2c066b568f4db0ef64144c0b881b9065611f6a009d87",
+    "axi_memory.hpp": "e788a30162c8135cfa600e7b8ed715e0ec0c8448fa1a2c4f3d92baad7878a0e5",
+    "Vobserved_decoder": "ddd5707b31b1ee7bd8d9c464b0eae552544c3b7c9b2d9bc4e7a1680f15b47593"
+  },
+  "expected_descriptors_sha256": "7859d19ddc67197193763bc7a90b23bc5dcb1486a899384b4483c0d333c5e978",
+  "illegal_input_control": {
+    "verified": true,
+    "mutated_field": "request.tsv prompt[0]",
+    "original": 2,
+    "mutated": 262144,
+    "vocab_size": 262144,
+    "terminal_mmio_status": 38,
+    "published": true,
+    "error": true,
+    "has_token": false,
+    "return_code_field": 1,
+    "return_code_name": "BAD_ARGUMENT",
+    "commands_retired_after_begin": 0,
+    "testbench_exit": 2,
+    "raw_error": "Unexpected terminal MMIO status 38 cycle=2108 position=0 pc=0 op=1 src0=0x30000000 src1=0x0 src2=0x0 dst=0x0",
+    "executable_sha256": "ddd5707b31b1ee7bd8d9c464b0eae552544c3b7c9b2d9bc4e7a1680f15b47593",
+    "nominal_request_sha256": "75dc4cc1fe5fc455473317f2ba1518304c2ceb040b2bdd8524c346d25084f97a",
+    "mutated_request_sha256": "cb48b9beb6111e87a736b269201f923a89b8aae9a0a7237d27766655e1c1ac27"
+  }
+}
