@@ -4,7 +4,7 @@
   "bridge_author_source_sha256": "f5a950c61352092dded9121c9c166a9dcaefee98c5a70fc97d39f0412c826560",
   "derived_bridge_sha256": "c5d273d211c7ed3fe372312aa8b3ab924d2576a08f901e72bec1ff4422d179d7",
   "original_and_replayed_property_set_sha256": "1fd5fcb787bb9e1dde776de36e1090f7ac645439cac953ceeb4cbd9c49121abe",
-  "candidate_input_manifest_sha256": "03e1e33eec9189eb1c800711edb1bb39185f912a76a2c67357706fb1d48b8695",
+  "candidate_input_manifest_sha256": "dfd92642ee00eef83aa6f8083051c68951206d5234e64ba84d696850b53d71d3",
   "native_input_hashes": {
     "projections.bin": "f32668d690a946517d499483e16e8ce6fab60181ab737def5b4a87342bdc09d1",
     "cases.tsv": "185be5d8c6d9a917afe0d86e38cc25610578aa0ca024b8642d5c202c00fdf8c2",
@@ -156,15 +156,39 @@
   "fifo_seeded_transfers": 40000,
   "physical_stage": {
     "166.667": {
-      "stage_manifest_sha256": "6e83e9bfef845b1cb45bcc66208779e0b6218dceec2a6b68e6de138314d296e6",
-      "bd_fixture_cases": 7,
-      "mapped_design_fixture_cases": 13,
+      "stage_manifest_sha256": "7d3849aacb83e41b3cb11d946bad54c72b0ceec2a2ca1454aceec8d0a60ec547",
+      "bulk_reset_query_scaling": [
+        {
+          "endpoints_per_domain": 4,
+          "scoped_worst_ignored_coverage_queries": 12,
+          "elapsed_ms": 81
+        },
+        {
+          "endpoints_per_domain": 4096,
+          "scoped_worst_ignored_coverage_queries": 12,
+          "elapsed_ms": 1093
+        }
+      ],
+      "bd_fixture_cases": 8,
+      "mapped_design_fixture_cases": 32,
       "board_declarations": 155
     },
     "200": {
-      "stage_manifest_sha256": "32fc30b4f413ddd1be576d4314889004a96b1d0ee86ba6ffce13f8362a3999a3",
-      "bd_fixture_cases": 7,
-      "mapped_design_fixture_cases": 13,
+      "stage_manifest_sha256": "dbb58cf603736ca0773ea152151830b05fd845fb00479f58dacdd3f47646a3c9",
+      "bulk_reset_query_scaling": [
+        {
+          "endpoints_per_domain": 4,
+          "scoped_worst_ignored_coverage_queries": 12,
+          "elapsed_ms": 90
+        },
+        {
+          "endpoints_per_domain": 4096,
+          "scoped_worst_ignored_coverage_queries": 12,
+          "elapsed_ms": 1319
+        }
+      ],
+      "bd_fixture_cases": 8,
+      "mapped_design_fixture_cases": 32,
       "board_declarations": 155
     }
   },
@@ -183,6 +207,46 @@
     "bridge-r35_cover",
     "fifo-r35_bmc",
     "fifo-r35_cover",
-    "fifo-r36-stress.log"
-  ]
+    "fifo-r36-stress.log",
+    "r38-clean-contract",
+    "r38-clean-source-controls"
+  ],
+  "r36_physical_stage": {
+    "166.667": {
+      "stage_manifest_sha256": "6e83e9bfef845b1cb45bcc66208779e0b6218dceec2a6b68e6de138314d296e6",
+      "bd_fixture_cases": 7,
+      "mapped_design_fixture_cases": 13,
+      "board_declarations": 155
+    },
+    "200": {
+      "stage_manifest_sha256": "32fc30b4f413ddd1be576d4314889004a96b1d0ee86ba6ffce13f8362a3999a3",
+      "bd_fixture_cases": 7,
+      "mapped_design_fixture_cases": 13,
+      "board_declarations": 155
+    }
+  },
+  "r36_candidate_input_manifest_sha256": "03e1e33eec9189eb1c800711edb1bb39185f912a76a2c67357706fb1d48b8695",
+  "r38_offline_review": {
+    "source_commit": "dff24e728fdd6257bebad25e141af28719e6a2da",
+    "source_checkout_clean": true,
+    "identical_r36_rtl_include_memory_files_by_clock": {
+      "166.667": 85,
+      "200": 85
+    },
+    "pass_fixture_cases_per_clock": 3,
+    "rejected_graph_mutations_per_clock": 37,
+    "rejected_source_mutations": 2,
+    "released_reset_sta_queries_per_domain": 6,
+    "clock_profiles_mhz": [
+      166.667,
+      200
+    ],
+    "physical_mode_receipts": 0,
+    "boundary": "Active scoped timing endpoints compared to all-arc structural inventory. All-arc-only mode exclusions require an exact mapped configuration and reviewed per-endpoint receipt. Removed/disconnected consumers or an alternate hidden arc to an otherwise timed endpoint can require an independent mapped inventory and specific arc review.",
+    "actual_vivado_and_hardware": "unexecuted",
+    "raw_review_evidence": [
+      "r38-clean-contract",
+      "r38-clean-source-controls"
+    ]
+  }
 }
